@@ -1,0 +1,676 @@
+% Banco de ISO II (Tema 5.1: Mantenimiento y Evolución del Software).
+% Origen: banco compartido de preguntas tipo test (curso 2025-26). Las respuestas se han
+% tomado tal cual del archivo original y no están contrastadas con los apuntes.
+
+@titulo: ISO II - Tema 5.1 - Mantenimiento y Evolución del Software
+
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Qué describe el estándar ISO 12207:2017?:
+a) Describe el proceso del mantenimiento en detalle.
+b) Describe el modelo de procesos del sistema.
+c) Describe los requisitos de calidad y evaluación.
+d) Describe los procesos del ciclo de vida del software.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Cuál de estas no se encuentra dentro de la descripción del problema en la documentación del cambio?:
+a) Dificultad.
+b) Cantidad de esfuerzo dedicado.
+c) Experiencia del personal de mantenimiento.
+d) Decisiones que podrían haber reducido la cantidad de errores.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿En que consiste la actividad de comprensión del cambio?:
+a) Localizar el error y determinar su causa, o comprender los requisitos de una mejora.
+b) Análisis de alternativas de implementación y comprobación del impacto en el coste, planificación y facilidad de operación.
+c) Diseño propuesto para el cambio.
+d) Codificación y pruebas unitarias de cada componente modificado.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿En que consiste en mantenimiento preventivo?:
+a) Adaptarse a los cambios en el entorno de trabajo.
+b) Mejorar o añadir funcionalidad debido a cambios en los requisitos.
+c) Modificar el software para mejorar sus propiedades.
+d) No existe ese tipo de mantenimiento.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Cuál no es un tipo de fallo encontrado en el mantenimiento correctivo?:
+a) Procesamiento.
+b) Funcionamiento inconsistente.
+c) Documentación.
+d) Rendimiento.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Cuál es el objetivo principal del Mantenimiento Perfectivo (Evolutivo)?:
+a) Localizar y eliminar defectos que pueden causar fallos.
+b) Mejorar o añadir funcionalidad debido a cambios en los requisitos.
+c) Adaptar el software a cambios en el entorno de trabajo.
+d) Modificar el software para mejorar sus propiedades sin alterar sus especificaciones funcionales.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿En qué consisten las pruebas de regresión?:
+a) En comprobar la integración de los componentes modificados con el resto del sistema.
+b) En comprobar por parte del usuario, la adecuación del cambio a sus necesidades.
+c) En someter el software modificado a casos de pruebas previamente almacenados por los que ya pasó.
+d) Ninguna es correcta.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: Según el acrónimo F.I.R.S.T, ¿qué implica la propiedad "Timely"?:
+a) Que los tests deben ejecutarse rápidamente para evitar la pereza de ejecutarlos.
+b) Que los tests deben ser independientes unos de otros para evitar fallos en cascada.
+c) Que los tests deben ser escritos antes que el código de producción.
+d) Que los tests deben devolver una respuesta booleana (pasan o no pasan).
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: Según el estándar ISO 25010:2011, ¿qué describe la característica de "Modularidad" dentro de la mantenibilidad?:
+a) El grado en que un sistema está compuesto de componentes discretos de forma que un cambio en uno tenga un impacto mínimo en los demás.
+b) La capacidad de utilizar un activo en más de un sistema software.
+c) La facilidad con la que se pueden establecer criterios de prueba para un sistema, producto o componente.
+d) El grado de efectividad para diagnosticar las causas de fallos en un producto.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Qué establece el Principio Open Closed?:
+a) Que una función debe hacer solo lo que su nombre expresa claramente.
+b) Que se debe evitar el código duplicado para prevenir inconsistencias.
+c) Que una clase debe tener una y solo una razón para cambiar.
+d) Que una clase debe estar abierta a extensiones pero cerrada a modificaciones.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Cuál es la gestión de mantenimiento menos costosa?:
+a) Preventiva.
+b) Adaptativa.
+c) Perfectiva.
+d) Correctiva.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Qué significa el acrónimo FIRST en cuanto a la mantenibilidad?:
+a) Fast, inmediately, reusable, self-validating y timely.
+b) Fast, independient, repeatable, self-validating y timely.
+c) Fast, independient, reusable, self-validating y timely.
+d) Ninguna respuesta es correcta.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿En qué consisten las pruebas de aceptación?:
+a) En aceptar que el software funciona.
+b) En someter el software modificado a casos de prueba previamente almacenados, por los cuales el usuario ya pasó.
+c) En comprobar si el software está adaptado a las necesidades del usuario.
+d) Ninguna respuesta es correcta.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿En qué consiste la dificultad del mantenimiento del software de código heredado?:
+a) En un conjunto de código que puede cargarse completamente el software.
+b) En un código que hereda de otro.
+c) En un código antiguo sin mantenimiento que se está usándose en una parte del proyecto software.
+d) Todas son correctas.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Cuál es un subtipo del mantenimiento perfectivo?:
+a) Mantenimiento de eficiencia.
+b) Mantenimiento de mejora.
+c) Mantenimiento de ampliación.
+d) La A y la C son correctas.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Qué tipo de fallo en el mantenimiento correctivo se caracteriza por la inconsistencia en el diseño de un programa?:
+a) Procesamiento.
+b) Rendimiento.
+c) Programación.
+d) Documentación.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Cuál es el tipo de mantenimiento que, según el coste relativo de los tipos de mantenimiento, consume la mayor parte del esfuerzo total (60%)?:
+a) Correctivo.
+b) Adaptativo.
+c) Perfectivo (Evolutivo).
+d) Preventivo.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Qué consecuencia negativa resulta del incremento continuo de la complejidad del software si no se realiza un esfuerzo activo para asegurar su Mantenibilidad?:
+a) El código heredado se vuelve obsoleto.
+b) El programa se hace progresivamente menos estructurado.
+c) Se requiere menos documentación del sistema.
+d) El software pierde su valor de negocio.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: Dentro de la organización del equipo humano para la gestión del mantenimiento, ¿qué rol pertenece a la organización del "Cliente" y se encarga de prestar asistencia a los usuarios?:
+a) Gestor de peticiones.
+b) Responsable de Mantenimiento.
+c) Solicitante.
+d) Atención a Usuarios.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Qué ejemplo de actividad corresponde a la fase de restructuración o ingeniería directa del software?:
+a) Descompilar código binario a código fuente.
+b) Refactorizar código (por ejemplo, extraer un nuevo método común).
+c) Convertir código JPA a esquema de base de datos (SQL).
+d) Obtener el flujo de ejecución a partir de ficheros de logs.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Cómo puede manifestarse la disonancia cognitiva en un equipo de mantenimiento de software?
+a) A través del rechazo a modificar componentes heredados incluso cuando la evidencia indica que es necesario.
+b) Mediante la aparición de fallos de rendimiento debidos a una mala optimización.
+c) A través de la reducción automática del número de incidencias registradas.
+d) Mediante la eliminación espontánea de la deuda técnica existente.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: Según la teoría de las ventanas rotas aplicada al desarrollo de software, ¿qué consecuencia típica tiene tolerar pequeñas malas prácticas en el código?
+a) El equipo desarrolla mayor resiliencia y mejora su velocidad de entrega.
+b) Se incrementa la percepción de desorden y se facilita la aparición de degradaciones mayores.
+c) Se reduce de manera natural la deuda técnica con cada iteración.
+d) El sistema se vuelve automáticamente más modular con el tiempo.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: Según el acrónimo F.I.R.S.T., ¿qué implica que las pruebas sean Independent?
+a) Que cada prueba debe ejecutarse rápidamente para no ralentizar el ciclo de desarrollo.
+b) Que cada prueba debe poder ejecutarse sin depender del resultado o estado generado por otras pruebas.
+c) Que cada prueba debe producir datos reutilizables entre ejecuciones sucesivas.
+d) Que cada prueba debe escribirse después del código para validar su funcionalidad final.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: Según el Principio de la Menor Sorpresa, ¿qué se espera del comportamiento de una función?
+a) Que priorice el rendimiento incluso si su propósito no es evidente.
+b) Que realice únicamente aquello que su nombre indica de forma clara y sin comportamientos inesperados.
+c) Que gestione múltiples responsabilidades para reducir el número de métodos.
+d) Que modifique otros componentes si eso simplifica su implementación.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Cuál es el propósito del Principio DRY (Don’t Repeat Yourself) en el desarrollo de software?
+a) Asegurar que cada módulo tenga múltiples implementaciones alternativas.
+b) Incrementar la velocidad de desarrollo escribiendo código repetido cuando sea necesario.
+c) Evitar la duplicación de código para prevenir inconsistencias y la necesidad de replicar cambios en varios lugares.
+d) Reducir la cantidad de comentarios incluidos en el código fuente.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Cuál es el objetivo principal del proceso de mantenimiento según la norma ISO 12207:2017?
+a) Desarrollar nuevas aplicaciones desde cero.
+b) Garantizar que el software entregue siempre el máximo rendimiento posible.
+c) Dar soporte a la capacidad del sistema para seguir proporcionando servicio tras su entrega.
+d) Sustituir el software antiguo por uno nuevo.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Qué tipo de mantenimiento se realiza cuando se elimina código que no se utiliza para facilitar futuras modificaciones?
+a) Correctivo.
+b) Adaptativo.
+c) Perfectivo.
+d) Preventivo.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Qué actividad de mantenimiento se encarga de analizar alternativas y su impacto en coste y planificación?
+a) Comprensión del cambio.
+b) Análisis de impacto y costes/beneficios.
+c) Diseño del cambio.
+d) Codificación y pruebas unitarias.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Qué problema principal presenta asignar personal nuevo e inexperto al mantenimiento del software?
+a) Incrementa la calidad del código.
+b) Reduce la necesidad de documentación.
+c) Dificulta la localización y corrección de defectos.
+d) Acelera el mantenimiento correctivo.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: Según ISO 25010, ¿qué subcaracterística de la mantenibilidad está relacionada con la facilidad para establecer y ejecutar pruebas?
+a) Modularidad.
+b) Analizabilidad.
+c) Reusabilidad.
+d) Capacidad para ser probado (Testability).
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Qué es la reingeniería de software?:
+a) La reingeniería hace posible llevar a cabo el mantenimiento evolutivo de sistemas de información existentes asumiendo riesgos y costes bajos.
+b) Proceso de detectar fallos en tiempo de ejecución y corregirlos automáticamente.
+c) Técnica que consiste en sustituir completamente un sistema software por otro sin analizar el existente.
+d) Actividad que solo se aplica a sistemas recién desarrollados para mejorar su estructura inicial.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Qué problema suele surgir cuando el mantenimiento se realiza “de forma NO sistemática”?:
+a) Se reducen los defectos introducidos en cada iteración.
+b) Se mejora la mantenibilidad general del sistema.
+c) Se introduce más mantenimiento precipitado y no documentado.
+d) Se eliminan los efectos secundarios de los cambios.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Qué actividad forma parte del proceso formal de documentación de cambios?:
+a) Probar únicamente los nuevos módulos añadidos.
+b) Registrar las líneas de código añadidas, modificadas o eliminadas.
+c) Ignorar la trazabilidad para agilizar el proceso.
+d) Delegar toda la documentación al equipo de atención al usuario.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Cuál de los siguientes es un ejemplo de ingeniería inversa según el PDF?:
+a) Añadir nuevos métodos para extender funcionalidades existentes.
+b) Refactorizar clases para mejorar mantenibilidad.
+c) Convertir un APK de Android en código Java analizable.
+d) Crear interfaces nuevas sin modificar la estructura interna.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: En el mantenimiento:
+a) Se deben modificar todos los entregables del ciclo de vida.
+b) Solo se debe modificar los entregables de testing.
+c) Se debe modificar solo el código fuente.
+d) Ninguna de las opciones es correcta.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: La mantenibilidad se define como:
+a) Coste que implicará modificar un sistema.
+b) Facilidad con que un sistema software puede ser modificado.
+c) Crear un nuevo sistema con el fin de no realizar modificaciones.
+d) Reducir el número de personas que mantienen un sistema.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: Según la relación coste-beneficio, ¿cuándo nos interesa mejorar la mantenibilidad?:
+a) Cuando el esfuerzo actual de incrementar la mantenibilidad es mayor que la reducción futura de esfuerzo en mantenimiento.
+b) Cuando el esfuerzo actual de incrementar la mantenibilidad es menor que la reducción futura de esfuerzo en mantenimiento.
+c) Nunca sale a cuentas mejorar en el presente la mantenibilidad.
+d) El esfuerzo actual y futuro no tienen relación con mejorar la mantenibilidad.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Cuál de los siguientes principios corresponde a esta definición? "Una clase debe tener una y solo una razón para cambiar":
+a) Principio Single Responsibility.
+b) Principio YAGNI.
+c) Principio KISS.
+d) Principio del Boy Scout.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Cuál de las siguientes actividades no pertenece a la Gestión del Mantenimiento?:
+a) Pruebas de integración.
+b) Pruebas de aceptación.
+c) Pruebas de regresión.
+d) Pruebas unitarias.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Cuál de los siguientes principios corresponde a esta definición? "Mantener la simplicidad en vez de implementar de forma artificialmente compleja":
+a) Principio YAGNI.
+b) Principio Single Responsibility.
+c) Principio Open Closed.
+d) Principio KISS.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Qué tipo de mantenimiento se realiza para adaptarse a cambios en el entorno de trabajo?:
+a) Perfectivo.
+b) Preventivo.
+c) Adaptativo.
+d) Correctivo.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Cuál de los siguientes principios corresponde a esta definición? "Pon el foco en las cosas simples que hacen el software funcionar":
+a) Principio KISS.
+b) Principio YAGNI.
+c) Principio DRY.
+d) Principio Boy Scout.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: Según el tema, el coste de mantenimiento puede representar:
+a) Entre 5% y 10% del coste total.
+b) Entre 20% y 30% del coste total.
+c) Entre 65% y 85% del coste total.
+d) Entre 90% y 95% del coste total.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Por qué no suele ser viable reescribir completamente un sistema heredado?:
+a) Porque los usuarios prefieren sistemas antiguos.
+b) Porque supone una gran carga financiera y requiere amortización.
+c) Porque el hardware moderno no lo permite.
+d) Ninguna de las opciones es correcta.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Qué rol decide si se acepta o rechaza una petición de modificación?:
+a) Equipo de mantenimiento.
+b) Atención a usuarios.
+c) Gestor de peticiones.
+d) Cliente final.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Cúal de las opciones NO es una fase de la reingeniería de software?:
+a) Ingeniería Inversa.
+b) Restructuración.
+c) Ingeniería Directa.
+d) Ingeniería de Mantenibilidad.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: Según el gráfico de coste relativo aproximado de corrección de defectos, ¿cuánto más costoso es corregir un defecto en la fase de mantenimiento comparado con la fase de requerimientos?:
+a) 10 veces más.
+b) 35 veces más.
+c) 60 veces más.
+d) 100 veces más.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Qué característica de la mantenibilidad según ISO 25010 se refiere a la facilidad para diagnosticar fallos e identificar las partes a modificar?:
+a) Modularidad.
+b) Analizabilidad.
+c) Reusabilidad.
+d) Testabilidad.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Cuál es la causa principal que más conduce a que se produzca el mantenimiento de tipo correctivo?
+a) En la especificación de requisitos o diseño.
+b) Interfaz software.
+c) Manejo de errores.
+d) Comprobación de errores.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Qué rol dentro de la organización de mantenimiento es responsable de planificar la cola de peticiones de modificación?
+a) Responsable del mantenimiento
+b) Planificador.
+c) Equipo de mantenimiento.
+d) atención al cliente.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: Según la ISO 14764:2006, el mantenimiento consiste en modificar el software con el fin de:
+a) Añadir solo nuevas funcionalidades.
+b) Reducir el tamaño del código fuente.
+c) Reescribir por completo sistemas heredados.
+d) Corregir defectos, mejorar atributos o adaptarlo a cambios del entorno.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: Elige la opción correcta:
+a) El mantenimiento adaptativo tiene como objetivo adaptarse a los cambios en ámbitos legales.
+b) El mantenimiento adaptativo tiene como objetivo adaptarse a los cambios en hardware.
+c) El mantenimiento adaptativo tiene como objetivo adaptarse a los cambios en software.
+d) Todas las respuestas anteriores son correctas.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Cuál de los siguientes tipos de mantenimiento es más importante?:
+a) Preventivo.
+b) Adaptativo.
+c) Todos ellos son igual de importantes.
+d) Perfectivo.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Cuál de las actividades de mantenimiento supone un menor esfuerzo temporal?:
+a) Diseño.
+b) Análisis y comprensión.
+c) Pruebas.
+d) Documentación del sistema u otras actividades relacionadas.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: En las fases de Reingeniería, ¿qué fase incluye la tarea de 'Actualizar y Optimizar' entre el Modelo de Negocio Original y el Deseado?
+a) Ingeniería Inversa.
+b) Restructuración.
+c) Ingeniería Directa.
+d) Diseño del cambio.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: Según el principio F.I.R.S.T. para el testing, ¿qué requisito asegura que las pruebas se puedan ejecutar en cualquier entorno?
+a) Fast (Rápido).
+b) Independent (Independiente).
+c) Repeatable (Repetible).
+d) Timely (Oportuno).
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: En la distribución del esfuerzo de mantenimiento, el mayor porcentaje corresponde a:
+a) Diseño.
+b) Implementación.
+c) Pruebas.
+d) Otras actividades.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: La restructuración es una técnica que:
+a) Cambia el nivel de abstracción del modelo.
+b) Añade nuevas funcionalidades al sistema.
+c) Modifica artefactos manteniendo su nivel de abstracción.
+d) Convierte requisitos en diagramas UML.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Qué característica de ISO 25010 evalúa la facilidad para modificar un sistema sin introducir defectos?:
+a) Modificabilidad.
+b) Reusabilidad.
+c) Testabilidad.
+d) Modularidad.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: Un indicador de mal código según el tema es:
+a) Baja complejidad ciclomática.
+b) Alta cantidad de WTF/minuto en revisiones.
+c) Código con nombres claros.
+d) Módulos pequeños y cohesivos.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Qué ocurre cuando la documentación no está actualizada?:
+a) Se reduce la complejidad del sistema.
+b) Se facilitan los procesos de refactorización.
+c) Los defectos pueden permanecer enmascarados.
+d) El mantenimiento se vuelve completamente automático.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: Según el esquema de factores de mantenibilidad, ¿cuál de los siguientes elementos es un sub-factor dependiente del "Sistema Software"?:
+a) Personal.
+b) Atributos de madurez.
+c) Entorno nuevo.
+d) Proceso.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: Según la distribución del esfuerzo en las actividades de mantenimiento, ¿qué porcentaje aproximado se dedica al grupo de actividades de "Pruebas" (integración, aceptación y regresión)?:
+a) 13%.
+b) 16%.
+c) 24%.
+d) 29%.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: Dentro de la característica de Mantenibilidad de la ISO 25010:2011, ¿cómo se define la "Reusabilidad"?:
+a) Grado en que un activo puede ser utilizado en más de un sistema software o en la construcción de otros activos.
+b) Grado con el que un producto puede ser modificado de forma efectiva y eficiente.
+c) Grado en que un sistema está compuesto de componentes discretos.
+d) Grado de efectividad para diagnosticar las causas de fallos.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: Dentro de la organización del equipo humano en la gestión del mantenimiento, ¿cuál es el departamento que conoce el sistema bajo mantenimiento?:
+a) Organización del Sistema.
+b) Atención al usuario.
+c) Planificación.
+d) Producción.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: ¿Qué es la complejidad ciclomática?:
+a) Número de caminos independientes dentro de un fragmento de código.
+b) Cantidad de líneas de código que se ejecutan con un determinado caso de pruebas.
+c) Número de pruebas necesarias para alcanzar la cobertura de decisiones.
+d) Ninguna de las anteriores.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 5.1 - Mantenimiento y Evolución del Software
+P: Una empresa decide migrar la base de datos de Oracle a PostgreSQL,¿qué tipo de mantenimiento se realiza?:
+a) Preventivo
+b) Correctivo
+c) Adaptativo
+d) Perfectivo
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar

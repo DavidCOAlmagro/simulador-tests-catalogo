@@ -1,0 +1,806 @@
+% Banco de ISO II (Tema 1.1: Ciclos de Vida y Metodologías de Desarrollo).
+% Origen: banco compartido de preguntas tipo test (curso 2025-26). Las respuestas se han
+% tomado tal cual del archivo original y no están contrastadas con los apuntes.
+
+@titulo: ISO II - Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: En el ciclo en cascada, ¿En qué parte del mismo nos damos cuenta de que hay un error?:
+a) En el diseño.
+b) Al final, en las pruebas.
+c) En el análisis de los requisitos.
+d) No nos podemos dar cuenta de los errores.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Cuál es una desventaja del modelo incremental?:
+a) El usuario se involucra más.
+b) No se tienen resultados hasta el final.
+c) Es mas lento de realizar y de estimar el coste.
+d) No es un modelo real ni claro.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Quién se encarga de indicar que actividades se realizan en cada fase?:
+a) Modelo de procesos.
+b) Ciclo de vida.
+c) Metodología.
+d) El programador.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿En que tipo de metodologías usamos conjuntamente datos y funciones?:
+a) Convencionales.
+b) Orientadas a objetos.
+c) Estructuradas.
+d) Ninguna de las anteriores.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: Si estamos realizando un modelo en cascada ¿Cuándo realmente podemos pasar a la siguiente etapa?:
+a) Primero debemos llegar al final del ciclo para así probar nuestro diseño y, si hay algún fallo, empezar de nuevo.
+b) Primero debemos obtener el diseño detallado y una vez llegado ahí se le enseña al usuario que es el que nos va a decir si está bien para poder seguir implementando.
+c) Para pasar a la siguiente fase debemos hacer pruebas de todo ya que sigue un patrón Secuencial-Lineal.
+d) No podemos comenzar otra etapa si la anterior no se ha completado ya que el modelo en cascada sigue un patrón Secuencial-Lineal.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Es óptimo el modelo espiral si hablamos de etapas?:
+a) Si, ya que trata de mejorar algunos ciclos de vida clásicos.
+b) No, ya que es difícil establecer los hitos para así saber si se puede pasar a la siguiente vuelta de la espiral.
+c) Si, porque al analizar bien los riesgos y teniendo una buena planificación podemos obtener fácilmente nuestros hitos y así saber en que etapa estamos.
+d) No, porque el modelo espiral se centra básicamente en ir ordenando los hitos de mayor a menor dificultad.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Cuál de las siguientes características es propia de la Metodología de Desarrollo:
+a) Uso de actividades que mejoran el proceso de desarrollo.
+b) Difícil mantenimiento.
+c) Uso de reglas que se definen a lo largo del ciclo de vida.
+d) Falta de comunicación, ya que se compensa con el uso de herramientas CASE.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: Si usamos un enfoque orientado a objetos ¿Qué tipo de sistemas y su ciclo debemos usar?:
+a) Sistema de Gestión y en cascada.
+b) Sistema de Gestión e iterativo, incrementales.
+c) Sistema de Gestión/tiempo real e iterativo, incrementales.
+d) Sistema de Gestión/tiempo real y en cascada.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿De qué trata el modelo de referencia de procesos?:
+a) Te dice todas las actividades a realizar en un proyecto pero no su orden.
+b) Te dice el orden de las actividades pero no cuales son.
+c) Te dice las normas básicas de los procesos.
+d) Ninguna de las anteriores.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Qué tipo de proceso es necesario entre el cliente y la empresa a la hora de realizar un contrato o gestionar cobros?:
+a) Proceso de gestión técnica.
+b) Procesos técnicos.
+c) Procesos organizacionales de proyecto.
+d) procesos de acuerdo.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿El modelo espiral es recomendable en la práctica?:
+a) No es recomendable ya que es prácticamente un modelo teórico.
+b) Si es recomendable llevarlo a la practica.
+c) Si es recomendable llevarlo a la practica pero no es optimo.
+d) Si es recomendable llevarlo a la realidad pero prestando atención a los costes.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Cuál de las siguientes ventajas corresponde al modelo espiral?
+a) El usuario se involucra más.
+b) Se evitan los proyectos largos y se entrega algo de valor a los usuarios con cierta frecuencia.
+c) Se adapta bien cuando el equipo de desarrollo no está muy cualificado o es aún inexperto.
+d) Elimina errores y alternativas no atractivas al comienzo.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Cuál de las siguientes metodologías está orientada a objetos?
+a) Proceso Unificado de Desarrollo (PUD).
+b) Metodología de De Marco.
+c) Metodología Métrica.
+d) Metodología Merise.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Qué característica corresponde a las metodologías convencionales?
+a) Uso de análisis y diseño estructurado.
+b) Resultados finales impredecibles.
+c) Separación entre datos y procesos.
+d) Tratamiento conjunto de datos y procesos.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: La actividad "Pruebas del Software" ¿a qué fase corresponde en el ciclo de vida del software?
+a) Definición.
+b) Desarrollo.
+c) Despliegue.
+d) Mantenimiento.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Cuál de las siguientes organizaciones no es de estandarización?:
+a) ITU.
+b) IOS.
+c) ISO.
+d) Ninguna de las anteriores es una organización de estandarización.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Qué es un proceso?:
+a) Una forma de hacer una actividad.
+b) Un transcurso del tiempo.
+c) La acción de proceder a hacer algo.
+d) Un conjunto de actividades, realizadas según un orden temporal.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Cuál de las siguientes es una característica deseable de las metodologías de desarrollo?:
+a) Que haya cobertura total del ciclo de desarrollo.
+b) Que la realización de procesos se haga lo más rápido posible.
+c) Que haya soporte tanto para reusar el software, como para mantenerlo.
+d) Las respuestas A y C son correctas.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Qué ventajas tiene el ciclo de vida incremental?:
+a) Encuentras los errores al instante.
+b) Pueden ser gestionados por cualquiera.
+c) Se obtienen mejores resultados.
+d) Se puede aplicar a los sistemas transaccionales.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Qué documento define el concepto de ciclo de vida del software?
+a) ISO 12207
+b) IEEE 1074
+c) W3C
+d) ITU
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Qué fase del ciclo de vida incluye la corrección, adaptación y mejora del software?
+a) Definición
+b) Desarrollo
+c) Despliegue y Mantenimiento
+d) Diseño
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Cuál de las siguientes opciones describe mejor a un “stakeholder” en el desarrollo del software?
+a) El jefe del proyecto únicamente
+b) Cualquier persona u organización relacionada con el desarrollo del software
+c) Solo el cliente que paga el proyecto
+d) Los desarrolladores del software exclusivamente
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Cuál de estas preguntas sobre el ciclo de vida responde las Metodologías de Desarrollo?:
+a) ¿En qué orden se desarrollan?.
+b) ¿Son necesarios otros procesos además de los productivos?.
+c) ¿Qué productos se obtienen? ¿qué herramientas se usan?.
+d) B y C son correctas.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: Sobre los Procesos del Ciclo de Vida del Software ¿Cuál de estos es un Proceso de Gestión técnica?:
+a) Proceso de planificación de proyectos.
+b) Proceso de gestión del modelo de ciclo de vida.
+c) Proceso de validación.
+d) Proceso de verificación.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Cuál de estas NO es una característica deseable de una metodología?:
+a) Utilización de un abanico amplio de proyectos.
+b) Verificaciones intermedias.
+c) Formación compleja.
+d) La metodología debe contener actividades que mejoren el proceso de desarrollo.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Qué define el concepto de Ciclo de Vida del Software según la norma ISO 12207-1?:
+a) Una serie de diagramas que describen el diseño de un sistema.
+b) Un marco de referencia que contiene procesos, actividades y tareas a lo largo de la vida de un producto software.
+c) Una técnica de programación estructurada para mejorar el rendimiento del software.
+d) Un conjunto de métricas para evaluar la productividad de un equipo de desarrollo.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Cuál de las siguientes fases pertenece a la etapa de Desarrollo en el ciclo de vida del software?:
+a) Análisis de requisitos del sistema.
+b) Planificación del proyecto software.
+c) Generación del código.
+d) Corrección de errores en producción.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Qué ventaja principal presenta el modelo incremental frente al modelo en cascada?:
+a) Reduce la necesidad de documentación.
+b) Permite entregar valor a los usuarios de manera más frecuente mediante incrementos.
+c) Elimina la fase de pruebas intermedias.
+d) No requiere gestores especializados para coordinar el proyecto.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: En el modelo en espiral, ¿qué actividad es central para su funcionamiento y lo diferencia de otros modelos?:
+a) La validación automática de los requisitos.
+b) La evaluación y gestión de riesgos en cada iteración.
+c) La documentación exhaustiva al final de cada ciclo.
+d) La integración temprana de prototipos funcionales en la primera fase.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: Una desventaja del Modelo en Cascada:
+a) Es poco flexible y los resultados se obtienen solo al final.
+b) Permite revisiones tempranas de los requisitos.
+c) Facilita la comunicación con el usuario final.
+d) Es el más adecuado cuando se desconocen los requisitos.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Cuál es una ventaja del Modelo en Cascada?:
+a) Se adapta bien a proyectos donde los requisitos cambian constantemente.
+b) Es útil en migraciones de software desde entornos tecnológicos obsoletos.
+c) Refleja fielmente cómo se desarrolla software en la práctica.
+d) Es un modelo muy flexible y evolutivo.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Cuál es un inconveniente del Modelo Incremental?:
+a) Requiere gestores especializados.
+b) No permite entregar resultados parciales.
+c) Impide detectar errores en los requisitos.
+d) No involucra a los usuarios.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Qué es un caso de uso?:
+a) Es un documento legal que describe los contratos entre el cliente y el desarrollador.
+b) Es el diagrama que representa la estructura interna del hardware de un sistema.
+c) Es una funcionalidad del software que se debe desarrollar e implementar.
+d) Es el código fuente completo de un módulo del sistema escrito en un lenguaje de programación.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Qué enfoque tienen las metodologías ágiles?:
+a) Predictivo.
+b) Adaptativo.
+c) Secuencial.
+d) Variable.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿En que consiste la metodología Code and Fix?:
+a) Basarte en especificaciones técnicas a la hora de programar y categorizar los errores.
+b) Escribir código sin ninguna planificación y corregir los errores a medida que aparecen.
+c) Escribir todo el código al principio y corregir los errores solo al final.
+d) Realizar una planificación muy superficial y luego ponerse directamente a programar.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: Si nos encontramos ante un proyecto donde los requisitos no están claros, ¿qué modelo de ciclo de vida usaremos?:
+a) Modelo Incremental.
+b) Modelo en Cascada.
+c) No se puede iniciar un proyecto sin que los requisitos estén claros.
+d) Ninguno de los anteriores.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Cómo se relacionan los ciclos de vida, los modelos de procesos y las metodologías de desarrollo?:
+a) Una metodología sigue al menos un ciclo de vida y utiliza procesos de un modelo de procesos.
+b) No existe una relación entre ellas.
+c) Una metodología sigue un ciclo de vida, pero no utiliza procesos de un modelos de procesos.
+d) Una metodología utiliza procesos de un modelo de procesos, pero no sigue ningún ciclo de vida.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿QUÉ MODELO DEBEMOS SEGUIR PARA SABER EN QUE ORDEN SE DESARROLLA EL SOFTWARE?:
+a) Metodologías de Desarrollo.
+b) Modelo de Ciclos de Vida.
+c) Modelo de Orden.
+d) Modelo de Procesos.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿CÚAL DE LAS OPCIONES NO SIRVE PARA HACER UN CICLO DE VIDA?:
+a) Modelo en Cascada.
+b) Metodologías Agiles.
+c) Modelo Incremental.
+d) Modelo en Espiral.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: SI TENEMOS UN PROYECTO EN EL QUE DESDE EL PRINCIPIO SABEMOS QUE NO VAMOS A NECESITAR MÁS CAMBIOS, ¿QUÉ MODELO USAREMOS?:
+a) Metodologías Ágiles.
+b) Modelo Incremental.
+c) Modelo en Espiral.
+d) Modelo en Cascada.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿CUÁL DE ESTAS ES UNA METODOLOGÍA ESTRUCTURADA ORIENTADA A PROCESOS?:
+a) OMT.
+b) De Marco.
+c) Métrica v3 OO.
+d) Ninguna de las anteriores.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿CUÁL DE LAS SIGUIENTES AFIRMACIONES SOBRE EL MODELO EN CASCADA ES CORRECTA?:
+a) Permite comenzar una fase sin terminar la anterior.
+b) Es secuencial-lineal y genera documentación al final de cada fase.
+c) Refleja fielmente la realidad del desarrollo de software.
+d) Todas las anteriores.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: UNA DIFERENCIA CLAVE DEL MODELO ESPIRAL RESPECTO OTROS MODELOS ES:
+a) Dividir el proyecto en fases secuenciales y rígidas.
+b) Adaptarse a cualquier tipo de actividad, incluidas algunas que no existen en otros modelos.
+c) No considerar alternativas al inicio del proyecto.
+d) No permitir retroalimentación.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿CUALES SON LOS PROCESOS QUE SE LLEVAN ACABO PARA EL DESARROLLO DE UN PROYECTO SOFTWARE?:
+a) Definición (Análisis de requisitos del sistema, Planificación del proyecto), Desarrollo (Diseño, Generación del código, Pruebas) y Despliegue/Mantenimiento (Corrección, Adaptación, Mejora, Prevención)
+b) Recolección de hardware, configuración de servidores, instalación de redes y pruebas de seguridad.
+c) Diseño gráfico de la interfaz, marketing digital, control de usuarios y soporte técnico en producción.
+d) Planificación financiera, contratación de personal, evaluación de proveedores y negociación con clientes.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿CUALES SON LAS DIFERENCIAS ENTRE LOS MODELOS DE PROCESOS Y DE METODOLOGÍA?:
+a) Un modelo de procesos se centra en diseñar la parte visual del software, y la metodología se ocupa de cómo hacer la publicidad del producto.
+b) Un modelo de procesos trata de cómo conseguir dinero para el proyecto, y la metodología indica cómo contratar al equipo de programadores.
+c) Un modelo de procesos marca las buenas prácticas y la forma general de organizar el desarrollo del software, mientras que una metodología concreta esas ideas: dice en qué fases se divide el proyecto, qué tareas se hacen, qué entregables salen de cada fase y qué herramientas se usan.
+d) Un modelo de procesos explica cómo configurar el hardware necesario, y la metodología detalla qué sistemas operativos hay que instalar.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: INDICA LA AFIRMACIÓN INCORRECTA SOBRE LOS MODELOS DE PROCESOS:
+a) Definen las prioridades y los objetivos para la mejora.
+b) Se utilizan como guía para la mejora.
+c) Permiten implicar más al cliente.
+d) Definen un lenguaje común.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿CUÁL DE LAS SIGUIENTES NO ES UNA METODOLOGÍA DEL DESARROLLO?:
+a) Métrica v3.
+b) LLP.
+c) Metodología de Marco.
+d) PUD.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿CON QUE TIPO DE PROCESOS DEL CICLO DE VIDA CORRESPONDE EL PROCESO DE IMPLEMENTACIÓN RESPECTO AL ESTANDAR ISO 11207 2017?:
+a) Procesos de acuerdo.
+b) Procesos técnicos.
+c) Procesos de gestión técnica.
+d) Procesos organizacionales del proyecto.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿QUÉ ES EL ENTORNO DE DESARROLLO DE SOFTWARE QUE INTERACTUA CON LA METODOLOGÍA DE DESARROLLO?:
+a) El entorno de desarrollo integrado o IDE.
+b) El conjunto de elementos y eventos que participan, directa o indirectamente, en la metodología de desarrollo.
+c) El departamento de desarrollo de software de una empresa u organización.
+d) El conjunto de herramientas utilizadas para organizar y desarrollar software.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿CUÁL DE LAS SIGUIENTES METODÍAS DE DESARROLLO ES ORIENTADA A OBJETOS Y FUE PROMOVIDA EN ESPAÑA?:
+a) Métrica v3 OO.
+b) Proceso Unificado de Desarrollo (PUD).
+c) Metodología de De Marco.
+d) Ninguna de las anteriores.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿CUÁL DE LAS SIGUIENTES VENTAJAS SOBRE EL MODELO EN CASCADA ES INCORRECTA?:
+a) Útil en proyectos complejos que se definen bien desde el principio.
+b) Es adaptable para equipos de desarrollo poco experimentados y cualificados.
+c) Permite iteraciones, vuelta atrás y finalizaciones rápidas.
+d) Útil para migraciones de software con entornos tecnológicos obsoletos.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿CUÁL DE LAS SIGUIENTES CARACTERÍSTICAS CORRESPONDE A UNA METODOLOGÍA CONVENCIONAL?:
+a) Gestión de los datos en tiempo real.
+b) Tratamiento separado de datos y procesos.
+c) Ninguna de las opciones es correcta.
+d) Los cambios organizativos afectan al proceso de desarrollo.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Cuál de las siguientes opciones describe mejor el concepto de actividad?:
+a) Acción que transforma entradas en salidas.
+b) Conjunto de tareas agrupadas bajo un mismo objetivo.
+c) Producto intermedio generado en el desarrollo.
+d) Persona u organización implicada en el software.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: Las metodologías de desarrollo presentan la siguiente clasificación:
+a) Según el número de programadores del equipo.
+b) Según el tipo de lenguaje de programación usado.
+c) Por enfoque, tipo de sistema y grado de formalidad.
+d) Únicamente por el tipo de sistema a desarrollar.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: Metodologías que utilizan técnicas como OMT o PUD:
+a) Metodologías mixtas.
+b) Metodologías estructuradas.
+c) Metodologías orientadas a procesos.
+d) Metodologías orientadas a objetos.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: Cual de las siguientes opciones no es una fases genérica en el ciclo de vida del Software:
+a) Definición.
+b) Desarrollo.
+c) Despliegue y Mantenimiento.
+d) Diseño preliminar.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Cuál es el objetivo de definir el proceso productivo en una empresa de software?:
+a) Reducir al mínimo la generación de documentación del proyecto.
+b) Asegurar que el producto software cumpla los requisitos de calidad, presupuesto y plazos acordados.
+c) Disminuir la cantidad de pruebas realizadas durante el desarrollo.
+d) Evitar el uso de cualquier metodología de desarrollo formal.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Qué define una tarea dentro del ciclo de vida del software?:
+a) Conjunto de actividades que se suceden en el tiempo.
+b) Conjunto de tareas agrupadas en una actividad.
+c) Acción que transforma unas entradas en salidas.
+d) Producto utilizado como entrada o generado como salida.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Qué objetivo persigue la estandarización en los procesos de software según ISO, IEEE o W3C?:
+a) Imponer leyes universales de obligado cumplimiento en todos los proyectos.
+b) Proponer conceptos y buenas prácticas que cada organización debe adaptar a su realidad.
+c) Sustituir las metodologías ágiles por metodologías estructuradas.
+d) Garantizar que todos los proyectos usen las mismas herramientas CASE.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: Una característica deseable de una metodología de desarrollo es:
+a) Ausencia de reglas para mayor flexibilidad.
+b) Comunicación efectiva y verificaciones intermedias.
+c) Evitar la cobertura completa del ciclo de vida.
+d) Que solo contemple la fase de programación.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Qué tipo de metodologías evolucionaron a partir de las metodologías estructuradas?:
+a) Las metodologías orientadas a objetos.
+b) Ninguna, las metodologías estructuradas son las más novedosas
+c) Las metodologías mixtas.
+d) Las metodologías convencionales.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Cuál es un inconveniente del modelo incremental relacionado con la gestión?:
+a) Obliga a completar todas las fases en orden secuencial.
+b) Puede ser difícil de aplicar a sistemas transaccionales integrados.
+c) No permite involucrar al usuario en el proceso.
+d) Evita la necesidad de gestores especializados.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Qué inconveniente tiene el modelo en cascada en proyectos de gran complejidad?:
+a) Se generan demasiadas entregas parciales.
+b) Las revisiones de proyectos de gran complejidad son muy difíciles.
+c) Se elimina la documentación intermedia.
+d) Los requisitos nunca quedan bien definidos.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Qué dificultad del modelo en espiral se relaciona con los clientes?:
+a) Es difícil convencer a los clientes de que un modelo evolutivo es controlable.
+b) Los clientes no reciben nunca entregas parciales.
+c) No permite reuniones con clientes durante el ciclo.
+d) Elimina toda la documentación para simplificar el trato.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Cuál es la definición de artefacto en el contexto de un ciclo de vida?:
+a) Cualquier persona u organización relacionada con el software.
+b) Herramienta CASE utilizada en el proyecto.
+c) Producto utilizado como entrada o generado como salida.
+d) Conjunto de fases del ciclo de vida.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: El orden de las fases en el ciclo de vida clásico es:
+a) Requisitos, diseño, implementación, pruebas.
+b) Diseño, requisitos, pruebas, implementación.
+c) Pruebas, implementación, requisitos, diseño.
+d) Implementación, pruebas, diseño, requisitos.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: Cuál es la secuencia típica de fases en un ciclo de vida clásico:
+a) Diseño → Requisitos → Implementación → Pruebas.
+b) Requisitos → Implementación → Pruebas → Diseño.
+c) Requisitos → Análisis → Diseño → Implementación → Pruebas.
+d) Pruebas → Implementación → Análisis → Diseño.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: En el contexto de la Ingeniería del software, ¿Un artefacto es?:
+a) Un producto que transforma entradas en salidas.
+b) Una persona u organización implicada en el desarrollo del software.
+c) Un producto usado como o entrada o genera como salida.
+d) Una acción u producto usado como entrada o generada como salida.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: Una ventaja del modelo en cascada para equipos inexpertos es:
+a) Es poco flexible.
+b) Modelo muy ordenado y que requiere menor esfuerzo.
+c) Útil para migrar de software.
+d) Se tarda mucho en pasar de ciclo.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Qué criterio NO se usa para clasificar metodologías de desarrollo?:
+a) Formalidad.
+b) Enfoque.
+c) Tipo de sistema.
+d) Tamaño del proyecto.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Cuál NO es un modelo de Ciclo de Vida?:
+a) Modelo Interactivo.
+b) Modelo en Cascada.
+c) Modelo Incremental.
+d) Modelo en Espiral.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: Cual de estas características NO es del Modelo en Cascada:
+a) Adaptable a equipos de desarrollo no muy cualificados o inexpertos.
+b) Útil cuando se realiza una migración de software.
+c) Poco flexible.
+d) El usuario se involucra más.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Cuál es el entorno de Desarrollo de Software?:
+a) El entorno de desarrollo.
+b) La empresa/organización donde trabajamos.
+c) El motor grafico.
+d) EL IDE del Lenguaje de Programación a usar.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿Qué caracteriza al modelo en Espiral?:
+a) El usuario se involucra mas.
+b) Se tarda mucho en pasar de un ciclo a otro.
+c) Impone estructuras.
+d) Cada fase se completa con una revisión de todo hasta ahora.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: Selecciona la afirmación falsa sobre la interacción del equipo en un entorno de desarrollo:
+a) Los procedimientos de gestión coordinan y guían las técnicas.
+b) Los procedimientos de gestión dan una estructura visible al soporte automatizado.
+c) El soporte automatizado da informes a dirección a los procedimientos de gestión.
+d) Las técnicas determinan las herramientas necesarias que debe usar el soporte automatizado.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: Los procesos de Negocio en las empresas enumeran:
+a) Sistemas de Información.
+b) Requisitos Funcionales.
+c) Ciclos de vida.
+d) Metodologías.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: El modelo Incremental:
+a) Ayuda a evitar los proyectos largos.
+b) El resultado suele ser positivo.
+c) El usuario se involucra más.
+d) Todas son correctas.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: En relación con el Modelo de Referencia de Procesos, cuando se dice que es una colección “estructurada” de buenas prácticas, ¿qué significa?:
+a) Que los procesos están ordenados secuencialmente según un ciclo de vida.
+b) Que define prioridades y objetivos de mejora en orden jerárquico.
+c) Que cada proceso se presenta con un formato común, sin implicar un orden específico.
+d) Que obliga a seguir una secuencia predeterminada de actividades.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: Indique qué metodología de desarrollo deberíamos utilizar para un sistema de información de una administración pública con requisitos muy estables y necesidad de amplia documentación:
+a) Ágil.
+b) Orientada a objetos.
+c) Estructurada.
+d) Tradicional.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.1 - Ciclos de Vida y Metodologías de Desarrollo
+P: ¿El Proceso Unificado de Desarrollo (PUD) con que metodología de desarrollo está relacionada?
+a) Mixtos
+b) Orientadas a Procesos
+c) Orientadas a Datos Jerárquicos
+d) Orientadas a Objetos
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar

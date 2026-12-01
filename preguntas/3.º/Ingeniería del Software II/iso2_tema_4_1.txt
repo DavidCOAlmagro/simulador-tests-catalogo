@@ -1,0 +1,676 @@
+% Banco de ISO II (Tema 4.1: Pruebas y Verificación del Software (Testing)).
+% Origen: banco compartido de preguntas tipo test (curso 2025-26). Las respuestas se han
+% tomado tal cual del archivo original y no están contrastadas con los apuntes.
+
+@titulo: ISO II - Tema 4.1 - Pruebas y Verificación del Software (Testing)
+
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Porqué la cobertura es vital a la hora de realizar pruebas?:
+a) La cobertura indica las partes del sistema que ya hemos recorrido para hacer mas énfasis en probar lo que queda por recorrer.
+b) La cobertura indica las partes del sistema que quedan por recorrer para hacer mas énfasis en probar lo que ya hemos recorrido.
+c) La cobertura nos ayuda a comprobar que el funcionamiento del sistema al realizar las pruebas sea el esperado.
+d) La cobertura no forma parte de las pruebas, es una característica de calidad.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuándo se satisface una cobertura de decisiones?:
+a) Cuando las condiciones que forman parte de ella se evalúan a true y false al menos una vez.
+b) Cuando la decisión se evalúa a true y false al menos una vez.
+c) Cuando las condiciones que forman parte de ella se evalúan a true y false siempre.
+d) Cuando las condiciones y la propia decisión se evalúan a true y false al menos una vez.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuál es el verdadero objetivo de las pruebas?:
+a) Comprobar el correcto funcionamiento del sistema. Que todas las partes funcionen como es requerido.
+b) Encontrar que partes del sistema faltan por ser desarrollados aun.
+c) Que el cliente quede satisfecho con el producto desarrollado.
+d) Encontrar fallos antes de la producción.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Qué nos permite obtener la función MINMAX?:
+a) Máximo tiempo invertido en probar y mínimo tiempo en implementar.
+b) Máximo tiempo dedicado a pruebas con el mínimo numero de casos de prueba.
+c) Máxima eficacia de las pruebas y mínimo tiempo invertido en probar.
+d) Máximo nivel de cobertura y mínimo tiempo en solucionar problemas.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuáles son las diferencias entre error, defecto y fallo?:
+a) El error es realizado por una persona, el defecto es un error en el software y el fallo es un desvío en el comportamiento requerido del sistema.
+b) El defecto es realizado por una persona, el fallo es un error en el software y el error es un desvío en el comportamiento requerido del sistema.
+c) El fallo es realizado por una persona, el error es un fallo en el software y el defecto es un desvío en el comportamiento requerido del sistema.
+d) Ninguna es correcta.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Qué es una caja negra?:
+a) Una caja de color negro diseñado en el software.
+b) Una conjunto de programas de los que se conocen sus funciones.
+c) Aquella maquina o software de la que solo interesa lo que realiza, sin importar como.
+d) Todas son correctas.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuál de las siguientes es una desventaja de las pruebas de mutación?:
+a) Que esta disponible para cualquier proyecto.
+b) Que lleva mucho tiempo probar todos los conjuntos de casos de pruebas.
+c) Que, a pesar de ser barato, tiene mejor probabilidad de fallar.
+d) Que hay mas posibilidad de fallar, ya que es un proceso recursivo.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Qué no índica una cobertura?:
+a) Que la parte que cubre de los casos de prueba este libre de errores.
+b) Que haya buena conexión entre pruebas.
+c) Que se hayan probado todas las partes de un proyecto.
+d) Ninguna respuesta es correcta.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿En qué consiste la estrategia de combinación random?:
+a) En combinar los valores de casos de prueba de manera aleatoria.
+b) En realizar pruebas aleatorias.
+c) En que los resultados de las pruebas sean aleatorios.
+d) No existe la estrategia de combinación random.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuál es el significado de las siglas TDD, una metodología basada en pruebas?:
+a) Test Development Distribiution.
+b) Test Distribution Driven.
+c) Test Driven Dopping.
+d) Test Driven Development.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Para que sirven las metodologías de desarrollo basándose en pruebas?:
+a) Desarrollar código a base de pruebas.
+b) Hacer pruebas ya teniendo una versión final para ver su validez.
+c) Probar cada método al terminarlo para ver que no hay errores.
+d) Ninguna de las anteriores.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuáles son las metodologías de desarrollo basadas en pruebas?:
+a) IUE, DDBB, AGD.
+b) TDD, BDD, ABDD.
+c) UUI, NEI, TDD.
+d) TDD, AGD, DDBB.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Las pruebas de regresión son exclusivas de TDD?:
+a) Si son exclusivas de esta metodología.
+b) No son exclusivas.
+c) Solo son exclusivas con algunos lenguajes de programacion.
+d) Todas son falsas.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Son similares BDD y TDD?:
+a) No, son completamente diferentes.
+b) Son iguales.
+c) Son similares pero TDD trabaja a mas alto nivel.
+d) Todas son falsas.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cómo funciona la metodología TDD?:
+a) Escribir un test que falla, hacer que el código funcione, eliminar redundancia.
+b) Escribir un test que falla, ver donde ha fallado el código, arreglarlo.
+c) Escribir un test que falla, hacer que el código funcione, seguir con el sigueinte.
+d) Todas son falsas.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Qué elemento se utiliza para determinar si un programa ha fallado o ha pasado una prueba?
+a) El caso de uso.
+b) El oráculo.
+c) El tester.
+d) El cliente.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Qué tipo de prueba se centra en verificar que una clase o método funciona correctamente de manera aislada?
+a) Prueba de aceptación.
+b) Prueba de integración.
+c) Prueba unitaria.
+d) Prueba de sistema.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Qué criterio de cobertura se cumple cuando todas las sentencias del código son recorridas al menos una vez?
+a) Cobertura de decisiones.
+b) Cobertura de condiciones.
+c) Cobertura de sentencias.
+d) Cobertura múltiple.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Qué técnica divide los valores de entrada en grupos que se comportan de forma similar para reducir el número de pruebas necesarias?
+a) Clases de equivalencia.
+b) Valores límite.
+c) Conjetura de errores.
+d) Pruebas aleatorias.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Qué metodología basada en pruebas permite al cliente definir características usando el formato Given-When-Then?
+a) TDD.
+b) BDD.
+c) ABDD.
+d) MDD.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Qué características definen a un Conjunto de prueba (Test suite)?:
+a) Es un conjunto de valores de entrada y resultados esperados con el objetivo de ejercitar un camino de un programa particular.
+b) Es un agente que emite un veredicto de "paso" o "fallo" comparando la salida esperada.
+c) Uno o más casos de prueba, con propósito y base de datos común, ejecutados en conjunto.
+d) Ninguna de las anteriores es correcta.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuál es una característica principal de las Pruebas de Aceptación?
+a) Comprueban que las unidades de prueba funcionan correctamente al integrarse.
+b) Siempre son de caja negra.
+c) Prueban la arquitectura del software.
+d) Su objetivo es encontrar fallos de rendimiento.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: En el Modelo en V del testing, ¿qué fase de diseño sirve de base para el diseño de las Pruebas de Integración?
+a) Diseño de Arquitectura.
+b) Análisis de Requisitos.
+c) Diseño de Modulos.
+d) Diseño del Sistema.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cómo funciona la estrategia de combinación "Antirandom"?:
+a) Genera en tiempo polinomial un conjunto de casos de prueba de tamaño aceptable que consigue cobertura de valores pairwise.
+b) Partiendo de un caso de prueba, el siguiente en ser elegido es aquél que resulte "más diferente" del caso de prueba.
+c) Calcula el producto cartesiano de todas las combinaciones posibles de valores.
+d) Usa diferentes técnicas de aleatoriedad para combinar los valores en casos de prueba.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿En qué consiste la técnica de selección de valores de prueba conocida como Conjetura de errores (error-guessing)?
+a) En dividir el dominio de entrada de cada parámetro en clases de equivalencia.
+b) En seleccionar los valores situados en los límites de las clases de equivalencia.
+c) En que el ingeniero de pruebas propone valores para los que intuye que el sistema puede mostrar un comportamiento erróneo.
+d) En tomar como valores de prueba los propios valores límite de la clase y los valores adyacentes de las clases de equivalencia adyacentes.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Qué criterio de cobertura se satisface cuando cada posible valor de una condición individual dentro de una decisión lógica debe determinar la salida final de dicha decisión al menos una vez?
+a) Cobertura de condiciones/decisiones (DCC).
+b) Cobertura múltiple de condiciones (MCC).
+c) Cobertura de decisiones (o de ramas).
+d) Cobertura modificada de condiciones/decisiones (MC/DC).
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Qué nivel de prueba se enfoca en verificar que el sistema se comporta correctamente interactuando con elementos externos como otras máquinas, hardware o redes, y suele estar relacionado con características de calidad ISO 25010?
+a) Pruebas de Integración.
+b) Pruebas Unitarias.
+c) Pruebas de Aceptación.
+d) Pruebas de Sistema.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Qué es una variante pesada?:
+a) Cualquier valor que excede el límite superior de la clase de equivalencia.
+b) El valor más alejado posible dentro del intervalo permitido.
+c) Un dato que pertenece a otra clase de equivalencia distinta a la evaluada.
+d) El valor inmediatamente inferior al límite, perteneciente a la clase de equivalencia que se está considerando.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: Selecciona una ventaja de las pruebas de mutación:
+a) Permite descubrir ambigüedades en el código fuente probado
+b) Reduce automáticamente el tiempo total de ejecución de las pruebas sin modificar el código.
+c) Evita la necesidad de diseñar casos de prueba, ya que se generan todos automáticamente.
+d) Garantiza que el sistema no contenga fallos funcionales tras aprobar todos los mutantes.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuál de las siguientes es una herramienta para las metodologías basadas en pruebas?:
+a) Cucumber.
+b) Carrot.
+c) Eggplant.
+d) Banana.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuál de las siguientes es una estrategia de combinación para generar casos de prueba?:
+a) Random.
+b) PROW.
+c) Antirandom.
+d) Todas son correctas.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuál de las siguientes NO es un tipo de cobertura para código fuente?:
+a) De decisiones.
+b) De condiciones.
+c) De bucles.
+d) De sentencias.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿En cuál de las siguientes pruebas se conoce la estructura interna de programa a probar?:
+a) De caja negra.
+b) De caja blanca.
+c) En ambas se conoce el interior de la estructura, se diferencian por otros aspectos.
+d) En ninguna se debe conocer el interior de la estructura para que sean pruebas válidas.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Qué estrategia de combinación persigue cubrir al menos todos los pares de valores entre parámetros?:
+a) Each use.
+b) Pairwise.
+c) n-wise con n=1.
+d) Producto cartesiano completo.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuál de las siguientes afirmaciones sobre pruebas de mutación es correcta?:
+a) Genera mutantes cambiando pequeñas partes del programa y mide cuántos mutantes mata el test suite.
+b) Solo aplica a pruebas de caja negra sin modificar código.
+c) Es barata y genera pocos mutantes.
+d) No ayuda a mejorar el conjunto de pruebas.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Qué tipo de prueba suele automatizarse mediante scripts como JUnit?:
+a) Pruebas de aceptación.
+b) Pruebas unitarias.
+c) Pruebas de sistema.
+d) Pruebas de mutación.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: Las pruebas de sistema incluyen subtipos como:
+a) Pruebas unitarias y de integración.
+b) Pruebas de recuperación, seguridad, estrés y rendimiento.
+c) Pruebas de mutación y de aceptación.
+d) Pruebas estructurales y funcionales.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuál de las siguientes afirmaciones no es correcta sobre las Pruebas de Caja Blanca?:
+a) Se conoce la estructura interna del programa a probar.
+b) No es necesario conocer el código ni la lógica de algunas partes del sistema.
+c) Se tiene en cuenta las partes del programa que se van ejecutando durante las pruebas.
+d) Se pueden identificar rutas especificas de ejecución dentro del código.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuál de las siguientes afirmaciones no es correcta sobre las Pruebas de Caja Negra?:
+a) No se conocen las entradas.
+b) Se compara la salida con los datos esperados.
+c) Se somete al elemento bajo prueba a una serie de datos de entrada.
+d) Se conocen las salidas.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Qué implica la técnica “each use”?:
+a) Probar todas las combinaciones posibles para un caso de prueba.
+b) Usar cada valor interesante al menos una vez en un caso de prueba.
+c) Elegir parámetros al azar en un caso de prueba.
+d) Ninguna combinación debe repetirse.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Que es una prueba de Regresión?:
+a) Una prueba que se ejecuta solo en los sistemas antiguos.
+b) Una prueba de rendimiento.
+c) Pruebas para ver la funcionalidad de la interfaz gráfica.
+d) Aquellas pruebas que consisten en, cuando hacemos un cambio en el sistema, ejecutar de nuevo las pruebas esenciales de lo implementado anteriormente, más las que necesitemos para probar lo nuevo.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: Hacer debug o depurar un código ¿en qué nivel de prueba entra?:
+a) Pruebas de caja negra o funcionales.
+b) Pruebas de caja blanca o estructurales.
+c) Pruebas de mutación.
+d) Pruebas finales.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: Cuál de las opciones tiene un mayor nivel de cobertura:
+a) Sentencias.
+b) Condiciones.
+c) Cobertura de requisitos.
+d) Múltiple de condiciones.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuántos casos de prueba tendremos que hacer como mínimo si usamos pair-wise?:
+a) Tendremos que usar el número de valores del parámetro que tenga más.
+b) Tendremos que usar el doble del número de valores del parámetro que más valores tenga.
+c) Tendremos que usar el multiplo del número de valores de los dos parámetros que más valores tengan.
+d) Pair-wise no está relacionado con valores ni los casos de prueba.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Qué técnica de combinación busca recorrer todas las tuplas posibles de n parámetros?:
+a) Each use.
+b) Pair-wise.
+c) n-wise.
+d) Random.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuál de las siguientes afirmaciones no es verdadera con respecto a los oráculos en las pruebas?:
+a) Automatizarlos resulta una tarea simple.
+b) Normalmente comparan la salida obtenida con la esperada.
+c) Buscan conocer cuando un programa falla para un conjunto de datos dado.
+d) Emiten un veredicto de paso o fallo.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuál de las siguientes no es una estrategia de cobertura?:
+a) Each use.
+b) Use-wise.
+c) Pairwise.
+d) N-wise.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuál de los siguientes no es un nivel de la generación de mutantes?:
+a) Nivel de sentencias.
+b) Nivel de valores.
+c) Nivel de integración.
+d) Nivel de decisión.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuál de las siguientes no es un tipo de prueba?:
+a) Pruebas unitarias.
+b) Pruebas de cobertura.
+c) Pruebas de aceptación.
+d) Pruebas de sistema.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: En el modelo en V del testing, ¿Con qué fase de diseño se corresponden las Pruebas de Sistema?:
+a) Diseño de Módulos (Module Design).
+b) Diseño de Arquitectura (Architecture Design).
+c) Análisis de Requisitos (Requirement Analysis).
+d) Diseño del Sistema (System Design).
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Es cierto que el cubrimiento de condiciones implica el cubrimiento de decisiones o viceversa?:
+a) Sí, cubrir condiciones siempre implica cubrir decisiones.
+b) Sí, cubrir decisiones siempre implica cubrir condiciones.
+c) Falso, el cubrimiento de uno no implica necesariamente el cubrimiento del otro.
+d) Solo es cierto para lenguajes orientados a objetos.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿En qué consiste la variante "ligera" de los Valores Límite?:
+a) Se toman solo los valores centrales de la clase de equivalencia.
+b) Se toman valores aleatorios dentro de la clase.
+c) Se toman los propios valores límite y los adyacentes de las clases adyacentes.
+d) Se toma además el valor inmediatamente inferior al límite dentro de la misma clase.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuál es el primer paso en el funcionamiento de las Pruebas de Mutación?:
+a) Generar copias del software con mutaciones.
+b) Calcular el Mutation Score.
+c) Validación del software original con el conjunto de pruebas.
+d) Comparar la salida del mutante y el original.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cómo se calcula el "Mutation Score"?:
+a) (Mutantes vivos / Total de mutantes) x 100.
+b) (Mutantes muertos / (Total de mutantes - Equivalentes)) x 100.
+c) (Total de mutantes / Casos de prueba) x 100.
+d) (Mutantes equivalentes / Mutantes muertos) x 100.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: En la metodología ABDD, ¿Quién define las pruebas de aceptación en forma de características BDD?:
+a) El tester técnico exclusivamente.
+b) El sistema automáticamente.
+c) El cliente, ya que conoce los objetivos de negocio.
+d) El administrador de la base de datos.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: En las pruebas de mutación, si un caso de prueba produce el mismo resultado para el programa original y para el mutante, ¿qué indica?:
+a) Que el programa original tiene un defecto que el mutante ha corregido accidentalmente.
+b) Que el caso de prueba es de alta calidad porque no encontró fallos.
+c) Que el mutante contiene un error que no afecta al resultado observable del programa.
+d) Que el mutante es equivalente al programa original, o que el caso de prueba no es lo suficientemente bueno para hacer fallar al mutante.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Que estrategia de combinación de casos de prueba es la mas exhaustiva y generalmente inviable en la práctica?:
+a) Cada uso (each use).
+b) Antirandom.
+c) Todas las combinaciones (producto cartesiano).
+d) Todos los pares (pairwise).
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuál de las siguientes operaciones NO forma parte de los operadores de mutación a nivel de decisión?:
+a) Cambiar operadores condicionales.
+b) Alterar condiciones lógicas (p. ej., negarlas).
+c) Eliminar sentencias completas del cuerpo de un método.
+d) Cambiar sentencias de control (if, while…).
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: En el ejemplo del método transferir, ¿cuál de los siguientes parámetros NO define clases de equivalencia relevantes por sí mismo?:
+a) El importe transferido.
+b) La cuenta destino.
+c) La cadena concepto.
+d) La fecha de apertura de la cuenta origen.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Qué caracteriza al enfoque ABDD frente a TDD y BDD?:
+a) Que genera primero el código y después las pruebas.
+b) Que las pruebas de aceptación se definen al inicio del proceso por el cliente.
+c) Que ignora completamente los objetivos de negocio.
+d) Que requiere pruebas exclusivamente de caja blanca.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuál de las siguientes coberturas implica necesariamente la de decisiones?:
+a) Cobertura de sentencias.
+b) Cobertura de condiciones.
+c) Cobertura múltiple de condiciones (MCC).
+d) Cobertura de condiciones/decisiones.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Qué característica define a la estrategia de combinación AETG (Automatic Efficient Test Generator)?:
+a) Genera casos de prueba calculando el producto cartesiano completo.
+b) Selecciona casos basándose en la distancia Hamming para buscar los más diferentes entre sí.
+c) Genera en tiempo polinomial un conjunto que consigue cobertura pairwise e introduce un factor de aleatoriedad.
+d) Se basa en priorizar pares con restricciones y pesos específicos (PROW).
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: La cobertura múltiple de condiciones se satisface cuando:
+a) Cuando todas las condiciones toman valor “true” y “false” de manera que se recorra la tabla de verdad completa de la decisión.
+b) Cuando cada condición y decisión se evalúa a “true” y a “false” al menos una vez.
+c) Cuando cada condición se evalúa a “true” y a “false” al menos una vez.
+d) Ninguna de las anteriores es correcta.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuál de las siguientes metodologías basadas en pruebas tiene un menor nivel de abstracción?:
+a) TDD.
+b) BDD.
+c) ABDD.
+d) Todos tienen el mismo nivel de abstracción, solo se diferencian en el objetivo para el que están diseñados.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: Si un conjunto de casos de prueba logra que cada condición individual dentro de una decisión compleja se evalúe al menos una vez como true y una vez como false, ¿qué tipo de cobertura se ha alcanzado?:
+a) Cobertura de decisión.
+b) Cobertura de condición.
+c) Cobertura de sentencia.
+d) Cobertura múltiple de condiciones.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Qué es lo primero que tenemos que analizar de cara a comprobar que un método funciona correctamente?
+a) Los bloques condicionales.
+b) Los parámetros que toma como entrada el método.
+c) Los atributos de la clase en la que se encuentra el método.
+d) Las pruebas no están destinadas a métodos, sino a clases.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 4.1 - Pruebas y Verificación del Software (Testing)
+P: ¿Cuál es la mejor estrategia que se puede utilizar para asignar valores de prueba en un caso de prueba?
+a) Una estrategia Each Use.
+b) Una estrategia Pairwise.
+c) Una estrategia N-Wise.
+d) Todo depende del tipo de producto a probar, de la parte del código, la criticidad, etc.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
