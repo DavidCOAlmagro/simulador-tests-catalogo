@@ -1,0 +1,796 @@
+% Banco de ISO II (Tema 1.2: Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)).
+% Origen: banco compartido de preguntas tipo test (curso 2025-26). Las respuestas se han
+% tomado tal cual del archivo original y no están contrastadas con los apuntes.
+
+@titulo: ISO II - Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué es un PUD?:
+a) PUD (proceso unificado de desarrollo) es una metodología para transformar requisitos de usuario en un sistema de software.
+b) PUD es un protocolo de comunicación entre distintos módulos de una aplicación.
+c) PUD es un lenguaje de programación orientado a objetos.
+d) PUD es un modelo de despliegue de aplicaciones en la nube.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál NO es un beneficio directo de un proceso iterativo controlado en el contexto de las características de los PUD?:
+a) Se reduce el riesgo de no entregar un producto incompleto.
+b) La iteración controlada acelera el ritmo del esfuerzo de desarrollo, ya que se trabaja de forma más eficiente.
+c) Permite recoger y fijar mejor los requisitos cambiantes.
+d) Controla el flujo de datos en la nube y la sobrecarga en la red.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál es la función de la fase de elaboración en el PUD?:
+a) Definir en detalle la interfaz gráfica final del sistema.
+b) Desarrollar los casos de uso más críticos que se identificaron en la fase de inicio.
+c) Realizar pruebas exhaustivas de aceptación del producto.
+d) Migrar los datos de los sistemas anteriores al nuevo sistema.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué proporciona la arquitectura en el contexto de los PUD?:
+a) Un plan de negocio que justifica la inversión en el sistema.
+b) La lista de requisitos priorizados por el cliente.
+c) La estructura sobre la cual guiar las iteraciones.
+d) Un conjunto de casos de prueba unitarios predefinidos.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué es un “sprint”, en la metodología SCRUM?:
+a) Una reunión diaria de sincronización entre los miembros del equipo.
+b) Un documento que describe las historias de usuario priorizadas.
+c) Iteración incremental, que da como resultado un producto software potencialmente entregable, es decir, un prototipo.
+d) Una técnica para estimar el esfuerzo de cada tarea del backlog.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál de las siguientes preguntas busca responderse en la fase de inicio en el Proceso Unificado de Desarrollo?:
+a) ¿Qué lenguaje de programación vamos a usar?.
+b) ¿Cuáles son las principales funciones del sistema para sus usuarios más importantes?.
+c) ¿Es el producto capaz de cubrir las necesidades del usuario?.
+d) ¿Es mejor si usamos poco o muchos métodos en el código?.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál de las siguientes NO es una característica de Scrum?:
+a) Se conforma de equipos de desarrollo autoorganizados y de tamaño óptimo.
+b) Las historias de Usuario son capturados como elementos en una lista de “product backlog”.
+c) No se prescriben prácticas específicas de ingeniería.
+d) Creación de miniproyectos para repartir el trabajo.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál es el objetivo de la disciplina de Requisitos?:
+a) Describir qué es lo que tiene que hacer el sistema y poner a desarrolladores y al cliente de acuerdo en la descripción.
+b) Se definen los planes globales del proyecto, los de fase y los de iteración.
+c) Se centra en las actividades necesarias para configurar el proceso de un proyecto.
+d) Ninguna de estas características corresponde a la disciplina de requisitos.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuándo comienza la fase de diseño en el Proceso Unificado de Desarrollo?:
+a) En el inicio.
+b) En la elaboración.
+c) En la construcción.
+d) En la transición.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuánto debe de durar aproximadamente un sprint siguiendo la metodología ágil "Scrum"?:
+a) Una semana.
+b) Dos meses.
+c) De dos a cuatro semanas.
+d) Entre 2 y 5 días.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: Principales características del Proceso Unificado de Desarrollo (PUD):
+a) Basado en el modelo en cascada, rígido y lineal.
+b) Dirigido por casos de uso, centrado en la arquitectura e iterativo incremental.
+c) Enfocado exclusivamente en la documentación sin pruebas.
+d) Adaptado únicamente a proyectos pequeños.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué se desarrolla en la fase de Inicio del PUD?:
+a) La versión beta del sistema lista para entregar al cliente.
+b) Un prototipo sin arquitectura definida.
+c) La visión general del producto y un modelo simplificado de casos de uso.
+d) Todos los casos de uso implementados.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál es el objetivo principal de la fase de Elaboración en el PUD?:
+a) Entregar el producto final.
+b) Definir la arquitectura base y detallar los casos de uso críticos.
+c) Desplegar el sistema en el entorno de producción.
+d) Ejecutar únicamente pruebas de integración.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: En la fase de Construcción del PUD se busca:
+a) Crear la visión inicial del producto.
+b) Ampliar la arquitectura hasta formar el sistema completo con los casos de uso acordados.
+c) Definir únicamente los requisitos no funcionales.
+d) Corregir defectos encontrados tras la entrega.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: El objetivo principal de la fase de Transición del PUD es:
+a) Convertir el sistema en versión beta, corregir defectos y preparar la entrega final.
+b) Elaborar los casos de uso iniciales y planificar el proyecto.
+c) Diseñar la arquitectura de software a nivel conceptual.
+d) Implementar exclusivamente los módulos críticos.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué representa el Product Backlog en Scrum?:
+a) Una lista cerrada de requisitos no modificable durante el proyecto.
+b) Un listado de historias de usuario priorizadas por el Product Owner.
+c) El cronograma técnico de tareas internas del equipo.
+d) Un conjunto de diagramas UML que describen el sistema.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál es el papel del Scrum Master?:
+a) Seleccionar las historias de usuario que se implementarán en cada Sprint.
+b) Garantizar el retorno de inversión del proyecto.
+c) Facilitar la aplicación de Scrum y proteger al equipo de interferencias externas.
+d) Dirigir técnicamente la arquitectura del sistema.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué caracteriza a los equipos de desarrollo en Scrum?:
+a) Son jerárquicos y dependen directamente del cliente.
+b) Son autoorganizados, multifuncionales y trabajan a tiempo completo.
+c) Son distribuidos geográficamente y cambian en cada Sprint.
+d) Están formados únicamente por programadores sin roles adicionales.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: La reunión diaria en Scrum (Daily Scrum) se caracteriza por:
+a) Durar una hora y servir para resolver problemas técnicos.
+b) Ser de pie, breve (máx. 15 minutos) y enfocada en el avance del equipo.
+c) Ser una reunión exclusiva del Scrum Master y el Product Owner.
+d) Revisar exhaustivamente la documentación generada en el sprint.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: En la metodología PUD, ¿a qué nos referimos al decir que cada incremento resultante de una iteración(miniproyecto) no tiene que ser necesariamente aditivo?:
+a) Que el incremento puede enfocarse en la documentación y no es necesario modificar el software.
+b) Que el resultado de la iteración puede ser una mejora o corrección de una funcionalidad ya existente en lugar de añadir una nueva.
+c) Que el incremento puede haber sido la eliminación de componentes que ya no son necesarios.
+d) B y C son correctas.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál de las siguientes afirmaciones sobre un proyecto ágil no es correcta?:
+a) Enfoca el desarrollo de software mediante un ciclo iterativo e incremental.
+b) Los equipos son independientes unos de otros y solo se comunican en reuniones realizadas a medio plazo.
+c) Cada iteración suele concluir con un prototipo operativo.
+d) Se prioriza el software funcionando a la documentación excesiva.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: En un proyecto estable y con una organización rígida, ¿qué tipo de métodos se utilizaran para realizarlo?:
+a) Métodos formales.
+b) Métodos ágiles optimizados.
+c) Iterativos-Formales.
+d) Métodos ágiles.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál de las siguientes afirmaciones sobre el Product owner es incorrecta?:
+a) Acepta o rechaza los resultados del trabajo.
+b) Es el responsable de asegurar el retorno de la Inversión (ROI).
+c) Blinda al equipo de influencias externas.
+d) Decide las fechas de publicación y sus contenidos.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuáles son las cualidades principales del product Backlog de la metodología Scrum?:
+a) Grado de detalle adecuado, estimado y priorizado.
+b) Grado de detalle adecuado, estimado, emergente y priorizado.
+c) Estimado, emergente, priorizado y inmutable.
+d) Grado de detalle adecuado, priorizado, estimado y definido exhaustivamente.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál de los siguientes NO es un objetivo de la fase de Transición en el PUD?:
+a) Integrar y desplegar la versión final del producto.
+b) Corregir defectos y aplicar mejoras sugeridas.
+c) Establecer la arquitectura inicial del sistema.
+d) Proporcionar soporte y formación al cliente.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: En el PUD, ¿qué se entiende por “disciplina de soporte de entorno”?:
+a) Actividades para probar los módulos del sistema.
+b) Actividades necesarias para configurar un entorno de trabajo que soporte al equipo.
+c) Gestión de requisitos funcionales y no funcionales.
+d) Creación de la documentación de usuario final.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: En Scrum, ¿qué significa que un equipo es “multifuncional”?
+a) Que cada miembro cumple varios roles de forma simultánea, cubriendo todas las habilidades necesarias para entregar el incremento.
+b) Que el equipo puede cambiar de proyecto en cada sprint.
+c) Que cada miembro del equipo trabaja solo en su módulo específico.
+d) Que el equipo es jerárquico y depende de un líder técnico.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál de los siguientes es un beneficio de realizar iteraciones controladas en el PUD?:
+a) Permite añadir nuevas funcionalidades sin planificación.
+b) Reduce el coste del riesgo a los costes de un solo incremento.
+c) Permite omitir la fase de pruebas del proyecto.
+d) Hace innecesaria la participación del cliente.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuántos tipos de metodologías de desarrollo existen?:
+a) Tenemos 1.
+b) Tenemos 3.
+c) Tenemos 5.
+d) Hay infinitas metodologías de desarrollo.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: Las metodologías ágiles, como Scrum, son una metodología de:
+a) Procesos.
+b) Cascada.
+c) Gestión de proyectos.
+d) Desarrollo.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuántas filosofías podemos seguir en las metodologías de desarrollo?:
+a) Tenemos 2 tipos, las estructuradas o clásicas, y las ágiles.
+b) Tenemos las metodologías estructuradas o clásicas.
+c) Tenemos las metodologías agiles.
+d) Ninguna de estas es una de las filosofías.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuáles de estas NO ES una razón por la que los casos de uso y la arquitectura del sistema están relacionados?:
+a) Los casos de uso deben encajar en el sistema.
+b) La arquitectura que tengamos del sistema debe soportar los casos de uso.
+c) Una vez los casos de uso estén completados, comenzaremos con la arquitectura del sistema desde 0 a partir de ellos.
+d) Los casos de uso y la arquitectura del sistema deben desarrollarse en paralelo.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuáles son las fases que tiene un ciclo de desarrollo?:
+a) Captura de requisitos, elaboración del modelo, codificación y pruebas.
+b) La A y la D son correctas.
+c) Inicio, Elaboración, Construcción y Transición.
+d) Compra de licencias, instalación del sistema y pruebas de usuario.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál de estas NO es una de las ventajas del PUD?:
+a) Reducción del coste del riesgo.
+b) Mejor gestión/adaptabilidad a los requisitos variables.
+c) Los desarrolladores son más eficaces, ya que trabajan con metas a corto plazo.
+d) Reduce la documentación al mínimo.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué casos de uso tendremos que centrarnos primero a la hora de desarrollar software?:
+a) Iremos desde lo más básico hasta lo más complicado de programar.
+b) Nos centraremos primero en lo que consideremos los cimientos de nuestro software, que pueden ser los casos de uso más críticos.
+c) Iremos desde lo más complicado hasta lo más básico, quitándonos los problemas lo antes posible.
+d) Ninguna de las anteriores es correcta.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Que preguntas son las que deben plantearse a la hora de planificar un proyecto?:
+a) “¿Cuánto tiempo durará el proyecto?”.
+b) “¿Cuándo se acabará dicho proyecto?”.
+c) “¿Cuánto costará el proyecto?”.
+d) Todas las anteriores son correctas.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuáles son las partes de las historias de usuario?:
+a) Inicio, desarrollo, desenlace y conclusión.
+b) Las historias de usuario no tienen partes.
+c) Descripción, conversación, conversión.
+d) Desarrollo de propuesta, votación, selección.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué gráfico Scrum permite al Product Owner monitorizar el avance del proyecto?:
+a) Burn-Down Chart.
+b) Burn-Up Chart.
+c) Gráfico de Gantt.
+d) Ninguna de las opciones es correcta.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué es una historia de usuario en metodologías ágiles?:
+a) Un diagrama UML de casos de uso.
+b) Una descripción breve de una funcionalidad desde la perspectiva del usuario.
+c) Una lista de requisitos técnicos de la arquitectura.
+d) Ninguna de las opciones es correcta.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál es la secuencia correcta de las fases del PUD?:
+a) Inicio → Construcción → Elaboración → Transición.
+b) Inicio → Elaboración → Construcción → Transición.
+c) Elaboración → Inicio → Construcción → Transición.
+d) Inicio → Construcción → Transición → Elaboración.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál de los siguientes principios pertenece al Manifiesto Ágil?:
+a) Contratos rígidos antes que colaboración con el cliente.
+b) Procesos y herramientas estrictas antes que individuos y su interacción.
+c) Respuesta al cambio antes que seguir un plan.
+d) Documentación extensiva antes que software funcionando.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: En Scrum, ¿quién es responsable de maximizar el valor del producto?:
+a) El Scrum Master.
+b) El Product Owner.
+c) El equipo de desarrollo.
+d) El cliente.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál de las siguientes afirmaciones sobre historias de usuario es incorrecta?:
+a) Una historia de usuario bien redactada debe ser pequeña y estimable.
+b) Se expresan desde la perspectiva del usuario o cliente.
+c) Deben aportar valor al producto o negocio.
+d) Las historias de usuario siempre deben incluir el diseño de interfaz gráfica final.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál de las siguientes afirmaciones acerca de los Sprints en Scrum es falsa?:
+a) Cada Sprint da como resultado un propotipo operativo.
+b) El equipo de desarrollo selecciona los casos de uso a desarrollar formando el Sprint backlog.
+c) El Sprint backlog se define en la reunión de planificación del Sprint.
+d) Tienen una duración típica de 2 a 4 semanas.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál de las siguientes afirmaciones es incorrecta sobre el Product Owner?:
+a) Define el producto a desarrollar.
+b) Es el usuario final que va a utilizar el producto.
+c) Busca maximizar el valor del producto.
+d) Gestiona el product backlog.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál de las siguientes fases no es una de las fases de un ciclo de PUD?:
+a) Construcción.
+b) Mantenimiento.
+c) Transición.
+d) Elaboración.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: En la fase de construcción del PUD se busca principalmente:
+a) Planificar en detalle la fase de elaboración.
+b) Crear un prototipo mínimo para validar requisitos.
+c) Construir la capacidad operacional inicial del producto.
+d) Implantar el sistema en el cliente final.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: En Scrum, el conjunto de historias de usuario seleccionadas para desarrollarse en un sprint se denomina:
+a) Product Backlog.
+b) Iteration List.
+c) Sprint Backlog.
+d) Release Plan.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué gráfica de Scrum utilizan los desarrolladores para seguir el trabajo pendiente en un sprint?:
+a) Gráfica Burn-Up.
+b) Gráfica Burn-Down.
+c) Gráfica de Gant.
+d) Gráfica RoadMap.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué causa suele obligar a cambiar una planificación predictiva a una adaptativa?:
+a) Rotación del equipo.
+b) Cambio de requisitos.
+c) Falta de presupuesto inicial.
+d) Descoordinación del equipo.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué lenguaje de modelado se utiliza en el PUD para representar las diferentes disciplinas?:
+a) UML.
+b) BPMN.
+c) APF.
+d) LMU.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál de las siguientes no es una disciplina de soporte en el PUD?:
+a) Gestión de Configuración y Cambios.
+b) Entorno.
+c) Gestión del Proyecto.
+d) Implementación.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué disciplina del PUD tiene como objetivo crear la versión externa del producto y distribuirla?:
+a) Implementación.
+b) Pruebas.
+c) Despliegue.
+d) Requisitos.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál sería un buen ejemplo en el que un actor no puede tener esos 2 roles?:
+a) Dueño y cliente.
+b) Desarrollo y pruebas.
+c) Director técnico y analista del sistema.
+d) Arquitecto y diseñador de interfaces.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: En el PUD, ¿En que fase se tiene la aplicación prácticamente terminada?:
+a) Inicio.
+b) Elaboración.
+c) Construcción.
+d) Transición.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué disciplina del PUD tiene como objetivo comprobar que el funcionamiento del sistema es correcto analizando objetos, integración y otros aspectos?:
+a) Implementación.
+b) Pruebas.
+c) Requisitos.
+d) Despliegue.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: Según el Manifiesto Ágil, ¿Qué idea está malinterpretada con frecuencia?:
+a) Que la documentación no es necesaria en absoluto.
+b) Que debe existir colaboración con el cliente.
+c) Que el equipo de desarrollo puede adaptarse a cambios.
+d) Que el software funcional es importante.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué símil se utiliza en los apuntes para explicar la fase de Elaboración?:
+a) Software = cerebro, Arquitectura = piel.
+b) Arquitectura = esqueleto, Software = piel con pocos músculos.
+c) Arquitectura = músculos, Software = huesos.
+d) Arquitectura = piel, Software = esqueleto.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: Cual NO es una malinterpretación del Manifiesto Ágil:
+a) Ausencia de documentación absoluta.
+b) Se puede modificar la metodología, sin restricciones.
+c) Todos trabajan en colaboración.
+d) El cliente es el jefe del proyecto.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué NO es el Scrum?:
+a) Metodología de gestión de proyectos.
+b) Programa pensado en obtener resultados rápidos.
+c) Framework basado en el agilismo .
+d) Ninguna de las anteriores.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué son las reuniones diarias?:
+a) Reuniones para informar al cliente del estado de su pedido.
+b) Reuniones para ver el estado del proyecto en funcionamiento.
+c) Reuniones para ponerse a resolver problemas que surgieron.
+d) Reuniones para ponerse objetivos durante el día.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: Quien/es no puede/n hablar en una Daily Scrum:
+a) Product Owner.
+b) Scrum Master.
+c) Miembros del equipo.
+d) Cliente.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: Qué datos no muestra un gráfico Burn-Up:
+a) Precio estimado.
+b) Las versiones previstas de un producto.
+c) Velocidad estimada.
+d) Fechas probables para cada versión.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: En la fase de Transición del PUD pueden encontrarse dos tipos de defectos tras la entrega, ¿en qué se diferencian?:
+a) Defectos funcionales, que afecta a las capacidades del sistema y defectos no funcionales, que afectan principalmente al rendimiento.
+b) Errores detectados por los usuarios finales frente a los descubiertos por el equipo de pruebas.
+c) Los que tienen impacto suficiente para justificar una nueva versión y los que pueden esperar a corregirse en la siguiente versión normal.
+d) Defectos del código implementado frente a defectos originados en el diseño del sistema.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿En el contexto de la estimación ágil, ¿qué representa la unidad 'Puntos de Historia'?:
+a) El nivel de prioridad que tiene esa historia de usuario en el desarrollo.
+b) Una medida relativa del esfuerzo requerido para desarrollar la historia, que debe ser consistente a lo largo del proyecto.
+c) Una medida exacta del tiempo requerido para implementar una historia de usuario, que se calcula tomando como referencia historias similares de proyectos anteriores.
+d) Ninguna es correcta.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿En qué tipo de entorno sería beneficioso usar métodos ágiles?:
+a) En una organización cambiante con un proyecto cambiante.
+b) En una organización flexible con un proyecto estable.
+c) En una organización rígida con un proyecto cambiante.
+d) Todas son correctas.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué distingue principalmente a un proyecto adaptativo de uno predecible?:
+a) En un proyecto adaptativo, el alcance es flexible y se define a medida que avanza, mientras que, en uno predecible, el alcance se define al inicio.
+b) Los proyectos adaptativos no tienen fecha de entrega ni presupuesto fijo.
+c) En los proyectos predecibles, la retroalimentación del cliente se incorpora de forma continua en cada iteración.
+d) Los adaptativos carecen de planificación inicial, mientras que los predecibles si la incluyen.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: Al planificar un proyecto con PUD, ¿qué criterio se sigue para decidir qué casos de uso se abordan en las primeras iteraciones?:
+a) Implementar los casos de uso que son más rápidos de hacer para obtener feedback del cliente lo antes posible.
+b) Trabajar en los casos de uso que tengan dependencia entre sí para evitar problemas posteriores en el desarrollo.
+c) Trabajar en los casos de uso que son más urgentes para el cliente.
+d) Elegir los casos de uso que de manera conjunta amplían la utilidad del producto y abordan los mayores riesgos.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Por qué se caracteriza una reunión de revisión de Sprint?:
+a) Ser formal, con diapositivas obligatorias.
+b) Ser informal, en formato demo y abierta a todos.
+c) Ser individual entre el Product Owner y el Scrum Master.
+d) Se presenta una versión definitiva del producto.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: Dentro del contexto de un PUD (Proceso Unificado de Desarrollo), ¿qué entendemos por 'línea base'?:
+a) Conjunto de elementos verificados y aprobados, a partir del cual se desarrollan y controlan nuevas versiones de un proyecto.
+b) El conjunto de buenas prácticas que describen cómo organizar un proceso de software efectivo.
+c) Una metodología de desarrollo orientada a objetos que define todas las fases del ciclo de vida.
+d) La estimación de recursos necesarios para terminar el proyecto.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cuál es el objetivo de lanzar versiones beta al mercado?:
+a) Reducir los costes de desarrollo eliminando fases del ciclo de vida.
+b) Sustituir la fase de pruebas internas y liberar el producto sin más validaciones.
+c) Conseguir feedback de un grupo de usuarios reales, para conocer sus necesidades y detectar errores en un uso auténtico de la aplicación.
+d) Asegurar la distribución definitiva del producto con todas sus funcionalidades cerradas.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué significan las siglas RADIT?:
+a) Revisión, Ajuste, Desarrollo, Integración, Test.
+b) Requisitos, Análisis, Diseño, Implementación, Test.
+c) Requisitos, Ajuste, Desarrollo, Integración, Transferencia.
+d) Revisión, Aprobación, Desarrollo, Implantación, Transición.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cual de todas las siguientes metodologías es la más usada?:
+a) Lean.
+b) Scrum.
+c) Kanban.
+d) Scrumban.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Cual de las siguientes opciones no es un artefacto principal de Scrum?:
+a) Product Backlog.
+b) Informe de pruebas.
+c) Sprint Backlog.
+d) Incremento.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: En la implementación, se empieza por las historias de usuario que tienen mayor:
+a) Valor.
+b) Estimación.
+c) Relación valor-estimación.
+d) Ninguna es correcta.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: La reunión diaria (Daily Scrum)sirve para:
+a) Entregar un prototipo
+b) Documentar los requisitos
+c) Ayudar a evitar otras reuniones innecesarias
+d) Coordinar el trabajo rápidamente
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué práctica refleja mejor la filosofía ágil de “respuesta al cambio sobre seguir un plan”?
+a) Revisar periódicamente prioridades y adaptar el backlog a nuevas necesidades del cliente.
+b) Rechazar cambios en requisitos una vez aprobado el diseño
+c) Sustituir la planificación inicial por improvisación en el desarrollo
+d) Reducir el número de iteraciones para evitar cambios en la planificación
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué riesgo intentamos minimizar con el enfoque centrado en la arquitectura en el PUD?
+a) Integración fallida entre pruebas y desarrollo
+b) La dificultad de mantener un sistema escalable y estable a largo plazo.
+c) Exceso de documentación que se genera al inicio del desarrollo
+d) Que el cliente dependa de cada incremento para validar el software
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 1.2 - Proceso Unificado de Desarrollo (PUD) y Metodologías Ágiles (Scrum)
+P: ¿Qué buscamos siguiendo la disciplina de "Gestión de Configuración y Cambios" dentro del PUD?
+a) Facilitar la planificación económica del proyecto.
+b) Sustituir las fases de pruebas por revisiones documentales periódicas.
+c) Asegurar que los artefactos y versiones del software estén controlados, identificados y gestionados durante el ciclo de vida.
+d) Delegar en el Product Owner la validación de los entregables.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
