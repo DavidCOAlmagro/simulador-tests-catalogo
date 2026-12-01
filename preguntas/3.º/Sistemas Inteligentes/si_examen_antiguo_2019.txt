@@ -1,0 +1,98 @@
+% Preguntas de test de Sistemas Inteligentes. Generado el 30/11/2026 (añadido por IA).
+% Fuentes: artifact de estudio (explicaciones añadidas, no oficiales), web del curso y examen de 2019.
+
+@titulo: Sistemas Inteligentes - Examen antiguo 2019
+@penalizacion: 0
+@preguntas: 10
+
+---
+T: Examen antiguo 2019
+P: In STRIPS, to achieve a goal that does not hold in the state you need an action that has it in…
+a) The precondition list
+b) The add list
+c) The delete list
+d) The current state
+R: b
+E: Si el objetivo todavía no se cumple, hace falta una acción que lo vuelva verdadero, y eso es la lista de adición (add). El estado actual es donde estás ahora: ahí el objetivo aún no está. La precondición es lo que necesita la acción antes de hacerse, y la lista de borrar quita hechos.
+Fuente: test de junio de 2019 (reescrito).
+---
+P: In STRIPS, when has the goal been reached?
+a) When the state is exactly equal to the goal
+b) When the goal mixes positive and negative literals
+c) When the state contains all the goal literals
+d) When the state has negative literals
+R: c
+E: El estado puede tener más cosas: basta con que contenga todo el objetivo.
+Fuente: test de junio de 2019 (reescrito).
+---
+P: Simulated annealing that minimises. Δe = candidate value − current value and Δe < 0. When is the candidate accepted, with U random in [0, 1]?
+a) If U < e^(Δe/T)
+b) If U < e^(−Δe/T)
+c) Never
+d) Always
+R: d
+E: Al minimizar, Δe < 0 significa que la candidata es mejor: se acepta sin sorteo.
+Fuente: test de junio de 2019 (reescrito).
+---
+P: MIN node with α = 3, β = 1000, v = 1000 and children worth 2, 4 and 6 (written in any order). Which statement is true?
+a) They are certainly explored in the order 2, 4, 6
+b) The order is unknown, but the best one for pruning would be 2, 4, 6
+c) They are certainly explored in the order 6, 4, 2
+d) The order does not change efficiency
+R: b
+E: En MIN conviene ver primero el menor: con 2 ≤ α se podan los otros dos.
+Fuente: test de junio de 2019 (reescrito).
+---
+P: What is a solution of a CSP?
+a) The path up to assigning a node
+b) A partial assignment that can be completed
+c) A complete assignment that satisfies the constraints
+d) A non-empty domain
+R: c
+E: Completa y consistente. El examen antiguo escribía solo «asignación completa».
+Fuente: test de junio de 2019 (reescrito).
+---
+P: The MRV (minimum remaining values) heuristic chooses the variable…
+a) With the fewest legal values
+b) With the most legal values
+c) With the fewest constraints
+d) With the most constraints
+R: a
+E: La de más restricciones es la heurística de grado.
+Fuente: test de junio de 2019 (reescrito).
+---
+P: What is special about CSPs compared with other search problems?
+a) The number of variables is a multiple of the depth
+b) Binary constraints are always symmetric
+c) Every variable has unary constraints
+d) The order in which variables are assigned can be changed
+R: d
+E: Son conmutativos: otro orden de asignación llega a las mismas soluciones.
+Fuente: test de junio de 2019 (reescrito).
+---
+P: Fitness values [10, 30, 20, 40], roulette with r = 0.39 accumulating in the given order, without sorting. Which individual is selected?
+a) The one with 30
+b) The one with 40
+c) The one with 20
+d) The one with 10
+R: a
+E: q = 0,10 / 0,40 / 0,60 / 1: 0,39 cae en el de 30, como en la solución de 2019. Ordenando de mayor a menor (método de GA_ES) saldría el de 40.
+Fuente: test de junio de 2019 (reescrito).
+---
+P: When is mutation applied in a genetic algorithm?
+a) Before crossover, after selection
+b) During selection
+c) To each generated child, before adding it to the population
+d) By joining the two children
+R: c
+E: Orden: selección, cruce, mutación y reemplazo.
+Fuente: test de junio de 2019 (reescrito).
+---
+P: In simulated annealing, the probability of moving to a worse solution…
+a) Decreases over time and the worse the candidate is
+b) Increases as the algorithm advances
+c) Increases the worse the candidate is
+d) Depends only on the precision of T
+R: a
+E: P = e^(−empeoramiento / T): T baja con el tiempo y más empeoramiento da menos probabilidad.
+Fuente: test de junio de 2019 (reescrito).

@@ -1,0 +1,83 @@
+% Preguntas de test de Sistemas Inteligentes. Generado el 30/11/2026 (añadido por IA).
+% Fuentes: artifact de estudio (explicaciones añadidas, no oficiales), web del curso y examen de 2019.
+
+@titulo: Sistemas Inteligentes - Tema 1 - Agentes inteligentes
+@penalizacion: 0
+@preguntas: 9
+
+---
+T: Tema 1 - Agentes inteligentes
+P: A robot remembers that a door was closed even though it no longer sees it. What type of agent is it?
+a) Simple reflex
+b) Model-based
+c) Utility-based
+d) Reflex without sensors
+R: b
+E: Guarda un estado interno del mundo, aunque ahora no lo perciba.
+Fuente: artifact de estudio.
+---
+P: In PEAS, which letter stands for the performance measure?
+a) P
+b) E
+c) A
+d) S
+R: a
+E: P viene de Performance.
+Fuente: artifact de estudio.
+---
+P: An environment in which the same action, in the same state, can give different results is:
+a) Deterministic
+b) Episodic
+c) Stochastic
+d) Static
+R: c
+E: Hay azar en los resultados.
+Fuente: artifact de estudio.
+---
+P: A rational agent chooses actions using…
+a) the actual future outcome
+b) available percepts, knowledge and expected performance
+c) a guarantee of success
+R: b
+E: Rationality concerns the information and objective available when the decision is made.
+Fuente: web del curso, tema 1.
+---
+P: Which PEAS component describes what the agent can observe?
+a) Actuators
+b) Performance measure
+c) Sensors
+R: c
+E: Sensors provide observations. Actuators change the environment.
+Fuente: web del curso, tema 1.
+---
+P: A partially observable environment may require…
+a) memory or a belief about hidden state
+b) only the most recent percept in every task
+c) a deterministic transition model
+R: a
+E: The latest observation can omit information that matters for the next decision.
+Fuente: web del curso, tema 1.
+---
+P: A stochastic environment means…
+a) the agent is always irrational
+b) the same state-action pair can have different outcomes
+c) the goal changes after every action
+R: b
+E: Stochasticity concerns transition outcomes, not the quality of the agent.
+Fuente: web del curso, tema 1.
+---
+P: In geared Loopover, one action is…
+a) a row shift followed by a column shift
+b) either a row shift or a column shift, chosen independently
+c) a swap of any two tiles
+R: a
+E: The course model couples both phases into one unit-cost action.
+Fuente: web del curso, tema 1.
+---
+P: A performance measure should evaluate…
+a) only the number of actions executed
+b) whether the intended task objective is achieved
+c) whether the implementation uses AI terminology
+R: b
+E: The measure should capture what successful behaviour means for the task.
+Fuente: web del curso, tema 1.

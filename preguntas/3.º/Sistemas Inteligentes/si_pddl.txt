@@ -1,0 +1,206 @@
+% Preguntas de test de Sistemas Inteligentes. Generado el 30/11/2026 (añadido por IA).
+% Fuentes: artifact de estudio (explicaciones añadidas, no oficiales), web del curso y examen de 2019.
+
+@titulo: Sistemas Inteligentes - Planificación clásica y PDDL
+@penalizacion: 0
+@preguntas: 20
+
+---
+T: Planificación clásica y PDDL
+P: What is PDDL?
+a) A planner
+b) A language for describing planning problems
+c) A heuristic
+d) A search algorithm
+R: b
+E: Un fichero .pddl no se ejecuta: lo lee otro programa (p. 8).
+Fuente: artifact de estudio.
+---
+P: In STRIPS, the successor state is:
+a) (s ∪ add) \ del
+b) add \ del
+c) (s \ del) ∪ add
+d) s ∪ pre
+R: c
+E: Primero se borra y luego se añade (p. 11).
+Fuente: artifact de estudio.
+---
+P: An action is applicable in s if:
+a) pre(a) ⊆ s
+b) add(a) ⊆ s
+c) del(a) = ∅
+d) s ⊆ pre(a)
+R: a
+E: Todas las precondiciones tienen que estar en el estado.
+Fuente: artifact de estudio.
+---
+P: The closed-world assumption says that:
+a) Whatever the action does not mention does not change
+b) There are no external events
+c) The number of states is finite
+d) Whatever is not in the state is false
+R: d
+E: La de «no cambia» es la de persistencia.
+Fuente: artifact de estudio.
+---
+P: What answers the frame problem in STRIPS?
+a) The persistence assumption
+b) PSPACE complexity
+c) Typing
+d) The metric
+R: a
+E: Basta escribir lo que cambia (pp. 9 y 11).
+Fuente: artifact de estudio.
+---
+P: What goes in the problem file?
+a) Predicates and actions
+b) :objects, :init and :goal
+c) :action and :precondition
+d) :types and the actions
+R: b
+E: El dominio lleva lo común; el problema, el caso concreto (p. 13).
+Fuente: artifact de estudio.
+---
+P: A plan that reaches the goal with unnecessary steps is:
+a) Not valid
+b) Optimal
+c) Valid but not optimal
+d) Not applicable
+R: c
+E: Es válido; óptimo exige coste mínimo.
+Fuente: artifact de estudio.
+---
+P: How many moves does the optimal plan for Tower of Hanoi with 3 disks have?
+a) 3
+b) 6
+c) 9
+d) 7
+R: d
+E: 2³ − 1 = 7.
+Fuente: artifact de estudio.
+---
+P: In the initial state, why does move(d2,d3,B) fail?
+a) clear(d2) is false
+b) clear(B) is false
+c) smaller(d2,B) is false
+d) on(d2,d3) is false
+R: a
+E: d1 está encima de d2 (p. 21).
+Fuente: artifact de estudio.
+---
+P: If both delete effects of move are removed, the planner:
+a) Gives a syntax error
+b) Finds a 3-action plan that is valid for that domain
+c) Finds no plan
+d) Still returns 7 actions
+R: b
+E: No avisa: el estado queda inconsistente (pp. 21–22).
+Fuente: artifact de estudio.
+---
+P: Which requirement is needed to use (not …) in a precondition?
+a) :strips
+b) :equality
+c) :negative-preconditions
+d) :fluents
+R: c
+E: Tabla de requisitos (p. 15).
+Fuente: artifact de estudio.
+---
+P: What did PDDL2.1 (2003) introduce?
+a) Preferences and trajectory constraints
+b) Add and delete lists
+c) The first competition language
+d) Durative actions, numeric fluents and metrics
+R: d
+E: Preferencias es PDDL3; el lenguaje común es PDDL1.2.
+Fuente: artifact de estudio.
+---
+P: Which one CANNOT be expressed in STRIPS?
+a) A conditional effect
+b) A positive precondition
+c) A fact that is deleted
+d) A fact that is added
+R: a
+E: Efectos condicionales vienen de ADL.
+Fuente: artifact de estudio.
+---
+P: Deciding whether a plan exists in propositional STRIPS is:
+a) Polynomial
+b) PSPACE-complete
+c) Always undecidable
+d) Linear
+R: b
+E: Bylander, 1994.
+Fuente: artifact de estudio.
+---
+P: When can it be decided in polynomial time?
+a) With conditional effects
+b) When the domain has a single action
+c) If actions only add facts and preconditions are positive
+d) With negative preconditions and no delete effects
+R: c
+E: Hanói tiene una acción y sus planes crecen exponencialmente.
+Fuente: artifact de estudio.
+---
+P: Which heuristic never overestimates in the relaxed problem?
+a) h_add
+b) The FF heuristic
+c) Counting steps at random
+d) h_max
+R: d
+E: h_add puede contar dos veces una misma acción.
+Fuente: artifact de estudio.
+---
+P: Which planner uses landmarks and anytime search?
+a) LAMA
+b) FF
+c) POPF
+d) STRIPS
+R: a
+E: LAMA = landmarks (hechos que todo plan tiene que lograr) + búsqueda anytime (da un plan rápido y lo va mejorando). Está construido sobre Fast Downward. FF no usa landmarks: usa el plan relajado y la escalada hacia delante.
+Fuente: artifact de estudio.
+---
+P: Which planner translates PDDL into SAS+?
+a) OPTIC
+b) Fast Downward
+c) FF
+d) POPF
+R: b
+E: Tres fases: traducir, precalcular y buscar.
+Fuente: artifact de estudio.
+---
+P: A "satisficing" planner is one that:
+a) Guarantees the optimal plan
+b) Searches backwards
+c) Settles for a valid plan
+d) Only accepts :strips
+R: c
+E: No garantiza optimalidad (p. 24).
+Fuente: artifact de estudio.
+---
+P: What is (:metric minimize (total-cost)) for?
+a) Declaring types
+b) Limiting memory
+c) Asking for the plan with the fewest actions
+d) Asking for the cheapest plan
+R: d
+E: Sin métrica, lo habitual es contar acciones.
+Fuente: artifact de estudio.
+---
+P: The Tower of Hanoi domain declares the requirement:
+a) :strips
+b) :adl
+c) :typing
+d) :durative-actions
+R: a
+E: Por eso casi cualquier planificador lo lee.
+Fuente: artifact de estudio.
+---
+P: In the appendix, fast-downward with the alias seq-opt-lmcut uses:
+a) Hill climbing with no guarantees
+b) A* with the admissible LM-cut heuristic
+c) Breadth-first search
+d) h_add
+R: b
+E: Por eso el plan que devuelve es óptimo (p. 28).
+Fuente: artifact de estudio.

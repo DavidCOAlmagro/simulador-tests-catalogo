@@ -1,0 +1,37 @@
+name: Validar bancos de preguntas
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    paths: ["preguntas/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el validador de la rama base
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - name: Obtener los datos propuestos
+        uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/head
+          path: propuesta
+          persist-credentials: false
+          sparse-checkout: preguntas
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Validar sin ejecutar código de la PR
+        run: |
+          test "$(git -C propuesta rev-parse HEAD)" = "$PR_SHA"
+          cd base
+          python validar.py ../propuesta/preguntas --base preguntas
+        env:
+          PR_SHA: ${{ github.event.pull_request.head.sha }}

@@ -1,0 +1,107 @@
+% Preguntas de test de Sistemas Inteligentes. Generado el 30/11/2026 (añadido por IA).
+% Fuentes: artifact de estudio (explicaciones añadidas, no oficiales), web del curso y examen de 2019.
+
+@titulo: Sistemas Inteligentes - Práctica Loopover
+@penalizacion: 0
+@preguntas: 11
+
+---
+T: Práctica Loopover
+P: Code of action 21+ (row 2, column 1, sign +):
+a) 22
+b) 6
+c) 25
+d) 18
+R: a
+E: 2 + 4·1 + 16 = 22.
+Fuente: artifact de estudio.
+---
+P: With Σdf = 10 and Σdc = 6, the admissible Manhattan heuristic is:
+a) 5
+b) 16
+c) 2
+d) 3
+R: d
+E: max(ceil(10/4), ceil(6/4)) = max(3, 2) = 3.
+Fuente: artifact de estudio.
+---
+P: Two PDBs give 3 and 6, both charging the full cost. The valid combined bound is:
+a) 9
+b) 3
+c) 6
+d) 12
+R: c
+E: Con el máximo, la cota es 6. Sumar podría contar dos veces una misma acción.
+Fuente: artifact de estudio.
+---
+P: In the lab assignment, what breaks ties in the frontier?
+a) The highest h
+b) The lowest node identifier
+c) Chance
+d) The highest g
+R: b
+E: Diapositivas 10 y 16.
+Fuente: artifact de estudio.
+---
+P: How many children does each Loopover node generate?
+a) 8
+b) 16
+c) 32
+d) 64
+R: c
+E: 4 filas × 4 columnas × 2 signos.
+Fuente: artifact de estudio.
+---
+P: GREEDY scores each node with:
+a) g
+b) g + h
+c) −depth
+d) h
+R: d
+E: Solo la heurística.
+Fuente: artifact de estudio.
+---
+P: Which of these heuristics is admissible?
+a) Admissible Manhattan
+b) Toroidal Manhattan
+c) PERMUTACIONES (permutations)
+d) All three
+R: a
+E: Las otras dos tienen contraejemplos.
+Fuente: artifact de estudio.
+---
+P: With Σdf = 5 and Σdc = 4, the admissible Manhattan value is:
+a) 1
+b) 2
+c) 3
+d) 9
+R: b
+E: max(ceil(5/4), ceil(4/4)) = max(2, 1) = 2.
+Fuente: artifact de estudio.
+---
+P: The program option -c sets:
+a) The maximum depth
+b) The heuristic
+c) The maximum number of nodes in the tree (SMA*)
+d) The initial state
+R: c
+E: Obligatoria con A_ESTRELLA_ACOTADA.
+Fuente: artifact de estudio.
+---
+P: The option -s receives:
+a) 16 digits
+b) A list of actions
+c) A seed number
+d) 32 digits: 16 tiles of 2 digits
+R: d
+E: Diapositiva 52.
+Fuente: artifact de estudio.
+---
+P: What does the ordering term return for a row with 3 of its own tiles if at most 1 stays aligned?
+a) 2
+b) 1
+c) 3
+d) 0
+R: a
+E: Penalización = 3 − 1 = 2.
+Fuente: artifact de estudio.

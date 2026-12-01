@@ -1,0 +1,83 @@
+% Preguntas de test de Sistemas Inteligentes. Generado el 30/11/2026 (añadido por IA).
+% Fuentes: artifact de estudio (explicaciones añadidas, no oficiales), web del curso y examen de 2019.
+
+@titulo: Sistemas Inteligentes - Tema 5 - Búsqueda con adversario
+@penalizacion: 0
+@preguntas: 9
+
+---
+T: Tema 5 - Búsqueda con adversario
+P: In alpha-beta, when is the search of a node cut off?
+a) When α ≥ 0
+b) When β ≤ α
+c) When α is greater than 10
+d) When the node is a leaf
+R: b
+E: Se poda cuando β ≤ α.
+Fuente: artifact de estudio.
+---
+P: A chance node has children 8 (probability 0.25) and 2 (probability 0.75). What is the expected value?
+a) 5
+b) 2
+c) 3.5
+d) 8
+R: c
+E: 0,25·8 + 0,75·2 = 2 + 1,5 = 3,5.
+Fuente: artifact de estudio.
+---
+P: Compared with minimax at the root, alpha-beta:
+a) Gives a different value
+b) Always examines more leaves
+c) Does not work with MIN nodes
+d) Gives the same value and may examine fewer leaves
+R: d
+E: Solo cambia el número de hojas que se miran.
+Fuente: artifact de estudio.
+---
+P: A MAX root has MIN children with leaves [4,7] and [6,1]. Its value is…
+a) 7
+b) 4
+c) 1
+R: b
+E: MIN values are 4 and 1. MAX selects 4.
+Fuente: web del curso, tema 5.
+---
+P: Alpha-beta pruning preserves…
+a) the minimax root value under the same complete search model
+b) every internal value as exact
+c) the number of leaves visited
+R: a
+E: A cut-off subtree may supply a bound while the root decision remains correct.
+Fuente: web del curso, tema 5.
+---
+P: A terminal state should use…
+a) a heuristic before checking the winner
+b) exact terminal utility
+c) the value zero in every game
+R: b
+E: Terminal outcomes must take precedence over nonterminal evaluation.
+Fuente: web del curso, tema 5.
+---
+P: A cut-off MIN node returns an upper bound equal to the current best root value. It…
+a) proves that candidate ties the best action
+b) may hide a worse true value
+c) must replace the earlier root action
+R: b
+E: An equal upper bound is not an exact-value tie.
+Fuente: web del curso, tema 5.
+---
+P: Risk gives +10 with probability p and −6 otherwise. Expected utility is…
+a) 4p
+b) 16p−6
+c) 10p−6
+R: b
+E: 10p−6(1−p)=16p−6.
+Fuente: web del curso, tema 5.
+---
+P: Risk beats a certain utility 4 when…
+a) p>0.625
+b) p>0.5
+c) p<0.625
+R: a
+E: Solve 16p−6>4. At p=0.625 both actions tie.
+Fuente: web del curso, tema 5.

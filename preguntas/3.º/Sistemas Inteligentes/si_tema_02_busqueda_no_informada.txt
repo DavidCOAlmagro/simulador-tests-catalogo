@@ -1,0 +1,83 @@
+% Preguntas de test de Sistemas Inteligentes. Generado el 30/11/2026 (añadido por IA).
+% Fuentes: artifact de estudio (explicaciones añadidas, no oficiales), web del curso y examen de 2019.
+
+@titulo: Sistemas Inteligentes - Tema 2 - Búsqueda no informada
+@penalizacion: 0
+@preguntas: 9
+
+---
+T: Tema 2 - Búsqueda no informada
+P: An algorithm is complete if:
+a) It always finds the lowest-cost solution
+b) It finds a solution if one exists
+c) It uses less memory than DFS
+d) It orders the frontier by h
+R: b
+E: Completo es encontrar solución si existe. Óptimo es lo de menor coste.
+Fuente: artifact de estudio.
+---
+P: Which frontier does UCS use?
+a) FIFO queue
+b) LIFO stack
+c) Priority queue ordered by g
+d) Priority queue ordered by h
+R: c
+E: UCS saca siempre el nodo con menor coste acumulado g.
+Fuente: artifact de estudio.
+---
+P: Which algorithm has the memory use of DFS and the completeness of BFS?
+a) IDS
+b) DLS
+c) DFS
+d) Greedy
+R: a
+E: IDS repite DLS con un límite que crece.
+Fuente: artifact de estudio.
+---
+P: BFS returns a least-cost path when…
+a) step costs are equal and nonnegative
+b) the deepest node is always best
+c) the graph contains no repeated states
+R: a
+E: BFS minimizes depth. Equal step costs align depth with path cost.
+Fuente: web del curso, tema 2.
+---
+P: Uniform-cost search prioritizes…
+a) estimated remaining cost h
+b) lowest accumulated path cost g
+c) largest branching factor
+R: b
+E: UCS orders the frontier by the cost already paid.
+Fuente: web del curso, tema 2.
+---
+P: A depth-limited cutoff means…
+a) the problem is unsatisfiable
+b) the goal is already found
+c) the current limit prevented complete exploration
+R: c
+E: A deeper search may still find a solution.
+Fuente: web del curso, tema 2.
+---
+P: With branching factor 3 and depth 2, a full tree contains…
+a) 9 nodes
+b) 13 nodes
+c) 6 nodes
+R: b
+E: There are 1+3+9=13 nodes including the root.
+Fuente: web del curso, tema 2.
+---
+P: For finite coin inventories, a state must distinguish…
+a) only the current monetary amount
+b) the amount and remaining inventory
+c) only the last coin selected
+R: b
+E: The remaining coins determine which future actions are legal.
+Fuente: web del curso, tema 2.
+---
+P: A search hits its configured node budget. Report…
+a) cutoff / budget exhausted
+b) proved unsolvable
+c) optimal failure
+R: a
+E: A resource cap is not a proof that no solution exists.
+Fuente: web del curso, tema 2.

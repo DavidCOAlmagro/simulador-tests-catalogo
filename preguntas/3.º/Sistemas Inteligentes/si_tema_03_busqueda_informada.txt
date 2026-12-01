@@ -1,0 +1,83 @@
+% Preguntas de test de Sistemas Inteligentes. Generado el 30/11/2026 (añadido por IA).
+% Fuentes: artifact de estudio (explicaciones añadidas, no oficiales), web del curso y examen de 2019.
+
+@titulo: Sistemas Inteligentes - Tema 3 - Búsqueda informada
+@penalizacion: 0
+@preguntas: 9
+
+---
+T: Tema 3 - Búsqueda informada
+P: Greedy best-first search orders the frontier by:
+a) g
+b) h
+c) g + h
+d) Depth
+R: b
+E: Voraz mira solo la estimación h.
+Fuente: artifact de estudio.
+---
+P: An admissible heuristic:
+a) Is always greater than g
+b) Equals g + h
+c) Is always less than 0
+d) Never overestimates the true remaining cost
+R: d
+E: Admisible = no sobrestima el coste real restante.
+Fuente: artifact de estudio.
+---
+P: If h2 ≥ h1 and both are admissible, A* with h2:
+a) Expands more nodes
+b) Expands fewer or the same number of nodes
+c) Is not optimal
+d) Gives a different cost
+R: b
+E: Mayor h admisible = más informada = menos expansiones.
+Fuente: artifact de estudio.
+---
+P: A* normally orders the frontier using…
+a) h only
+b) g+h
+c) g−h
+R: b
+E: A* combines cost paid with an estimate of cost remaining.
+Fuente: web del curso, tema 3.
+---
+P: An admissible heuristic satisfies…
+a) h(s)≤h*(s)
+b) h(s)≥h*(s)
+c) h(s)=g(s)
+R: a
+E: It never overestimates the optimal remaining cost.
+Fuente: web del curso, tema 3.
+---
+P: Consistency requires, on each edge s→s′,…
+a) h(s)≤c(s,a,s′)+h(s′)
+b) h(s)=h(s′)
+c) g(s)≤h(s′)
+R: a
+E: This local inequality prevents f from decreasing along a path.
+Fuente: web del curso, tema 3.
+---
+P: With an inconsistent heuristic, graph A* may need…
+a) to ignore cheaper paths to closed states
+b) to reopen a state when a better g is found
+c) to replace all costs with one
+R: b
+E: Reopening allows the improved path to propagate to successors.
+Fuente: web del curso, tema 3.
+---
+P: A single geared move affects seven distinct positions. A lower bound based on m misplaced tiles is…
+a) m
+b) ceil(m/7)
+c) 7m
+R: b
+E: One action can correct at most seven misplaced positions.
+Fuente: web del curso, tema 3.
+---
+P: Does greedy best-first search guarantee a least-cost path?
+a) Yes, for any heuristic
+b) No, h alone ignores cost already paid
+c) Yes, if it expands fewer states
+R: b
+E: Expansion count alone does not establish path optimality.
+Fuente: web del curso, tema 3.

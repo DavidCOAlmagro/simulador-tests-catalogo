@@ -1,0 +1,35 @@
+% Preguntas de test de Sistemas Inteligentes. Generado el 30/11/2026 (añadido por IA).
+% Fuentes: artifact de estudio (explicaciones añadidas, no oficiales), web del curso y examen de 2019.
+
+@titulo: Sistemas Inteligentes - Interpretar experimentos (proyecto)
+@penalizacion: 0
+@preguntas: 3
+
+---
+T: Interpretar experimentos (proyecto)
+P: An algorithm solves 14 of 20 instances. What is its solved rate?
+a) 14%
+b) 70%
+c) 20%
+d) 140%
+R: b
+E: 14 / 20 = 0,70.
+Fuente: artifact de estudio.
+---
+P: A method goes from solving 70% to solving 80%. The difference is:
+a) 10 percentage points
+b) 10%
+c) 80 points
+d) 2 points
+R: a
+E: La diferencia entre porcentajes se da en puntos porcentuales.
+Fuente: artifact de estudio.
+---
+P: Which conclusion is best supported?
+a) A expands fewer nodes, so it takes less time
+b) A is always faster
+c) On the instances both solve, A has a lower median time in this sample
+d) Timeouts do not count
+R: c
+E: La conclusión debe limitarse a la muestra y a las instancias comparadas.
+Fuente: artifact de estudio.

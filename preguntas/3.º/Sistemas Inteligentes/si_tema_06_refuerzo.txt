@@ -1,0 +1,146 @@
+% Preguntas de test de Sistemas Inteligentes. Generado el 30/11/2026 (añadido por IA).
+% Fuentes: artifact de estudio (explicaciones añadidas, no oficiales), web del curso y examen de 2019.
+
+@titulo: Sistemas Inteligentes - Tema 6 - Aprendizaje por refuerzo
+@penalizacion: 0
+@preguntas: 16
+
+---
+T: Tema 6 - Aprendizaje por refuerzo
+P: With γ = 0.5 and rewards 4, 2 and 8 (in that order), the return is:
+a) 14
+b) 7
+c) 4.8
+d) 2
+R: b
+E: 4 + 0,5·2 + 0,25·8 = 4 + 1 + 2 = 7.
+Fuente: artifact de estudio.
+---
+P: In SARSA, which value of the next state is used?
+a) The maximum Q of the next state
+b) Always zero
+c) The immediate reward
+d) That of the action actually taken
+R: d
+E: SARSA usa la acción elegida; Q-learning usa el máximo.
+Fuente: artifact de estudio.
+---
+P: With α = 0, the Q update:
+a) Does not change anything
+b) Replaces the value with the target
+c) Doubles it
+d) Depends on ε
+R: a
+E: Con α = 0 no se aprende nada.
+Fuente: artifact de estudio.
+---
+P: In an MDP, which one is NOT part of the environment?
+a) The transition probabilities
+b) The policy
+c) The rewards
+d) The terminal states
+R: b
+E: La política es lo que se evalúa o mejora (p. 6).
+Fuente: artifact de estudio.
+---
+P: With 4 actions and ε = 0.2, the probability of the best action is:
+a) 0.80
+b) 0.20
+c) 0.85
+d) 0.05
+R: c
+E: 0,8 + 0,2/4 = 0,85.
+Fuente: artifact de estudio.
+---
+P: Q = 0.5, r = −0.04, α = 0.2, γ = 0.9 and the maximum Q in s’ is 4. Q-learning leaves Q at:
+a) 3.56
+b) 0.572
+c) 0.752
+d) 1.112
+R: d
+E: 0,5 + 0,2·(3,56 − 0,5) = 1,112.
+Fuente: artifact de estudio.
+---
+P: Same data, but SARSA chooses in s’ an action with Q = 1. The result is:
+a) 0.572
+b) 1.112
+c) 0.86
+d) 0.5
+R: a
+E: Objetivo 0,86; 0,5 + 0,2·0,36 = 0,572.
+Fuente: artifact de estudio.
+---
+P: "Off-policy" means that:
+a) Learning happens offline
+b) The target may use an action different from the one executed
+c) There is no exploration
+d) The model is required
+R: b
+E: Off-policy no es offline (p. 41).
+Fuente: artifact de estudio.
+---
+P: If the episode really ends (terminated), the Q-learning target is:
+a) r + γ·max Q(s’)
+b) γ·max Q(s’)
+c) r
+d) 0
+R: c
+E: No hay futuro que sumar.
+Fuente: artifact de estudio.
+---
+P: Which method needs to know P(s’ | s, a)?
+a) Q-learning
+b) SARSA
+c) TD(0) with samples
+d) Value iteration
+R: d
+E: Es planificación con modelo conocido.
+Fuente: artifact de estudio.
+---
+P: Rewards [−1,−1,5] with γ=0.9 give return…
+a) 3
+b) 2.15
+c) 3.5
+R: b
+E: −1−0.9+0.9²×5=2.15.
+Fuente: web del curso, tema 6.
+---
+P: Q-learning uses which continuation?
+a) the maximum current next-state Q value
+b) only the action actually selected next
+c) no estimate of future rewards
+R: a
+E: Its greedy target can differ from the exploratory behaviour action.
+Fuente: web del curso, tema 6.
+---
+P: SARSA uses which continuation?
+a) always max Q
+b) the value of the selected next action
+c) the average of all values regardless of policy
+R: b
+E: SARSA includes the next action drawn from its behaviour policy.
+Fuente: web del curso, tema 6.
+---
+P: At a true task terminal, the TD target is…
+a) r+γV(reset state)
+b) r
+c) γV(s′)
+R: b
+E: No task reward follows the terminal state under the stated reward-on-entry convention.
+Fuente: web del curso, tema 6.
+---
+P: An external time cap should normally…
+a) erase all continuation value
+b) retain bootstrapping from the final nonterminal observation
+c) change the reward into success
+R: b
+E: Collection stops, but the underlying MDP may still continue.
+Fuente: web del curso, tema 6.
+---
+P: With four actions, one chosen greedy action and ε=0.2, its probability is…
+a) 0.8
+b) 0.85
+c) 0.95
+R: b
+E: The random branch can also pick it: 1−ε+ε/4=0.85.
+Fuente: web del curso, tema 6.

@@ -1,0 +1,83 @@
+% Preguntas de test de Sistemas Inteligentes. Generado el 30/11/2026 (añadido por IA).
+% Fuentes: artifact de estudio (explicaciones añadidas, no oficiales), web del curso y examen de 2019.
+
+@titulo: Sistemas Inteligentes - Tema 4 - Satisfacción de restricciones (PSR)
+@penalizacion: 0
+@preguntas: 9
+
+---
+T: Tema 4 - Satisfacción de restricciones (PSR)
+P: A complete assignment is one that:
+a) Violates no constraints
+b) Gives a value to every variable
+c) Has all domains empty
+d) Uses the MRV heuristic
+R: b
+E: Completa = todas las variables tienen valor. Consistente = no viola restricciones.
+Fuente: artifact de estudio.
+---
+P: In forward checking, when X = v is assigned:
+a) X is removed from the CSP
+b) All arcs of the problem are checked
+c) Incompatible values are removed from unassigned neighbours
+d) The largest value is chosen
+R: c
+E: Se podan los vecinos sin asignar; si un dominio se vacía, la rama falla.
+Fuente: artifact de estudio.
+---
+P: The heuristic that chooses the variable with the fewest values in its domain is:
+a) Degree
+b) LCV
+c) AC-3
+d) MRV
+R: d
+E: MRV = minimum remaining values.
+Fuente: artifact de estudio.
+---
+P: A CSP consists of…
+a) variables, domains and constraints
+b) a neural policy only
+c) a frontier with one fixed cost
+R: a
+E: The model defines values each variable may take and which combinations are allowed.
+Fuente: web del curso, tema 4.
+---
+P: MRV chooses the variable with…
+a) most remaining values
+b) fewest remaining legal values
+c) largest name alphabetically
+R: b
+E: MRV focuses on the most constrained current choice.
+Fuente: web del curso, tema 4.
+---
+P: LCV prefers a value that…
+a) removes fewer options from other variables
+b) always has the smallest numeric value
+c) maximizes constraint violations
+R: a
+E: LCV preserves flexibility for later choices.
+Fuente: web del curso, tema 4.
+---
+P: AC-3 reaches arc consistency. This implies…
+a) a solution must exist
+b) each remaining value has local support on each relevant arc
+c) every variable has one value
+R: b
+E: Local support does not guarantee a jointly consistent global assignment.
+Fuente: web del curso, tema 4.
+---
+P: Three mutually adjacent variables with two colours are…
+a) satisfiable
+b) unsatisfiable even though initial binary arcs can be consistent
+c) always solved by a single AC-3 revision
+R: b
+E: Each pair has support, but a triangle needs a third colour.
+Fuente: web del curso, tema 4.
+---
+P: Min-conflicts reaches its step budget with one attack. Report…
+a) a valid solution
+b) an incomplete run with one conflict remaining
+c) proof that eight queens has no solution
+R: b
+E: The budgeted local search did not find a solution in this run.
+Fuente: web del curso, tema 4.

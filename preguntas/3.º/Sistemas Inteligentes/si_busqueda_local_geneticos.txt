@@ -1,0 +1,35 @@
+% Preguntas de test de Sistemas Inteligentes. Generado el 30/11/2026 (añadido por IA).
+% Fuentes: artifact de estudio (explicaciones añadidas, no oficiales), web del curso y examen de 2019.
+
+@titulo: Sistemas Inteligentes - Búsqueda local y algoritmos genéticos
+@penalizacion: 0
+@preguntas: 3
+
+---
+T: Búsqueda local y algoritmos genéticos
+P: Strict hill climbing stops when:
+a) It finds a worse neighbour
+b) No neighbour is better
+c) The temperature reaches 0
+d) The population runs out
+R: b
+E: Se para cuando ningún vecino mejora el valor actual.
+Fuente: artifact de estudio.
+---
+P: In a tournament with k = 2, the winner is:
+a) The least fit individual
+b) Always the first one drawn
+c) The fitter of the two
+d) The one with the shortest chromosome
+R: c
+E: Gana el más apto de los dos sorteados.
+Fuente: artifact de estudio.
+---
+P: In roulette selection, after sorting pᵢ from highest to lowest, the next step is:
+a) Subtract the fitness
+b) Accumulate the probabilities qᵢ
+c) Double F
+d) Delete the worst individual
+R: b
+E: Después de ordenar se acumulan las qᵢ.
+Fuente: artifact de estudio.
