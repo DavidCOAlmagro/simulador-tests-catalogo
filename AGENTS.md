@@ -10,7 +10,7 @@ Escribe cada explicación (`E:`) para que la entienda cualquiera, en español se
 2. Después, una línea por cada opción incorrecta, con su letra y la palabra «Incorrecta» (`a) Incorrecta. …`), explicando por qué no es la buena: qué dice en realidad, a qué otra cosa corresponde o en qué se equivoca. Si hay varias correctas, explica cada una.
 3. Explica los términos técnicos la primera vez que salgan. Mejor una explicación larga y clara que una corta y críptica; debe entenderse sin los apuntes delante.
 4. Usa las letras tal como están en las opciones: la app las reajusta sola cuando baraja el orden.
-5. Una explicación como «Es la b» no vale. Si no puedes justificar la respuesta, marca la pregunta como `Verificación: sin revisar` y dilo en la PR.
+5. Una explicación como «Es la b» no vale. La comprobación automática lo exige en las preguntas nuevas o modificadas: cada opción incorrecta debe tener su línea que empiece por `x) Incorrecta.` (con la letra de esa opción). Las preguntas antiguas no se tocan. Si no puedes justificar la respuesta, marca la pregunta como `Verificación: sin revisar`: esas quedan exentas hasta que se revisen, y al pasarlas a «comprobada» se les pedirá la explicación completa.
 
 Ejemplo:
 
