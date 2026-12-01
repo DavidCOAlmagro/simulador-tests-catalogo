@@ -6,14 +6,21 @@ Guarda cada banco UTF-8 en preguntas/<curso>/<asignatura>/<banco>.txt. Ejemplo:
 
     @titulo: Práctica de ejemplo
     @preguntas: 1
-    T: Sumas
-    P: ¿Qué número resulta de sumar dos y dos?
-    a) Tres
-    b) Cuatro
+    T: Linux básico
+    P: ¿Para qué sirve el comando ls en Linux?
+    a) Para borrar archivos
+    b) Para listar los archivos de una carpeta
+    c) Para copiar archivos
+    d) Para cambiar de carpeta
     R: b
-    E: Dos más dos son cuatro.
+    E: La correcta es la b). El nombre ls viene de «list», que en inglés significa «listar»: enseña los archivos y carpetas que hay en la carpeta en la que estás.
+    a) Incorrecta. Para borrar archivos se usa otro comando, rm (de «remove», quitar). ls solo enseña, nunca borra.
+    c) Incorrecta. Para copiar se usa cp (de «copy», copiar). ls no crea copias.
+    d) Incorrecta. Para cambiar de carpeta se usa cd (de «change directory»). ls no te mueve.
     Fuente: Ejemplo de formato del catálogo.
     Verificación: comprobada
+
+La explicación (`E:`) va primero con la correcta y por qué, y después una línea por cada opción incorrecta explicando por qué no es la buena, en español sencillo. Detalles en [AGENTS.md](AGENTS.md).
 
 R: puede tener varias letras separadas por comas. Usa --- entre preguntas, tres acentos graves en una línea para bloques de código y ![descripción](img/diagrama.png) para imágenes locales PNG o GIF. Las directivas son @titulo, @tiempo, @preguntas, @penalizacion y @reparto.
 

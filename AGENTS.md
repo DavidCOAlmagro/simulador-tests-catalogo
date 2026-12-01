@@ -4,6 +4,21 @@ Crea una rama y añade bancos .txt a la carpeta del curso y la asignatura bajo p
 
 Antes de añadir una pregunta, busca el enunciado y sus opciones en toda la carpeta preguntas/. Comprueba las respuestas con los materiales originales cuando puedas y explica cómo se llega a la solución. Usa material que tengas permiso para compartir.
 
+Escribe cada explicación (`E:`) para que la entienda cualquiera, en español sencillo y sin dar nada por sabido:
+
+1. Empieza por la opción correcta: di cuál es (`La correcta es la b)`) y por qué, como si se lo contaras a alguien que no sabe del tema.
+2. Después, una línea por cada opción incorrecta, con su letra y la palabra «Incorrecta» (`a) Incorrecta. …`), explicando por qué no es la buena: qué dice en realidad, a qué otra cosa corresponde o en qué se equivoca. Si hay varias correctas, explica cada una.
+3. Explica los términos técnicos la primera vez que salgan. Mejor una explicación larga y clara que una corta y críptica; debe entenderse sin los apuntes delante.
+4. Usa las letras tal como están en las opciones: la app las reajusta sola cuando baraja el orden.
+5. Una explicación como «Es la b» no vale. Si no puedes justificar la respuesta, marca la pregunta como `Verificación: sin revisar` y dilo en la PR.
+
+Ejemplo:
+
+    E: La correcta es la b). El nombre ls viene de «list», que en inglés significa «listar»: enseña los archivos y carpetas que hay en la carpeta en la que estás.
+    a) Incorrecta. Para borrar archivos se usa otro comando, rm (de «remove», quitar). ls solo enseña, nunca borra.
+    c) Incorrecta. Para copiar se usa cp (de «copy», copiar). ls no crea copias.
+    d) Incorrecta. Para cambiar de carpeta se usa cd (de «change directory»). ls no te mueve.
+
 Termina cada explicación nueva o modificada con dos líneas:
 
     Fuente: referencia concreta al material, con el apartado o página si se conoce.
