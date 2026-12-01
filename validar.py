@@ -68,9 +68,18 @@ def validate(root, base=None):
                           flags=re.MULTILINE | re.IGNORECASE)
         if not check:
             errors.append(f"{place}: indica Verificación: comprobada, deducida por IA o sin revisar")
-        # Las preguntas «sin revisar» pueden venir sin fuente: las revisa quien mantiene el catálogo
-        elif check.group(1).lower() != "sin revisar" and not re.search(r"^Fuente:[ \t]*\S", q.explanation, flags=re.MULTILINE):
-            errors.append(f"{place}: falta Fuente:")
+        # Las preguntas «sin revisar» pueden venir sin fuente ni explicación completa: las revisa quien
+        # mantiene el catálogo, y al marcarlas como comprobadas se les exige lo de abajo.
+        elif check.group(1).lower() != "sin revisar":
+            if not re.search(r"^Fuente:[ \t]*\S", q.explanation, flags=re.MULTILINE):
+                errors.append(f"{place}: falta Fuente:")
+            # La explicación debe decir por qué es mala cada opción incorrecta («a) Incorrecta. …»)
+            for number in range(len(q.options)):
+                letter = chr(ord("a") + number)
+                if number not in q.correct and not re.search(
+                        rf"^[ \t]*{letter}\)[ \t]*Incorrect[ao]\b", q.explanation, flags=re.MULTILINE | re.IGNORECASE):
+                    errors.append(f"{place}: la explicación debe decir por qué es incorrecta la opción {letter}) "
+                                  f"(una línea que empiece por «{letter}) Incorrecta.»)")
     if errors:
         raise ValueError("\n".join(errors))
     return len(current)
