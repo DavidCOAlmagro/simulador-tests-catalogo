@@ -1,0 +1,89 @@
+@titulo: Programación Concurrente · Revisadas a mano (Moodle)
+
+P: En la solución al problema del barbero dormilón el control de la sillas libres en la sala de espera se realiza mediante una variable compartida y no mediante un semáforo general porque
+a) No se garantizaría el acceso seguro a los recursos que se están compartiendo, es decir, a las sillas de la sala.
+b) El proceso que simula el comportamiento del cliente debe finalizar si no hay sillas libres.
+c) Provocaría interbloqueo.
+d) Los semáforos generales consumen muchos recursos.
+e) Provocaría inanición.
+R: b
+E: Respuesta de Moodle emparejada a mano con la opción b (la solución estaba escrita con otras palabras).
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Si sólo los procesos que están en su sección de entrada deciden quién es el siguiente proceso en ejecutar su sección crítica y esta decisión se toma en un tiempo limitado se dice que se cumple la condición o condiciones de...
+a) Exclusión mutua.
+b) Progreso y espera limitada.
+c) Retención y espera.
+d) Espera limitada.
+e) Progreso.
+R: e
+E: Nota de la corrección del fichero: la definición exacta de Progreso dice que solo los procesos que no están en su sección de salida participan en la decisión, y que ésta se toma en tiempo limitado. Eso no es Exclusión mutua.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Si las listas de espera asociadas a los semáforos se implementasen con estructuras de tipo LIFO (last-in-first-out) lo que sucedería sería que
+a) Se puede producir inanición entre los procesos que compiten por acceder al semáforo.
+b) Se puede producir interbloqueo entre los procesos que compiten por acceder al semáforo.
+c) No se garantiza la exclusión mutua en el acceso a la variable del semáforo.
+d) Ninguna de las demás respuestas es correcta.
+e) No se garantiza la ejecución de las primitivas wait y signal de forma atómica.
+R: a
+E: Nota de la corrección del fichero: con LIFO, el proceso más antiguo nunca es elegido si siguen llegando procesos nuevos, y eso es inanición. La exclusión mutua depende de la atomicidad de wait/signal, no de la política de la cola.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Si una aplicación utiliza envío bloqueante de paso de mensajes en POSIX entonces el receptor
+a) Debe utilizar recepción bloqueante de mensajes.
+b) Debe comprobar la existencia de algún mensaje en el buzón antes de solicitar su recepción.
+c) Recibirá una señal cuando el mensaje se almacene en la cola de mensajes.
+d) Puede utilizar recepción bloqueante o no bloqueante de mensajes.
+e) Debe utilizar recepción no bloqueante de mensajes.
+R: d
+E: Respuesta de Moodle emparejada a mano con la opción d (la solución omitía las dos últimas palabras).
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Un objeto protegido de Ada opera sobre una estructura de datos...
+a) siempre y cuando dichos datos sean públicos.
+b) bajo una exclusión mutua automática.
+c) que siempre será accesible mediante una interfaz pública.
+d) común a un módulo protegido.
+e) con operaciones concurrentes de solo lectura modeladas mediante entries.
+R: b
+E: Nota de la corrección del fichero: los procedimientos protegidos se ejecutan en exclusión mutua. Las entries son exclusivas con barrera y no son de solo lectura; las funciones protegidas son las de solo lectura concurrente.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Si se desea utilizar un sistema de sincronización de tipo mutex con una cola de mensajes se debe
+a) Utilizar un sistema de prioridad binario asociado a los mensajes.
+b) Utilizar envío bloqueante de mensajes y recepción no bloqueante de mensajes.
+c) Utilizar mensajes con un tamaño máximo de 1 byte.
+d) Inicializar la cola de mensajes con un un único mensaje.
+e) Limitar a 0 el nº máximo de mensajes en la cola.
+R: d
+E: Nota de la corrección del fichero: el único mensaje del buzón actúa como testigo que gestiona el acceso exclusivo a la sección crítica. La prioridad binaria no tiene nada que ver.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Cuando se usan las primitivas POSIX de envío y recepción de mensajes
+a) Sólo hay que utilizar un buffer si se va a enviar mensajes de un tamaño mayor a un byte
+b) El buffer que se emplea para envío y para dirección de mensajes tendrá un tamaño que dependerá del número de mensajes que queremos que pueda llegar a almacenar la cola de mensajes
+c) El buffer de envío de un mensaje ha de tener un tamaño mayor o igual a mq_msgsize, mientras que el buffer de recepción de mensajes ha de tener un tamaño menor o igual a mq_msgsize
+d) El buffer de envío de un mensaje ha de tener un tamaño menor o igual a mq_msgsize y el buffer de recepción de mensajes ha de tener un tamaño mayor o igual a mq_msgsize
+e) El buffer de envío de un mensaje ha de tener un tamaño mayor o igual a msg_len, mientras que el buffer de recepción de mensajes ha de tener un tamaño menor o igual a msg_len
+R: d
+E: La solución de Moodle dice lo mismo que la opción d con las dos partes en otro orden: el buffer de recepción debe ser mayor o igual que mq_msgsize y el de envío menor o igual.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Si en POSIX queremos fijar de forma explícita la longitud de un segmento de memoria compartida, tendremos que emplear la primitiva...
+a) fsize
+b) shm_ftruncate
+c) ftruncate
+d) shm_size
+e) shm_link
+R: c
+E: Nota de la corrección del fichero: ftruncate fija el tamaño del segmento de memoria compartida; munmap deshace el mapeo.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada

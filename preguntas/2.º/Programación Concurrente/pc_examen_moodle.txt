@@ -1,0 +1,1698 @@
+@titulo: Programación Concurrente · Examen de Moodle
+
+P: La variable de un semáforo general tiene actualmente el valor 0. Si ejecuta una operación signal sobre él, ¿qué sucederá?
+a) Tras hacer la operación, el proceso continuará su ejecución con garantía sin bloquearse si ningún otro proceso está tratando de ejecutar una operación wait sobre el mismo semáforo.
+b) El proceso que ejecuta la operación se bloquea hasta que otro ejecute una operación wait sobre el mismo semáforo.
+c) El proceso continuará su ejecución sin bloquearse y, si previamente existían procesos bloqueados en dicho semáforo, se desbloqueará a alguno de ellos.
+d) El valor de la variable pasará a ser 0 y el proceso se bloqueará.
+e) El valor de la variable no sufre variación y el proceso no se bloqueará.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Un proceso multihilo, con tres hilos de ejecución, debe contar con espacio de memoria para
+a) Un único valor de contador de programa.
+b) Tres zonas de pila distintas.
+c) Tres zonas de código distintas.
+d) Una única zona para la pila del proceso.
+e) Tres zonas distintas de variables y datos globales.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Dado el siguiente código, ¿qué procesos son los encargados de ejecutar los dos grupos de sentencias? switch (pid = fork()) { case -1: /* CODE HERE */ break; case 0: <set of sentences 1> break; default: /* CODE HERE */ break; } <set of sentences 2>
+a) El set of sentences 1 lo ejecuta el proceso hijo y el set of sentences 2 lo ejecutan tanto el hijo como el padre.
+b) Ambos grupos de sentencias nunca son ejecutados ni por el proceso padre ni por el proceso hijo.
+c) El set of sentences 1 lo ejecuta el proceso padre y el set of sentences 2 el proceso hijo.
+d) El set of sentences 2 lo ejecuta el proceso hijo y el set of sentences 1 lo ejecuta tanto el hijo como el padre.
+e) Tanto el set of sentences 1 como el set of sentences 2 lo ejecuta el proceso padre.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Después de la ejecución de fork(),
+a) Siempre se ejecutará primero el nuevo proceso nuevo creado como consecuencia de la llamada fork().
+b) Siempre se ejecutará primero el proceso que realizó la llamada fork().
+c) Cualquiera de los dos procesos que ejecutan el código que sigue a la llamada al sistema fork() puede obtener el PID del otro.
+d) Los dos procesos involucrados reciben un valor que devuelve fork() que es el mismo para ambos.
+e) Cualquiera de los dos procesos involucrados usando wait() o waitpid() (según corresponda), puede esperar la finalización del otro.
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: La variación al problema clásico de los cinco filósofos comensales con la colocación de una bandeja en el centro de la mesa conteniendo cuatro palillos de los que los filósofos pueden tomar dos cualesquiera, a la vez, para comer...
+a) No cumple la condición de progreso.
+b) No aprovecha ni asegura la máxima concurrencia.
+c) Presenta interbloqueo.
+d) No presenta interbloqueo.
+e) Puede provocar situaciones de inanición.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Qué condición de Coffman está asociada a la situación en la que, si una única instancia de un tipo recurso está siendo utilizada por otro proceso, entonces el proceso que desee adquirirlo debe solicitarlo y esperar su liberación para poder adquirirlo?
+a) Solicitud y espera.
+b) Espera activa.
+c) Espera bloqueada.
+d) Exclusión mutua.
+e) Espera circular.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Qué patrón de sincronización se aplica para garantizar que un proceso no avance hasta que otro proceso alcance un punto concreto del código?
+a) Rendezvous
+b) Barrera
+c) Marcador
+d) Señalización
+e) Multiplex
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Los semáforos en POSIX son semáforos nombrados debido a que...
+a) Es necesario especificar un valor inicial cuando se crean.
+b) Se manipulan utilizando nombres o cadenas de caracteres.
+c) Se manipula a través de descriptores de archivos, al igual que los buzones de mensajes en POSIX que también son nombrados.
+d) Es necesario asignar permisos mediante la primitiva sem_open.
+e) A la hora de manejar las primitivas wait y signal sobre un semáforo siempre se proporciona el nombre del mismo.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: El algoritmo de Peterson para intentar resolver el problema de la sección crítica
+a) No satisface la condición de progreso.
+b) Puede provocar interbloqueo.
+c) Requiere una alternancia estricta.
+d) No garantiza el acceso en términos de exclusión mútua.
+e) No es válido para más de dos procesos.
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: La implementación de un semáforo debería...
+a) No tener espera activa.
+b) No tener espera pasiva.
+c) Bloquear los procesos que realizan cualquier operación sobre el semáforo.
+d) Tener una inicialización del semáforo con cualquier entero.
+e) No tener operaciones atómicas sobre el semáforo.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En el problema de los caníbales comensales, ¿qué fragmento representa adecuadamente al proceso cocinero? El semáforo empty se inicializa a 0 para representar que la olla está inicialmente vacía, mientras que el semáforo full, también inicializado a 0, sirve para notificar a los caníbales que la olla se ha llenado.
+a) while (1) { wait_sem(empty); cook(); }
+b) while (1) { wait_sem(empty); cook(); signal_sem(full); }
+c) while (1) { wait_sem(full); cook(); signal_sem(empty); }
+d) while (1) { signal_sem(empty); cook(); wait_sem(full); }
+e) while (1) { signal_sem(full); cook(); wait_sem(empty); }
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Si un proceso ejecuta la sentencia kill(getpid(), SIGINT),
+a) El proceso se convertirá en zombie
+b) Es un error pues un proceso no puede enviarse señales a sí mismo.
+c) Se producirá un error en la compilación del programa pues todavía no se conoce el PID del proceso.
+d) El proceso recibirá una señal de alarma.
+e) Es equivalente a pulsar Ctrl-C en un shell donde se ejecute ese proceso.
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes opciones permite abrir un segmento de memoria compartida existente?
+a) shm_data = shm_open(O_CREAT, O_RDWR, 0666);
+b) shm_data = shm_mmap(SHM_DATA, O_RDWR, 0666);
+c) shm_data = shm_open(SHM_DATA, O_CREAT|O_RDWR, 0);
+d) shm_data = shm_open(SHM_DATA, O_RDWR, 0666);
+e) shm_data = shm_open(SHM_DATA, O_CREAT, 0666);
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Qué requisitos ha de satisfacer cualquier solución al problema de la sección crítica?
+a) Exclusión mutua, garantía de progreso y espera limitada.
+b) Exclusión mutua, garantía de progreso y espera circular.
+c) Exclusión mutua, garantía de progreso y espera activa.
+d) Ninguna de las otras respuestas es correcta.
+e) Exclusión mutua, retener y esperar, no apropiación y espera circular.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Para qué sirve el siguiente fragmento de código? task = mmap(NULL, sizeof(struct TTask_t), PROT_READ | PROT_WRITE, MAP_SHARED, shm_task, 32);
+a) Crear un segmento de memoria compartida y almacenar su descriptor en la variable task
+b) Mapear el segmento de memoria compartida cuyo descriptor es shm_task con el espacio de direcciones del proceso que lo ejecuta a través de la variable task con un offset de 32 bytes
+c) Fijar el tamaño del segmento de memoria compartida cuyo descriptor es shm_task
+d) Mapear el segmento de memoria compartida cuyo descriptor es TTask_t en el espacio de direcciones del proceso que lo ejecuta a través de la variable task
+e) Destruir el segmento de memoria compartida cuyo descriptor está almacenado en la variable shm_task
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En el problema del productor-consumidor, la forma adecuada y eficiente para controlar si el buffer compartido de N elementos está vacío es...
+a) Utilizar un semáforo binario inicializado a 0.
+b) Utilizar un semáforo general inicializado a N.
+c) Utilizar un semáforo binario inicializado a 0.
+d) Utilizar una variable de memoria compartida inicializada a N.
+e) Utilizar una variable de memoria compartida inicializada a 0.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: El modelo de programación concurrente basado en sincronización mediante paso de mensajes
+a) Requiere espacios de memoria continuos para los procesos.
+b) Se emplea para construir soluciones en las que la comunicación y sincronización se puede articular sin necesidad de memoria compartida.
+c) Requiere la utilización de espacios de memoria compartidos para llevar a cabo la comunicación entre los procesos.
+d) No es recomendable utilizarlo en sistemas distribuidos.
+e) Requiere casi nula intervención por parte del sistema operativo.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: La primitiva ftruncate se emplea para
+a) Eliminar un segmento de memoria compartida
+b) Garantizar un tamaño mínimo para un segmento de memoria compartida antes de crearlo
+c) Mapear un segmento de memoria compartida al espacio de direcciones del proceso que la invoca
+d) Fijar de forma explícita la longitud de un segmento de memoria compartida antes de crearlo
+e) Fijar de forma explícita la longitud de un segmento de memoria compartida una vez creado
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Si se desea desarrollar un sistema donde el código padre espere a la finalización del código hijo que acaba de crear antes de lanzar un nuevo hijo, ¿qué línea de código añadiría al siguiente fragmento de un programa?
+a) pid = wait(pid) entre las líneas 21 y 22.
+b) pid = wait(NULL) entre las líneas 17 y 18.
+c) pid = waitpid(NULL) entre las líneas 13 y 14.
+d) pid = waitpid(pid, NULL, /* options here */) entre las líneas 21 y 22.
+e) pid = waitpid(pid, NULL, /* options here */) entre las líneas 16 y 17.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Dos procesos que utilizan secciones críticas diferentes e independientes...
+a) Pueden acceder al mismo tiempo a sus secciones críticas pero necesitan de la utilización de algún mecanismo de control de concurrencia para sincronizarse entre ellos
+b) No pueden acceder al mismo tiempo a sus secciones críticas
+c) Pueden acceder al mismo tiempo a sus secciones críticas pero sólo utilizando semáforos binarios para controlarlo
+d) Todas las demás respuestas son incorrectas
+e) Pueden acceder concurrentemente a sus secciones críticas
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: La llamada al sistema execl
+a) Encuentra el archivo con el nuevo programa a ejecutar en los directorios indicados en la variable de entorno PATH.
+b) Especifica los argumentos del nuevo programa a ejecutar a través de un argumento del tipo char ** de la llamada al sistema execl.
+c) Permite cambiar las variables de entorno del nuevo proceso hijo.
+d) Permite establecer la lista de argumentos del nuevo programa a ejecutar.
+e) Permite cambiar las variables de entorno del nuevo programa a ejecutar.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Las primitivas POSIX para la gestión de segmentos de memoria compartida son dependientes del tipo de dato a manejar.
+a) No, porque se gestionan en bloques.
+b) Sí, porque hay que especificar un tipo cuando se solicitan.
+c) No, porque utilizan un alto nivel de abstracción.
+d) No, porque gestionan zonas de memoria desde un punto de vista general y a nivel de código se las asocia con un tipo de datos concreto.
+e) Sí, porque al utilizar el lenguaje C es necesario especificar tipos.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En un determinado sistema se desea acceder a una sección crítica por parte de dos procesos respetando un determinado orden, primero P1 y luego P2. ¿Qué instrucciones son necesarias para completar el código del proceso P1?
+a) wait(task); wait(mutex); signal(task);
+b) wait(task); signal(mutex); signal(task);
+c) wait(mutex); signal(mutex); signal(task);
+d) signal(task); wait(mutex); signal(mutex);
+e) wait(task); wait(mutex); signal(mutex);
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Para asegurar que no se producen errores dependientes del tiempo en el acceso a una sección crítica se deben construir soluciones que, al menos,
+a) Satisfagan las condiciones de progreso, espera limitada y exclusión mutua.
+b) Eviten situaciones de espera activa.
+c) Implementen protocolos de entrada a la sección crítica.
+d) Garanticen que no se produce espera ilimitada.
+e) Cumplan las condiciones de Coffman.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Cuántos procesos se desbloquearán como consecuencia de ejecutar signal sobre un semáforo contador?
+a) Tantos como valor interno tenga el semáforo.
+b) Tantos como procesos se encuentren bloqueados en el semáforo.
+c) Cero o uno.
+d) Al menos uno.
+e) Uno.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: La operación signal de un semáforo se implementa en POXIX con la primitiva...
+a) signal_sem
+b) sem_post
+c) sem_signal
+d) signal_set
+e) sem_unlink
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: El valor absoluto de un entero negativo asociado a un semáforo es
+a) Es el máximo nº de procesos que pueden utilizar el semáforo sin bloquearse.
+b) El nº de procesos bloqueados por dicho semáforo.
+c) Ninguna de la otras respuesta es correcta.
+d) Un entero negativo nunca está asociado a un semáforo.
+e) El nº de procesos que han realizado una operación wait() sin interrupción actualmente.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Indique cuál de las siguientes es una similitud entre proceso e hilo.
+a) No existen similitudes entre ellos.
+b) Ambos necesitan disponer de su propio valor de contador de programa.
+c) Ambos propician la misma eficiencia y efectividad en la ejecución de tareas.
+d) Ambos se pueden ejecutar en cualquier momento con independencia del algoritmo de planificación de uso de la CPU del sistema.
+e) Ambos manejan de forma exclusiva código, datos y recursos.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Con qué condición de Coffman asociaría el desalojo de recursos?
+a) Espera ocupada.
+b) Exclusión mutua.
+c) Espera circular.
+d) Retención y espera.
+e) No apropiación.
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Un proceso hijo debe esperar la finalización de su proceso padre, ¿qué primitiva POSIX utilizará?
+a) pause(void).
+b) pid_t waitpid(pid_t_pid, int *status, int options).
+c) pid_t wait3(pid_t_pid, int *status, int options).
+d) pid_t wait(int *status).
+e) Ninguna de las otras respuestas es correcta.
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Indique cuál de las siguientes herramientas, métodos o técnicas no tiene relación directa con el tratamiento del interbloqueo.
+a) Algoritmo del banquero.
+b) Grafo de asignación de recursos.
+c) Algoritmo de seguridad.
+d) Algoritmo de herencia de prioridad.
+e) Condiciones de Coffman.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: La finalidad principal de un grafo de asignación de recursos es
+a) La detección y recuperación de situaciones de interbloqueo.
+b) Facilitar el estudio y análisis de posibles situaciones de interbloqueo.
+c) Servir de elemento fundamental para la implantación de algoritmos de acotación de prioridades en sistemas de tiempo real.
+d) Servir de elemento fundamental para la implantación del algoritmo del banquero.
+e) Analizar si se pueden satisfacer los requisitos temporales de un sistema de tiempo real.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Dado el siguiente código, ¿qué procesos son los encargados de ejecutar los dos grupos de sentencias? switch (pid = fork()) { case -1: break; case 0: <set of sentences 1> break; default: <set of sentences 2> break; }
+a) Tanto el set of sentences 1 como el set of sentences 2 lo ejecutan el proceso hijo.
+b) Tanto el set of sentences 1 como el set of sentences 2 lo ejecutan el proceso padre.
+c) El set of sentences 1 lo ejecuta el proceso hijo y el set of sentences 2 el proceso padre.
+d) Ambos grupos de sentencias nunca son ejecutados ni por el proceso padre ni por el proceso hijo.
+e) El set of sentences 1 lo ejecuta el proceso padre y el set of sentences 2 el proceso hijo.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Qué solución al problema de la sección crítica combina una estructura de datos para representar la intención de un proceso de acceder a la sección crítica con una variable que representa el turno para acceder a la misma?
+a) Solución de Ritchie.
+b) Solución de Peterson.
+c) Solución de Tanenbaum.
+d) Solución de Lamport.
+e) Solución de Coffman.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En el problema de lectores y escritores se desea plantear una solución utilizando semáforos donde se priorize a los lectores siendo los valores iniciales de los semáforos mutex=1, write_access=1, turn=1 y la variable num_readers se inicializa a 0, ¿qué código faltaría?
+a) A = wait(turn) B = signal(turn)
+b) A = if num_readers == 0 then wait(write_access) B = if num_readers == N then signal(write_access)
+c) A = if num_readers == 1 then signal(write_access) B = if num_readers == 0 then wait(write_access)
+d) A = if num_readers == 0 then wait(write_access) B = if num_readers == 1 then signal(write_access)
+e) A = if num_readers == 1 then wait(write_access) B = if num_readers == 0 then signal(write_access)
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Desde una perspectiva teórica, ¿es posible conocer a priori, y en tiempo de ejecución, si un proceso puede bloquearse como consecuencia de la ejecución de una primitiva de tipo wait sobre un semáforo?
+a) Sí, si primero se hace una operación de tipo signal.
+b) Sí, dependerá del valor de la variable del semáforo.
+c) Sí, pero para ello es necesario utilizar semáforos generales.
+d) No, no es posible.
+e) Sí, porque el programador siempre puede tener el control de la concurrencia.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En un archivo Makefile se utiliza la variable DIREXE para indicar el directorio donde se deben generar los ejecutables de la aplicación. ¿Cómo se accede al valor de esta variable DIREXE en el archivo Makefile?
+a) $
+b) *DIREXE
+c) DIREXE
+d) $DIREXE
+e) $(DIREXE)
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Si un proceso ya no necesita utilizar un segmento de memoria compartida (aunque otros procesos pueden que necesiten ese segmento) debe usar la primitiva
+a) shm_unlink
+b) ftruncate
+c) mmap
+d) munmap
+e) shm_open con el flag CLOSE
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Si tuviese que sincronizar mutuamente la ejecución de dos procesos en un determinado punto, ¿cuál de los siguientes patrones de sincronización utilizaría?
+a) Barrera.
+b) Marcador.
+c) Interruptor.
+d) Rendezvous.
+e) Señalización.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En un sistema se desea acceder a una sección crítica por parte de 2 procesos y respetando un determinado orden, primero P1 y luego P2. ¿Qué instrucciones son necesarias para completar el código del proceso P2?
+a) signal(ORDER); wait(MUTEX); signal(MUTEX);
+b) wait(ORDER); signal(MUTEX); wait(MUTEX);
+c) wait(MUTEX); wait(ORDER); signal(MUTEX);
+d) wait(ORDER); wait(MUTEX); signal(MUTEX);
+e) wait(ORDER); wait(MUTEX); signal(ORDER);
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Qué operación permite que un proceso pueda acceder de manera efectiva a un segmento de memoria compartida?
+a) Desreferencia.
+b) Mapping.
+c) Apertura.
+d) Creación.
+e) Desalojo.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Qué patrón de sincronización usaría para bloquear el acceso de un conjunto de procesos a una sección crítica?
+a) Señalización.
+b) Barrera.
+c) Rendezvous.
+d) Mutex.
+e) Interruptor.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Qué nombre recibe el patrón de sincronización en el que la presencia de un tipo de proceso en una sección crítica condiciona el acceso a la misma de procesos de otro tipo?
+a) Interruptor.
+b) Exclusión mutua categórica.
+c) Mutex.
+d) Marcador.
+e) Multiplex.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes no es una ventaja de la programación multi-hilo?
+a) Paralelismo.
+b) Simplicidad con respecto a la programación mono-hilo.
+c) Compartición de recursos.
+d) Capacidad de respuesta.
+e) Eficacia respecto a procesos a la hora de cambiar de contexto.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: La técnica más usada para tratar el problema del interbloqueo es
+a) El algoritmo Coffman.
+b) El algoritmo de seguridad.
+c) El algoritmo del avestruz.
+d) El algoritmo del banquero.
+e) El algoritmo Peterson.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Los semáforos son mecanismos que nos permiten gestionar el acceso a recursos compartidos o sincronizar la ejecución de distintos procesos. En este contexto y usando las primitivas POSIX para la gestión de semáforos, si un proceso P1, al llegar a un punto concreto, necesita para poder continuar su ejecución que otros dos procesos P2 y P3 lleguen a puntos concretos de su código, ¿cúal sería el número mínimo de semáforos necesarios para realizar la sincronización de los procesos? ¿A qué valor habría que inicializar dicho(s) semáforo(s)? Segmento de código de P1 usando wait(SYNC_SEM_1): /* SYNC POINT */ L1: wait(SYNC_SEM_1); /* REST OF CODE */
+a) Un único semáforo SYNC_SEM_1 inicializado a -2, estando L1 vacía.
+b) Un único semáforo SYNC_SEM_1 inicializado a 0, siendo L1: for(int i = 0; i <2; i++)
+c) Dos semáforos SYNC_SEM_0 y SYNC_SEM_1 inicializados a 0, siendo L1: wait(SYNC_SEM_0);
+d) Un único semáforo SYNC_SEM_1 inicializado a 1, siendo L1: for(int i = 0; i <2; i++)
+e) Dos semáforos SYNC_SEM_0 y SYNC_SEM_1 inicializados a 1, siendo L1: wait(SYNC_SEM_0);
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Si un proceso hijo quiere mandar la señal SIGINT a su proceso padre debe utilizar
+a) signal(SIGINT, -1)
+b) pause(SIGINT)
+c) kill(getppid(), SIGINT)
+d) kill(-1, SIGINT)
+e) signal(getppid(), SIGINT)
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: El direccionamiento directo en un sistema de paso de mensajes exige
+a) La existencia de una estructura de datos compartida denominada buzón o cola de mensajes.
+b) Que el proceso emisor y receptor se ejecuten en el mismo sistema.
+c) Que el proceso emisor y receptor se ejecuten en sistemas diferentes.
+d) Que el emisor identifique al proceso receptor.
+e) Que el receptor identifique al proceso emisor.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Un proceso manager necesita enviar un mensaje a uno de los procesos hijos que ha creado, y para ello utiliza una cola de mensajes. Suponiendo que la cola de mensajes ya ha sido creada usando el descriptor de cola mqHandlerMsg, ¿qué línea de código debe usar para enviar el mensaje contenido en la variable my_msg del tipo struct msg_t?
+a) mq_send("/mqHandlerMsg", (const char *)&my_msg, sizeof(struct msg_t), NULL);
+b) mq_send(mqHandlerMsg, my_msg, msg_t, 0);
+c) mq_send("/mqHandlerMsg", (const char *)&my_msg, sizeof(struct msg_t), 0);
+d) mq_send(mqHandlerMsg, (const char *)&my_msg, sizeof(struct msg_t), 0);
+e) mq_send(mqHandlerMsg, (const char *)&my_msg, sizeof(struct msg_t), &mqAttr);
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Los mecanismos de sincronización que proporciona un monitor son
+a) Guardas o barreras.
+b) Entries.
+c) Semáforos con sus primitivas wait y signal.
+d) Variables de condición y sus correspondientes primitivas.
+e) Mutexes.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Un nombre correcto para un buzón de mensajes POSIX es
+a) "queue_"
+b) "./queue"
+c) "/queue"
+d) "~\queue"
+e) "_queue
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En Ada, desde un punto de vista conceptual, un entry se puede entender como una llamada a un procedimiento remoto de manera que
+a) La tarea que realiza la invocación continua su ejecución hasta que la tarea invocada le proporciona los resultados de la invocación.
+b) Se materializa la implementación del patrón de sincronización denominado interruptor.
+c) La tarea receptora se bloquea hasta que la tarea que realiza la invocación finaliza su ejecución.
+d) La tarea receptora de la llamada ejecuta su código con los datos de la tarea que realiza la invocación.
+e) La tarea receptora de la llamada recibe los datos resultantes de la invocación.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: La medida de conformidad con una especificación autorizada de su comportamiento se denomina...
+a) Seguridad.
+b) Integridad.
+c) Confiabilidad.
+d) Fiabilidad.
+e) Estabilidad.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Un proceso que invoca a la primitiva mq_send sobre una cola de mensajes no se bloqueará, a menos que
+a) Nunca se bloqueará.
+b) El tamaño del buffer de envío sea mayor que el tamaño del buzón.
+c) Esté llena la cola de mensajes o no esté activo el flag O_NONBLOCK.
+d) Los tamaños de los buffers de envío y recepción estén mal dimensionados.
+e) El tamaño del buffer de recepción sea menor que el tamño del buzón.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: El siguiente fragmento de código, representa la implementación de la función receive_partial_results() utilizada para la recepción parcial de los resultados en un sistema de procesamiento de archivos mediante paso de mensajes. ¿Cómo haría uso de la primitiva de POSIX mq_receive?
+a) mq_receive(&q_handler_results, (char *)partial_results, sizeof(struct MsgResult_t), NULL);
+b) mq_receive(q_handler_results, (char *)&partial_results, sizeof(struct MsgResult_t), NULL);
+c) mq_receive(&q_handler_results, (char *)&partial_results, sizeof(struct MsgResult_t), NULL);
+d) mq_receive(q_handler_results, (char *)partial_results, sizeof(struct MsgResult_t), NULL);
+e) mq_receive(&q_handler_results, (MsgResult_t *)partial_results, sizeof(struct MsgResult_t), NULL);
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Cuál es la principal ventaja asociada al hecho de que un lenguaje de programación proporcione un soporte nativo a la concurrencia?
+a) Paralelismo
+b) Facilidad de uso
+c) Eficiencia
+d) Portabilidad
+e) Cómputo distribuido
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En el contexto de POSIX, el problema denominado del bloqueo y la solución de tipo beeper estudiada en clase
+a) Nunca se puede presentar ni producir.
+b) Es necesario utilizarlo porque es la única solución al problema del bloqueo cuando se pretende recibir mensajes de varias colas sin conocer el orden en que se recibirán.
+c) Tiene objeto si pretendemos plantear soluciones generales e independientes del mecanismo de implementación.
+d) No tiene objeto en ningún caso porque se dispone de la primitiva mq_notify().
+e) No tiene objeto porque puede emplearse recuperación selectiva de mensajes.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: El uso de temporizadores o timeouts en primitivas como sem_timedwait()...
+a) genera un código más simple y mantenible.
+b) proporciona más control al desarrollador.
+c) suele estar basado en espera activa u ocupada.
+d) es desaconsejable ya que no es una medida que permita acortar el deadline de un proceso.
+e) siempre garantiza un mayor nivel de paralelismo con respecto a primitivas que no integren temporizadores.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Mediante los mecanismos de paso de mensajes, la sincronización se materializa
+a) En base al formato del mensaje que se envía/recibe.
+b) Mediante la utilización de colas de mensajes.
+c) Dependiendo del tipo de esquema de comunicación que se emplea y del formato del mensaje.
+d) En base al contenido que se envía/recibe.
+e) Por el propio hecho del envío o recepción del mensaje, con independencia del contenido enviado.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En un sistema POSIX, un proceso desea recibir sólo mensajes con prioridad 5 cuyo contenido sea un array con un máximo de 100 enteros (variable con nombre msg) de un buzón cuyo descriptor de cola es mq. En este caso se podría utilizar
+a) Ninguna de las otras respuestas es correcta
+b) mq_receive(mq, (int *)&msg, sizeof(msg), NULL)
+c) mq_receive(mq, (char *)&msg, sizeof(struct msg), NULL)
+d) mq_receive(mq, (int *)&msg, sizeof(msg), 5)
+e) mq_receive(mq, (int *)msg, sizeof(msg), 5)
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En sistemas de tiempo real, el problema de la deriva acumulada
+a) Se elimina mediante técnicas de planificación.
+b) Se puede combatir y mitigar mediante código de programa.
+c) Se resuelve mediante la técnica de n-repeticiones.
+d) No se puede eliminar en ningún caso.
+e) Se resuelve mediante técnicas de time-out.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Si pretendemos eliminar una cola de mensajes POSIX, previamente creada, utilizaremos la primitiva
+a) mq_cpy()
+b) mq_erase()
+c) mq_close()
+d) mq_delete()
+e) mq_unlink()
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Considere un conjunto de 4 tareas periódicas (A, B, C y D) y 3 recursos compartidos (P, Q y R) que conforman un sistema de tiempo real, planificado mediante Deadline Monitoring Scheduling y utilizando el protocolo de herencia de prioridad para el acceso a los recursos compartidos. Los atributos temporales del sistema se resumen en la siguiente tabla: Tarea A: T=60, C=4, D=38, P=2, R=3. Tarea B: T=240, C=16, D=55, Q=2, R=10. Tarea C: T=80, C=10, D=45, P=4, Q=2, R=5. Tarea D: T=160, C=32, D=65, P=10, Q=4, R=5. ¿Qué prioridades tendrían las tareas de este sistema? Suponga 4 como el valor de máxima prioridad.
+a) A=4 B=2 C=3 D=1
+b) A=4 B=1 C=3 D=2
+c) Ninguna de las otras opciones es correcta
+d) A=4 B=1 C=2 D=3
+e) A=4 B=3 C=2 D=1
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Considerando el enunciado del ejercicio 21, en base a los requisitos temporales expuestos, y suponiendo que ha calculado las prioridades de las tareas, ¿qué valor tendría el tiempo de bloqueo de las tareas?
+a) BA=32, BB=24, BC=30, BD=0
+b) BA=44, BB=29, BC=31, BD=0
+c) BA=34, BB=19, BC=31, BD=0
+d) BA=34, BB=21, BC=31, BD=10
+e) BA=24, BB=19, BC=32, BD=0
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Considerando el enunciado del ejercicio 21, en base a los requisitos temporales expuestos, y suponiendo que ha calculado las prioridades de las tareas y los tiempos de bloqueo, ¿qué valor tendría el tiempo de respuesta de la tarea C?
+a) 38
+b) 14
+c) 45
+d) 41
+e) 49
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Considerando el enunciado del ejercicio 21, en base a los requisitos temporales expuestos, y suponiendo que ha calculado las prioridades de las tareas y los tiempos de bloqueo, ¿qué valor tendría el tiempo de respuesta de la tarea B?
+a) 55
+b) 49
+c) 33
+d) 45
+e) 39
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Considerando el enunciado del ejercicio 21, en base a los requisitos temporales expuestos, y suponiendo que ha calculado las prioridades de las tareas y los tiempos de bloqueo, ¿es el sistema planificable?
+a) No, la tarea A no cumple el plazo.
+b) No, la tarea D no cumple el plazo.
+c) No, la tarea C no cumple el plazo.
+d) No, la tarea B no cumple el plazo.
+e) Sí.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En POSIX, la primitiva sem_post se puede emplear para...
+a) Decrementar el valor de un semáforo y posiblemente bloquear al proceso que realiza la llamada a la primitiva.
+b) Decrementar el valor de un semáforo y provocar el desbloqueo inmediato de algún proceso que estuviese bloqueado en dicho semáforo.
+c) Liberar el uso de un semáforo.
+d) Incrementar el valor de un semáforo y desbloquear a algún proceso que pudiera estar bloqueado en dicho semáforo.
+e) Incrementar el valor de un semáforo y provocar el bloqueo inmediato de algún proceso que compite por dicho semáforo.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En el problema del buffer limitado mediante semáforos y memoria compartida se aplican patrones de utilización de los semáforos. Señale cuál de los siguientes se utiliza en la solución discutida en clase.
+a) Exclusión mutua categórica.
+b) Contador.
+c) Marcador.
+d) Interruptor.
+e) Señalización.
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Cuál de los siguientes mecanismos de sincronización maneja, de manera implícita, aspectos de comunicación?
+a) Monitores.
+b) Patrón rendezvous.
+c) Semáforos.
+d) Buzones de mensajes.
+e) Barreras.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Tanto en retardos absolutos como relativos, el tiempo sobrepasado se denomina deriva local. ¿Es posible combatirlo? Si es así, ¿cómo?
+a) No, no es posible afrontar el problema de ninguna forma.
+b) Sí, incrementando de forma dinámica el deadline asociado a cada tarea, siempre que sea necesario.
+c) Sí, manejando la deriva acumulada.
+d) Sí, planificando para el final aquellos procedimientos que produzcan deriva local.
+e) Sí, evitando la invocación a procedimientos que produzcan deriva local, los cuales son prescindibles.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Cuál de los siguientes esquemas de planificación permiten que cada proceso se bloquee como máximo en una ocasión?
+a) Ejecutivo cíclico.
+b) Protocolo de herencia de prioridad.
+c) Ningún esquema de planificación puede asegurar que el número máximo de bloqueos por proceso sea uno.
+d) Protocolo de techo de prioridad inmediato.
+e) Factor de utilización.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Qué propiedad de diseño de un sistema de paso de mensajes relacionaría con el uso de un buzón de mensajes?
+a) Diseño de un esquema de prioridades para los mensajes.
+b) Sincronización bloqueante con comprobación de llegada.
+c) Esquema broadcast.
+d) Disciplina LIFO.
+e) Direccionamiento indirecto.
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Con cuántos mensajes inicializaría un buzón de mensajes para gestionar el acceso a una sección crítica por parte de un conjunto de procesos si se aplica el patrón multiplex?
+a) Con n mensajes, siendo n el número de procesos vinculados a la aplicación del patrón.
+b) Inicialmente no se debería enviar mensaje alguno, ya que la información del mismo no sería relevante.
+c) Con n-1 mensajes, para evitar potenciales interbloqueos.
+d) Con n mensajes, siendo n el número máximo de procesos involucrados en el sistema con el objetivo de incrementar la concurrencia.
+e) Con un único mensaje denominado token.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Cualquier solución al problema de la sección crítica ha de satisfacer los siguientes requisitos:
+a) Exclusión mutua, seguir una política apropiativa de recursos y espera limitada.
+b) Exclusión mutua, progreso y gestión de prioridades.
+c) Exclusión mutua, retención y espera, y no apropiación.
+d) Exclusión mutua, progreso, y espera limitada.
+e) Exclusión mutua y espera limitada.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Si en POSIX queremos mapear un segmento de memoria compartida con el espacio de direcciones de un proceso a través de una variable, tendremos que emplear la primitiva...
+a) ftruncate
+b) shm_map
+c) shm_ftruncate
+d) shm_link
+e) mmap
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Es correcta la siguiente solución al problema de los lectores/escritores con prioridad a los lectores? Considere que mutex se inicializa a 1 y que access_writing se inicializa a 0. wait(access_writing); num_readers++; if (num_readers == 1) wait(mutex); signal(access_writing); read(); wait(access_writing); num_readers--; if (num_readers == 0) signal(mutex); signal(access_writing);
+a) No es correcta porque están intercambiados los semáforos que se utilizan.
+b) No es correcta porque no da prioridad a los lectores.
+c) No es correcta porque genera interbloqueo.
+d) No, no es correcta. Están intercambiados los semáforos que se utilizan y, además, access_writing debería inicializarse a 1.
+e) Sí que es correcta, aunque puede provocar inanición a los lectores.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: La primitiva mq_notify() permite registrar una notificación a un proceso cuando un mensaje está disponible en un buzón de mensajes. ¿Cuál de las siguientes afirmaciones es incorrecta?
+a) Si otro proceso está bloqueado con mq_receive(), no se ignoran los registros de notificaciones.
+b) La notificación solo ocurre cuando llega un mensaje y el buzón estaba previamente vacío.
+c) El argumento sevp es un puntero a una estructura de tipo sigevent.
+d) Si se produce un error, mq_notify() devolverá -1 y errno indicará el error generado.
+e) La notificación es asíncrona y tiene lugar cuando un mensaje llega a un buzón de mensajes vacío.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Cómo se reciben mensajes por tipo cuando se usa un buzón de mensajes POSIX?
+a) Dando los valores adecuados a los campos de struct mq_attr.
+b) Utilizando mq_notify().
+c) Mediante msgrcv().
+d) A través de mq_selective_receive().
+e) No es posible.
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Las funciones protegidas en ADA se utilizan para...
+a) En combinación con la barrera poner condiciones en el acceso a los elementos de los objetos protegidos.
+b) Implementar acceso concurrente de lectura y escritura a elementos de los objetos protegidos.
+c) Implementar acceso concurrente de solo lectura a elementos de los objetos protegidos.
+d) Implementar el patrón Rendezvous en los objetos protegidos.
+e) Acceder de forma segura a los elementos de los objetos protegidos.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Qué error cabría esperar si el sistema operativo no actuara en modo supervisor en el contexto de envío de mensajes por parte de un proceso A a un proceso B?
+a) Interbloqueo.
+b) Violación de segmento.
+c) Bloqueo.
+d) Inanición.
+e) Condición de carrera.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Un proceso tiene que utilizar un buzón de mensajes denominado tasks que previamente fue creado por otro proceso. La utilización que se va a hacer del buzón es relativo al envío y recepción de mensajes. Indique cuál de las siguientes primitivas es la más correcta para incluir en el código.
+a) mq_open("/tasks", O_RDWR)
+b) mq_open("/tasks", O_RDWR | NOT_CREAT)
+c) mq_open("/tasks", O_WRONLY | NOT_CREAT)
+d) mq_open("/tasks, O_WRONLY)
+e) mq_open("/tasks", , O_RWX)
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Dado el siguiente fragmento de código para la espera de procesos... while (n_processes > 0) { pid = wait(NULL); for (i = 0; i < g_nProcesses; i++) { if (pid == g_process_table[i].pid) { /*SENTENCE 1*/ /*SENTENCE 2*/ break; } } } Complete las dos sentencias de código 1 y 2.
+a) g_process_table[i].pid = 0; y kill(g_process_table[i].pid, SIGINT);
+b) kill(g_process_table[i].pid, SIGINT); y n_processes--;
+c) g_process_table[i].pid = 0; y n_processes = 0;
+d) g_process_table[i].pid = 0; y n_processes--;
+e) g_process_table[i].pid = -1; y n_processes--;
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Las entradas en ADA suponen un mecanismo básico de sincronización que...
+a) Siempre se implementa mediante espera activa.
+b) Resuelve el problema de la sección crítica.
+c) Modela el patrón de sincronización denominado Rendezvous.
+d) Modela el patrón de sincronización denominado Señalización.
+e) Siempre asegura la ausencia de interbloqueos.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Si disponemos de n instancias de un tipo de recurso y queremos gestionar el acceso concurrente a las mismas, con carácter general utilizaríamos...
+a) Un patrón controlador inicializado con valor n.
+b) Un semáforo general inicializado con valor n.
+c) Un semáforo general inicializado a 0.
+d) Un semáforo binario y un patrón marcador.
+e) Un semáforo binario inicializado a 0.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Considere el problema clásico de los coches que tienen que cruzar por una carretera con un puente que tiene un sólo carril y tome como referencia el siguiente código como un intento de solución al código de los procesos north_car. ¿Qué sentencia de las siguientes debería poner donde aparece /* MISSING INSTRUCTION */? wait(mutexN); number_north_cars++; if (number_north_cars == 1) wait(bridge); signal(mutexN); cross_bridge(); wait(mutexN); number_north_cars--; if (number_north_cars == 0) /* MISSING INSTRUCTION */ signal(mutexN);
+a) bridge = 0;
+b) wait(mutexN);
+c) signal(bridge);
+d) number_north_cars--;
+e) wait(bridge);
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En un sistema concurrente, ¿cuáles son las últimas tareas de un proceso manager responsable de la creación de los subprocesos, para considerar una finalización adecuada?
+a) Ordena la finalización de aquellos procesos que se ejecutan de forma indefinida, espera a la finalización de los subprocesos y libera los recursos.
+b) Simplemente espera a que finalicen los procesos que ha creado.
+c) Espera a la finalización de los subprocesos, libera los recursos, ordena la finalización de aquellos procesos que se ejecutan de forma indefinida.
+d) Espera a la finalización de los subprocesos, ordena la finalización de aquellos procesos que se ejecutan de forma indefinida, libera los recursos.
+e) El proceso manager tan solo debe preocuparse por liberar los recursos cuando haya terminado de ejecutar todas sus sentencias.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Qué señal envía un proceso hijo al proceso padre tras la invocación y finalización de la llamada al sistema exit()?
+a) SIGINT.
+b) SIGKILL.
+c) No se envía ninguna señal.
+d) SIGCHLD.
+e) SIGALRM.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Hasta la siguiente ejecución de un proceso ya no se necesita utilizar un segmento de memoria compartida. En este caso, el proceso debería...
+a) Utilizar la llamada al sistema ftruncate para declarar que ya no se necesita ese segmento de memoria compartida.
+b) Utilizar la llamada al sistema munmap para declarar que ya no se necesita ese segmento de memoria compartida.
+c) Utilizar la llamada al sistema munmap con el flag MAP_FREE para declarar que ya no se necesita ese segmento de memoria compartida.
+d) Utilizar la llamada al sistema munmap para garantizar que las modificaciones realizadas en el segmento de memoria compartida se conservan.
+e) Utilizar la llamada al sistema mmap con el flag MAP_FREE para declarar que ya no se necesita ese segmento de memoria compartida.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En un determinado problema es necesaria una sincronización entre dos procesos que requiere asegurar que un evento ocurre antes que otro. Para modelar una solución a este problema podrían emplearse semáforos. ¿Cómo mínimo, cuánto semáforos serían necesarios y a qué valores deberían inicializarse?
+a) Un semáforo inicializado a n, siendo n el número de eventos a controlar.
+b) Dos semáforos que se inicializarían a 0 y 1 respectivamente.
+c) Un semáforo inicializado a 0.
+d) Un semáforo inicializado a 1.
+e) Dos semáforos inicializados a 0.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En ADA, las guardas o barreras se emplean para...
+a) Cuando es necesario que una cita o entrada se acepte sólo en determinadas condiciones.
+b) Implementar el patrón Rendezvous en los objetos protegidos.
+c) Cuando es necesario el acceso concurrente de sólo lectura a los elementos de los objetos protegidos.
+d) Cuando es necesario garantizar el acceso en términos de exclusión mutua a los procesos protegidos.
+e) Evitar el acceso no determinista a los procedimientos protegidos.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Cuáles son los elementos que comparten los hilos de un mismo proceso en el espacio de memoria compartido?
+a) Registros, datos y referencia a archivos.
+b) Código fuente, pila y referencia a archivos.
+c) Código fuente, registros y referencia a archivos.
+d) Código fuente, datos y referencia a archivos.
+e) Pila, datos y referencia a archivos.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Dada la siguiente función, empleada en prácticas, para la finalización de procesos. Indique qué línea de código es incorrecta.
+a) kill(g_process_table[i].pid, SIGINT) == -1
+b) fprintf(stderr, "[MANAGER] Error using kill() on process %d: %s.", g_process_table[i].pid, strerror(errno));
+c) for (i = 0; i <g_nProcesses; i++)
+d) if (g_process_table[i].pid == 0)
+e) printf("[MANAGER] Terminating %s process [%d]...", g_process_table[i].str_process_class, g_process_table[i].pid);
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Identifique la principal ventaja de utilizar recepción no bloqueante de mensajes en un contexto donde un proceso B necesita la información de un mensaje de un proceso A para finalizar una de sus tareas pendientes.
+a) Modularidad.
+b) Flexibilidad.
+c) Concurrencia.
+d) Simplicidad.
+e) Nivel de paralelismo.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: La secuencia de primitivas POSIX shm_open y mmap se emplean para...
+a) Crear, conectar y acceder a segmentos de memoria compartida.
+b) Conectar y acceder a segmentos de memoria compartida previamente creados.
+c) Conectar y acceder a semáforos previamente creados.
+d) Conectar y fijar el tamaño de segmentos de memoria compartida previamente creados.
+e) Crear, conectar y acceder a semáforos.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes llamadas al sistema reemplaza la imagen de un proceso en curso por una nueva especificada mediante una ruta?
+a) int execl(const char *path, const char *arg, ...);
+b) pid_t fork(void);
+c) pid_t waitpid(pid_t pid, int *status, int options);
+d) int kill(pid_t pid, int sig);
+e) int open(const char *path, int flags, mode_t mode);
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Una de las principales ventajas de los buzones de mensajes POSIX con respecto a otras alternativas es...
+a) Paralelismo.
+b) Persistencia.
+c) Capacidad de perfilar/personalizar (profile).
+d) Prioridad como disciplina de gestión de mensajes.
+e) Portabilidad.
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Qué cuatro condiciones se tienen que dar de forma simultánea para que puedan surgir interbloqueos entre procesos?
+a) Exclusión mutua, desalojo, progreso y condición de carrera.
+b) Exclusión mutua, desalojo, no apropiación y condición de carrera.
+c) Exclusión mutua, retención y espera, apropiación y espera circular.
+d) Exclusión mutua, retención y espera, no apropiación, espera circular.
+e) Exclusión mutua, retención y espera, no apropiación y condición de carrera.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Dado un semáforo sem, en un instante de tiempo t, el valor de la variable asociada al semáforo sem, denominado (Vsem), será...
+a) Su valor inicial (Vo) menos el número de llamadas completadas a wait (nwait) más el número de llamadas completadas a signal (nsignal).
+b) Su valor inicial (Vo) menos el número de llamadas a signal (nsignal) menos el número de llamadas a wait (nwait).
+c) Su valor inicial (Vo) más el número de llamadas completadas a signal (nsignal) más el número de llamadas completadas a wait (nwait).
+d) Su valor inicial (Vo) menos el número de llamadas completadas a signal (nsignal) más el número de llamadas completadas a wait (nwait).
+e) Ninguna de las otras respuestas es correcta.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: La siguiente declaración está tomada de la página del manual de mq_receive(). ssize_t mq_receive(mqd_t mqdes, char *msg_ptr, size_t msg_len, unsigned int *msg_prio); ¿Cuál de los siguientes fragmentos de código es correcto? Suponga que qHandler es un descriptor de buzón de mensajes previamente obtenido mediante mq_open().
+a) unsigned int *priority; char buffer[1024]; mq_receive(qHandler, buffer, sizeof(buffer), priority);
+b) unsigned int priority; char buffer[1024]; mq_receive(qHandler, buffer, sizeof(buffer), &priority);
+c) unsigned int priority; char buffer[1024]; mq_receive(qHandler, *buffer, sizeof(buffer), &priority);
+d) unsigned int priority; char buffer[1024]; mq_receive(qHandler, &buffer, sizeof(buffer), priority);
+e) unsigned int priority; char *buffer; mq_receive(qHandler, buffer, sizeof(buffer), &priority);
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Si se pretende encuadrar dentro de una misma clase todos los accesos a memoria compartida, una solución válida podría ser...
+a) Emplear un buffer compartido.
+b) Emplear regiones críticas condicionales.
+c) Emplear la combinación de semáforos y segmentos de memoria compartida.
+d) Emplear un monitor.
+e) Emplear únicamente colas de mensajes.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Desde un punto de vista teórico, ¿cuál de las siguientes características NO es propia de los semáforos?
+a) La operación signal incrementa el valor del semáforo. Si el valor no era positivo, entonces se desbloquea a un proceso bloqueado previamente por wait.
+b) El valor encapsulado por el semáforo es accesible mediante wait, signal y también de forma directa para poder comparar valores.
+c) La operación wait decrementa el valor del semáforo. Si éste se hace negativo, entonces el proceso que ejecuta wait se bloquea.
+d) Las dos operaciones básicas para alterar la variable del semáforo son wait y signal.
+e) Los semáforos han de inicializarse con un valor no negativo.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Indique cuál de las siguientes afirmaciones sobre semáforos es falsa.
+a) Si las operaciones wait y signal se invocan concurrentemente sobre un mismo semáforo, sucederán en el mismo orden en el que se invocan.
+b) Por definición, las operaciones wait y signal son atómicas.
+c) Sólo se puede modificar el valor de la variable de un semáforo mediante las operaciones wait y signal.
+d) Por definición, las operaciones wait y signal son mutuamente excluyentes.
+e) Si las operaciones wait y signal se invocan concurrentemente sobre un mismo semáforo, sucederán secuencialmente y en un orden desconocido.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: El siguiente fragmento de código está orientado a... if (signal(SIGINT, signal_handler) == SIG_ERR) { fprintf(stderr, "Message error...\n"); exit(EXIT_FAILURE); }
+a) Comunicación y sincronización entre procesos para notificar un evento mediante el uso de la señal SIGINT.
+b) La asociación de un manejador de señal que permita capturar las interrupciones producidas por el usuario mediante teclado.
+c) Captura de señales para la liberación automática de recursos.
+d) La creación de un manejador de señal que permita capturar la señal SIGCHLD que envía cada proceso hijo cuando finaliza.
+e) Lo utiliza el proceso manager para ordenar la finalización de los procesos hijo.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Los nombres de los buzones de mensajes en POSIX deben comenzar por el carácter...
+a) /
+b) Ninguna de las otras respuestas es correcta.
+c) %
+d) $
+e) #
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En el contexto de un sistema en tiempo real, ¿a qué se denomina instante crítico?
+a) Se refiere al instante en el que el tiempo de respuesta de un proceso sobrepasa su deadline.
+b) Cuando el tiempo de bloqueo de un proceso es superado por su tiempo de interferencia.
+c) Se produce cuando un proceso con mayor prioridad es bloqueado por un proceso con una prioridad inferior.
+d) Se refiere a la interferencia máxima sufrida por un proceso, cuando todos los procesos con una prioridad mayor se activan.
+e) Se refiere al instante en el que un proceso solicita un recurso y se encuentra asignado a un proceso diferente.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Qué primitiva POSIX permite establecer los atributos de una cola de mensajes?
+a) mq_handler_attr
+b) mq_updateattr
+c) mq_overview
+d) mq_open
+e) mq_getattr
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Para qué se emplean las variables condición dentro de un monitor?
+a) Para implementar la concurrencia dentro del monitor.
+b) Para implementar la encapsulación dentro del monitor.
+c) Para gestionar eventos de sincronización entre los procesos que utilizan los datos que encapsula el monitor.
+d) Para gestionar la exclusión mutua de los procesos que utilizan los datos que encapsula el monitor.
+e) Para lograr que pueda haber más de un proceso/hilo activo y en ejecución dentro del monitor.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En POSIX, la primitiva sem_unlink se utiliza para...
+a) Para eliminar en enlace entre un semáforo y un segmento de memoria compartida.
+b) Eliminar un segmento de memoria compartida previamente creado.
+c) Para desconectar un proceso de un semáforo.
+d) Eliminar un semáforo previamente creado.
+e) Para eliminar un enlace entre el proceso y el semáforo.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: La llamada al sistema fork genera...
+a) Una copia exacta del proceso padre que deriva en un nuevo proceso hijo. Tras la llamada, el proceso padre finaliza y el proceso hijo continua la ejecución en la instrucción que está justo después de fork().
+b) Una copia exacta del proceso padre que deriva en un nuevo proceso hijo. Ambos poseen un espacio de direcciones independiente en memoria.
+c) Una referencia al espacio de direcciones del proceso padre, tal que cualquier modificación en dicho espacio es accesible por ambos procesos: padre e hijo.
+d) Una copia de respaldo del proceso padre. En el caso de que se produzca algún tipo de excepción, la ejecución continuaría a través de la copia generada.
+e) Una copia exacta del proceso padre que deriva en un nuevo proceso hijo. En el caso del hijo, la ejecución comienza desde la primera línea de código, y no por la instrucción posterior a fork().
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En un monitor, al invocar a una operación wait sobre una variable condición...
+a) El proceso que realiza la invocación siempre se bloquea.
+b) Si existe algún otro proceso bloqueado en dicha variable condición, entonces se desbloqueará y continuará su ejecución.
+c) Se decrementa en uno el valor de la variable asociada y, si alcanza un valor menor de 0, el proceso que ha invocado wait quedará bloqueado.
+d) El proceso que realiza la invocación puede que se bloquee, pero no se puede asegurar.
+e) El proceso que realiza la invocación se bloqueará si antes no se ha realizado una operación signal sobre dicha variable.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: La siguiente tabla muestra los parámetros de un sistema de tiempo real compuesto por cinco tareas, que acceden a tres recursos compartidos X, Y y Z. Las tareas se ejecutan con planificación con prioridades fijas y desalojo. Considere que las prioridades se calculan en base a un esquema Deadline Monitoring Scheduling. T1 Periódica T=100 C=3 D=10 Y=4; T2 Esporádica T=150 C=15 D=50 X=5 Z=1; T3 Esporádica T=150 C=18 D=45 Y=2; T4 Periódica T=250 C=9 D=100 X=1; T5 Periódica T=80 C=12 D=35 X=2 Y=2 Z=3. Si los accesos a los recursos compartidos se efectúan mediante el protocolo de techo de prioridad, ¿cuál es el tiempo de bloqueo de la tarea T5?
+a) 1
+b) 5
+c) 9
+d) 7
+e) 2
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Partiendo del enunciado del ejercicio 46 (Ordinario 2021), y considerando un protocolo de techo de prioridad, indica cuál sería el tiempo de respuesta de la tarea T2.
+a) 20
+b) 49
+c) 5
+d) 38
+e) 57
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Partiendo del enunciado del ejercicio 46 (Ordinario 2021), y considerando un protocolo de herencia de prioridad, ¿qué tareas presentan el menor y el mayor tiempo de bloqueo?
+a) El menor tiempo de bloqueo la tarea T4 (al ser la de menor prioridad), y el mayor tiempo de bloqueo la Tarea T5.
+b) El menor tiempo de bloqueo la tarea T4 (al ser la de menor prioridad), y el mayor tiempo de bloqueo la Tarea T1 (al ser la de mayor prioridad).
+c) El menor tiempo de bloqueo la tarea T1 (al ser la de mayor prioridad), y el mayor tiempo de bloqueo la Tarea T2.
+d) El menor tiempo de bloqueo la tarea T5, y el mayor tiempo de bloqueo la Tarea T3.
+e) El menor tiempo de bloqueo la tarea T1 (al ser la de mayor prioridad), y el mayor tiempo de bloqueo la Tarea T4 (al ser la de menor prioridad).
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Partiendo del enunciado del ejercicio 46 (Ordinario 2021), y considerando un protocolo de herencia de prioridad. ¿Cuál es el valor mínimo de ejecución del recurso X por parte de la tarea T4, sección crítica X-T4, para que el sistema no sea planificable?
+a) 5
+b) 3
+c) 2
+d) 1
+e) 4
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Partiendo del enunciado del ejercicio 46 (Ordinario 2021), y considerando un protocolo de herencia de prioridad, indica cuál sería el tiempo de respuesta de la tarea T1.
+a) 10
+b) 3
+c) 4
+d) 9
+e) 7
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Qué símbolo representa la lista de prerrequisitos o dependencias de una regla en un makefile?
+a) $%
+b) $*
+c) *.%
+d) $^
+e) $@
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En ADA, se emplea la sentencia select con el propósito de...
+a) Atender llamadas a múltiples entradas.
+b) Determinar el grado de protección en el acceso a los datos de un objeto protegido.
+c) Para seleccionar las tareas que pueden ejecutarse en cada momento.
+d) Para seleccionar los procedimientos protegidos que se ejecutan en cada momento.
+e) Evitar el acceso no determinista a los procedimientos protegidos.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Si un proceso padre necesita esperar únicamente la finalización de un proceso hijo concreto, ¿qué primitiva utilizaría?
+a) pause(void);
+b) pid_t waitpid(pid_t pid, int *status, int options);
+c) pid_t wait(int *status);
+d) pid_t wait3(int *status, int options, struct rusage *rusage);
+e) int pthread_join(pthread_t thread, void **retval);
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Considere el algoritmo siguiente para el proceso cliente del problema del barbero dormilón. ¿Por qué se utiliza el patrón marcador y no un semáforo general para la gestión de los clientes que hay en la barbería? wait(mutex); if (num_clients == N) { signal(mutex); return; } num_clients++; signal(mutex); wait(barber_chair); wait(mutex); num_clients--; signal(mutex); signal(barber); wait(haircut_end); signal(barber_chair);
+a) Se debe a que así la solución resulta más sencilla que utilizando más semáforos.
+b) Es debido a que cuando llega un cliente, si la barbería está llena, tiene que irse y no quedarse hasta que tenga sitio.
+c) Así, en todo momento se puede saber el número de clientes que hay en la barbería mientras que utilizando un semáforo general sólo lo podría consultar el proceso barbero.
+d) Daría igual utilizar una cosa u otra.
+e) La utilización de semáforos generales debe evitarse siempre que sea posible.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Cuántos buzones de mensajes se utilizan en la solución beeper para tratar la problemática del bloqueo en sistemas de paso de mensajes?
+a) Tantos como procesos haya involucrados.
+b) Tantos como tareas haya por resolver.
+c) Si se usa recuperación selectiva, tantos como tipos de procesos.
+d) Si se usa recuperación no selectiva, tantos como tipos de tareas.
+e) Uno más el número de tipos de tareas.
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Utilizando un sistema de colas de mensajes POSIX, queremos implementar un mecanismo bloqueante de envío de mensajes sólo cuando una cola esté llena. Para ello...
+a) Debemos desactivar el flag O_NONBLOCK.
+b) Debemos activar el flag O_BLOCK.
+c) El tamaño del buffer de envío debe ser inferior al de recepción.
+d) El último argumento de la primitiva mq_send tiene que tener como valor NULL.
+e) El tamaño del buffer de envío debe ser igual al de recepción.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: La operación wait sobre una variable de condición
+a) Provoca el bloqueo del proceso que la invoca hasta que otro proceso ejecute signal pero sólo si el valor de su variable asociada es menor o igual a 0.
+b) Sólo lleva a cabo el decremento, en uno, del valor de la variable asociada.
+c) Provoca que el proceso que la invoca quede bloqueado hasta que se cumpla una determinada condición.
+d) Provoca el bloqueo del proceso que la invoca hasta que otro proceso ejecute signal, independientemente de la variable usada.
+e) Provoca el bloqueo del proceso que la invoca hasta que otro proceso ejecute signal sobre la misma variable.
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Desde un punto de vista general, un monitor se puede definir como...
+a) Un conjunto de variables encapsuladas en una clase a las que sólo se puede acceder mediantes los métodos definidos en dicha clase.
+b) Un tipo abstracto de datos compuesto por funciones y procedimientos que no tienen por qué operar en exclusión mutua sobre el propio monitor.
+c) Un tipo abstracto de datos con un conjunto de operaciones que operan en exclusión mutua sobre el propio monitor.
+d) Un mecanismo de control que solo permite la comunicación entre procesos.
+e) Una sección crítica condicionada con un conjunto de procedimientos que operan en exclusión mutua sobre el propio monitor.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: El siguiente fragmento de código representa una función de un proceso symbol_decoder en la que se integra el código necesario para sincronizarse mediante rendezvous con procesos del tipo decoder para decodificar símbolos de puntuación. ¿Cuáles son los valores correctos de inicialización de los semáforos sem_symbol_ready y sem_symbol_decoded?
+a) 0 para sem_symbol_ready y 0 para sem_symbol_decoded.
+b) 1 para sem_symbol_ready y 0 para sem_symbol_decoded.
+c) 0 para sem_symbol_ready y 1 para sem_symbol_decoded.
+d) 1 para sem_symbol_ready y 1 para sem_symbol_decoded.
+e) Los valores de inicialización de los semáforos no son relevantes en este ejemplo.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: El mecanismo de sincronización de procesos de más alto nivel que podemos usar es
+a) Paso de mensajes.
+b) Monitores.
+c) Rendezvous.
+d) Señales.
+e) Semáforos.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En POSIX, ¿qué atributo de un buzón de mensajes tendrá que establecer para definir el máximo número de mensajes de dicho buzón?
+a) mq_curmsgs
+b) mq_size
+c) mq_maxmsg
+d) mq_length
+e) mq_msgsize
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Si en POSIX se pretende utilizar envío bloqueante sólo en caso de que la cola de mensajes esté llena,
+a) Debemos configurarlo adecuadamente manipulando el atributo mq_msgsize.
+b) Debemos configurarlo adecuadamente manipulando el atributo mq_maxmsg.
+c) Debemos asegurarnos de que no está activo el flag O_BLOCK.
+d) Debemos asegurarnos de que no está activo el flag O_NONBLOCK.
+e) No es posible esta funcionalidad.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Qué primitiva/s POSIX permiten establecer los atributos de una cola de mensajes?
+a) mq_handler_attr
+b) mq_getattr
+c) mq_setattr
+d) mq_open y mq_setattr
+e) mq_open
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: El patrón rendezvous en soluciones basadas en semáforos se utiliza para
+a) Priorizar una categoría de procesos sobre otra.
+b) Modelar situaciones en las que el primer proceso adquiere el acceso a la sección crítica y el último libera dicho acceso.
+c) Determinar el número de procesos que puede acceder a una sección crítica.
+d) Controlar situaciones de acceso mediante turno alternativo.
+e) Sincronizar dos procesos en un determinado punto.
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Cuando un mismo programa, ejecutado distintas veces con las mismas entradas, devuelve resultados ordenados de forma distinta e imprevisible se dice que...
+a) Es concurrente.
+b) Que no cumple las condiciones de Hoffman.
+c) Es determinista.
+d) Depende del tiempo real.
+e) Es no determinista.
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Una de las principales restricciones que presentan los objetos protegidos en Ada 95 implica que...
+a) Todas las otras respuestas son incorrectas.
+b) Se puede realizar un retardo desde el cuerpo de un procedimiento protegido.
+c) En el cuerpo de una operación protegida puede ejecutarse una operación potencialmente bloqueante.
+d) Se puede realizar una llamada a una entrada de una tarea desde el cuerpo de una operación protegida.
+e) Se puede realizar una llamada a una entrada de un objeto protegido desde el cuerpo de una operación protegida.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: La sección crítica es...
+a) La parte de código que hay que ejecutar necesariamente para que no se produzcan condiciones de carrera.
+b) La parte de código de un proceso que se encarga de modificar variables que comparte con otro proceso.
+c) La parte de código de un proceso que se ejecuta paralelamente con la de otro.
+d) La parte de código de un proceso que se encarga de modificar variables locales que no comparte con otro proceso.
+e) La parte de código que hay que ejecutar antes de acceder a las variables compartidas.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Qué primitiva POSIX utilizaría para abrir una cola de mensajes que sólo se utilizará para enviar mensajes?
+a) mq_open ("/test", O_WRONLY | O_CREAT)
+b) mq_open ("/test", O_RDWR)
+c) mq_open ("/test", O_WRONLY)
+d) mq_open ("/test", O_RDWR | O_CREAT)
+e) mq_open ("/test", O_WRONLY | O_CREAT, S_IWUSR | S_IRUSR, &mqAttr)
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Si pretendemos que, mediante un mecanismo de paso de mensajes, el proceso que envía un mensaje siga su ejecución con independencia de que algún otro proceso reciba o no dicho mensaje, es necesario asegurar que la comunicación es...
+a) Asíncrona.
+b) Sin formato.
+c) Síncrona.
+d) Independiente.
+e) Con direccionamiento directo.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Qué patrón de sincronización asociaría a la llegada del valor de una variable de memoria compartida a un determinado límite o umbral?
+a) Multiplex
+b) Marcador
+c) Ninguna de las otras respuestas es correcta
+d) Rendezvous
+e) Interruptor
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Un sistema compuesto por dos procesos R y S se quiere sincronizar de forma que siga el siguiente orden de ejecución (cada parte corresponde a una sección de código de cada proceso): R1-R2-S1-R3-S2-S3-S4. ¿Cuál es el número mínimo de semáforos necesario para conseguir esta sincronización?
+a) 3
+b) 6
+c) 1
+d) 5
+e) 2
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Qué representa signal_handler en el siguiente código? if (signal(SIGINT, signal_handler) == SIG_ERR) { fprintf(stderr, "Message error...\n"); exit(EXIT_FAILURE); }
+a) Una constante definida mediante #define
+b) Una primitiva POSIX que controla la finalización del proceso padre.
+c) Una macro.
+d) Un buffer del sistema, como errno.
+e) Una función de retrollamada.
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Un proceso desea recibir el mensaje más prioritario de un buzón POSIX con descriptor de cola mqd_t queue y almacenar el mensaje en una variable del tipo int num[MAX], ¿qué sentencia debe utilizar?
+a) mq_receive(queue, (const char *)&num, sizeof(int), NULL)
+b) mq_receive(queue, (char *)&num, sizeof(num), MAX)
+c) mq_receive("/queue", (char *)num, sizeof(num), MAX)
+d) mq_receive(queue, (char *)num, sizeof(int), NULL)
+e) mq_receive(queue, (char *)num, sizeof(num), NULL)
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿En cuál de los siguientes modelos de planificación puede fallar el test de planificabilidad y no hacerlo en tiempo de ejecución?
+a) Ejecutivo cíclico.
+b) Modelo de cálculo analítico del tiempo de respuesta.
+c) Generación del cronograma de un hiperperiodo completo.
+d) Ninguna de las otras respuestas es correcta.
+e) Factor de utilización.
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Señale la respuesta incorrecta con respecto a los conceptos de proceso e hilo.
+a) Pthreads es un interfaz para el manejo y la sincronización de hilos definido en el conjunto de estándares POSIX.
+b) El objetivo principal de la programación multihilo es incrementar el rendimiento global de una aplicación, aunque puede ser necesario controlar el acceso a la sección crítica.
+c) Los hilos asociados a un mismo proceso comparten la sección de datos pero no así el contador de programa.
+d) Un hilo también se denomina proceso ligero.
+e) Dos procesos A y B con relación de parentesco, siendo A el padre de B, comparten la sección de datos y el contador de programa.
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En Ada, sería incorrecto afirmar que...
+a) El patrón rendezvous está inherentemente asociado a una entrada.
+b) La tarea que invoca a una entrada, no la ejecuta.
+c) Los parámetros de una entrada pueden ser de entrada, salida y/o de entrada/salida.
+d) La tarea que invoca a una entrada suministra, en su caso, los datos a la tarea receptora.
+e) La tarea que recibe la invocación a una de sus entradas no es quien la ejecuta.
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Un sistema de tiempo real compuesto por cinco tareas está encargado del procesado de la fruta en una planta de producción de mermelada ecológica. Durante la planificación de dichas tareas se ha establecido el protocolo de herencia de prioridad como el mecanismo más adecuado a la hora de compartir recursos, teniendo en cuenta los tiempos de respuestas y los costes. Bajo estas condiciones, indica cuál de las siguientes afirmaciones es cierta.
+a) El tiempo de bloqueo de la tarea con mayor prioridad es igual a cero.
+b) El protocolo de herencia de prioridad no disminuye la inversión de prioridades generada al compartir recursos.
+c) La interferencia sufrida por la tarea con mayor prioridad es igual al tiempo de bloqueo sufrido por la tarea menos prioritaria.
+d) La interferencia sufrida por la tarea con menor prioridad es igual a cero y coincide con el tiempo de bloqueo sufrido por la tarea más prioritaria.
+e) La interferencia sufrida por la tarea con menos prioridad es igual a cero.
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Por qué los sistemas de paso de mensajes son más adecuados para los sistemas distribuidos que los sistemas basados en el uso de memoria compartida?
+a) Es indiferente utilizar paso de mensajes o memoria compartida en un sistema distribuido.
+b) Porque en un sistema de paso de mensajes no se puede producir interbloqueo.
+c) Porque el paso de mensajes es más rápido que usar memoria compartida.
+d) Porque en un sistema distribuido no es fácil tener memoria compartida.
+e) Porque el sistema distribuido utiliza de forma automática memoria compartida para el paso de mensajes.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes consecuencias, derivadas de la definición teórica de un semáforo, es incorrecta? No considere aspectos de una implementación concreta de los semáforos.
+a) No es posible conocer cuántos procesos están bloqueados en un semáforo.
+b) Si un proceso ejecuta de manera consecutiva una llamada a signal() y otra a wait(), entonces nunca se bloqueará aun cuando haya otros procesos que utilizan el mismo semáforo.
+c) No es posible conocer si un proceso se desbloqueará después de que otro ejecute signal() sobre el mismo semáforo.
+d) Cuando se incrementa el valor interno de un semáforo a través de signal(), entonces se desbloqueará un proceso o ninguno.
+e) No es posible conocer si un proceso se bloqueará después de ejecutar wait().
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: ¿Con qué operación asociaría una recepción, con semántica bloqueante, de mensajes en el contexto de la sincronización de procesos a la hora de controlar el acceso a una sección crítica?
+a) wait sobre una variable de condición inicializada a n.
+b) wait sobre un semáforo, independientemente de su tipo.
+c) wait sobre un semáforo binario inicializado a 0.
+d) wait sobre un semáforo contador, inicializado a un valor arbitrario.
+e) wait sobre una variable de condición inicializada a 1.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: En Ada, cuando se pretende asociar una barrera o guarda a una entrada hay que utilizar una palabra reservada que es...
+a) if
+b) when
+c) barrier
+d) select
+e) limited
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: El algoritmo del banquero...
+a) Está asociado con técnicas de detección de interbloqueos.
+b) Permite ignorar interbloqueos.
+c) Está asociado con técnicas de recuperación de interbloqueos.
+d) Está asociado con técnicas de evasión del deadlock.
+e) Está asociado con técnicas de prevención de interbloqueos.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Cuando un proceso solicita la ejecución de una operación signal sobre un semáforo...
+a) Siempre se bloqueará como consecuencia de la ejecución de dicha operación.
+b) Provocará que otro proceso se bloquee, pero no se puede saber qué proceso será.
+c) Nunca se bloqueará como consecuencia de la ejecución de dicha operación.
+d) Siempre provocará que otro proceso sea desbloqueado.
+e) No es posible conocer si se bloqueará en la ejecución de esta operación.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Un proceso cooperativo es un proceso que
+a) Se ha creado mediante la secuencia de llamadas a fork y a exec.
+b) Comparte código con otros procesos.
+c) Se ejecuta paralelamente con otros procesos.
+d) Comparte datos con otros procesos.
+e) Se ejecuta concurrentemente con otros procesos.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Considere un conjunto de 4 tareas periódicas (A, B, C y D) y 3 recursos compartidos (P, Q y R) que conforman un sistema de tiempo real, planificado mediante Deadline Monitoring Scheduling y utilizando el protocolo de techo de prioridad inmediato para el acceso a los recursos compartidos. Los atributos temporales del sistema se resumen en la siguiente tabla: Tarea A: T=80, C=8, D=10, P=1. Tarea B: T=20, C=8, D=20, P=3, Q=3. Tarea C: T=50, C=5, D=50, P=1, Q=2, R=2. Tarea D: T=40, C=6, D=40, Q=1, R=1. ¿Qué prioridades tendrían las tareas de este sistema? Suponga 4 como el valor de máxima prioridad.
+a) A=4 B=1 C=2 D=3
+b) A=4 B=3 C=1 D=2
+c) A=4 B=3 C=2 D=1
+d) A=4 B=1 C=3 D=2
+e) Ninguna de las otras opciones es correcta
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Considerando el enunciado del ejercicio anterior (4 tareas periódicas A, B, C, D), en base a los requisitos temporales expuestos, y suponiendo que ha calculado las prioridades de las tareas que conforman el sistema, ¿qué valor tendría el techo de prioridad de los recursos P, Q y R?
+a) TP_P=4, TP_Q=3, TP_R=4
+b) TP_P=2, TP_Q=4, TP_R=2
+c) TP_P=4, TP_Q=3, TP_R=2
+d) TP_P=2, TP_Q=4, TP_R=4
+e) TP_P=2, TP_Q=3, TP_R=4
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: La respuesta correcta es: B_A=3, B_B=2, B_C=0, B_D=2
+
+Considerando el enunciado del ejercicio anterior (4 tareas periódicas A, B, C, D), en base a los requisitos temporales expuestos, y suponiendo que ha calculado las prioridades de las tareas y el techo de prioridad de los recursos que conforman el sistema, ¿qué valor tendría el tiempo de respuesta de la tarea B?
+a) 8
+b) 11
+c) 16
+d) 10
+e) 18
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
+P: Considerando el enunciado del ejercicio anterior (4 tareas periódicas A, B, C, D), en base a los requisitos temporales expuestos, y suponiendo que ha calculado las prioridades de las tareas, el techo de prioridad de los recursos que conforman el sistema y los tiempos de bloqueo, ¿es el sistema planificable?
+a) No, la tarea B no cumple el plazo.
+b) No, la tarea A no cumple el plazo.
+c) No, la tarea D no cumple el plazo.
+d) Sí.
+e) No, la tarea C no cumple el plazo.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasConcurrente_CORREGIDO_FINAL.txt
+Verificación: comprobada
+---
