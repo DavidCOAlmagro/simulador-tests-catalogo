@@ -1,0 +1,45 @@
+name: Proponer una pregunta
+description: Para quien no quiera usar Git. Rellena el formulario y la revisaré antes de añadirla al catálogo.
+title: "Pregunta: "
+labels: ["pregunta-propuesta"]
+body:
+  - type: input
+    id: asignatura
+    attributes:
+      label: Curso y asignatura
+      placeholder: "3.º - Sistemas Distribuidos"
+    validations:
+      required: true
+  - type: textarea
+    id: pregunta
+    attributes:
+      label: Enunciado
+    validations:
+      required: true
+  - type: textarea
+    id: opciones
+    attributes:
+      label: Opciones (una por línea, con a), b), c)...)
+      placeholder: |
+        a) Primera opción
+        b) Segunda opción
+    validations:
+      required: true
+  - type: input
+    id: respuesta
+    attributes:
+      label: Letra de la respuesta correcta
+      placeholder: "b"
+    validations:
+      required: true
+  - type: textarea
+    id: explicacion
+    attributes:
+      label: Explicación y fuente (si la sabes)
+  - type: checkboxes
+    id: permiso
+    attributes:
+      label: Confirmación
+      options:
+        - label: No incluye datos personales y tengo permiso para compartir este material.
+          required: true
