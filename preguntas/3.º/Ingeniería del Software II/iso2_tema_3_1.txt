@@ -1,0 +1,946 @@
+% Banco de ISO II (Tema 3.1: Calidad del Software (Producto y Procesos)).
+% Origen: banco compartido de preguntas tipo test (curso 2025-26). Las respuestas se han
+% tomado tal cual del archivo original y no están contrastadas con los apuntes.
+
+@titulo: ISO II - Tema 3.1 - Calidad del Software (Producto y Procesos)
+
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cómo se determina la madurez de una empresa?:
+a) Con el valor del nivel mínimo de capacidad.
+b) Con el promedio de los niveles de capacidad de los procesos.
+c) Con el número de proyectos ejecutados exitosamente.
+d) Con el tiempo que la empresa lleva operando.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué evalúa la madurez?
+a) El rendimiento individual de cada empleado.
+b) El nivel de capacidad de un proceso específico.
+c) Se evalúa el nivel de la empresa como conjunto.
+d) Los resultados financieros obtenidos en el último periodo.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Es lo mismo hacer bien software que buen software?
+a) Sí, ambos conceptos significan desarrollar software de calidad.
+b) No, ya que hacer bien software es seguir una metodología de desarrollo mientras que un buen software es un software robusto.
+c) No, porque hacer buen software depende solo de la creatividad del programador.
+d) Sí, siempre que se cumplan los plazos de entrega.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué es lo que mejor define la calidad?:
+a) Adecuación al uso.
+b) Grandes especificaciones técnicas.
+c) El mejor producto posible.
+d) Ninguna de las anteriores.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Es lo mismo una actividad correctiva que de corrección?
+a) No, ya que la actividad correctiva es el porqué, mientras que la corrección es la acción en sí.
+b) Sí, ambos términos se refieren a eliminar el error detectado.
+c) No, porque la corrección solo aplica a procesos y no a productos.
+d) Sí, siempre que la causa del problema sea conocida.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál es la dificultad de alcanzar el nivel 4 de madurez?
+a) Se necesita un mayor numero de procesos.
+b) Se deben usar procesos basados en estándares.
+c) Se necesita tener muchos datos sobre los procesos anteriores.
+d) No hay ninguna dificultad para alcanzar el nivel 4.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál es el principal problema que presenta CMMI?
+a) Es un modelo de evaluación que no se puede usar en empresas pequeñas.
+b) No permite comprender el estado de los procesos.
+c) Proporciona mecanismos para mejorar que no son aplicables a empresas grandes.
+d) Solo es aplicable a empresas grandes.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué ocurre si la empresa no define sus procesos?
+a) No ocurre nada, se pueden tener buenos resultados aun asi.
+b) Cada trabajador usa su manera de trabajar, resultando en el desastre.
+c) Los trabajadores acuerdan una manera de trabajar común poco eficiente.
+d) La empresa no obtiene una madurez adecuada.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué definición se ajusta más a la de madurez de procesos?
+a) Ser sensato a la hora de trabajar con los procesos.
+b) Nivel de evolución del proceso que permite hacer las cosas cada vez mejor.
+c) Cualidad para hacer un buen ejercicio del proceso.
+d) Colección de componentes necesarios para la creación de modelos.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál es el principal objetivo del modelo MMIS?
+a) Proporcionar la estructura necesaria para generar modelos y componentes.
+b) Comprender el estado de los procesos y determinar la idoniedad de los mismos.
+c) Proporcionar la cualidad de generar un buen software usando siempre buenos productos.
+d) Evaluar y certificar organizaciones por medio de niveles de madurez organizacional.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: En el contexto del modelo CMMI, ¿Qué papel cumple la constelación CMMI?
+a) Proporcionar ejemplos prácticos de mejora continua.
+b) Agrupar componentes usados para construir modelos y materiales de entrenamiento.
+c) Determinar el grado de madurez de una organización.
+d) Definir los requisitos de evaluación según ISO 9001.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué principio de calidad de Humphrey destaca que “para obtener un producto de calidad al final de las pruebas, debe ponerse un producto de calidad al inicio”?
+a) Principio de medición de la calidad.
+b) Principio de prevención de defectos.
+c) Principio de causalidad del proceso.
+d) Principio de entrada-salida de calidad.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: En el modelo MMIS 2.0, una de sus ventajas respecto a otros modelos de madurez es:
+a) Requiere una gran inversión inicial.
+b) Está orientado a grandes corporaciones.
+c) Se adapta a PYMEs con menor burocracia y recursos.
+d) No permite certificación organizacional.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál es la relación correcta entre la calidad del producto y la calidad del proceso?
+a) Son totalmente independientes.
+b) Un proceso bien definido y controlado mejora la calidad del producto resultante.
+c) La calidad del proceso depende de la interfaz del producto.
+d) La calidad del producto no influye en la percepción del proceso.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: En el ciclo de mejora continua (PDCA), ¿Qué representa la fase “Check”?
+a) Planificar los objetivos y procesos necesarios.
+b) Verificar los resultados obtenidos respecto a los objetivos.
+c) Ejecutar las tareas planificadas.
+d) Implementar las acciones correctivas.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué definición de Calidad está asociada con la frase "Fitness for use"?
+a) Cero defectos.
+b) Conformidad con requisitos y confiabilidad en funcionamiento.
+c) Adecuación del producto al uso.
+d) Grado en que un conjunto de características inherentes cumple con los requisitos.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué parte de la gestión de la calidad elimina la causa de una no conformidad potencial u otra situación potencialmente indeseable?
+a) Acción Correctiva.
+b) Corrección.
+c) Acción Preventiva.
+d) Reparación.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de las siguientes características corresponde a la fiabilidad en el modelo ISO 25010?
+a) Utilización de los recursos.
+b) Madurez.
+c) Coexistencia.
+d) Adaptabilidad.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué modelo permite evaluar y certificar organizaciones desarrolladoras de software por medio de niveles de madurez organizacional en la industria iberoamericana?
+a) CMMI.
+b) ISO/IEC 12207:2017.
+c) ISO/IEC 33000.
+d) Modelo de Madurez de Ingeniería de Software MMIS 2.0.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de las siguientes es una característica principal del concepto de Calidad?
+a) Está sujeta a restricciones.
+b) Es unidimensional.
+c) Es absoluta.
+d) Los criterios de calidad son independientes.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cómo empieza la evaluación de calidad de un producto?:
+a) Estableciendo requisitos de la evaluación.
+b) Analizando la calidad del producto en cuanto a los casos de uso.
+c) Realizando pruebas de calidad del proyecto.
+d) Dando mantenimiento al producto.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuáles son las características necesarias para que un producto tenga compatibilidad?:
+a) Que pueda usarse a nivel internacional.
+b) Que sea capaz de intercambiar datos entre sistemas de información.
+c) Que esté disponible para varias personas a la vez.
+d) B y C son correctas.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: Según el modelo de evaluación ISO 33000, ¿Cuál es el nivel 2 de dicho modelo?:
+a) Que la organización asegure que su producto sea compatible y seguro.
+b) Que la organización gestione que sus procesos y productos resultantes se establecen, se controlen y se mantienen.
+c) Que la organización mejore continuamente los procesos para cumplir sus objetivos de negocio.
+d) Que la organización use los procesos definidos basados en estándares.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué significa capacidad en cuanto a la gestión de calidad de procesos?:
+a) La aptitud de la que dispone el proceso para realizar un buen ejercicio.
+b) Las mejoras que da un proceso.
+c) Hacer cada vez mejor un proceso.
+d) La habilidad de obtener resultados que cumplan las necesidades del proceso.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿En qué consiste la política de calidad?:
+a) En las reglas que se deben de cumplir para hacer calidad de un producto.
+b) En los derechos que tiene hacer un producto de calidad.
+c) En intenciones globales y orientativas a la calidad, según la alta dirección.
+d) Ninguna respuesta es correcta.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué significa “calidad” según ISO 25000 en el contexto del software?
+a) Que el software tenga la mejor interfaz posible.
+b) Que el software satisfaga necesidades expresadas o implícitas bajo condiciones determinadas.
+c) Que el software tenga cero errores.
+d) Que el software sea rápido.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿A qué parte del modelo ISO 25010 pertenece la característica “Tolerancia a fallos”?
+a) Seguridad.
+b) Usabilidad.
+c) Fiabilidad.
+d) Compatibilidad.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué característica de la calidad evalúa si un sistema puede instalarse fácilmente en diferentes entornos?
+a) Portabilidad.
+b) Eficiencia del desempeño.
+c) Mantenibilidad.
+d) Compatibilidad.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: En el ciclo de mejora continua (PDCA), la fase “Do” corresponde a:
+a) Ejecutar lo planificado.
+b) Verificar los resultados.
+c) Implementar acciones de mejora.
+d) Definir objetivos de calidad.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál es la característica de calidad relacionada con la facilidad para modificar y analizar el código en el futuro?
+a) Capacidad de Uso.
+b) Mantenibilidad.
+c) Seguridad.
+d) Eficiencia.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: Respecto al modelo de calidad del producto software ¿Cuál de las siguientes características no corresponde a la fiabilidad?:
+a) Madurez.
+b) Disponibilidad.
+c) Capacidad de recuperación.
+d) Corrección funcional.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de las siguientes características no pertenece al modelo de calidad del producto software?:
+a) Adecuación Funcional.
+b) Compatibilidad.
+c) Eficacia de desempeño.
+d) Integridad.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de las siguientes es una característica del concepto de calidad?:
+a) Es multi-dimensional.
+b) No es absoluta.
+c) Está sujeta a restricciones.
+d) Todas las respuestas son correctas.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál es la diferencia entre acción preventiva y acción correctiva?:
+a) Son términos para definir el mismo concepto, por tanto no hay diferencias.
+b) La acción correctiva elimina una no conformidad potencial, mientras que la preventiva elimina una no conformidad detectada.
+c) Ambas eliminan no conformidades detectadas, pero solo la preventiva se encarga de detectarlas.
+d) La acción correctiva elimina una no conformidad detectada, mientras que la preventiva elimina una no conformidad potencial.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de las siguientes subcaracterísticas pertenece a la Adecuación Funcional (ISO/IEC 25010)?:
+a) Completitud funcional.
+b) Coexistencia.
+c) Capacidad para ser instalado.
+d) Accesibilidad.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de las siguientes NO es una subcaracterística de Fiabilidad (ISO/IEC 25010)?:
+a) Madurez.
+b) Tolerancia a fallos.
+c) Capacidad de recuperación.
+d) Coexistencia.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de las siguientes se incluye en la característica Capacidad de Uso (Usabilidad) de ISO/IEC 25010)?:
+a) Interoperabilidad.
+b) Utilización de recursos.
+c) Modularidad.
+d) Accesibilidad.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué aspectos se tienen en cuenta para valorar una empresa?:
+a) Estructura del edificio y diseño arquitectónico.
+b) Capacidad y madurez.
+c) Número de empleados independientemente de sus funciones.
+d) Cantidad de años desde su fundación.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué son los modelos de referencia de procesos?:
+a) Documentos que describen únicamente la estructura organizativa.
+b) Conjuntos de normas centradas sólo en aspectos financieros.
+c) Son los modelos que establecen el camino a seguir para llevar a cabo buenos procesos en diferentes aspectos de la organización.
+d) Guías que definen exclusivamente los requisitos legales de una empresa.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué son los modelos de evaluación?:
+a) Modelos que permiten juzgar la capacidad de los procesos establecidos de los modelos anteriores y la madurez de la organización.
+b) Modelos que se usan para gestionar únicamente el personal técnico.
+c) Esquemas que definen la estructura física de los sistemas informáticos.
+d) Métodos que sirven solo para comparar empresas entre sí sin analizar procesos.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué permite realizar la familia ISO/IEC 33000?:
+a) Permite evaluar y certificar PYMES y pequeños grupos de desarrollo por medio de niveles de madurez.
+b) Garantiza la seguridad física de las instalaciones sin evaluar procesos.
+c) Define únicamente métricas para medir rendimiento financiero.
+d) Se aplica solo a organizaciones gubernamentales de gran tamaño.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: Según ISO 9000, ¿cómo se define la calidad?:
+a) Grado en que un producto es más rentable que sus competidores.
+b) Grado en que un conjunto de características inherentes cumple con los requisitos.
+c) Cumplimiento de los plazos establecidos para la entrega del producto.
+d) Nivel de satisfacción del cliente según encuestas de usabilidad.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de las siguientes NO es una subcaracterística de Mantenibilidad (ISO/IEC 25010)?:
+a) Modularidad.
+b) Capacidad de recuperación.
+c) Reusabilidad.
+d) Modificabilidad.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de las siguientes NO es una subcaracterística de Eficiencia del rendimiento (ISO/IEC 25010)?:
+a) Interoperabilidad.
+b) Comportamiento temporal.
+c) Utilización de recursos.
+d) Capacidad.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: En ISO/IEC 33000, ¿cómo se denomina el Nivel 4 de capacidad/madurez del proceso?:
+a) Innovada.
+b) Predecible.
+c) Establecida.
+d) Gestionada.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: Según ISO/IEC 25040, ¿cuál es la última actividad del proceso de evaluación de calidad?:
+a) Concluir la evaluación.
+b) Diseñar la evaluación.
+c) Llevar a cabo la evaluación.
+d) Especificar la evaluación.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿A qué tipo de evaluación en el contexto de calidad de procesos software se refiere la siguiente frase? La organización obtiene una puntuación a nivel de proceso:
+a) Por capacidad.
+b) Por desempeño.
+c) Por madurez.
+d) Ninguna de las anteriores.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: Según el modelo de procesos ISO 12207, ¿cuál de los siguientes procesos no pertenece al grupo de procesos organizacionales del proyecto?:
+a) Proceso de gestión de la calidad.
+b) Proceso de gestión de infraestructuras.
+c) Proceso de gestión de recursos humanos.
+d) Proceso de análisis del sistema.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de las siguientes es una subcaracterística de portabilidad?:
+a) Confidencialidad.
+b) Adaptabilidad.
+c) Madurez.
+d) Capacidad para ser probado.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de las siguientes normas se refiere a la división para el modelo de calidad?:
+a) ISO/IEC 2501n.
+b) ISO/IEC 2502n.
+c) ISO/IEC 2503n.
+d) ISO/IEC 2504n.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: En un contexto de calidad de software, que es la conformidad:
+a) La puesta en común de los desarrolladores sobre las fechas de liberación de los componentes.
+b) Que todos los responsables acuerden ciertos requisitos de calidad.
+c) Cumplimiento de un requisito.
+d) La aprobación del cliente tras terminar el proyecto.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de las opciones NO ES una de las columnas de modelo MMIS 2.0 AENOR-AQCLAB?:
+a) Proceso de evaluación.
+b) Marco de medición.
+c) Modelo de procesos.
+d) Modelo de productos.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuáles son las fases del ciclo de mejora continuo?:
+a) Plan-Do-Check-Act.
+b) Plan-Act-Improve-Repeat.
+c) Think-Make-Improve-Act.
+d) Ese concepto no existe.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: En el marco ISO/IEC 33000, el nivel 0 de madurez se denomina:
+a) Inmadura.
+b) Básica.
+c) Establecida.
+d) Predecible.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de los siguientes autores asocia la calidad al concepto de “cero defectos”?:
+a) Juran.
+b) Crosby.
+c) Deming.
+d) Ninguna de las opciones es correcta.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: En la norma ISO 25010, la característica “Capacidad de uso” incluye entre otras:
+a) Coexistencia y multiplataforma.
+b) Modularidad y Reusabilidad.
+c) Capacidad para ser instalado y reemplazado.
+d) Capacidad para reconocer su adecuación, estética de la interfaz y accesibilidad.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué principio de calidad establece que “la calidad de un producto es determinada por la calidad del proceso usado para desarrollarlo”?:
+a) Principio de mejora continua.
+b) Principio de gestión de calidad.
+c) Principio de proceso de calidad.
+d) Principio de Humphrey.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: Según el modelo CMMI, ¿cuál de los siguientes NO es un tipo de constelación?:
+a) CMMI-DEV.
+b) CMMI-SVC.
+c) CMMI-QA.
+d) CMMI-ACQ.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: En el modelo de madurez de procesos ISO 33000, ¿qué nivel corresponde a una organización que mejora continuamente sus procesos?:
+a) Establecida.
+b) Predecible.
+c) Innovada.
+d) Gestionada.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué responsabilidad clave de la mejora del proceso implica identificar oportunidades para optimizar los resultados?:
+a) Definir el proceso.
+b) Medir el proceso.
+c) Controlar el proceso.
+d) Mejorar el proceso.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: Según ISO 25010, la característica “Seguridad” incluye:
+a) Completitud funcional y adecuación funcional.
+b) Confidencialidad, integridad y autenticidad.
+c) Coexistencia e interoperabilidad.
+d) Modularidad y capacidad para ser probado.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué responsabilidad de la mejora del proceso implica recopilar datos sobre su rendimiento?:
+a) Definir el proceso.
+b) Medir el proceso.
+c) Controlar el proceso.
+d) Mejorar el proceso.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de las siguientes NO es subcaracterística de la portabilidad en 25010?:
+a) Adaptabilidad.
+b) Capacidad para ser instalado.
+c) Capacidad para ser reemplazado.
+d) Disponibilidad.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: En el modelo de madurez ISO/IEC 33000, el nivel 3 Establecida se caracteriza por:
+a) No tener procesos implementados de manera efectiva.
+b) Gestionar cuantitativamente los procesos.
+c) Utilizar procesos definidos basados en estándares.
+d) Mejorar continuamente los procesos para cumplir objetivos de negocio.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de las siguientes NO es una responsabilidad clave de la mejora de procesos?:
+a) Definir el proceso.
+b) Medir el proceso.
+c) Automatizar completamente el proceso.
+d) Controlar el proceso.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de los siguientes artefactos no es necesario para mejorar los procesos?:
+a) Modelos de ciclo de vida.
+b) Modelos de evaluación.
+c) Modelos de mejora de procesos.
+d) Modelos de referencia de procesos.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de los siguientes conceptos está relacionado con la calidad?:
+a) Reparación.
+b) Stakeholder.
+c) Modelo de calidad.
+d) A y C son correctas.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cómo se define un Defecto en el contexto de la Gestión de la Calidad?:
+a) Incumplimiento de un requisito potencial.
+b) Acción tomada para eliminar una no conformidad detectada.
+c) Incumplimiento de un requisito asociado a un uso previsto.
+d) El resultado de una mala gestión de riesgos.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de las siguientes subcaracterísticas pertenece a la característica de calidad "Seguridad" dentro del modelo ISO 25010?:
+a) Adaptabilidad.
+b) Completitud funcional.
+c) Coexistencia.
+d) No repudio.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué concepto en la Gestión de la Calidad está orientado a proporcionar confianza en que se cumplirán los requisitos de la calidad?:
+a) Control de la calidad.
+b) Aseguramiento de la calidad.
+c) Mejora de la calidad.
+d) Planificación de la calidad.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: Dentro de los artefactos necesarios para la Mejora de Procesos, ¿cuál establece mecanismos para hacer que los procesos sean mejores?:
+a) Modelos de Referencia de Procesos.
+b) Modelos de Ciclo de Vida.
+c) Modelos de Mejora de Procesos.
+d) Modelos de Evaluación.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de las siguientes afirmaciones describe mejor el concepto “Calidad ≠ Especificaciones Técnicas Inmensas” del tema 03.01?:
+a) La calidad del software depende principalmente de su coste.
+b) La calidad se evalúa únicamente mediante documentación exhaustiva.
+c) Un producto puede ser de calidad aunque no tenga una especificación extensa.
+d) Una especificación más larga siempre implica mayor calidad.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué característica define que la calidad no es absoluta según Gillies?:
+a) Es medible objetivamente.
+b) Es relativa y depende del contexto.
+c) Es universalmente constante.
+d) Está basada en métricas ISO.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué característica de calidad incluye “Coexistencia” e “Interoperabilidad”?:
+a) Compatibilidad.
+b) Portabilidad.
+c) Seguridad.
+d) Fiabilidad.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de los siguientes conceptos relacionados con la Gestión de la Calidad se define como la "Acción tomada para eliminar una no conformidad detectada"?:
+a) Acción Preventiva.
+b) Desecho.
+c) Corrección.
+d) No Conformidad.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué condición se debe cumplir para alcanzar un nivel de madurez?:
+a) Alcanzar el nivel de capacidad de cada uno de los procesos asociados al nivel de madurez.
+b) El conjunto de niveles de capacidad de los procesos evaluados derivará en un nivel de madurez.
+c) Cumplir todos los atributos de proceso de los procesos de ese nivel de madurez.
+d) Obtener una puntuación promedio superior al nivel de madurez.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué significa la constelación "CMMI-DEV"?:
+a) CMMI para Adquisición.
+b) CMMI para Servicios.
+c) CMMI para Desarrollo.
+d) CMMI Model Foundation.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué término describe el criterio utilizado para juzgar la calidad?:
+a) Defecto.
+b) Característica de calidad.
+c) Reparación.
+d) Acción correctiva.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de las siguientes NO es una subcaracterística de “Capacidad de Uso” según ISO 25010?:
+a) Estética de la interfaz.
+b) Capacidad de ser usado.
+c) Confidencialidad.
+d) Protección contra errores de usuario.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: Según la familia de normas ISO 25000, ¿qué división se encarga de la medición de calidad?:
+a) ISO/IEC 2500n.
+b) ISO/IEC 2501n.
+c) ISO/IEC 2502n.
+d) ISO/IEC 2504n.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué modelo sustituye y amplía la ISO/IEC 15504?:
+a) CMMI-SVC.
+b) ISO/IEC 12207.
+c) ISO/IEC 33000.
+d) MMIS 2.0.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: Diferencia entre corrección y reparación:
+a) Una elimina un error grave y el otro convierte el producto en no conforme.
+b) Una elimina una inconformidad aceptable y la otra convierte un producto no conforme en conforme.
+c) Una elimina una funcionalidad y el otro elimina una funcionalidad no conforme.
+d) Una elimina una inconformidad y la otra convierte un producto no conforme en aceptable.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: Hay que...:
+a) Hacer Software.
+b) Hacer Buen Software.
+c) Hacer Bien Software.
+d) Hacer Bien Buen Software.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de estos componentes del Framework CMMI?:
+a) CMMI-DEV: CMMI para Desarrollo.
+b) CMMI-ACQ: CMMI para Adquisición.
+c) CMMI-SVC: CMMI para Servicios.
+d) CMMI-MOD: CMMI para Modelos.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué es el control de calidad?:
+a) Parte de la gestión de la calidad orientada al cumplimiento de los requisitos de la calidad.
+b) Parte de la gestión de procesos orientada al cumplimiento de los requisitos de la calidad.
+c) Parte en la que se verifica que la calidad del proyecto software es buena.
+d) Fase del PUD en la que se verifica que el producto cumple los requisitos necesarios para poder ser entregado al cliente.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué es la mejora de calidad?:
+a) Parte del PUD orientada a mejorar la calidad del producto software.
+b) Parte de la gestión de la calidad orientada a aumentar la capacidad de cumplir con los requisitos de la calidad.
+c) Parte de la gestión de la calidad orientada a proporcionar confianza en que se cumplirán los requisitos de la calidad.
+d) Conjunto de características de calidad.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cómo se conoce también el ciclo de mejora continua?:
+a) Ciclo Deming.
+b) Ciclo de Taylor.
+c) Modelo de Boehm.
+d) Modelo Juran.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál enuncia mejor la diferencia entre Aseguramiento de la calidad (QA) y Control de calidad (QC)?:
+a) QA corrige defectos; QC evita que aparezcan.
+b) QA mide el producto; QC define el proceso.
+c) QA da confianza en que se cumplirán los requisitos; QC verifica su cumplimiento.
+d) QA es del cliente; QC solo del equipo de pruebas.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: Según Deming, ¿cuál de las siguientes opciones define mejor el concepto de calidad?:
+a) La suma de características que hacen atractivo un producto para el cliente.
+b) La capacidad de un producto para ser producido al menor costo posible.
+c) La conformidad con los requisitos y la confiabilidad en el funcionamiento del producto o servicio.
+d) El grado en que un producto cumple con las normas internacionales establecidas por la organización.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: Según la norma ISO/IEC 25040, ¿cuál de las siguientes opciones representa correctamente las etapas del proceso de evaluación de la calidad?:
+a) Planificar, ejecutar, analizar, corregir y documentar.
+b) Identificar requisitos, diseñar, implementar, validar y mantener.
+c) Definir objetivos, medir resultados, comparar métricas y aprobar la calidad.
+d) Establecer requisitos de evaluación, especificar la evaluación, diseñar la evaluación, llevar a cabo la evaluación y finalizar la evaluación.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuántos niveles tiene el Modelo de Evaluación ISO 33000?:
+a) 4.
+b) 7.
+c) 5.
+d) 6.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Qué tipo de nivel en el Modelo de Evaluación ISO 33000 se define como la organización implementa y alcanza los objetivos de los procesos?:
+a) Gestionada.
+b) Básica.
+c) Establecida.
+d) Ninguna es correcta.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál es la razón fundamental por la que los defectos son inevitables incluso después del testing?:
+a) Porque los testers no tienen suficiente experiencia en el dominio del producto.
+b) Porque es matemáticamente imposible probar todas las combinaciones posibles del software.
+c) Porque el coste del testing es muy alto y las organizaciones limitan su duración.
+d) Porque el testing solo elimina una parte de los defectos del producto, por lo que es necesario poner un producto de calidad en el testing para obtener uno de calidad.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 3.1 - Calidad del Software (Producto y Procesos)
+P: ¿Cuál de las siguientes opciones NO es un componente de los Modelos de Referencia de Procesos?:
+a) Establecer un camino a seguir describiendo características de buenos procesos.
+b) Definir indicadores de rendimiento para cada proceso.
+c) Proporcionar guías sobre aspectos de la organización específicos.
+d) Servir como base para evaluación y mejora de procesos.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
