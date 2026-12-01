@@ -1,0 +1,12 @@
+@titulo: Redes II · Revisadas a mano (Moodle)
+
+P: ¿Cuál es el comportamiento de `sock.accept()` cuando no hay clientes esperando conexión?
+a) Devuelve None indicando que no hay conexiones disponibles
+b) Lanza una excepción BlockingIOError inmediatamente
+c) Bloquea el hilo de ejecución hasta que un cliente se conecte
+d) Devuelve un socket inválido que hay que verificar antes de usar
+e) Cierra el socket servidor automáticamente tras un tiempo de espera predefinido
+R: c
+E: Respuesta de Moodle emparejada a mano con la opción c (la solución tenía una errata: «conecta»).
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada

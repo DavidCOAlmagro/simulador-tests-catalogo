@@ -1,0 +1,56 @@
+@titulo: Sistemas Operativos · Revisadas a mano (Moodle)
+
+P: La planificación a largo plazo del procesador
+a) Expulsa temporalmente de memoria a algunos procesos para cargar otros
+b) Expulsa del procesador a aquellos procesos que consumen más tiempo del asignado
+c) Controla el grado de multiprogramación del sistema
+d) Debe consumir muy poco tiempo pues se ejecuta con mucha frecuencia
+e) Selecciona un proceso de la lista de procesos preparados al que se le cederá el uso del procesador
+R: c
+E: Respuesta tomada de la solución del test original de Moodle (la pregunta estaba pegada a la siguiente y se separó a mano).
+Fuente: Moodle, Preguntas SSOO.txt
+Verificación: comprobada
+---
+P: Una regla de un archivo makefile para la utilidad make
+a) No puede tener entre sus prerrequisitos a los objetivos de otras reglas
+b) Puede no tener ningún objetivo
+c) Debe tener uno o varios prerrequisitos
+d) No puede tener más de una acción asociada
+e) No necesariamente debe tener alguna acción asociada
+R: e
+E: Respuesta tomada de la solución del test original de Moodle (la pregunta estaba pegada a la anterior y se separó a mano).
+Fuente: Moodle, Preguntas SSOO.txt
+Verificación: comprobada
+---
+P: La orden gcc -g -L ldirectory -o nuevo fuente.c problema.o -lmymath
+a) Permite generar, si no hay errores, un ejecutable de nombre nuevo compilando el archivo fuente.c y enlazando con problema.o y con todos los archivos objeto del directorio ldirectory
+b) Permite generar, si no hay errores, un ejecutable de nombre nuevo buscando las bibliotecas necesarias en primer lugar en el directorio ldirectory
+c) Es incorrecta porque no especifica el directorio en el que deben buscarse las cabeceras necesarias para compilar fuente.c
+d) No es correcta porque no se puede especificar la opción -g junto con la opción -L
+e) Permite generar, si no hay errores, una biblioteca con nombre mymath en el directorio ldirectory a partir de la compilación de fuente.c y del código contenido en problema.o y en nuevo
+R: b
+E: Respuesta de Moodle emparejada a mano con la opción b (el texto de la solución tenía una errata).
+Fuente: Moodle, Preguntas SSOO.txt
+Verificación: comprobada
+---
+P: La primitiva pause
+a) Pide al sistema operativo que bloquee al proceso hasta que a éste le sea enviada una señal
+b) Instala un manejador para una señal SIGPAUSE
+c) Permite notificar al usuario un error fatal
+d) Sirve para que un proceso envíe señales de pausa a sus hijos
+e) Sólo la pueden usar los procesos del superusuario
+R: a
+E: Respuesta de Moodle emparejada a mano con la opción a (su texto original estaba mal copiado y se ha corregido).
+Fuente: Moodle, Preguntas SSOO.txt
+Verificación: comprobada
+---
+P: Una función típica del nivel de software independiente del dispositivo es
+a) El control de acceso a los dispositivos por parte de los procesos
+b) La reactivación del manejador del dispositivo cuando se completa una operación de entrada/salida
+c) La escritura en los registros de los controladores
+d) La lectura y escritura en los registros de los controladores
+e) La implementación del modelo de programación de entrada/salida controlada por interrupciones
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas SSOO.txt
+Verificación: comprobada
