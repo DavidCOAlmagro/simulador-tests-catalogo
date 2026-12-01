@@ -1,0 +1,1003 @@
+@titulo: Redes II · Yincana de Moodle
+
+P: ¿Qué tipo de socket se debe usar en Python para implementar comunicación UDP?
+a) socket.SOCK_STREAM con socket.AF_INET
+b) socket.SOCK_DGRAM con socket.AF_INET6
+c) socket.SOCK_DGRAM con socket.AF_INET
+d) socket.SOCK_RAW con socket.AF_INET
+e) socket.SOCK_STREAM con socket.AF_UNIX
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: Un servidor TCP ejecuta `srv.listen(20)`. ¿Qué significa el valor 20?
+a) El número máximo de clientes que pueden estar conectados al mismo tiempo
+b) El tamaño en kilobytes del buffer de recepción del servidor
+c) El número de hilos que el servidor creará para atender peticiones
+d) El tamaño de la cola de conexiones pendientes de ser aceptadas con accept()
+e) El tiempo máximo en segundos que el servidor esperará una conexión
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál es el resultado de ejecutar `struct.pack('!4sHH', b'INLP', 1, 0)` en Python?
+a) Una cadena de texto con los valores separados por comas
+b) Una secuencia de 6 bytes en formato big-endian
+c) Una secuencia de 8 bytes en formato big-endian
+d) Una secuencia de 8 bytes en formato little-endian
+e) Un error porque no se pueden mezclar tipos s y H en el mismo formato
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: En un socket UDP, ¿qué ocurre si el cliente llama a `sock.sendto(datos, destino)` sin haber llamado antes a `bind()`?
+a) Se lanza una excepción OSError porque el socket no está enlazado
+b) El sistema operativo asigna automáticamente un puerto efímero al cliente
+c) Los datos se envían pero el servidor no puede responder al cliente
+d) El socket usa por defecto el puerto 0, que el servidor interpreta como broadcast
+e) La llamada bloquea indefinidamente hasta que el servidor acepte la conexión
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál es la diferencia entre `sock.send(datos)` y `sock.sendall(datos)` en un socket TCP?
+a) send() funciona con UDP y sendall() solo con TCP
+b) send() puede enviar solo una parte de los datos y devuelve los bytes enviados; sendall() garantiza enviar todos o lanza excepción
+c) sendall() es más lento porque cifra los datos antes de enviarlos
+d) send() y sendall() son alias exactos en Python 3, no hay diferencia
+e) sendall() solo funciona cuando el buffer de envío está completamente vacío
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué devuelve `sock.recvfrom(4096)` en un socket UDP?
+a) Solo los bytes recibidos, sin información del remitente
+b) Una tupla (bytes_recibidos, (ip_origen, puerto_origen))
+c) Una tupla (bytes_recibidos, (ip_destino, puerto_destino))
+d) Un entero con el número de bytes disponibles en el buffer
+e) Una tupla (bytes_recibidos, socket_remitente)
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Para qué sirve la opción `SO_REUSEADDR` en un socket servidor?
+a) Para permitir que varios procesos usen el mismo socket simultáneamente
+b) Para aumentar el tamaño del buffer de recepción del socket
+c) Para permitir hacer bind() en un puerto que aún está en estado TIME_WAIT tras un cierre reciente
+d) Para reutilizar el mismo descriptor de fichero en múltiples conexiones
+e) Para que el socket pueda enviar y recibir datos al mismo tiempo
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: Un servidor TCP llama a `sock.bind(('', 0))`. ¿Qué consecuencia tiene el uso del puerto 0?
+a) El socket queda inactivo hasta que se le asigne un puerto con una llamada posterior
+b) El sistema operativo asigna un puerto libre automáticamente, consultable con getsockname()
+c) El servidor escucha en todos los puertos disponibles simultáneamente
+d) Se produce un error porque el puerto 0 está reservado y no puede usarse
+e) El servidor solo acepta conexiones locales provenientes de localhost
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes afirmaciones sobre el método `recv()` en sockets TCP es correcta?
+a) Siempre devuelve exactamente el número de bytes indicado como argumento
+b) Puede devolver menos bytes de los solicitados porque TCP es un protocolo de flujo
+c) Lanza una excepción si el servidor envía más bytes de los que puede recibir el buffer
+d) Bloquea indefinidamente hasta que el buffer de recepción esté completamente lleno
+e) En sockets TCP y UDP se comporta de forma idéntica a recvfrom()
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué hace `hashlib.sha1(datos).digest()` en Python?
+a) Devuelve un string hexadecimal de 40 caracteres con el hash SHA1
+b) Devuelve 20 bytes en bruto con el hash SHA1
+c) Devuelve un objeto hash que hay que convertir a bytes con encode()
+d) Devuelve 16 bytes en bruto con el hash SHA1
+e) Devuelve el hash SHA1 en formato base64 listo para enviar por red
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál es el prefijo correcto en el formato de `struct.pack` para usar el orden de bytes de red?
+a) El prefijo @ que indica orden nativo de la máquina
+b) El prefijo < que indica formato little-endian estándar
+c) El prefijo = que indica orden nativo sin alineación
+d) El prefijo ! que indica network byte order (big-endian)
+e) No es necesario ningún prefijo; struct usa big-endian por defecto
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué función de `binascii` convierte una cadena de bytes a su representación hexadecimal en ASCII?
+a) binascii.a2b_hex()
+b) binascii.hexlify() únicamente, b2a_hex no existe
+c) binascii.b2a_hex()
+d) binascii.encode_hex()
+e) binascii.bytes_to_hex()
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuántos bytes produce `binascii.b2a_hex(b'Hi!')` ?
+a) 3 bytes, uno por cada carácter de la cadena original
+b) 4 bytes, añadiendo un byte de control al final
+c) 6 bytes, dos por cada byte de la cadena original
+d) 8 bytes, porque se añade padding hasta el siguiente múltiplo de 4
+e) 12 bytes, porque cada carácter se convierte a su nombre hexadecimal completo
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: Un hilo se crea con `threading.Thread(target=f, daemon=True)`. ¿Qué implica el parámetro `daemon=True`?
+a) El hilo se ejecuta con mayor prioridad que los hilos no daemon
+b) El hilo no puede acceder a variables compartidas con el hilo principal
+c) El hilo termina automáticamente cuando el programa principal finaliza
+d) El hilo se ejecuta en un proceso separado con su propia memoria
+e) El hilo no puede ser interrumpido una vez iniciado con start()
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué ocurre cuando un hilo llama a `queue.Queue().get()` sobre una cola vacía?
+a) Devuelve None inmediatamente sin bloquear
+b) Lanza una excepción queue.Empty de forma inmediata
+c) Bloquea el hilo hasta que otro hilo añada un elemento con put()
+d) Devuelve False indicando que la cola está vacía
+e) Termina la ejecución del hilo que realizó la llamada
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál es la diferencia entre `hashlib.sha1(datos).digest()` y `hashlib.sha1(datos).hexdigest()`?
+a) digest() es más seguro porque aplica una segunda ronda de hash
+b) hexdigest() devuelve 20 bytes binarios; digest() devuelve 40 caracteres de texto
+c) digest() devuelve 20 bytes binarios; hexdigest() devuelve un string de 40 caracteres hexadecimales
+d) Ambos devuelven el mismo resultado pero en distinto orden de bytes
+e) hexdigest() aplica codificación UTF-8 al resultado de digest()
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué significa `AF_INET` en la llamada `socket.socket(socket.AF_INET, socket.SOCK_DGRAM)`?
+a) Advanced Firewall for Internet Networks, activa el filtrado de paquetes
+b) Asynchronous Flow for Internet Nodes, habilita comunicación asíncrona
+c) Address Family Internet, indica que se usarán direcciones IPv4
+d) Application Framework Internet, especifica que es un socket de aplicación
+e) Authenticated Flow Internet Network, requiere autenticación en cada envío
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: En el protocolo INLP de la Yinkana, ¿cuántos bytes ocupa la cabecera completa?
+a) 4 bytes, solo el campo magic "INLP"
+b) 6 bytes, el magic más el número de secuencia
+c) 8 bytes, el magic más dos campos de 2 bytes
+d) 10 bytes, el magic más tres campos de 2 bytes cada uno
+e) 12 bytes, el magic más cuatro campos de 2 bytes cada uno
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué método de `socket` permite conocer la dirección IP y puerto locales a los que está enlazado un socket?
+a) sock.getpeername()
+b) sock.getsockname()
+c) sock.getaddress()
+d) sock.localaddr()
+e) sock.getbindinfo()
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes afirmaciones sobre el uso de timeouts en la Yinkana es correcta?
+a) Se recomienda usar timeouts de al menos 5 segundos para evitar bloqueos
+b) El uso de timeouts está permitido solo en sockets UDP
+c) El uso de timeouts en cualquier forma penaliza negativamente la calificación
+d) Los timeouts solo penalizan si se usan con select.select(), no con settimeout()
+e) Los timeouts son obligatorios para cumplir los límites de tiempo de cada reto
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál es el formato de struct correcto para empaquetar el magic "INLP" y tres unsigned short en orden de red?
+a) '!sssHHH'
+b) '@4s3H'
+c) '!4sHHH'
+d) '>4BHHH'
+e) '!4cHHH'
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué ocurre si `recv()` devuelve `b""` (bytes vacíos) en un socket TCP?
+a) Indica que el buffer de recepción está vacío pero la conexión sigue abierta
+b) Indica que el otro extremo ha cerrado la conexión
+c) Indica que se ha recibido un mensaje de control del protocolo TCP
+d) Indica que hay un error en la red que debe gestionarse con una excepción
+e) Es el comportamiento normal cuando no hay datos disponibles en ese instante
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué módulos están explícitamente prohibidos en el Reto 6 de la Yinkana?
+a) socket, threading y queue
+b) urllib, struct y binascii
+c) http, http.client y http.server
+d) os, sys y subprocess
+e) hashlib, hmac y ssl
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿A través de qué plataforma se realiza la entrega final de la Yinkana?
+a) Por correo electrónico a los profesores de la asignatura
+b) Subiendo el fichero yinkana.py directamente a the-hub
+c) A través de la plataforma Moodle de la UCLM
+d) A través de GitHub Classroom evaluándose el último commit antes de la fecha límite
+e) Entregando el código en papel durante la sesión de defensa
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: En el Reto 4 de la Yinkana, el servidor envía el tamaño del archivo seguido de ':' y luego el binario. ¿Cuál es la forma correcta de leer el tamaño?
+a) Leer exactamente 4 bytes y desempaquetar con struct.unpack('!I', ...)
+b) Leer byte a byte hasta encontrar el carácter ':' y convertir lo leído a entero
+c) Acumular datos en un buffer hasta que contenga ':' y luego partir por ese carácter
+d) Leer una línea completa con readline() que termina automáticamente en ':'
+e) Usar recvmsg() que separa automáticamente la cabecera del cuerpo del mensaje
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Por qué en el servidor HTTP del Reto 6 se crea un hilo nuevo por cada cliente?
+a) Porque los sockets TCP no permiten atender más de una conexión en el mismo hilo
+b) Para que las descargas de los RFCs ocurran en paralelo y no superar el timeout del reto
+c) Para evitar el uso de SO_REUSEADDR al reiniciar el servidor
+d) Porque urllib.request solo funciona dentro de hilos secundarios
+e) Para que cada cliente tenga su propio socket servidor independiente
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuántos retos en total componen la Yinkana, incluyendo el reto 0?
+a) 6 retos
+b) 7 retos
+c) 8 retos
+d) 10 retos
+e) 5 retos
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué método de socket permite obtener la dirección del extremo remoto conectado?
+a) sock.getsockname()
+b) sock.getpeername()
+c) sock.getremote()
+d) sock.peeraddr()
+e) sock.getdestination()
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: En el Reto 2 de la Yinkana, tras conectarse al servidor TCP y leer hasta contar 30 vocales, ¿qué se debe enviar?
+a) Solo el número de vocales contadas
+b) El identificador seguido de un espacio y el total de caracteres alfabéticos leídos antes de llegar a 30 vocales
+c) El identificador seguido de un espacio y el número 30
+d) El total de bytes recibidos del servidor hasta el momento de corte
+e) El identificador seguido del número de consonantes leídas antes de llegar a 30 vocales
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué estructura de control permite en Python seleccionar entre múltiples casos según el valor de una variable sin anidar if/elif?
+a) switch/case, idéntico a C y Java
+b) select, importado del módulo control
+c) match/case, disponible desde Python 3.10
+d) when/then, disponible desde Python 3.9
+e) choose/option, específico de Python para strings
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál es el resultado de `"hello"[::-1]` en Python?
+a) "hello", porque invertir dos veces da el original
+b) "olleh", porque el paso -1 recorre la cadena de atrás hacia adelante
+c) "h", porque [::-1] devuelve solo el primer carácter en orden inverso
+d) ["o","l","l","e","h"], una lista de caracteres invertidos
+e) Un error porque el paso negativo no está permitido en strings
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: Si un servidor UDP recibe un datagrama desde la dirección `('192.168.1.5', 54321)`, ¿a qué dirección debe enviar la respuesta?
+a) Siempre al puerto fijo configurado al inicio del servidor
+b) A la dirección de broadcast de la red local
+c) A la dirección `('192.168.1.5', 54321)` devuelta por recvfrom()
+d) Al puerto 4001 que es el estándar para respuestas UDP en la Yinkana
+e) A la dirección IP del servidor, ya que UDP es un protocolo sin conexión
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué hace `buffer.partition(b":")` cuando `buffer` contiene `b"501812:datos"`?
+a) Divide el buffer en todas las ocurrencias de ':' y devuelve una lista
+b) Devuelve una tupla (b"501812", b":", b"datos")
+c) Devuelve solo b"501812" descartando el separador y lo que sigue
+d) Devuelve (b"501812", b"datos") ignorando el separador
+e) Lanza un error porque partition solo funciona con strings, no con bytes
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes afirmaciones sobre los hilos daemon en Python es correcta?
+a) Un hilo daemon siempre termina antes que el hilo principal
+b) El programa espera a que los hilos daemon terminen antes de finalizar
+c) Un hilo daemon se termina automáticamente cuando todos los hilos no daemon han terminado
+d) Los hilos daemon no pueden compartir variables con el hilo principal
+e) Un hilo daemon tiene menor prioridad de CPU que los hilos no daemon
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál es el número máximo de líneas recomendado por el enunciado para una función o método en la Yinkana?
+a) 5 a 6 líneas
+b) 10 a 12 líneas
+c) 15 a 20 líneas
+d) 25 líneas
+e) No existe límite explícito en el enunciado
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuántos niveles de anidación de estructuras de control permite el enunciado de la Yinkana antes de penalizar?
+a) 1 nivel máximo
+b) Más de 2 niveles se considera injustificado
+c) 4 niveles máximo
+d) 3 niveles sin restricción, a partir del 4 penaliza
+e) No hay restricción de niveles de anidación
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál es la condición que hace que la entrega de la Yinkana sea calificada directamente como no apta?
+a) Usar más de 500 líneas de código en total
+b) No incluir comentarios en el código
+c) Errores de sintaxis que impiden ejecutar el programa o incumplir las condiciones del enunciado
+d) Usar variables con nombres de una sola letra
+e) No usar programación orientada a objetos
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál es el tipo de dato que devuelve `sock.recv(4096)` en un socket Python?
+a) str con los datos decodificados en UTF-8
+b) list con cada byte como elemento entero
+c) bytes con los datos en bruto recibidos
+d) bytearray modificable con los datos recibidos
+e) memoryview sobre el buffer interno del socket
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué ocurre en Python cuando se llama a `"texto".encode()` sin especificar codificación?
+a) Se usa la codificación ASCII y lanza error si hay caracteres no ASCII
+b) Se usa la codificación Latin-1 por compatibilidad con sistemas antiguos
+c) Se usa la codificación UTF-8 por defecto
+d) Se usa la codificación del sistema operativo, que puede variar entre plataformas
+e) Se usa la codificación UTF-16 con BOM al inicio de la secuencia
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué conexión TCP debe establecer el programa de la Yinkana como primer paso?
+a) Conectar por UDP al servidor rick en el puerto 4001
+b) Conectar por TCP al servidor rick en el puerto 2000
+c) Conectar por TCP al servidor rick en el puerto 33333
+d) Escuchar en un puerto libre esperando que rick inicie la conexión
+e) Conectar por TCP al servidor web en el puerto 81
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: En el Reto 1, el servidor envía la cadena `"UPPER > hello"`. ¿Qué debe responder el cliente?
+a) La cadena "upper > hello" aplicando la operación a la palabra entera
+b) La cadena "HELLO" aplicando upper() solo a la palabra después de " > "
+c) La cadena "UPPER" confirmando que ha recibido la operación correctamente
+d) La cadena "hello > UPPER" invirtiendo el orden de los campos
+e) La cadena "5" indicando la longitud de la palabra transformada
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué protocolo de transporte usa el Reto 5 (INLP) de la Yinkana?
+a) TCP, porque los datos binarios requieren garantía de entrega
+b) UDP, según indica el enunciado "INLP is encapsulated over UDP datagrams"
+c) Raw sockets, para tener control total sobre los bytes enviados
+d) TCP con la opción SO_KEEPALIVE activada
+e) Cualquiera de los dos, el protocolo INLP es independiente del transporte
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué método de `socket` bloquea la ejecución hasta que un cliente se conecta al servidor TCP?
+a) sock.listen()
+b) sock.bind()
+c) sock.connect()
+d) sock.accept()
+e) sock.recv()
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: Si se ejecuta `struct.calcsize('!4sHHH')`, ¿qué valor devuelve?
+a) 7, sumando 4 + 1 + 1 + 1
+b) 8, porque los shorts se alinean a 2 bytes cada uno pero el tamaño total es 8
+c) 10, sumando 4 bytes del campo s y 2 bytes por cada uno de los tres H
+d) 12, porque el compilador añade padding para alineación a 4 bytes
+e) 14, porque en modo red cada campo ocupa el doble del tamaño nominal
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes operaciones convierte correctamente la cadena `"==id=="` en su representación hexadecimal en bytes, tal como requiere el payload INLP?
+a) "==id==".encode('hex')
+b) binascii.b2a_hex("==id==".encode('utf-8'))
+c) binascii.a2b_hex("==id==".encode('utf-8'))
+d) hashlib.sha1("==id==".encode()).hexdigest()
+e) struct.pack('!s', "==id==".encode())
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál es la forma correcta de recibir exactamente N bytes de un socket TCP en Python?
+a) Llamar a recv(N) una sola vez, ya que TCP garantiza recibir todos los bytes solicitados
+b) Usar un bucle que acumule datos en un buffer llamando a recv() hasta que la longitud del buffer sea N
+c) Llamar a recvall(N) que garantiza la recepción completa en una sola llamada
+d) Usar recv(N, socket.MSG_WAITALL) que bloquea hasta recibir exactamente N bytes en todos los sistemas
+e) Llamar a read(N) que en sockets TCP siempre devuelve el número exacto de bytes pedidos
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué valor de `type` en la cabecera INLP indica que el mensaje es una respuesta correcta del servidor?
+a) type = 0, que indica mensaje de datos
+b) type = 1, que indica reply (respuesta)
+c) type = 2, que indica error
+d) type = 3, que indica acknowledgment
+e) type = 255, que es el valor reservado para respuestas del servidor
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué es una palabra palíndroma en el contexto del Reto 3 de la Yinkana?
+a) Una palabra que contiene exactamente las mismas letras que su inversa
+b) Una palabra que se lee igual de izquierda a derecha que de derecha a izquierda, con longitud mayor que 1
+c) Una palabra cuya primera letra es igual a su última letra
+d) Una palabra formada exclusivamente por vocales
+e) Una palabra cuyo número de letras es par
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: En el Reto 3, tras encontrar el palíndromo, ¿qué transformación se aplica al texto leído antes de él?
+a) Invertir todos los caracteres de toda la cadena, incluyendo los números
+b) Invertir solo el orden de las palabras, dejando los números intactos
+c) Invertir el orden de las palabras (no los números) e invertir los dígitos de los números individualmente, manteniendo sus posiciones
+d) Convertir todas las palabras a mayúsculas y los números a su valor negativo
+e) Eliminar todos los números y enviar solo las palabras en orden inverso
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Por qué en el Reto 4 se debe usar `.digest()` en lugar de `.hexdigest()` al enviar el hash SHA1?
+a) Porque hexdigest() no está disponible para SHA1, solo para MD5
+b) Porque el servidor espera 20 bytes en bruto y hexdigest() produciría 40 bytes de texto
+c) Porque digest() aplica una segunda ronda de hash que el servidor requiere para verificar
+d) Porque hexdigest() devuelve el hash en formato base64, incompatible con el protocolo
+e) Porque el servidor solo acepta hashes en mayúsculas y digest() los produce así
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: Si `"anna"` es un palíndromo y `"tiger"` no lo es, ¿cuál de las siguientes expresiones Python identifica correctamente si una palabra es palíndroma con longitud mayor que 1?
+a) len(palabra) > 1 and sorted(palabra) == sorted(palabra[::-1])
+b) len(palabra) > 1 and palabra == palabra[::-1]
+c) palabra[0] == palabra[-1] and len(palabra) > 1
+d) len(set(palabra)) == 1 and len(palabra) > 1
+e) palabra.lower() == reversed(palabra) and len(palabra) > 1
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes afirmaciones sobre el uso de código ajeno en la Yinkana es correcta?
+a) Está completamente prohibido usar cualquier fragmento de código ajeno
+b) Está permitido si se identifica el autor, se comprende en detalle, tiene licencia libre y el autor no es alumno de la UCLM
+c) Está permitido siempre que el fragmento tenga menos de 10 líneas
+d) Está permitido solo si se obtiene permiso por escrito de los profesores antes de entregarlo
+e) Está permitido para las funciones auxiliares pero no para la lógica principal de los retos
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué estructura de datos de Python es la más adecuada para comunicar el resultado de un hilo secundario al hilo principal de forma segura?
+a) Una lista global compartida protegida con try/except
+b) Una variable global con el decorador @synchronized
+c) Un objeto queue.Queue que es thread-safe por diseño
+d) Un archivo temporal en disco que ambos hilos leen y escriben
+e) Una variable de instancia de la clase threading.Thread
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: En la Yinkana, el programa debe estar escrito en un único fichero. ¿Cómo se llama ese fichero?
+a) main.py
+b) redes2.py
+c) solution.py
+d) yinkana.py
+e) cliente.py
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Desde qué máquina debe ejecutarse el programa de la Yinkana?
+a) Desde el ordenador personal del alumno conectado por VPN
+b) Desde la máquina llamada the-hub
+c) Desde cualquier máquina con conexión a internet
+d) Desde el servidor rick directamente
+e) Desde una máquina virtual proporcionada por los profesores
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué versión de Python se requiere para ejecutar el programa de la Yinkana?
+a) Python 2.7 o superior
+b) Python 3.10 exactamente
+c) Python igual a 3.13
+d) Python 3.8 o superior
+e) Cualquier versión de Python 3
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál es el puerto y host al que hay que enviar el identificador final de la Yinkana para completarla?
+a) rick:2000 por TCP, el mismo puerto del reto 0
+b) rick:6002 por UDP, igual que el protocolo INLP
+c) rick:33333 por TCP
+d) rick:8003 por TCP, el mismo del reto 6
+e) rick:9003 por TCP, el mismo del reto 4
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué función de Python permite invertir una cadena aprovechando el slicing con paso negativo?
+a) cadena.reverse()
+b) reversed(cadena)
+c) cadena[::-1]
+d) cadena.invert()
+e) str.flip(cadena)
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: Si un socket servidor TCP llama a `srv.bind(('', 8080))`, ¿qué significa la cadena vacía `''` como dirección?
+a) El servidor solo acepta conexiones desde localhost (127.0.0.1)
+b) El servidor escucha en todas las interfaces de red disponibles
+c) El servidor usa la dirección IP por defecto configurada en /etc/hosts
+d) El servidor escucha en la interfaz de red con mayor velocidad disponible
+e) Se produce un error porque la dirección no puede estar vacía
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué hace `sock.makefile('r')` sobre un socket TCP?
+a) Guarda en disco los datos recibidos por el socket en un fichero temporal
+b) Devuelve un objeto de tipo fichero que permite usar readline() sobre el socket
+c) Convierte el socket en modo no bloqueante para lectura asíncrona
+d) Cierra el socket y lo sustituye por un descriptor de fichero estándar
+e) Crea una copia del socket que puede usarse para lectura simultánea
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué ocurre si se llama a `struct.unpack('!HH', datos)` pero `datos` tiene solo 3 bytes?
+a) Devuelve una tupla con el primer H desempaquetado y None para el segundo
+b) Lanza una excepción struct.error porque el buffer es demasiado pequeño
+c) Desempaqueta los 3 bytes disponibles y rellena el cuarto con cero
+d) Ignora el byte sobrante y devuelve los dos valores correctamente
+e) Devuelve una tupla con un solo valor usando los 3 bytes disponibles
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál de los siguientes fragmentos de código implementa correctamente la construcción de la cabecera INLP?
+a) struct.pack('!INLP', 1, 0, 0)
+b) struct.pack('!4sHHH', 'INLP', 1, 0, 0)
+c) struct.pack('!4sHHH', b'INLP', 1, 0, 0)
+d) struct.pack('4sHHH', b'INLP', 1, 0, 0)
+e) struct.pack('!sssHHH', b'I', b'N', b'L', b'P', 1, 0, 0)
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál es el efecto de llamar a `threading.Thread(...).start()` antes de `threading.Thread(...).join()`?
+a) start() arranca el hilo en segundo plano; join() bloquea el hilo actual hasta que ese hilo termine
+b) start() y join() son equivalentes y pueden llamarse en cualquier orden
+c) join() debe llamarse siempre antes de start() para inicializar el hilo
+d) start() arranca el hilo y join() lo pausa hasta que el hilo principal lo reactive
+e) join() termina el hilo inmediatamente sin esperar a que complete su tarea
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué ocurre si en el servidor HTTP del Reto 6 se atienden las peticiones de forma secuencial en lugar de con hilos?
+a) El servidor responde más rápido porque evita el overhead de la creación de hilos
+b) El servidor falla porque urllib.request solo funciona en hilos secundarios
+c) El tiempo total de respuesta se acumula y el reto falla por timeout al no completarse en 18 segundos
+d) El servidor solo puede atender exactamente una petición en total
+e) No hay diferencia práctica porque los RFCs son archivos pequeños
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes opciones describe correctamente la diferencia entre `b2a_hex` y `a2b_hex`?
+a) b2a_hex convierte bytes a su representación hexadecimal ASCII; a2b_hex hace la operación inversa
+b) a2b_hex convierte bytes a su representación hexadecimal ASCII; b2a_hex hace la operación inversa
+c) Ambas funciones son equivalentes y convierten en la misma dirección
+d) b2a_hex aplica codificación base64; a2b_hex aplica codificación hexadecimal
+e) b2a_hex trabaja con enteros; a2b_hex trabaja con cadenas de texto
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué formato de mensaje usa el servidor del Reto 6 para comunicar al cliente el identificador final?
+a) Lo envía por el socket TCP de control como una línea de texto plano
+b) Lo incluye en la ruta de una petición GET HTTP como parte de la query string
+c) Lo envía como payload de un mensaje INLP por UDP
+d) Lo incluye en la cabecera Content-Type de una respuesta HTTP
+e) Lo envía como un datagrama UDP al puerto que el cliente indica al registrarse
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: Si `datos = struct.pack('!HI', 100, 65536)`, ¿cuántos bytes tiene `datos` y cuál es el valor del primer campo al desempaquetar?
+a) 4 bytes totales; primer campo vale 100
+b) 6 bytes totales; primer campo vale 100
+c) 8 bytes totales; primer campo vale 100
+d) 6 bytes totales; primer campo vale 65536
+e) 8 bytes totales; primer campo vale 65536
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes es una razón válida por la que `recv()` en TCP puede devolver menos bytes de los solicitados incluso si el emisor envió más?
+a) Porque Python limita internamente recv() a 1024 bytes por llamada
+b) Porque TCP fragmenta los datos en segmentos y no todos han llegado aún al receptor
+c) Porque el sistema operativo trunca los datos para proteger la memoria del proceso
+d) Porque recv() en TCP solo lee hasta el primer byte nulo encontrado en el flujo
+e) Porque el socket está configurado por defecto en modo no bloqueante
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: En Python, `bytes` y `bytearray` son ambos tipos de secuencias de bytes. ¿Cuál es su diferencia principal?
+a) bytes almacena caracteres Unicode; bytearray almacena enteros de 0 a 255
+b) bytes es inmutable; bytearray es mutable y permite modificar bytes individuales
+c) bytearray solo puede contener caracteres ASCII; bytes puede contener cualquier byte
+d) bytes se usa para enviar por red; bytearray solo se usa para almacenar en disco
+e) No hay diferencia funcional, son alias del mismo tipo en Python 3
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál es el propósito de `sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)` en el contexto del Reto 6?
+a) Aumentar el tamaño máximo del buffer de recepción a 1 megabyte
+b) Habilitar el modo multiplex para que un socket atienda varios puertos
+c) Permitir que el servidor pueda reutilizar el puerto sin esperar al fin del estado TIME_WAIT
+d) Activar la autenticación de clientes antes de aceptar la conexión
+e) Configurar el socket para que no bloquee en operaciones de recv()
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué ocurre con un hilo `daemon=False` cuando el programa principal llega al final de su código?
+a) El programa termina inmediatamente y el hilo se cancela sin completar su tarea
+b) El programa espera a que el hilo termine antes de finalizar su ejecución
+c) El hilo se convierte automáticamente en daemon y termina junto al programa
+d) El programa principal se pausa pero el sistema operativo puede matarlo si lo considera necesario
+e) Se lanza una excepción ThreadNotFinished que debe capturarse explícitamente
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál es el valor devuelto por `struct.unpack('!H', b'\x00\x2a')` ?
+a) (0,) porque solo se lee el primer byte
+b) (42,) porque 0x002a en decimal es 42
+c) (10,) porque 0x0 + 0x2a sumados valen 10
+d) (2,) porque H ocupa 2 bytes y ese es el valor
+e) (300,) porque 0x00 y 0x2a se interpretan como 0 y 300 en decimal
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: Si el servidor INLP responde con `type=2` y `code=2` en la cabecera, ¿qué indica?
+a) Que el mensaje fue recibido correctamente y el servidor está procesando la respuesta
+b) Que hay un error de formato en el mensaje enviado (wrong-format)
+c) Que el número de secuencia es incorrecto y hay que reenviar
+d) Que el checksum del payload no coincide con el esperado
+e) Que el servidor ha recibido el mensaje pero no tiene respuesta disponible aún
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes afirmaciones es correcta respecto a TCP y UDP en cuanto a la garantía del orden de los mensajes?
+a) Tanto TCP como UDP garantizan que los mensajes llegan en el mismo orden en que se enviaron
+b) TCP garantiza el orden; UDP no garantiza ni el orden ni la entrega
+c) UDP garantiza el orden si los paquetes se envían con intervalos de al menos 10ms
+d) Ninguno garantiza el orden, pero TCP tiene mecanismos de reordenación opcionales
+e) TCP garantiza el orden solo en redes locales; en internet no puede garantizarlo
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué método de `socket` convierte un nombre de host como `'rick'` en una dirección IP?
+a) socket.resolve()
+b) socket.lookup()
+c) socket.gethostbyname()
+d) socket.getaddrinfo() únicamente, gethostbyname está obsoleto y no existe
+e) socket.nslookup()
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: En el contexto de la Yinkana, ¿qué significa que un reto falle intermitentemente?
+a) Que el código tiene un error leve que el evaluador puede ignorar
+b) Que el programa no se considera correcto porque debe superar los retos de forma consistente
+c) Que el reto se evalúa con la media de intentos superados
+d) Que se permite repetir el reto hasta 3 veces antes de considerar el fallo definitivo
+e) Que la nota de ese reto se pondera al 50% de su valor original
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál es la primera línea de una petición HTTP GET válida que solicita el archivo `/rfc2616.txt`?
+a) REQUEST /rfc2616.txt HTTP/1.1
+b) GET /rfc2616.txt HTTP/1.1
+c) FETCH http://web:81/rfc2616.txt
+d) GET rfc2616.txt 1.1
+e) HTTP/1.1 GET /rfc2616.txt
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué cabecera HTTP es imprescindible incluir en la respuesta del servidor del Reto 6 para que el cliente pueda saber cuántos bytes va a recibir?
+a) Content-Encoding: gzip
+b) Transfer-Encoding: chunked
+c) Content-Length: <número de bytes>
+d) Accept-Ranges: bytes
+e) Content-Disposition: attachment
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué expresión regular permite extraer un identificador con el formato `==texto==` de una cadena?
+a) re.search(r"==(.+)==", texto)
+b) re.search(r"(==.*?==)", texto)
+c) re.match(r"==\w+==", texto)
+d) re.findall(r"==[^=]+==", texto)[0]
+e) re.search(r"\=\=.*\=\=", texto)
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál de los siguientes errores provoca que `struct.pack('!4s', 'INLP')` lance una excepción?
+a) Que el formato '4s' solo acepta enteros, no secuencias de bytes
+b) Que se está pasando un str en lugar de bytes; el especificador s requiere bytes
+c) Que el prefijo '!' no es compatible con el especificador 's' en Python 3.13
+d) Que la cadena 'INLP' tiene 4 caracteres y el límite de 4s es 3
+e) Que struct.pack no admite más de un argumento con el formato dado
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál es la ventaja de usar `urllib.request.urlopen()` en el Reto 6 frente a implementar la descarga con sockets TCP a mano?
+a) urllib.request.urlopen() es más rápido porque usa UDP internamente
+b) Pertenece a la librería estándar y gestiona automáticamente el protocolo HTTP sin violar las restricciones del enunciado
+c) Permite descargar varios archivos en paralelo con una sola llamada
+d) Es la única forma de acceder a servidores en la red privada de the-hub
+e) Evita la necesidad de usar hilos porque gestiona la concurrencia internamente
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: Un servidor crea un socket con `sock.bind(('', 0))` y después llama a `sock.listen(5)`. ¿Cómo se obtiene el puerto asignado por el sistema operativo?
+a) sock.getport()
+b) sock.getsockname()[1]
+c) sock.getpeername()[1]
+d) sock.fileno()
+e) sock.getsockopt(socket.SOL_SOCKET, socket.SO_PORT)
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál es el orden correcto de operaciones para crear un servidor TCP funcional en Python?
+a) socket() → connect() → listen() → bind() → accept()
+b) socket() → bind() → connect() → listen() → accept()
+c) socket() → bind() → listen() → accept() → recv()/send()
+d) socket() → listen() → bind() → accept() → recv()/send()
+e) socket() → accept() → bind() → listen() → recv()/send()
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál de los siguientes valores del especificador de formato de `struct` corresponde a un entero sin signo de 4 bytes?
+a) H
+b) B
+c) I
+d) Q
+e) h
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: En el Reto 6, el servidor del alumno recibe una petición GET a `/submit?==id==`. ¿Cuál es la acción correcta?
+a) Devolver un error 404 porque /submit no es una ruta de RFC válida
+b) Enviar una respuesta HTTP 200, extraer el identificador de la ruta y comunicarlo al hilo principal via Queue
+c) Ignorar la petición y esperar la siguiente conexión de un cliente de RFC
+d) Redirigir la petición al servidor rick:33333 automáticamente
+e) Cerrar el servidor HTTP y conectarse directamente a rick:33333 con el socket existente
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál es el resultado de `int.from_bytes(b'\x00\x2a', byteorder='big')`?
+a) 0
+b) 42
+c) 10
+d) 8234
+e) 298
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué tipo de error se produce al intentar hacer `sock.recv(1024)` sobre un socket que ya fue cerrado con `sock.close()`?
+a) ValueError con el mensaje "operation on closed socket"
+b) OSError con el mensaje "Bad file descriptor"
+c) RuntimeError con el mensaje "socket is not connected"
+d) ConnectionResetError con el mensaje "Connection reset by peer"
+e) BlockingIOError con el mensaje "Resource temporarily unavailable"
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes afirmaciones sobre el handshake de tres vías de TCP es correcta?
+a) El servidor inicia el handshake enviando un SYN al cliente
+b) El cliente envía SYN, el servidor responde SYN-ACK, el cliente envía ACK
+c) El cliente envía ACK, el servidor responde SYN, el cliente envía SYN-ACK
+d) Tanto cliente como servidor envían SYN simultáneamente y luego intercambian ACK
+e) El handshake de TCP solo ocurre en la primera conexión; las siguientes son directas
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: Si `palabra = "racecar"`, ¿cuál de las siguientes expresiones devuelve `True` indicando que es palíndroma?
+a) palabra == palabra.reverse()
+b) palabra == list(reversed(palabra))
+c) palabra == palabra[::-1]
+d) sorted(palabra) == sorted(palabra[::-1])
+e) palabra[0] == palabra[-1]
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Qué ocurre si dos hilos acceden y modifican simultáneamente una misma lista de Python sin sincronización?
+a) Python lanza automáticamente una excepción ThreadConflictError
+b) El GIL de Python garantiza que las operaciones sobre listas siempre son atómicas y seguras
+c) Puede producirse una condición de carrera con resultados impredecibles aunque el GIL proteja operaciones simples
+d) El segundo hilo siempre espera a que el primero termine por diseño del intérprete
+e) Las listas en Python son inmutables en contextos multihilo, por lo que no hay problema
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---
+P: ¿Cuál de los siguientes fragmentos de código lee correctamente de un socket TCP hasta encontrar un delimitador `b":"`?
+a) datos = sock.recv(4096).split(b":")[0]
+b) datos = b""; [datos := datos + sock.recv(1)] while b":" not in datos
+c) buf = b""; buf += sock.recv(4096) while b":" not in buf; cabecera = buf.split(b":")[0]
+d) buf = b""\nwhile b":" not in buf:\n    buf += sock.recv(4096)\ncabecera, _, resto = buf.partition(b":")
+e) sock.read_until(b":")
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasYinkanaRedesII.txt
+Verificación: comprobada
+---

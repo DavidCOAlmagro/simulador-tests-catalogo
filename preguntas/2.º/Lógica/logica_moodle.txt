@@ -1,0 +1,1682 @@
+@titulo: Lógica · Examen de Moodle
+
+P: Sean las formas enunciativas A ≡ (p∧q ↔ p) y B ≡ ((p → q)∧(p → r)), y la atribución veritativa α tal que α(p)=V, α(q)=F y α(r)=V. Se cumple que las valoraciones de A y B son:
+a) ϑ(A)=V y ϑ(B)=F.
+b) ϑ(A)=V y ϑ(B)=V.
+c) ϑ(A)=F y ϑ(B)=F.
+d) ϑ(A)=F y ϑ(B)=V.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Las reglas básicas de inferencia de un sistema de deducción natural están en el plano:
+a) del lenguaje objeto.
+b) del metalenguaje.
+c) de los Axiomas.
+d) Ninguna de las anteriores.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes afirmaciones es falsa?
+a) Un enunciado se define como una expresión lingüística que establece un pensamiento completo.
+b) Un argumento es correcto si su conclusión se sigue o es consecuencia de sus premisas.
+c) Un argumento es un sistema de enunciados, de un lenguaje determinado. Alguno de esos enunciados puede expresar una orden o una conclusión.
+d) Las definiciones analíticas tienen la ventaja de que siempre están bien motivadas.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Cuál de los siguientes enunciados es verdadero:
+a) Una interpretación I de L es un par ⟨D, J⟩ donde J asigna a cada símbolo de relación n-ario de L una aplicación Dn → D.
+b) El concepto de interpretación modelo de una fbf suele aplicarse a fórmulas abiertas.
+c) El concepto de evaluación de una fórmula permite generalizar el concepto de equivalencia lógica de la lógica de proposiciones a la lógica de predicados.
+d) Dos fbf A y B son lógicamente equivalentes si existe una interpretación I y una valoración en I tales que Eva[z,J](A) = Eva[z,J](B).
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Una fbf A es satisfecha por una valoración ϑ en I si y sólo si:
+a) A es satisfecha por alguna de las posibles valoraciones de ϑ.
+b) La interpretación I es modelo de A.
+c) Toda valoración x-equivalente de ϑ satisface A en I.
+d) A se evalúa al valor de verdad V para la valoración ϑ en I.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: En la lógica de proposiciones, el enunciado "Juan trabaja a menos que estudie" (p: "Juan trabaja", q: "Juan estudia") puede formalizarse como:
+a) ¬p → q
+b) q → ¬p
+c) p → ¬q
+d) p→q
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: El principio de resolución de Robinson se utiliza en combinación con una estrategia de prueba por:
+a) Contraposición.
+b) Reducción al absurdo.
+c) Casos.
+d) Generalización universal.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes definiciones es falsa?
+a) A es insatisfacible si y sólo si existe una interpretación I para la cual A es falsa en I.
+b) A es lógicamente válida si y sólo si para toda interpretación I, A es verdadera en I.
+c) Siendo Γ un conjunto de fbf's cerradas de L, A es consecuencia lógica de Γ si y sólo si para toda interpretación I de L, si I es modelo de Γ entonces I es modelo de A.
+d) Siendo Γ un conjunto de fbf's cerradas de L, Γ es válido si y sólo si para toda interpretación I es modelo Γ.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: El sistema axiomático de la lógica de predicados:
+a) Es decidible en la mayoría de los casos.
+b) Es consistente en general, aunque hay subsistemas que no lo son. Es por eso que en ocasiones se habla de que es semiconsistente.
+c) Es correcto siempre, aunque hay subsistemas que son incompletos.
+d) Es indecidible en general, aunque hay casos en los que es decidible.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: La forma enunciativa A ≡ ((¬p → ¬q) ↔ (¬r ∨ (q ∨ ¬p))) es una:
+a) contingencia.
+b) verdad semántica.
+c) tautología.
+d) contradicción.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: En la lógica de predicados, existe una equivalencia entre el concepto de teorema y el concepto de:
+a) modelo.
+b) verdad lógica.
+c) insatisfacibilidad.
+d) consecuencia lógica.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicad cuál de las siguientes afirmaciones, relativas a dos formas enunciativas A y B, es falsa:
+a) Todas las anteriores afirmaciones son incorrectas.
+b) Son demostrablemente equivalentes si y sólo si ⊢L (A → B) y ⊢L (B → A).
+c) Son demostrablemente equivalentes si y sólo si ⊢L (A ↔ B).
+d) Son demostrablemente equivalentes si y sólo si A ⇔ B.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Es un conjunto adecuado de conectivas:
+a) {∧,→}.
+b) {↓}.
+c) {→,↔}.
+d) {∧,∨}.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Un término del lenguaje L de la lógica de predicados se puede entender como:
+a) Un designador.
+b) Una asignación de valores.
+c) Un adjetivo.
+d) Una función.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: El sistema de deducción natural de Gentzen del cálculo de predicados contiene:
+a) dos pares de reglas básicas para tratar los símbolos propios de la lógica de predicados, incluyendo los cuantificadores.
+b) solamente reglas de introducción y eliminación de conectivas y cuantificadores.
+c) axiomas, reglas de inferencia y de construcción de una deducción.
+d) reglas de inferencia y de construcción de una deducción.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las expresiones es una fórmula atómica cerrada?
+a) R(g(x),Q(a))
+b) Ninguna de las propuestas.
+c) P(x)
+d) f(g(y,h(x,a)))
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indique cuál de las siguientes expresiones es un término de L:
+a) f(P(x),a).
+b) f(g(y, h(x, a))).
+c) P(x) → Q(x,a).
+d) Q(g(y, h(x, a))).
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indique cuál de las siguientes fórmulas es una cláusula (proposicional):
+a) p ∧ q ∧ ¬r.
+b) p ∨ ¬(q ∨ ¬r).
+c) (p ∨ ¬q) ∧ (q ∨ r).
+d) ¬p ∨ ¬q ∨ ¬r.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Un sistema formal es correcto si:
+a) su método de cálculo es el de la lógica de predicados de primer orden.
+b) existe un procedimiento finito para decidir si una fórmula es o no válida.
+c) toda fórmula semánticamente válida es demostrable mediante el cálculo deductivo.
+d) toda fórmula demostrable mediante el cálculo deductivo es válida según la noción de verdad en la semántica.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Cuando se prueban enunciados condicionales, se entiende por prueba trivial el método de prueba por el que:
+a) Ninguna de las respuestas propuestas es cierta.
+b) Se comienza la prueba suponiendo que el antecedente es verdadero y se dan pasos de deducción hasta probar que se cumple el consecuente.
+c) Se prueba que el antecedente es un enunciado falso con el fin de probar que el enunciado condicional es verdadero.
+d) Se prueba que el consecuente es un enunciado verdadero.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicad cuál de los siguientes enunciados no es analítico:
+a) Todo criminal sospechoso es sospechoso.
+b) Sócrates existe o Sócrates no existe.
+c) Si un hombre es más alto que un segundo, entonces el segundo es más pequeño que el primero.
+d) Todo criminal sospechoso es un criminal.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicad cuál de las siguientes afirmaciones es incorrecta:
+a) El teorema de la deducción enuncia que para deducir una fórmula condicional a partir de un conjunto de premisas, basta con suponer el antecedente como premisa y deducir el consecuente.
+b) Los enunciados analíticos son verdaderos en todo mundo posible.
+c) El teorema de la corrección expresa que todo lo que es verdadero puede ser probado.
+d) Los teoremas de la corrección y completitud confirman la equivalencia entre el concepto semántico de validez y el sintáctico de demostración.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Dada la fórmula A ≡ (∃x)(¬P(a,x)) y la interpretación I = ⟨DI,J⟩, donde DI = {1,2} y J asigna: J(a) = 1, J(P) = P, siendo P(1,1)=V; P(1,2)=F; P(2,1)=F; P(2,2)=V. Comprobar si:
+a) A es verdadera en la interpretación I.
+b) A es insatisfacible.
+c) Ninguna de las anteriores.
+d) A es falsa en la interpretación I.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: En el contexto de la lógica proposicional, el enunciado "Cuando quiera que lo haga, lo hará bien" se podría formalizar como (r: "lo haga", s: "lo hará bien"):
+a) r→s.
+b) r↔s.
+c) s→r.
+d) ¬r→¬s.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Sea Γ un conjunto de fbfs cerradas de L y A una fbf cerrada de L. A es consecuencia lógica de Γ si y sólo si:
+a) A es modelo de Γ.
+b) Si todas las fbfs de Γ son lógicamente válidas entonces toda interpretación I es modelo de A.
+c) Para toda interpretación I de L se cumple que si I es modelo de Γ entonces también lo es de A.
+d) Existe una interpretación I tal que si I es modelo para Γ también lo es para A.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Un functor aplicado sobre un nombre es un caso particular de:
+a) Designador.
+b) Término.
+c) Relator.
+d) Fórmula atómica.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Sea A≡(p∨q→r)↔(¬r→¬p∧¬q). Se cumple que:
+a) A es una contingencia.
+b) A es una tautología.
+c) A es una contradicción.
+d) Ninguna de las anteriores.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Una atribución veritativa de una forma enunciativa A es:
+a) La tabla de verdad de la forma enunciativa A.
+b) Una fbf en la que todas las valoraciones la hacen verdadera.
+c) Informalmente, una de las posibles filas de la tabla de verdad de la forma enunciativa.
+d) Una función cuyo dominio es el conjunto de las formas enunciativas y cuyo rango es el conjunto {V,F}.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicad cuál es el resultado de aplicar, a la fbf A = (∀y)(P(x) ∧ H(y) → (∃x)R(x, z)), la sustitución {y/f(a), z/g(x)}:
+a) (∀y)(P(x) ∧ H(f(a)) → (∃w)R(w,g(x))).
+b) (∀y)(P(x) ∧ H(y) → (∃w)R(w,f(a))).
+c) (∀y)(P(x) ∧ H(f(a)) → (∃w)R(w,z)).
+d) (∀y)(P(x)∧H(y)→(∃w)R(w,g(x))).
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Dada la interpretación I = ⟨DI, J⟩, donde DI = IN y J asigna: J(a)=2; J(f)=suc (suc(n)=n+1); J(g)=+; J(h)=×; J(P)=Par (Par(n)=V si n es par); J(R)=≈ (relación identidad). Indicad para cuál de las siguientes fórmulas es modelo I:
+a) (∀x)(∀y)(∃z)R(g(x,z),y).
+b) (∀x)(P(x)∧R(x,a)).
+c) (∀x)(∃y)(R(y,h(a,x))→P(y)).
+d) P(f(a)).
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Cuál de las siguientes definiciones es falsa:
+a) A es lógicamente válida si y sólo si para toda interpretación I, A es verdadera en I.
+b) Siendo Γ un conjunto de fbf's cerradas de L, Γ es válido si y sólo si toda interpretación I es modelo Γ.
+c) Siendo Γ un conjunto de fbf's cerradas de L, A es consecuencia lógica de Γ si y sólo si, para toda interpretación I de L, I es modelo de Γ si y sólo si I es modelo de A.
+d) A es insatisfacible si y sólo si, para toda interpretación I, A es falsa en I.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indique cuál de las siguientes fórmulas es una cláusula (lógica de predicados):
+a) P(f(x)) ∧ Q(a,y) ∧ ¬P(h(z)).
+b) P(f(x)) ∨ (Q(a,y) ∧ ¬P(h(z))).
+c) P(f(x)) ∨ Q(a,y) ∨ ¬P(h(z)).
+d) P(f(x)) ∧ (Q(a,y) ∨ ¬P(h(z))).
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: El teorema de la completitud para lógica de predicados establece que:
+a) Si una fbf es teorema entonces es tautología.
+b) Si una fbf es tautología entonces es teorema.
+c) Si una fbf es lógicamente válida entonces es teorema.
+d) Si una fbf es teorema entonces es lógicamente válida.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicad cuál de las siguientes afirmaciones es cierta:
+a) Intuitivamente, el teorema de la deducción indica que para probar una implicación, basta con suponer el antecedente y dar pasos de inferencia hasta obtener el consecuente.
+b) Una fórmula bien formada es cualquier cadena de símbolos que tiene significado completo.
+c) En un sistema formal, de los llamados de deducción natural, los axiomas siempre están ausentes.
+d) La teoría de la demostración estudia los formalismos y su interpretación.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: En el contexto de la lógica proposicional, el enunciado "No aprobaré la asignatura de Lógica a menos que estudie" se podría formalizar (r: "estudio", s: "aprobaré la asignatura de Lógica") como:
+a) r↔s.
+b) r → s.
+c) s→r.
+d) Todas las propuestas.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicad cuál de las siguientes expresiones del lenguaje de la lógica de predicados L no es una fbf cerrada:
+a) P2(a,g(a)).
+b) (∃x)P2(x,a)∧(∃y)¬P2(x,y).
+c) (∃x)(R2(x,f02(x,b))).
+d) (∃x)(∀y)(P2(x,h(c))→Q(y)).
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Los nombres propios son casos de:
+a) Functores.
+b) Variables.
+c) Relatores.
+d) Designadores.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: La lógica de predicados de primer orden:
+a) habitualmente es semicompleta.
+b) habitualmente es decidible.
+c) habitualmente no es consistente.
+d) habitualmente es completa.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Un enunciado que expresa una condición necesaria, formalmente:
+a) precede al consecuente de un condicional.
+b) representa una parte de una disyunción exclusiva.
+c) sucede al antecedente de un condicional.
+d) representa un bicondicional.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Es un conjunto adecuado de conectivas:
+a) {∧,→}.
+b) {→,↔}.
+c) {¬,∧,∨}.
+d) {∧,∨}.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: En la mayoría de los casos, los sistemas que sustentan la lógica de predicados son:
+a) Inconsistentes.
+b) Indecidibles.
+c) Incorrectos.
+d) Ninguna de las propuestas.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: En la lógica de proposiciones, una atribución veritativa es:
+a) Una definición inductiva que caracteriza el concepto de verdad en la lógica de proposiciones.
+b) Ninguna de las propuestas.
+c) Una aplicación α: {p1,p2,...,pn} → {V,F}, donde {p1,p2,...,pn} es el conjunto de las variables enunciativas de una forma enunciativa A.
+d) Una función ϑ cuyo dominio es el conjunto de las formas enunciativas y cuyo rango es el conjunto de los valores de verdad {V, F}.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: El sistema de deducción natural de tipo Gentzen estudiado para la lógica de proposiciones contiene:
+a) Cuatro reglas de inferencia básicas.
+b) Ocho reglas de inferencia básicas.
+c) Doce reglas de inferencia básicas.
+d) Seis reglas de inferencia básicas.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Un lenguaje de segundo orden alude a:
+a) La posibilidad de usar términos como argumentos en una relación.
+b) El uso de dos o más variables diferentes.
+c) La posibilidad de usar predicados binarios.
+d) La posibilidad de usar variables de segundo orden.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: En el contexto de la lógica proposicional, el enunciado "Sólo si estudio aprobaré la asignatura de Lógica" se podría formalizar (r: "estudio", s: "aprobaré la asignatura de Lógica") como:
+a) s→r.
+b) r→s.
+c) r↔s.
+d) Ninguna de las formas enunciativas mostradas.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: ¿Cuál de los siguientes afirmaciones es falsa?
+a) "Es blanco o es negro" no es un enunciado formalmente analítico.
+b) "Ciudad Real está en Castilla-La Mancha" es contingente.
+c) "Por Ciudad Real pasa el AVE" no es un enunciado analítico.
+d) "Todos los cuervos son negros" es un enunciado analítico.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicad cuál de las siguientes expresiones del lenguaje de la lógica de predicados L es una fbf abierta:
+a) R2(a,f(g(a))).
+b) f33(x1,b,y2).
+c) (∃x)(f(x,g(y)) ∨ P(x)).
+d) (∃x1)(R2(x2,h(c))∨Q(x1)).
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Para probar la corrección de un sistema formal en la lógica de predicados, se debe probar que:
+a) todo teorema del sistema es una tautología.
+b) ninguna de las otras tres opciones es correcta.
+c) todo teorema del sistema es una formula lógicamente verdadera.
+d) todo teorema del sistema es una formula bien formada verdadera.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Dada la interpretación I = ⟨{1,2}, J⟩ donde J(a)=1, J(f)=f, J(P)=P, J(Q)=Q con f(1)=2, f(2)=1, P(1)=F, P(2)=V, Q(1,1)=V, Q(1,2)=V, Q(2,1)=F, Q(2,2)=V. Indíquese cuál de las siguientes afirmaciones es falsa:
+a) I es modelo de la fbf (∀x)(P(x) → Q(f(x), a)).
+b) I es modelo de la fbf (∃y)(∀x)¬Q(y,f(x)).
+c) La valoración ϑ en I, tal que ϑ(x)=1, satisface la fbf Q(a,f(x)).
+d) La valoración ϑ en I, tal que ϑ(x)=1, satisface la fbf (∃x)P(f(x)).
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: El teorema de la deducción para lógica de predicados:
+a) Es exactamente igual al teorema de la deducción en lógica de enunciados.
+b) Tiene una condición que lo debilita, al igual que su recíproco.
+c) Tiene una condición que lo debilita que se refiere al uso del particularizador.
+d) Tiene una condición que lo debilita que se refiere al uso del generalizador, aunque el recíproco del teorema no necesita dicha condición.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Sea A ≡ (∀w)(P(x) ∧ H(w) → (∃x)R(x,z)). Se cumple que A{z/x}{x/f(c)} es igual a:
+a) (∀w)(P(f(c))∧H(w)→(∃x)R(f(c),x)).
+b) (∀w)(P(f(c))∧H(w)→R(f(c),f(c))).
+c) (∀w)(P(f(c))∧H(w)→(∃x)R(f(c),f(c))).
+d) (∀w)(P(f(c)) ∧ H(w) → (∃y)R(y,f(c))).
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicar cuál de las siguientes afirmaciones es cierta:
+a) Una tautología es un enunciado analítico.
+b) Una fbf verdadera en una interpretación es un enunciado analítico.
+c) Una fbf que es satisfecha por cualquier valoración en una interpretación es un enunciado analítico.
+d) El enunciado "por un punto exterior a una recta, sólo puede pasar una recta paralela a la primera" es analítico.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Sea A ≡ (¬(p ∧ q) → (¬p ∧ ¬q)). Se cumple que:
+a) A es una contingencia.
+b) A es una contradicción.
+c) A es una tautología.
+d) Ninguna de las anteriores.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Cuál de las siguientes afirmaciones es falsa:
+a) En la lógica de proposiciones los enunciados contingentes constituyen un conjunto decidible.
+b) Las tautologías tienen la propiedad de la sustituividad.
+c) La ley de intercambio dice que "si A↔B y C(A) entonces C(B)" y sólo es aplicable a enunciados tautológicos.
+d) La regla modus ponens transmite la tautologicidad, ya que si A y A → B son tautologías, su consecuencia B también lo será.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicar cuál de las siguientes afirmaciones es falsa:
+a) El teorema de la deducción (visión sintáctica) permite relacionar los conceptos de deducción y de demostración.
+b) El teorema de la deducción (visión semántica) relaciona los conceptos de validez y consecuencia lógica.
+c) La relación entre fórmula válida y consecuencia lógica es comparable a la relación entre demostrable y deducible.
+d) En la lógica de predicados, el teorema de la completitud establece que ⊢A implica ⊨A siendo A una fbf de L.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicar cuál de las siguientes expresiones de L no es una expresión bien formada:
+a) (2 * a) + 3.
+b) P3(a, x).
+c) (∃x)(R2(x, f(b))).
+d) (∀x)(P(x, y) → P(y, x)).
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Sea (∀w)(P(x) ∧ H(z) → (∃x)R(x, w)) una fbf de L. Se cumple que:
+a) la primera aparición de la variable x aparece ligada.
+b) la variable z no aparece ligada y la segunda aparición de la variable w tampoco.
+c) todas las apariciones de la variable x aparecen ligadas.
+d) todas las variables aparecen en el radio de acción del cuantificador (∀w).
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Dada una fbf A, A es lógicamente válida si y sólo si:
+a) A es verdadera para toda valoración ϑ.
+b) existe una interpretación I tal que para toda valoración ϑ en I, ϑ satisface A.
+c) para toda interpretación I y toda valoración ϑ en I, se cumple que ϑ satisface A.
+d) existe una interpretación I y una valoración ϑ en I tal que ϑ satisface A.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Sea la interpretación I = {DI, J} donde DI = {1,2} y J asigna J(a)=1, J(P)=P̄ con P̄(1,1)=V, P̄(1,2)=F, P̄(2,1)=F, P̄(2,2)=V. Dada la fórmula A ≡ ((∀y)P(a,y) → (∃x)(∀y)P(x,y)), comprobar si:
+a) A es insatisfacible.
+b) A es verdadera en la interpretación I.
+c) A es falsa en la interpretación I.
+d) Ninguna de las anteriores.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicar cuál de las siguientes afirmaciones relativas a la lógica de predicados es falsa:
+a) En cualquier circunstancia, Γ ⊨ B si y sólo si ⊨ (Ai ∧ … ∧ An) → B.
+b) En cualquier circunstancia, Γ ⊨ B si y sólo si Γ ∪ {¬B} es insatisfacible.
+c) En cualquier circunstancia si Γ ∪ {A} ⊢ B, entonces Γ ⊢ {A → B}. (A tiene que ser cerrada)
+d) En cualquier circunstancia, si Γ ⊢ {A → B} entonces Γ ∪ {A} ⊢ B, donde A y B son fbfs de L.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Un cálculo deductivo formaliza:
+a) Una visión sintáctica de la lógica.
+b) Una visión semántica de la lógica.
+c) Una visión procedural de la lógica.
+d) Una visión sistemática de la lógica.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Sea △ un conjunto de fbf de L. Se dice que △ es consistente si:
+a) existe una fbf A de L tal que △ ⊢KL A y △ ⊢KL ¬A.
+b) existe una fbf A de L que no puede ser deducida a partir de △.
+c) existe una fbf A de L tal que △ ⊢KL A∧¬A.
+d) ninguna de las anteriores caracterizaciones de la consistencia es correcta.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: La ley de intercambio consiste en:
+a) Cambiar una parte de una fórmula por otra lógicamente equivalente.
+b) Cambiar una parte de una fórmula por otra equivalente mediante la aplicación de modus ponens.
+c) Cambiar una parte de una fórmula por otra equivalente mediante la aplicación del teorema de la deducción.
+d) Las tres afirmaciones anteriores son correctas.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Sea A ≡ (∀w)(P(x) ∧ H(w) → (∃x)R(x, z)). Se cumple que A{z/x}{x/f(w)} es igual a:
+a) (∀w)(P(f(w)) ∧ H(w) → (∃x)R(f(w), x)).
+b) (∀u)(P(f(w)) ∧ H(u) → (∃y)R(y, f(w))).
+c) (∀w)(P(f(w)) ∧ H(w) → (∃x)R(f(w), f(w))).
+d) (∀u)(P(f(w)) ∧ H(u) → (∃x)R(f(w), z)).
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: La regla de eliminación del particularizador dice que de (∃x)A se puede inferir B, si suponiendo A{x/a} puede alcanzarse B en un número finito de pasos. La restricción que debe cumplirse es:
+a) a no debe aparecer en ningún supuesto previo no cancelado.
+b) a no debe aparecer en (∃x)A, ni en B, ni en ningún supuesto previo no cancelado.
+c) a no debe aparecer en (∃x)A, ni en B.
+d) la regla puede aplicarse sin restricciones.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: La lógica puede presentarse a dos niveles de formalización:
+a) sintáctica o semántica.
+b) proposicional o predicados.
+c) inductiva o deductiva.
+d) deducción natural o axiomática.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: La disyunción exclusiva (XOR) de dos formas enunciativas p y q es verdadera:
+a) Si p y q son verdaderas.
+b) Si el valor de verdad de p y q es distinto.
+c) Si p y q son falsas.
+d) Si p o q son falsas.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: El sistema formal L de la lógica de enunciados es decidible. Esto significa que:
+a) Toda tautología es un teorema en L.
+b) No es posible deducir en él A y ¬A, siendo A cualquier forma enunciativa.
+c) Es posible saber si una forma enunciativa A es un teorema.
+d) Todas las fbfs que son teoremas en L también son tautologías.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicar cuál de las siguientes fbfs no es un axioma del sistema formal L:
+a) (p1 → p2) → (p3 → (p1 → p2)).
+b) ((¬p3) → ¬(p1 → p2)) → ((p1 → p2) → p3).
+c) ((p1 → p2) → (p3 → p4)) → ((p1 → p3) → (p2 → p4)).
+d) (p3 → ((p1 → p2) → p4)) → ((p3 → (p1 → p2)) → (p3 → p4)).
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Determinar cuál de las siguientes afirmaciones, relativas a las formas enunciativas A y B, es falsa:
+a) Son demostrablemente equivalentes si y sólo si son lógicamente equivalentes.
+b) Son demostrablemente equivalentes si y sólo si ⊢L A↔B.
+c) Son demostrablemente equivalentes si y sólo si ⊢L A → B y ⊢L B → A.
+d) Son lógicamente equivalentes si y sólo si para toda valoración ϑ, ϑ(A)=V siempre que ϑ(B)=V.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicar cuál de las siguientes expresiones de L no es una fbf cerrada:
+a) (∃x)P2(x,a) ∧ (∃y)¬P2(x,y).
+b) (∃x)(R2(x,f02(x,b))).
+c) P2(a,g(a)).
+d) (∃x)(∀y)(P2(x,h(c)) → Q(y)).
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Un sistema formal para la lógica de predicados define:
+a) Un dominio y una asignación de 'significado' a todos los símbolos del formalismo.
+b) Una sintaxis, con un vocabulario y reglas precisas para la construcción de expresiones bien formadas, y un cálculo deductivo.
+c) Un conjunto de fórmulas lógicamente válidas y un conjunto de axiomas.
+d) Un dominio de aplicación con el que realizar deducciones.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Dada una fórmula cerrada A, indicar cuál de las siguientes afirmaciones es falsa:
+a) A es insatisfacible si A es una contradicción.
+b) A es válida sii ¬A es insatisfacible.
+c) A es una consecuencia lógica de un conjunto de fbfs {A1,...,An} sii ¬A es insatisfacible.
+d) A es una consecuencia lógica de un conjunto de fbfs {A1,...,An} sii (¬(A1 ∧ … ∧ An) ∨ A) es válida.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Dada una interpretación I y una fbf cerrada A, indíquese cuál de las siguientes afirmaciones es falsa:
+a) I será modelo de la fbf A si y sólo si para toda valoración v en I, v satisface A.
+b) A será falsa en I si y sólo si no existe valoración v en I que satisfaga A.
+c) A será verdadera en I si y sólo si existe una valoración v en I que satisface A.
+d) A será satisfacible en I si y sólo si existe una valoración v en I que satisface A.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indica cuál de los siguientes enunciados no es analítico (examen enero 2002):
+a) Si un hombre es más pequeño que un segundo, entonces el segundo es más pequeño que el primero.
+b) Todo criminal sospechoso es un criminal.
+c) Todo criminal sospechoso es sospechoso.
+d) Sócrates existe o Sócrates no existe.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Sea A ≡ (p∧q→r) ↔ (p→(¬q∨r)), se cumple que:
+a) A es una contingencia.
+b) A es una tautología.
+c) A es una contradicción.
+d) Ninguna de las propuestas.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indica cuál de las siguientes afirmaciones no es falsa:
+a) La barra de Peirce expresa la negación de la conjunción.
+b) La barra de Sheffer es falsa cuando sus componentes son verdaderas.
+c) {¬,→} es un conjunto adecuado de conectivas.
+d) {∧,∨} es un conjunto adecuado de conectivas.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: El sistema formal L de la lógica de enunciados es consistente. Esto significa que:
+a) Toda tautología es un teorema en L.
+b) No es posible deducir en él A y ¬A, siendo A cualquier fbf.
+c) No es completo.
+d) Todas las fbfs que son teoremas también son tautologías.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: ¿Qué tipos de designadores podemos tener en lógica de predicados de primer orden?
+a) Constantes y variables.
+b) Constantes, variables y functores.
+c) Constantes, variables, functores y relatores.
+d) Constantes y functores.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicar cuál de las siguientes expresiones de L no es una expresión bien formada:
+a) f02(b,c).
+b) R12(c,g(a)).
+c) (∀x)(R2(x,Q(b,y))).
+d) (∃x)(∀y)(Q(x) → R(x,y)).
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Una interpretación en L define:
+a) Un dominio y una asignación de 'significado' a todos los símbolos del formalismo.
+b) Una aplicación que asigna a cada variable de L un elemento del dominio de la valoración.
+c) Si la fbf es cerrada, un dominio y una aplicación que asigna significado a todas sus variables ligadas.
+d) Un dominio y una aplicación que asigna significado a todos los símbolos peculiares del formalismo.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Una fbf A es verdadera en I si y solo si:
+a) Toda valoración ϑ en I satisface A.
+b) Toda valoración x-equivalente de ϑ satisface A.
+c) A es satisfecha por todas las posibles valoraciones ϑ en I.
+d) Si la fbf no es cerrada, basta con que exista una valoración ϑ que satisfaga A.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicad cuál es el resultado de aplicar la sustitución {x/y, y/x, w/z, z/x} a la expresión E ≡ P(x, y, f(w)):
+a) P(x,x,f(x)).
+b) P(x,y,f(x)).
+c) P(y,x,f(z)).
+d) P(y,z,f(z)).
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: En el cálculo de predicados puede afirmarse sobre las fbfs que:
+a) Una fbf es cerrada sólo si en ella aparecen variables libres.
+b) La ocurrencia de una variable es libre, si su aparición no es ligada.
+c) La ocurrencia de una variable en la fbf se dice ligada si no aparece dentro del radio de acción de algún cuantificador.
+d) Toda fbf abierta es un enunciado.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Relativo al sistema de deducción natural de Gentzen, indicad cuál de las siguientes afirmaciones es correcta:
+a) Las líneas marcadas después de una cancelación pueden utilizarse en ciertos casos.
+b) Los supuestos provisionales o subsidiarios pueden utilizarse en una deducción siempre que no estén cancelados.
+c) Una prueba por casos permite partir de cualquiera de los casos y dar pasos de inferencia hasta encontrar la conclusión.
+d) La regla de inferencia denominada "teorema de la deducción" propicia la eliminación del condicional.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Señale cuál de las siguientes afirmaciones sobre las tautologías es incorrecta:
+a) En las equivalencias tautológicas no se cumple la ley de intercambio.
+b) Si en una tautología se sustituye una variable enunciativa por cualquier forma enunciativa, el resultado sigue siendo una tautología.
+c) La regla de modus ponens transmite la tautologicidad.
+d) Si A y A → B son tautologías, entonces B es una tautología.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Dadas dos formas enunciativas A y B, cuál de las siguientes afirmaciones es cierta:
+a) No siempre se da el caso de que, si A y A → B son tautologías, entonces B sea una tautología.
+b) La disyunción exclusiva de A y B supone la no equivalencia de A y B.
+c) El concepto de valoración de A o B, en la lógica de enunciados, se corresponde con el más general de valoración en la lógica de predicados.
+d) A y B son lógicamente equivalentes si y sólo si para toda valoración ϑ, si ϑ(A)=V entonces ϑ(B)=V.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indíquese de cuál de las siguientes fbf's es modelo la interpretación I = ⟨{1,2}, J⟩ con f(1)=2, f(2)=1, P(1)=F, P(2)=V, Q(1,1)=V, Q(1,2)=V, Q(2,1)=F, Q(2,2)=V:
+a) P(a).
+b) (∀y)(∀x)Q(y, f(x)).
+c) (∀x)P(f(x)).
+d) (∃y)(∀x)Q(y, f(x)).
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Los dominios de interpretación infinitos, como por ejemplo el conjunto de los números reales:
+a) hacen que el número de predicados sea infinito.
+b) impiden la corrección de la lógica de enunciados.
+c) hacen consistente la lógica de predicados.
+d) dificultan el mecanismo de decidibilidad de la lógica de predicados.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: El grado de una forma enunciativa es:
+a) Una aplicación del conjunto de formas enunciativas al conjunto de los números naturales, que computa el número de conectivas de la forma enunciativa.
+b) Una aplicación del conjunto de formas enunciativas al conjunto de los posibles valores lógicos, {V,F}.
+c) Ninguna de las otras opciones.
+d) Una aplicación del conjunto de formas enunciativas al conjunto de los números naturales, que calcula el número de letras enunciativas de la forma enunciativa.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: En un sistema formal:
+a) Ninguna de las anteriores.
+b) Es consistente si se puede deducir cualquier fbf a partir de un conjunto Γ de fbfs.
+c) La consistencia está asegurada.
+d) La consistencia se asegura mediante el método de las tablas de verdad.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indique cuál de las siguientes fórmulas es una forma normal conjuntiva:
+a) (p ∧ ¬q) ∨ ¬r.
+b) p ∧ (¬q ∨ s) ∧ (q ∨ ¬r).
+c) (p ∧ q) ∨ (r ∧ s).
+d) p ∧ ¬(q ∨ r).
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Dada la cadena de símbolos (f(x) → P(g(x))) del alfabeto de L:
+a) Es una fbf abierta de L.
+b) Sería una fbf cerrada de L si no estuviera la g.
+c) No es una fbf abierta de L.
+d) Sería una fbf cerrada de L si en vez de la variable x estuviera la constante a.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicad cuál de los siguientes es un enunciado declarativo:
+a) Califragilistico espialidoso no es así.
+b) ¡Ay! ¡qué lío más grande!
+c) La construcción del metro fue muy costosa.
+d) tráeme la ropa cuanto antes mejor.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indique cuál de las siguientes fórmulas es una forma normal disjuntiva:
+a) p ∨ ¬(q ∧ r).
+b) (p ∨ q) ∧ (r ∨ s).
+c) (p ∨ ¬q) ∧ ¬r.
+d) p ∨ (¬q ∧ s) ∨ (q ∧ ¬r).
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: El símbolo "⊢L":
+a) es un símbolo de L.
+b) no es un metasímbolo de L.
+c) es un símbolo de L y "Γ ⊢L A" es el enunciado acerca de L que afirma que la fbf A es derivable a partir de Γ.
+d) es un metasímbolo de L y una expresión como "Γ ⊢L A" no forma parte del lenguaje L.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: ¿Cuál de los siguientes no es un conjunto adecuado de conectivas?
+a) {↓}.
+b) {→,∨}.
+c) {¬,→}.
+d) {¬,∧,∨}.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: La lógica trata sobre:
+a) El estudio de la relación de inferencia entre dos premisas de un argumento.
+b) El estudio de las reglas de inferencia aplicables en los procesos inductivos.
+c) El estudio de la relación de consecuencia entre solo una premisa y una conclusión de un argumento.
+d) El estudio de las leyes del razonamiento pero no desde una perspectiva psicológica.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes expresiones es un término de L?
+a) f(g(h(x,a))).
+b) f(g(h(P(x),a))).
+c) f(P(h(x,a))).
+d) P(f(g(h(x,a)))).
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: El teorema de intercambio, desde el punto de vista práctico, puede entenderse como una regla de inferencia que permite:
+a) Sustituir términos iguales en el contexto de una expresión.
+b) Sustituir fórmulas sintácticamente iguales en el contexto de una expresión.
+c) Sustituir fbf's por otras fbf's en el contexto de una expresión.
+d) Sustituir fórmulas semánticamente iguales en el contexto de una expresión.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: El sistema L es decidible debido a que:
+a) Disponemos del mecanismo de tablas de verdad.
+b) Todas las respuestas propuestas son correctas.
+c) Disponemos de un sistema de deducción natural.
+d) Es correcto y consistente.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: La corrección de un argumento se formula en términos de:
+a) Posibilidad y verdad.
+b) Necesidad y verdad.
+c) Posibilidad y falsedad.
+d) Necesidad y falsedad.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Una forma argumentativa A1,A2,...,An ⊢ A es inválida si:
+a) Ninguna atribución veritativa hace verdaderas todas las premisas.
+b) Existe una atribución veritativa tal que A1, A2, ..., An toman el valor V y A toma el valor F.
+c) Para toda atribución veritativa que hace verdaderas las premisas, A es también verdadera.
+d) A es una tautología.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Dada una atribución veritativa α, y una forma enunciativa condicional A → B, α(A → B) = V si y solamente si:
+a) no es el caso que α(B)=V y α(A)=F.
+b) α(A) = α(B).
+c) no es el caso que α(A)=V y α(B)=F.
+d) no es el caso que α(A)=V o α(B)=F.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: En un sistema de deducción natural un teorema se puede probar a priori:
+a) Sólo mediante deducción indirecta.
+b) Mediante deducción directa o indirecta.
+c) Sólo mediante deducción directa.
+d) No se pueden probar.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Sean A y B fbf's de L y Γ un conjunto de fbf's de L (que puede ser vacío). ¿Cuál de las siguientes afirmaciones es cierta?
+a) Todas las otras afirmaciones son falsas.
+b) Γ es inconsistente si y sólo si Γ ⊢ (B ∧ ¬B).
+c) Siempre se cumple que si Γ ∪{A} ⊢ B entonces Γ ⊢ (A → B).
+d) Es posible decidir si Γ ⊢ A.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Sea A≡((¬p→q)→(p→¬q)). Se cumple que:
+a) A es una contradicción.
+b) A es una tautología.
+c) A es una contingencia.
+d) Ninguna de las anteriores.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Sobre los conjuntos adecuados de conectivas puede afirmarse que:
+a) Las tres afirmaciones anteriores son incorrectas.
+b) La barra de Pierce expresa la negación de la conjunción y, por sí misma, forma un conjunto adecuado de conectivas.
+c) El negador por sí sólo constituye un conjunto adecuado de conectivas.
+d) Son conjuntos para los que toda función veritativa puede representarse por medio de una forma enunciativa en la que sólo intervienen conectivas de ese conjunto.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: En la lógica de proposiciones, el enunciado "ganaré la carrera a menos que me caiga" (r: "me caigo", s: "ganaré la carrera") se podría formalizar como:
+a) s→¬r.
+b) s→r.
+c) ¬s→r.
+d) r→¬s.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Se dice que una variable está libre cuando:
+a) Está cuantificada por un particularizador precedido de un generalizador.
+b) Aparece sola en una fórmula.
+c) No está ligada. Esto es, no aparece en el radio de acción de un cuantificador que la cuantifica.
+d) Es un argumento de un functor.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Se dice que una variable está ligada cuando:
+a) Aparece en un argumento de un término o una fórmula atómica.
+b) Está cuantificada por un particularizador o un generalizador.
+c) Aparece libre en el radio de acción de un cuantificador que la cuantifica.
+d) Es un argumento de un símbolo de relación o de función.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Una interpretación en L define:
+a) Un dominio y una aplicación que asigna significado a todos los símbolos peculiares del formalismo.
+b) Una aplicación que asigna a cada variable de L un elemento del dominio de la valoración.
+c) Si la fbf es cerrada, un dominio y una aplicación que asigna significado a todas sus variables ligadas.
+d) Un dominio y una asignación de 'significado' a todos los símbolos del formalismo.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indíquese de cuál de las siguientes afirmaciones es cierta en la lógica de predicados:
+a) La regla del silogismo hipotético se cumple, pero con ciertas restricciones si las fórmulas no son cerradas.
+b) El teorema de la deducción y el de intercambio se cumplen sin restricciones.
+c) Existe un resultado que demuestra la equivalencia entre los conceptos de deducibilidad y de consecuencia lógica.
+d) Las fórmulas lógicamente válidas son tautologías.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Una sustitución es:
+a) Una aplicación que asigna a cada variable, un elemento del dominio.
+b) Una fbf que puede colocarse en lugar de un término cualquiera.
+c) Una aplicación que asigna a cada término, una variable.
+d) Una aplicación que asigna a cada variable, un término.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes afirmaciones es correcta?
+a) Un sistema formal correcto necesariamente es completo.
+b) Los sistemas correctos necesariamente son decidibles.
+c) Ninguna de las anteriores.
+d) Puede haber sistemas que no sean simultáneamente consistentes y completos.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicad cuál de las siguientes afirmaciones es falsa (sobre el condicional y los argumentos):
+a) El condicional A → B es verdadero siempre que no se dé el caso de que el antecedente A sea verdadero y el consecuente B sea falso.
+b) La construcción "if-then", utilizada en muchos lenguajes de programación, difiere del condicional empleado en lógica.
+c) La forma enunciativa p → q puede simbolizar un enunciado de la forma: "no p a menos que q".
+d) Un argumento es correcto si y sólo si cuando sus premisas son falsas su conclusión también lo es.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indique cuál de las siguientes fórmulas es una cláusula de Horn:
+a) p∨q∨r.
+b) p∧¬q∧¬r.
+c) p∨¬q∨¬r.
+d) p∨¬q∨r.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Dada la interpretación I = ⟨DI, J⟩ con DI=IN, J(a)=2, J(f)=suc, J(g)=+, J(h)=×, J(P)=Par, J(R)=≈. Indicad para cuál de las siguientes fórmulas es modelo I:
+a) (∀x)(P(x)→P(f(x))).
+b) (∀x)(∀y)R(h(x,y),h(y,x)).
+c) (∀x)(∀y)R(g(f(x),y),f(h(x,y))).
+d) (∀x)R(a,f(x)).
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: En la lógica de proposiciones, dada una atribución veritativa, una valoración es:
+a) Una de las posibles columnas de la tabla de verdad de una forma enunciativa.
+b) Una función cuyo dominio es el conjunto de las formas enunciativas y cuyo rango es el conjunto {V,F}.
+c) La tabla de verdad de una forma enunciativa.
+d) Una función que a cada letra enunciativa de una forma enunciativa le asigna un valor de verdad.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indíquese cuál es el resultado de aplicar a la fbf A = (∀x)[(P(x) → Q(x,y)) ↔ (∃z)(R(y,x,z) ∨ H(z))] la sustitución {x/f(u), y/f(g(a)), z/t}:
+a) (∀x)[(P(x) → Q(x,f(g(a)))) ↔ (∃z)(R(f(g(a)),f(u),z) ∨ H(z))].
+b) (∀x)[(P(x) → Q(x,f(g(a)))) ↔ (∃z)(R(y,x,z) ∨ H(z))].
+c) (∀x)[(P(f(u)) → Q(f(u),f(g(a)))) ↔ (∃z)(R(f(g(a)),f(u),z) ∨ H(z))].
+d) No se puede aplicar la sustitución porque x está cuantificada.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: El sistema L es decidible debido a que:
+a) es correcto y completo.
+b) es posible determinar si una fbf es o no teorema mediante el método de las tablas de verdad.
+c) es posible probar cualquier fórmula.
+d) es un cálculo deductivo axiomático.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicad cuál de las siguientes afirmaciones es correcta:
+a) La decibilidad de un sistema formal implica la existencia de fórmulas deducibles.
+b) Ninguna de las respuestas propuestas.
+c) La indecibilidad de un sistema formal implica la existencia de varios algoritmos y se puede determinar cuál es el correcto.
+d) La decibilidad de un sistema formal está relacionada con la propiedad de insatisfacibilidad.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Sea A≡(p∧q→r)↔(p→(¬q∨r)), se cumple que:
+a) A es una contradicción.
+b) A es una tautología.
+c) Ninguna de las propuestas.
+d) A es una contingencia.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Dada la interpretación I = ⟨{1,2}, J⟩ donde J(a)=1, J(f)=f, J(P)=P, J(Q)=Q con f(1)=2, f(2)=1, P(1)=F, P(2)=V, Q(1,1)=V, Q(1,2)=V, Q(2,1)=F, Q(2,2)=V. Indíquese cuál de las siguientes afirmaciones es cierta:
+a) I es modelo de la fbf (∀x)(∀y)Q(y,f(x)).
+b) La valoración ϑ en I, tal que ϑ(x)=1, satisface la fbf Q(f(x),a).
+c) La valoración ϑ en I, tal que ϑ(x)=1, satisface la fbf (∃x)P(f(x)).
+d) Ninguna de las otras afirmaciones es cierta.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Dada una interpretación I y una fbf cerrada A, indíquese cuál de las siguientes afirmaciones es falsa:
+a) A será falsa en I si y sólo si no existe valoración v en I que satisfaga A.
+b) Ninguna de las propuestas.
+c) I será modelo de la fbf A si y sólo si para toda valoración v en I, v satisface A.
+d) A será verdadera en I si y solo si para toda valoración v en I, v satisface A.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: En la lógica de proposiciones, una valoración:
+a) se corresponde con el concepto de Interpretación de la lógica de predicados.
+b) se corresponde con el concepto de evaluación de la lógica de predicados.
+c) es una asignación de valores de verdad a las letras enunciativas de una forma enunciativa.
+d) es una deducción que permite saber si una forma enunciativa es correcta.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicad cuál de las siguientes afirmaciones es correcta (sobre corrección y completitud):
+a) Ninguna de las respuestas propuestas.
+b) Sólo los teoremas de la corrección y completitud de L confirman la equivalencia entre el concepto semántico de validez y el sintáctico de demostración.
+c) Los teoremas de la corrección y completitud de L y Kc confirman la equivalencia entre el concepto semántico de validez y el sintáctico de demostración.
+d) Los teoremas de la completitud y consistencia de L y Kc confirman la equivalencia entre el concepto semántico de validez y el sintáctico de demostración.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Dada la interpretación I = ⟨{1,2}, J⟩ con f(1)=2, f(2)=1, P(1)=F, P(2)=V, Q(1,1)=V, Q(1,2)=V, Q(2,1)=F, Q(2,2)=V. Indíquese cuál de las siguientes afirmaciones es falsa:
+a) Alguna de las afirmaciones propuestas es falsa.
+b) I es modelo de la fbf (∀x)(∃y)Q(y,f(x)).
+c) La valoración ϑ en I, tal que ϑ(x)=1, satisface la fbf (∀x)P(f(x)).
+d) La valoración ϑ en I, tal que ϑ(x)=1, satisface la fbf P(f(x)).
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: En la lógica de proposiciones, dada una atribución veritativa, una valoración es:
+a) Una función cuyo dominio es el conjunto de las formas enunciativas y cuyo rango es el conjunto {V,F}.
+b) Una de las posibles columnas de la tabla de verdad de una forma enunciativa.
+c) La tabla de verdad de una forma enunciativa.
+d) Una función que a cada letra enunciativa de una forma enunciativa le asigna un valor de verdad.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Dada la interpretación I = ⟨DI, J⟩ con DI=IN, J(a)=2, J(f)=suc, J(g)=+, J(h)=×, J(P)=Par, J(R)=≈. Indicad para cuál de las siguientes fórmulas es modelo I:
+a) (∀x)(P(x)→P(f(x))).
+b) (∀x)(∀y)R(g(f(x),f(y)),f(g(x,y))).
+c) (∃x)R(a,f(x)).
+d) (∀x)(∀y)R(g(x,y),h(y,x)).
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Dada la interpretación I = ⟨DI, J⟩ con DI=IN, J(a)=0, J(b)=2, J(f)=suc, J(g)=+, J(h)=×, J(P)=Par, J(R)=≈. Indicad para cuál de las siguientes fórmulas es modelo I:
+a) (∀x)(∃y)[R(y,g(h(b,x),f(a)))→¬P(y)].
+b) P(f(a)).
+c) (∀x)(∀y)(∃z)R(g(x,z),y).
+d) (∀x)(P(x)∧R(x,b)).
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicad cuál de las siguientes afirmaciones, relativas a dos formas enunciativas A y B, es falsa (variante):
+a) Son demostrablemente equivalentes si y sólo si ⊢L (A → B) y ⊢L (B → A).
+b) Son demostrablemente equivalentes si y sólo si ⊢L (A ↔ B).
+c) Son demostrablemente equivalentes si y sólo si A ⇔ B.
+d) Todas las anteriores afirmaciones son incorrectas.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicad cuál de las siguientes afirmaciones es correcta (sobre la decibilidad):
+a) La decibilidad de un sistema formal implica la existencia de fórmulas deducibles.
+b) Ninguna de las respuestas propuestas.
+c) La indecibilidad de un sistema formal implica la existencia de varios algoritmos y se puede determinar cuál es el correcto.
+d) La decibilidad de un sistema formal está relacionada con la propiedad de insatisfacibilidad.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Dada la interpretación I = ⟨DI, J⟩ con DI=IN, J(a)=2, J(f)=suc, J(g)=+, J(h)=×, J(P)=Par, J(R)=≈. Indicad para cuál de las siguientes fórmulas es modelo I (variante):
+a) (∀x)(∀y)R(g(x,y),h(y,x)).
+b) (∀x)(P(x)→P(f(x))).
+c) (∃x)R(a,f(x)).
+d) (∀x)(∀y)R(g(f(x),f(y)),f(g(x,y))).
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Dada la interpretación I = ⟨DI, J⟩ con DI=IN, J(a)=2, J(f)=suc, J(g)=+, J(h)=×, J(P)=Par, J(R)=≈. Indicad para cuál de las siguientes fórmulas es modelo I (variante 2):
+a) (∀x)(P(x)→P(f(x))).
+b) (∀x)(∀y)R(h(x,y),h(y,x)).
+c) (∀x)(∀y)R(g(f(x),y),f(h(x,y))).
+d) (∀x)R(a,f(x)).
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicad cuál de las siguientes expresiones de L no es una expresión bien formada (variante predicados):
+a) (∀x)(R2(x,Q(b,y))).
+b) f02(b,c).
+c) R12(c,g(a)).
+d) (∃x)(∀y)(Q(x) → R(x,y)).
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indique cuál de las siguientes expresiones es un término de L (variante):
+a) f(P(h(x,a))).
+b) f(g(h(P(x),a))).
+c) P(f(g(h(x,a)))).
+d) f(g(h(x,a))).
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Indicad cuál es el resultado de aplicar la sustitución {x/y, y/K, w/z, z/x} a la expresión E ≡ P(K, y, f(w)):
+a) P(x,y,f(x)).
+b) P(y,z,f(z)).
+c) P(y,K,f(z)).
+d) P(x,x,f(x)).
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Sea A≡((¬p→q)↔(p→¬q)). Se cumple que (variante):
+a) A es una tautología.
+b) A es una contradicción.
+c) Ninguna de las otras respuestas.
+d) A es una contingencia.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: La lógica puede presentarse a dos niveles de formalización (variante):
+a) inductiva o deductiva.
+b) deducción natural o axiomática.
+c) sintáctica o semántica.
+d) proposicional o predicados.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Una fbf A es verdadera en I si y sólo si (variante):
+a) A es satisfecha por todas las posibles valoraciones ϑ en I.
+b) Toda valoración x-equivalente de ϑ satisface I.
+c) Si la fbf no es cerrada, basta con que exista una valoración ϑ que satisfaga A.
+d) Toda valoración ϑ satisface I.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Dada una atribución veritativa α, y una forma enunciativa condicional A → B, α(A → B) = V si y solamente si (variante):
+a) no es el caso que α(B)=V y α(A)=F.
+b) α(A) = α(B).
+c) no es el caso que α(A)=V y α(B)=F.
+d) no es el caso que α(A)=V o α(B)=F.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Sea A≡((¬p→¬q)↔(¬r∨(q∨¬p))). Es una (variante de enunciado):
+a) verdad semántica.
+b) contradicción.
+c) contingencia.
+d) tautología.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: La regla de generalización del sistema KL afirma que:
+a) De (∀x)A se puede inferir A{x/t} para cualquier término t.
+b) De A se puede inferir (∀x)A, siendo x cualquier variable.
+c) De A → B se puede inferir (∀x)(A → B) sin restricciones.
+d) De A y (∀x)B se puede inferir (∀x)(A ∧ B).
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: ¿Qué condición debilita el teorema de la deducción en KL respecto al de L?
+a) La fbf A debe ser cerrada para poder aplicarlo.
+b) La deducción no debe contener aplicaciones de la regla de generalización respecto a una variable libre en A.
+c) El conjunto Γ debe ser finito y consistente.
+d) La fbf B debe ser una tautología del sistema L.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes afirmaciones sobre KL es falsa?
+a) Si ⊢KL A entonces |= A.
+b) Si |= A entonces ⊢KL A.
+c) KL es decidible en general.
+d) Γ |= A si y sólo si Γ ⊢KL A para fbf's cerradas.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Según la Definición 6.3.8, un sistema de primer orden S es completo cuando:
+a) Todo teorema de S es lógicamente válido.
+b) Para toda fbf cerrada A de S, si |= A entonces ⊢S A.
+c) Para toda fbf cerrada A de S, o bien ⊢S A o bien ⊢S ¬A.
+d) S contiene un número finito de axiomas y una única regla de inferencia.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Sea σ la sustitución {x/f(z), y/a}. ¿Cuál es el resultado de aplicar σ a (∀x)P(x,y)?
+a) (∀x)P(f(z),a).
+b) (∀x)P(x,a).
+c) (∀w)P(w,a).
+d) (∀x)P(f(z),y).
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Al aplicar la sustitución {x/t} a (∀x)A, si x no está libre en (∀x)A:
+a) Se sustituye x por t dentro de A obteniendo (∀x)A{x/t}.
+b) El resultado es (∀x)A sin ningún cambio.
+c) Se renombra la variable ligada antes de sustituir.
+d) La sustitución no puede aplicarse.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes es una consecuencia directa de la Proposición 6.3.10?
+a) Si Γ es satisfacible entonces Γ es consistente.
+b) Si Γ es insatisfacible entonces Γ es inconsistente, y viceversa.
+c) Si Γ es consistente entonces Γ es decidible.
+d) Si Γ es inconsistente entonces Γ ⊢KL A para ninguna A.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Un marco en lógica modal es:
+a) Un par ⟨DI, J⟩ donde DI es un dominio no vacío y J es una función de interpretación.
+b) Un par ⟨W, R⟩ donde W es un conjunto no vacío y R es una relación sobre W.
+c) Una función que asigna valores de verdad a fbf's modales en cada interpretación.
+d) Un conjunto de mundos posibles junto con una valoración veritativa.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Una asignación en un marco M = ⟨W, R⟩ es:
+a) Una aplicación que asigna a cada mundo posible un elemento del dominio DI.
+b) Una función α : W × {p1, p2, ..., pn} → {V, F} que asigna a cada par (mundo, letra enunciativa) un valor de verdad.
+c) Una valoración del sistema L extendida mediante cuantificadores modales.
+d) Una función que asigna a cada fbf modal un único valor de verdad global.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: En lógica modal, ϑ{M,α}(w, □A) = V si y sólo si:
+a) ϑ{M,α}(w, A) = V en el propio mundo w.
+b) A es una tautología del sistema proposicional L.
+c) ϑ{M,α}(w', A) = V para todo w' ∈ W tal que w'Rw.
+d) Existe algún w' ∈ W tal que w'Rw y ϑ{M,α}(w', A) = V.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: En lógica modal, ϑ{M,α}(w, ◇A) = V si y sólo si:
+a) A es verdadera en todos los mundos posibles del marco M.
+b) A es verdadera en el mundo w sin necesidad de mundos accesibles.
+c) A es lógicamente válida en el sistema KL.
+d) Existe algún w' ∈ W tal que w'Rw y ϑ{M,α}(w', A) = V.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Una forma enunciativa A es válida en un marco M para una asignación α si:
+a) A es verdadera en al menos un mundo posible w del marco M.
+b) A es verdadera en todo mundo posible w del marco M.
+c) A es una tautología del sistema proposicional L.
+d) A es verdadera en el mundo inicial del marco M.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Un marco temporal es un par ⟨S, ≤⟩ donde:
+a) S es un conjunto de mundos posibles y ≤ es una relación simétrica sobre S.
+b) S es un conjunto de estados y ≤ es una relación reflexiva y transitiva sobre S.
+c) S es un dominio de interpretación y ≤ es una relación de orden entre términos.
+d) S es un conjunto de fbf's cerradas y ≤ es la relación de consecuencia lógica.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Un lenguaje de segundo orden se distingue de uno de primer orden en que:
+a) Permite cuantificar sobre predicados y funciones, no sólo sobre individuos.
+b) Es siempre decidible, a diferencia de los lenguajes de primer orden.
+c) Sus cuantificadores sólo pueden aplicarse sobre constantes del dominio.
+d) Es equivalente en expresividad a la lógica proposicional.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes afirmaciones sobre la consistencia de Γ en KL es falsa?
+a) Γ es consistente si y sólo si existe alguna fbf de L que no puede deducirse a partir de Γ.
+b) Γ es inconsistente si y sólo si cualquier fbf de L es deducible a partir de Γ.
+c) Γ es consistente si y sólo si existe una fbf A tal que Γ ⊢KL A y Γ ⊢KL ¬A.
+d) Γ es insatisfacible si y sólo si Γ es inconsistente.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: En una teoría por defecto △ = ⟨D, Γ⟩, el conjunto Γ representa:
+a) Las reglas de inferencia por defecto que pueden aplicarse en ausencia de información contraria.
+b) Las fórmulas de un lenguaje de primer orden denominadas hechos.
+c) El conjunto de consecuencias lógicas derivadas de D.
+d) Los mundos posibles en los que las reglas de D son aplicables.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: En una regla de inferencia por defecto de la forma A(x):B1(x),...,Bn(x) / C(x), la precondición es:
+a) C(x), que es lo que se concluye al aplicar la regla.
+b) Cada una de las fórmulas Bi(x), que justifican la aplicación.
+c) A(x), que debe satisfacerse para poder aplicar la regla.
+d) El conjunto {B1(x),...,Bn(x), C(x)} considerado conjuntamente.
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes afirmaciones sobre el axioma K6 de KL es correcta?
+a) Permite eliminar el cuantificador universal cuando x no aparece en la fórmula.
+b) Establece que (∀x)(A → B) → (A → (∀x)B), siempre que x no aparezca libre en A.
+c) Permite instanciar el cuantificador universal sobre cualquier término t sin restricciones.
+d) Es equivalente al axioma L2 del sistema proposicional L.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes afirmaciones es correcta respecto a la relación entre L y KL?
+a) KL extiende L añadiendo cuantificadores, dos reglas de inferencia y tres axiomas adicionales.
+b) KL y L son equivalentes en expresividad ya que todo lo expresable en KL puede expresarse en L.
+c) L es decidible y KL también lo es en general por ser una extensión conservadora de L.
+d) KL contiene las mismas reglas de inferencia que L sin añadir ninguna nueva.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Una fbf A de L es una tautología en el sentido de la Definición 6.3.1 si:
+a) Es verdadera en toda interpretación I de L.
+b) Proviene por sustitución de una tautología del sistema proposicional L.
+c) Es demostrable en el sistema KL sin necesidad de premisas.
+d) Es satisfacible en al menos una interpretación I de L.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes afirmaciones sobre la Proposición 6.3.2 es correcta?
+a) Si A es una tautología de L, entonces A es lógicamente verdadera en KL.
+b) Si A es lógicamente verdadera en KL, entonces A es una tautología de L.
+c) Toda fbf lógicamente válida de L es también un axioma de KL.
+d) Las tautologías de L y las fbf's lógicamente válidas de KL son conjuntos disjuntos.
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes describe correctamente la noción de fbf independiente de un conjunto Γ?
+a) A es independiente de Γ si A ∈ Γ y A es una tautología.
+b) A es independiente de Γ si y sólo si Γ ⊭ A.
+c) A es independiente de Γ si Γ ⊢KL A pero Γ ⊭ ¬A.
+d) A es independiente de Γ si Γ es inconsistente.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: Según la Proposición 5.4.28, Γ |= B si y sólo si:
+a) Γ ∪ {B} es insatisfacible.
+b) Γ ∪ {¬B} es insatisfacible.
+c) B es una fbf lógicamente válida de L.
+d) Γ ⊢KL ¬B.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes afirmaciones sobre la satisfacibilidad en lógica de predicados es falsa?
+a) Una fórmula puede ser satisfacible y a la vez no ser lógicamente válida.
+b) A es insatisfacible si y sólo si para toda interpretación I, A es falsa en I.
+c) A es satisfacible si y sólo si existe una interpretación I y una valoración ϑ en I que satisface A.
+d) Toda fórmula lógicamente válida es también insatisfacible.
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes afirmaciones sobre la Proposición 5.4.18 es correcta?
+a) Para toda fbf abierta A e interpretación I, I |= A o I |= ¬A.
+b) Para toda fbf cerrada A e interpretación I, I |= A o I |= ¬A.
+c) Para toda fbf cerrada A, A es lógicamente válida o es insatisfacible.
+d) Para toda interpretación I y fbf A, ϑ satisface A o ϑ satisface ¬A para toda valoración ϑ.
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas_Logica.txt
+Verificación: comprobada
+---

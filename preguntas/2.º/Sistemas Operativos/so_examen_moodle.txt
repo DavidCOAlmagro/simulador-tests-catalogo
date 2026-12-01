@@ -1,0 +1,3860 @@
+@titulo: Sistemas Operativos · Examen de Moodle
+
+P: El método de acceso indexado a los archivos permite
+a) La utilización eficiente del método de acceso directo con archivos de gran tamaño
+b) Simular el acceso directo utilizando un método de acceso secuencial
+c) Acceder aleatoriamente a los registros de un archivo mediante el número del registro
+d) Simular el acceso secuencial utilizando un método de acceso directo
+e) El acceso a los registros del archivo a través un índice
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El concepto de directorio inicial es común
+a) Ninguna de las otras respuestas es correcta
+b) En sistemas operativos multiprogramados
+c) En sistemas operativos monoprogramados
+d) En las estructuras de directorio de árbol, de grafo acíclico y de grafo general
+e) En sistemas operativos sin sistema de protección de archivos
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Considerar la siguiente tabla de segmentos
+Segmento Base Longitud
+0 350 145
+1 1200 435
+2 9639 525
+4 10 310
+5 5675 1677
+¿Cuál es la dirección física correspondiente a la dirección lógica (4, 305) que tiene el formato (página, desplazamiento) con números en base decimal?
+a) 5980
+b) Excepción
+c) 615
+d) 315
+e) 305
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Dada la siguiente carga de trabajo (las unidades de tiempo son arbitrarias y la E/S puede ser realizada por varios procesos simultáneamente) y utilizando
+una planificación SJF no apropiativa
+Trabajo T. de Llegada Rf. 1 de CPU Rf. de E/S Rf. 2 de CPU
+1 0 3 3 1
+2 1 1 3 1
+3 2 1 2 3
+¿Cuál es el tiempo de espera del trabajo 2?
+a) 3
+b) 1
+c) 2
+d) 5
+e) 0
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: De las siguientes líneas de salida del comando ls -l ¿cuál describe un enlace simbólico a un fichero?
+a) srwxr-xr-x 2 santiago informa 40960 2004-10-27 08:11 otro...
+b) -rw------- 1 santiago informa 121861 2004-09-22 13:52 seguridad...
+c) brwxr--r-- 2 santiago informa 1532 2004-11-15 19:57 test...
+d) drwxr-xr-x 2 santiago informa 4096 2004-10-27 08:11 sindicato...
+e) lrwxr-xr-x 2 santiago informa 40960 2004-10-27 08:11 docu...
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si la llamada fork() dentro de un programa se ejecuta con éxito, entonces devuelve
+a) Al padre: el PID del proceso padre. Al hijo: el valor 0
+b) Al padre: el PID del proceso hijo creado. Al hijo: el valor 0
+c) Al padre: el PID del padre. Al hijo: el valor PID del hijo creado
+d) Al padre: el PID del proceso hijo creado. Al hijo: el valor PID del padre
+e) Al padre: el valor 0. Al hijo: el valor PID del proceso padre
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Dada la siguiente carga de trabajo (las unidades de tiempo son arbitrarias y la E/S puede ser realizada por varios procesos simultáneamente) y utilizando
+una planificación SJF no apropiativa
+Trabajo T. de Llegada Rf. 1 de CPU Rf. de E/S Rf. 2 de CPU
+1 0 3 3 1
+2 1 1 3 1
+3 2 1 2 3
+¿Cuál es el tiempo de retorno del trabajo 1?
+a) 1
+b) 4
+c) 7
+d) 6
+e) 5
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si ejecutamos la orden gcc -Inuevo -Lantiguo otrodir/ejemplo.c archivo.c -lm
+a) Se buscarán las bibliotecas necesarias en primer lugar en el directorio nuevo
+b) Se buscarán las cabeceras necesarias en primer lugar en el directorio nuevo
+c) Se obtendrá un error porque se está intentando compilar más de un archivo fuente
+d) Se obtendrá un error porque no se ha especificado un nombre para el archivo de salida
+e) Se obtendrá un error debido a que no se ha usado la opción -ansi
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una función típica del nivel de software independiente del dispositivo es
+a) La escritura en los registros de los controladores
+b) Enviar comandos al controlador del dispositivo
+c) La reactivación del manejador del dispositivo cuando se completa una operación de entrada/salida
+d) La asignación de nombres de alto nivel a los dispositivos
+e) La implementación del modelo de programación de entrada/salida controlada por programa
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un sistema de tiempo compartido asegura
+a) El acceso simultáneo al procesador de varios usuarios
+b) Una respuesta del sistema a cualquier petición de usuario en un tiempo prefijado
+c) La respuesta inmediata a las peticiones de cualquier usuario del sistema
+d) La asignación de un procesador virtual a cada usuario
+e) La utilización simultánea de un periférico por parte de los programas
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si la variable a contiene una estructura de tipo struct stat correspondiente a un determinado archivo de datos, la siguiente operación alterará el valor del
+campo a.st_ctime
+a) Ninguna de las otras respuestas es correcta
+b) Crear un nuevo enlace físico al archivo
+c) Leer las entradas del directorio en el que se encuentra el archivo
+d) Leer todos los registros del archivo
+e) Eliminar un enlace simbólico que apunta al archivo
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La carga dinámica en memoria
+a) No necesita soporte del sistema operativo pues se implementa a través del diseño del programa
+b) Permite disminuir el grado de multiprogramación del sistema
+c) Consiste en mantener en memoria sólo las instrucciones y datos que son necesarios en cada momento
+d) Aumenta la fragmentación externa del sistema
+e) Consiste en código para localizar las funciones de la biblioteca en memoria que es sustituido por la dirección en memoria de la función
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un sistema de procesamiento por lotes se caracteriza por
+a) La gestión de forma simultánea de múltiples trabajos con un solo procesador
+b) La programación de trabajos por hojas de reserva
+c) El solapamiento del cálculo de varios trabajos
+d) La falta de interacción entre el usuario y el trabajo mientras éste se ejecuta
+e) La clasificación de trabajos por usuario
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El manejador de interrupciones del reloj de un computador determinado requiere 1 milisegundo por cada pulso de reloj (incluido el tiempo de
+conmutación entre procesos). El reloj funciona a 50 Hz. ¿Qué porcentaje del procesador está dedicado al reloj?
+a) 6%
+b) 0,02%
+c) 50%
+d) 0,001%
+e) 5%
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Para qué sirve la función telldir?
+a) Devuelve la posición actual asociada a un flujo de directorio
+b) Determina el tamaño total de un flujo de directorio
+c) No hace nada, porque no existe
+d) Ninguna de las otras respuestas es correcta
+e) Ajusta la posición actual asociada a un flujo de directorio apuntando a la posición inicial
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Qué genera la orden
+gcc -O2 prueba.c
+a) Un fichero ejecutable a.out ignorando los errores de nivel 2
+b) Un archivo ejecutable a.out con un nivel 2 de optimización
+c) El compilador pedirá que le demos el nombre del fichero objeto para poder compilar
+d) Sólo se obtiene el fichero prueba.o pero no el ejecutable
+e) Nada. Se producirá un error de compilación
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Queremos que el fichero p2.c pueda ser leído, modificado y ejecutado por el propietario, leído por el grupo y sin ningún permiso para el resto del
+mundo. Para ello, el formato simbólico de cambio de modo que se deberá usarse en chmod será
+a) u=rwx,g=r,o-rwx
+b) u=rwx,g=rw,o-rw
+c) u=+rwx,g-r,o+rwx
+d) u-rwx,g-r,o+rwx
+e) u=rw,g=r,o-x
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes tareas no es responsabilidad del componente de gestión de la memoria principal de un sistema operativo?
+a) Decidir si hay o no espacio disponible para cargar un proceso determinado
+b) Conocer qué partes de la memoria están utilizadas y por quién
+c) Ninguna de las otras respuestas es correcta
+d) Asignar y reclamar espacio de memoria cuando sea necesario
+e) Gestionar el almacenamiento temporal de entrada/salida
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿En qué consiste la generación de un sistema operativo?
+a) En la configuración y generación de un sistema operativo para su utilización en un computador concreto
+b) En la configuración y generación de la inicialización de un sistema operativo
+c) En el diseño y la codificación del núcleo del sistema operativo
+d) En el diseño y la codificación de la distribución del sistema operativo
+e) En el diseño de un sistema operativo para ser portable entre distintas arquitecturas hardware
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si quiero detectar todos los posibles warnings al compilar archivos fuente ¿qué opción debo pasar al gestor de compilación gcc?
+a) -c
+b) -g
+c) Ninguna especial. gcc me informará de todos los warnings por defecto
+d) -Wall
+e) -S
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La llamada al sistema fchmod permite
+a) Cambiar los permisos de un nodo del sistema de archivos indicando un descriptor de archivo valido
+b) Cambiar el método de acceso de un archivo indicando el nombre del archivo
+c) Cambiar los permisos de acceso a un archivo por parte de un proceso cuyo usuario tiene permiso de lectura y escritura en el archivo
+d) Cambiar los permisos de un nodo del sistema de archivo indicando el nombre del nodo y en función del valor de la máscara de creación de archivos
+e) Cambiar los permisos de un nodo del sistema de archivos indicando el nombre del nodo
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un proceso en un sistema UNIX que desee utilizar un dispositivo de entrada/salida debe utilizar la siguiente llamada al sistema
+a) ioctl
+b) mknod
+c) iopen
+d) fopen
+e) open
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Las llamadas al sistema operativo
+a) Permiten a un programa realizar peticiones al sistema
+b) Permiten escribir un sistema operativo
+c) No se pueden hacer desde lenguajes de alto nivel
+d) Permiten al usuario realizar peticiones al sistema operativo desde el intérprete de comandos
+e) Son los comandos de un sistema operativo
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una biblioteca de interfaz de llamadas al sistema
+a) Ninguna de las otras respuestas es correcta
+b) Permite ejecutar las llamadas al sistema independientemente del modo de ejecución del procesador
+c) Es la definición de funciones en lenguaje de alto nivel que realizan las llamadas al sistema
+d) Permite acelerar la velocidad de ejecución de las llamadas al sistema
+e) Permite que el código binario de una aplicación utilice las llamadas al sistema
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Generalmente, cuando se termina el tratamiento de una interrupción
+a) Se termina el programa interrumpido
+b) Se ejecuta la siguiente instrucción-máquina del programa interrumpido
+c) Se ejecuta la instrucción-máquina que estaba ejecutando el programa interrumpido
+d) Se ejecuta la instrucción-máquina indicada en la tabla de vectores de interrupción
+e) Se ejecuta otro programa cargado en memoria principal
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si se desea eliminar un directorio que no está vacío debe usarse la orden del shell
+a) tar
+b) tail
+c) mv
+d) rmdir
+e) rm
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La planificación de dispositivos compartidos
+a) Asigna el uso del dispositivo al proceso solicitante con mayor prioridad
+b) Permite no bloquear a los procesos que utilizan concurrentemente un dispositivo
+c) Es utilizada por el sistema operativo para la gestión de procesos en el estado de ejecución
+d) Consiste en mantener una cola de peticiones pendientes de ejecutar y aplicar un algoritmo de ordenación para su ejecución
+e) Consiste en utilizar una técnica de spooling
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una partición de un sistema de archivos
+a) Permite tener varios nombres asociados a un mismo archivo
+b) Es una división lógica de las unidades de almacenamiento de memoria secundaria que no requiere de ningún soporte hardware especial
+c) No puede contener un área con los datos de los archivos incluidos en la partición
+d) Permite acelerar los accesos secuenciales de datos dentro de los archivos
+e) Permite tener archivos de tamaño ilimitado
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El proceso que lee de una tubería UNIX
+a) Obtiene los datos en el mismo orden en que se escribieron
+b) Recibe una señal SIGPIPE cuando la tubería está cerrada
+c) Debe crear un duplicado del descriptor de lectura de la tubería
+d) Debe realizar el mismo número de lecturas que el de escrituras realizado por el proceso emisor
+e) Obtiene un valor de error si el descriptor de escritura ha sido cerrado
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Cómo ejecutarías el fichero creado con la orden
+gcc -g -o prueba prueba.c
+a) ./prueba
+b) ../prueba.out
+c) ./prueba.out
+d) La orden generaría un error. Por lo tanto no se generaría fichero alguno
+e) ./a.out
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Queremos imprimir en pantalla el número de líneas del listado de nuestro directorio de trabajo, incluyendo los nodos ocultos, en formato largo. La orden
+del shell adecuada es
+a) wc > ls -l
+b) ls -al | wc -l
+c) ls | wc
+d) ls > wc -l
+e) cl | ls -l
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Qué es más sencillo, simular un acceso secuencial utilizando un acceso directo o viceversa?
+a) Simular un acceso directo utilizando un acceso secuencial
+b) Depende de la estructura de directorio utilizada
+c) Es igual de sencillo
+d) Simular un acceso secuencial utilizando un acceso directo
+e) No es posible simular un tipo de acceso con el otro tipo de acceso
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un programador en UNIX utiliza en un programa la llamada al sistema exec antes que la llamada fork
+a) Cuando desea que el proceso hijo ejecute el programa indicado en la llamada exec
+b) Ninguna de las otras respuestas es correcta
+c) Para preparar la creación de una tubería entre los dos procesos
+d) Cuando desea que el proceso padre se prepare para utilizar un archivo para comunicarse con el hijo que va a crear mediante la llamada a fork
+e) Para crear un nuevo hilo de ejecución
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El montaje de un sistema de archivos en UNIX es
+a) La operación, por la cual, el sistema de archivos de un dispositivo de almacenamiento se hace accesible a los procesos de un sistema
+b) La instalación del sistema operativo en un dispositivo de almacenamiento
+c) La operación, por la cual, se crean la estructuras de datos necesarias para almacenar archivos en un dispositivo de almacenamiento
+d) Ninguna de las otras respuestas es correcta
+e) La operación, por la cual, en la inicialización del sistema operativo, se reorganizan los bloques físicos de un dispositivo de almacenamiento para disminuir el tiempo medio de acceso a los archivos
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: A un sistema de memoria paginada se le añade el soporte para memoria virtual. Con esto
+a) Se reduce el número de procesos en estado de espera
+b) Se permite la implementación de un sistema de segmentación paginada
+c) Se aumenta la fragmentación externa del sistema
+d) Aumenta el número de marcos disponibles para los procesos según el tamaño del área de intercambio en disco
+e) Se permite disminuir el grado de multiprogramación del sistema
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El núcleo de un sistema operativo es
+a) La parte del sistema operativo residente en memoria que contiene la funcionalidad más utilizada
+b) El conjunto de aplicaciones que suministra el fabricante del sistema operativo para su utilización en un computador
+c) El cargador del sistema operativo en un computador
+d) El cargador de programas del sistema operativo
+e) La parte del sistema operativo con los manejadores de dispositivos
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En UNIX, un proceso hijo hereda del proceso padre
+a) Una copia del espacio de direcciones en memoria principal, los descriptores de archivo abiertos por el padre, las variables de entorno y una tubería de comunicación entre el proceso padre y el hijo
+b) El uso compartido del espacio de direcciones en memoria principal
+c) Una copia del espacio de direcciones en memoria principal, los descriptores de archivo abiertos por el padre y las variables de entorno
+d) Aquellos recursos indicados por los flags que se pasan en la llamada de creación del proceso hijo
+e) Una copia del espacio de direcciones en memoria principal y los descriptores de archivo abiertos por el padre
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un sistema de gestión de memoria es más inflexible si la vinculación de direcciones físicas se realiza
+a) En el momento de la compilación
+b) En el momento de la ejecución de las instrucciones-máquina
+c) Ninguna de las otras respuestas es correcta
+d) En el momento de la carga del programa en memoria
+e) En el momento de la compilación o en la carga del programa en memoria
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La orden del shell chmod 440 ejemplo.txt && cat ejemplo.txt > salida.txt
+a) Cambiará los permisos del archivo ejemplo.txt y enviará la salida de la orden chmod al archivo salida.txt
+b) Cambiará los permisos del archivo ejemplo.txt si el archivo salida.txt no existe
+c) Concatenará el archivo ejemplo.txt con el archivo salida.txt y luego cambiará los permisos de ejemplo.txt
+d) Fallará si el archivo salida.txt no existe
+e) Intentará cambiar los permisos del archivo ejemplo.txt, y si ello es posible, enviará el contenido de ese archivo al archivo salida.txt
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuál es la principal desventaja del sondeo o polling?
+a) La eliminación del bucle de espera activa
+b) Su integración forzosa con la unidad de gestión hardware de memoria
+c) La utilización de instrucciones-máquina específicas para la realización de las operaciones de entrada/salida
+d) La necesidad de utilizar hardware específico para esta técnica
+e) La baja utilización del procesador
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El spooling de disco permite
+a) Solapar el cálculo de un trabajo con la entrada/salida de otro trabajo
+b) La multiprogramación
+c) Solapar el cálculo de varios trabajos
+d) Solapar la entrada/salida de varios trabajos
+e) El concepto de archivo
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En un sistema de memoria segmentada con una tabla de segmentos de un solo nivel almacenada en memoria, si una referencia a memoria física se
+efectúa en 50 nanosegundos, ¿en cuántos nanosegundos se realizará una referencia a memoria segmentada?
+a) 150
+b) 25
+c) 75
+d) 50
+e) 100
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En una planificación de turno rotatorio, si se aumenta demasiado el quantum de tiempo
+a) Se tienen características semejantes a la planificación FCFS
+b) Se tienen características semejantes a la planificación de promedio exponencial
+c) Se tienen características semejantes a la planificación SRTF
+d) Se elimina el efecto convoy en la planificación del procesador
+e) La eficiencia de uso del procesador se reduce
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En una planificación de turno rotatorio, si se reduce demasiado el quantum de tiempo
+a) La eficiencia de uso del procesador aumenta
+b) Se tienen características semejantes a la planificación FCFS
+c) Se tienen características semejantes a la planificación de promedio exponencial
+d) La eficiencia de uso del procesador se reduce
+e) Se tienen características semejantes a la planificación SRTF
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Cuando el sistema operativo realiza una operación de entrada/salida ¿cuál es la forma más eficiente de conocer cuándo se ha realizado la operación?
+a) A través de instrucciones-máquina específicas para esta tarea
+b) Esperando que el procesador genere una interrupción hardware asociada a la operación
+c) A través de la unidad de gestión de memoria
+d) Leyendo repetidamente el registro de estado del controlador del dispositivo hasta que la operación termina
+e) Generando una interrupción hardware asociada a la operación
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El método de acceso aleatorio a los archivos permite
+a) Ninguna de las otras respuestas es correcta
+b) Simular el acceso directo utilizando un método de acceso secuencial
+c) El acceso a los registros del archivo a través un índice
+d) La utilización eficiente del método de acceso directo con archivos de gran tamaño
+e) Acceder a los registros de un archivo sin indicar el número de registro
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En UNIX, la llamada al sistema operativo unlink
+a) Reporta un error si el usuario del proceso solicitante no es el propietario del nodo del sistema de archivos
+b) Ninguna de las otras respuestas es correcta
+c) Elimina físicamente un archivo sin ninguna posibilidad de acceso posterior al archivo
+d) Elimina un nodo del sistema de archivos cuando tiene un único enlace simbólico
+e) Elimina físicamente un archivo cuando el último proceso con acceso a dicho archivo termine su ejecución
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En un sistema UNIX, el número de i-nodo
+a) Es el número del primer bloque de datos utilizado por un archivo
+b) Es el contador del número de nombres asociados a un archivo
+c) Es el puntero a una estructura interna a un proceso que sirve para referenciar a un archivo en las operaciones realizadas por el proceso
+d) Sirve para referenciar de forma única un archivo en una unidad de almacenamiento
+e) Es el índice en la tabla de archivos abiertos de un proceso que sirve para referenciar el archivo en las operaciones realizadas por los procesos
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Cuando al compilar un programa mediante la orden
+gcc -Wall -ansi -g -c ejemplo.c
+se muestran solamente warnings pero ningún error
+a) Se aborta la compilación
+b) No se genera el ejecutable porque un warning es igual que un error, pero más grave
+c) Se termina la compilación, pero no se genera ningún fichero ejecutable
+d) Se genera el programa ejecutable, aunque se recomienda corregir los warnings
+e) Es un problema del compilador, nuestro programa está correcto
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si se ejecuta en la línea de órdenes del shell UNIX el comando
+cp -r practicas temp
+donde practicas es un directorio y temp un archivo
+a) Se copiará el listado del directorio practicas al archivo temp
+b) El comando copiará el archivo temp en el directorio practicas
+c) Se copiará el directorio practicas y todo su contenido en un directorio con el nombre temp y el anterior archivo de ese nombre se perderá
+d) Se cambiará el nombre del directorio practicas por el nuevo nombre temp y el anterior archivo de ese nombre se perderá
+e) Se indicará un error y el archivo temp no será modificado
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un esquema de recolección de basura permite
+a) Recuperar el espacio en disco ocupado por archivos que ya no pueden ser accedidos
+b) Recuperar el espacio interno de los archivos que no se está utilizando
+c) Recuperar el espacio no ocupado en la tabla de i-nodos de un sistema UNIX
+d) Recuperar el espacio utilizado en directorios por archivos que han sido eliminados
+e) Obtener la lista de bloques defectuosos de un dispositivo de almacenamiento por bloques
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Respecto a un monitor residente, un sistema operativo multiprogramado debe
+a) Tener un sistema con un módulo hardware de gestión de memoria
+b) Ofrecer drivers para el manejo de las operaciones de entrada/salida
+c) Tener un procesador con modo dual de ejecución
+d) Administrar la memoria, gestionar el uso del procesador y administrar el uso de los dispositivos de entrada/salida
+e) Tener un cargador de programas en memoria
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un programa de sistema permite
+a) La carga de programas a petición de los usuarios
+b) Ofrecer un interfaz de programación del sistema operativo para las aplicaciones
+c) Utilizar los servicios del sistema operativo sin programar
+d) Gestionar dispositivos de entrada/salida no previstos inicialmente por el sistema operativo
+e) Acceder al núcleo del sistema operativo de una forma homogénea
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La orden interna de shell fg
+a) Permite suspender un proceso que está ejecutando en primer plano y pasarlo al segundo plano
+b) No afecta nunca a un proceso que está suspendido en segundo plano
+c) Permite pasar un proceso, que estaba ejecutándose en segundo plano, al primer plano
+d) Permite pasar un proceso al segundo plano conservando su estado de ejecución
+e) Permite pasar un proceso suspendido al estado de ejecución en segundo plano
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El algoritmo de asignación de memoria de mejor ajuste
+a) Minimiza la fragmentación interna de la memoria
+b) Es el algoritmo óptimo de los planificadores no apropiativos
+c) Asigna el menor hueco suficientemente grande
+d) Es utilizado en los sistemas de asignación no contigua de memoria
+e) Permite una planificación de procesos a medio plazo
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La llamada al sistema chown permite
+a) Cambiar el propietario y el grupo de un nodo del sistema de archivos indicando el nombre del nodo
+b) Cambiar la máscara de creación de archivos para el proceso solicitante
+c) Cambiar los permisos de un nodo del sistema de archivos indicando el nombre del nodo
+d) Cambiar el propietario y el grupo de un enlace simbólico (sin seguir el enlace) indicando el nombre del enlace
+e) Cambiar el propietario y el grupo de un nodo del sistema de archivos indicando un descriptor de archivo válido
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Supongamos que en la línea de órdenes del shell se ejecuta la orden
+./programa argumento otro mas
+Suponiendo que argv es el segundo argumento recibido por la función main del programa programa escrito en C y que su valor no ha sido modificado, el
+valor de la expresión **++argv
+a) Depende del compilador utilizado porque se trata de una expresión ambigua
+b) Es la cadena de caracteres 'otro'
+c) Es el carácter 'a'
+d) Es el carácter 'o'
+e) Es un puntero que apunta a una posición de memoria que contiene el carácter 'a'
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Físicamente, ¿dónde reside la tabla de páginas asociada a cada proceso?
+a) En la memoria asociativa de la MMU
+b) En la unidad de gestión de memoria
+c) En la memoria principal
+d) En el área de swapping
+e) En la tabla de procesos
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La orden del shell touch -c -a ../prueba.txt
+a) Permite actualizar la fecha y hora de la última modificación del archivo prueba.txt del directorio padre del actual
+b) Permite actualizar la fecha y hora del último acceso al archivo prueba.txt del directorio padre del actual, pero no hace nada si el archivo no existe
+c) Sirve para crear un archivo prueba.txt en el directorio padre del actual con un contenido que es el nombre del propio archivo
+d) Permite actualizar la fecha y hora del último acceso al archivo prueba.txt del directorio padre del actual, y creará el archivo con longitud 0 si no existe
+e) Permite actualizar la fecha y hora del último acceso y de la última modificación del archivo prueba.txt del directorio padre del actual, y creará el archivo con un contenido que es el nombre del propio archivo si éste no existe
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La combinación de teclas que debemos pulsar en un terminal UNIX cuando queremos suspender un proceso que se está ejecutando en primer plano es
+a) CTRL-H
+b) CTRL-C
+c) CTRL-M
+d) CTRL-A
+e) CTRL-Z
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La llamada al sistema chmod permite
+a) Cambiar el modo de acceso directo de un archivo indicando el nombre del archivo
+b) Cambiar los permisos de acceso a un archivo por parte de un proceso cuyo usuario tiene permiso de lectura y escritura en el archivo
+c) Cambiar los permisos de un nodo del sistema de archivos indicando un descriptor de archivo válido
+d) Cambiar los permisos de un nodo del sistema de archivo indicando el nombre del nodo y en función del valor de la máscara de creación de archivos
+e) Cambiar los permisos de un nodo del sistema de archivos indicando el nombre del nodo
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Normalmente, no es una razón para utilizar la cooperación entre procesos
+a) Modularidad en el diseño de las aplicaciones
+b) Acelerar los cálculos de una aplicación
+c) Comodidad para el usuario para realizar múltiples tareas
+d) Tener un sistema multiprocesador
+e) Compartir información
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Las técnicas de asignación contigua de memoria
+a) Sólo se pueden utilizar en sistemas operativos monoprogramados
+b) No permiten compartir memoria entre procesos
+c) Tienen menor fragmentación externa que las técnicas de asignación dispersa de memoria
+d) Permiten compartir memoria entre procesos si tienen una unidad de gestión de memoria (MMU) con soporte para esta función
+e) Tienen mayor fragmentación interna que las técnicas de asignación dispersa de memoria
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuáles son las ventajas del modelo de paso de mensajes para la comunicación entre procesos?
+a) La facilidad de su implementación y que no existen problemas en la coordinación entre procesos
+b) La velocidad de comunicación en sistemas monoprocesador
+c) La facilidad de su implementación y la velocidad de comunicación
+d) La facilidad en su utilización y la velocidad de comunicación
+e) La velocidad de comunicación en sistemas multiprocesador
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Los primeros sistemas utilizaban una planificación por hojas de reserva, y por tanto
+a) Utilizaban un sistema automático rudimentario de carga de programas en el sistema
+b) Tenían una alta ineficiencia en la utilización del sistema
+c) Tenían una baja velocidad del procesador respecto a los dispositivos de entrada/salida
+d) Tenían un tiempo medio entre fallos hardware mucho menor que los sistemas actuales
+e) Sólo podían gestionar un número reducido de terminales alfanuméricos
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un ejemplo típico de dispositivo que utiliza entrada/salida mapeada en memoria es
+a) Un reloj de tiempo real
+b) Un módem
+c) Un teclado
+d) Un terminal gráfico
+e) Un ratón
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La apertura de archivos en un sistema multiusuario
+a) Exige llamadas de sistema distintas a un sistema monousuario
+b) Se implementa en el sistema operativo con dos niveles de tablas: nivel de sistema y nivel de proceso
+c) Se implementa en el sistema operativo con un solo nivel de tablas: nivel de sistema
+d) Implica forzosamente la compartición del puntero de un mismo archivo por todos los procesos
+e) Implica forzosamente el bloqueo de los procesos que intentan acceder a una misma zona de un archivo
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una interrupción hardware es producida
+a) Por la ejecución incorrecta de una instrucción-máquina de un programa ejecutándose en modo supervisor del procesador
+b) Por la ejecución incorrecta de una instrucción-máquina de un programa de usuario
+c) Por la solicitud de un dispositivo de entrada/salida o por la ejecución incorrecta de una instrucción-máquina
+d) Por solicitud de un programa de usuario
+e) Por solicitud de un dispositivo de entrada/salida
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Supongamos que el tiempo medio que el brazo de un disco tarda en cambiar de posición desde una pista a otra adyacente es 1 ms. El disco tiene 200
+pistas numeradas de 0 a 199. El brazo del disco se encuentra colocado sobre la pista 50 y la última vez se ha movido en sentido ascendente (hacia las
+pistas de índice mayor). Al manejador del disco le han llegado, por este orden, peticiones para operaciones en las pistas siguientes: 30, 90 y 150. ¿Cuál es
+el tiempo total necesario para satisfacer todas las operaciones con el algoritmo de planificación C-LOOK?
+a) 140 ms
+b) 170 ms
+c) 220 ms
+d) 378 ms
+e) 318 ms
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La orden del shell adecuada para crear un archivo serializado y comprimido denominado etc.tgz en el directorio home del usuario, con el contenido del
+directorio /etc recorrido recursivamente es
+a) tar cvfz /etc $HOME/etc.tgz
+b) tar xvfz /etc.tgz /etc
+c) tar cvfz /etc.tgz /etc
+d) tar cxfz ./etc.tgz /etc
+e) tar xvfz ./etc.tgz /etc
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Para ejecutar un programa y pasarle como argumento las cadenas "tierra" y "mar" ¿qué orden deberíamos ejecutar en el gdb?
+a) Ninguna de las otras respuestas es correcta
+b) run arg[1]=tierra arg[2]=mar argc=3
+c) run arg[1]=tierra arg[2]=mar
+d) run tierra mar
+e) Llamar al gdb desde el shell en la forma
+gdb a.out tierra mar
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La ejecución de programas por parte del administrador de un sistema
+a) Se realiza de forma indistinta en modo usuario o supervisor del procesador pues el administrador puede acceder a todos los recursos del sistema
+b) Se realiza en modo usuario del procesador
+c) Se realiza en modo supervisor del procesador
+d) Se realiza en modo usuario del procesador y cuando necesita privilegios especiales activa el modo supervisor del procesador
+e) Se realiza en modo supervisor del procesador salvo que de forma voluntaria el administrador active el modo usuario del procesador
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuál de los siguientes componentes no es típico de un sistema operativo?
+a) Sistema de protección
+b) Gestión de memoria principal
+c) Comunicaciones de red
+d) Depurador de aplicaciones
+e) Gestión de procesos
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La llamada al sistema kill
+a) Envía a un proceso la petición de terminar una tubería compartida
+b) Termina el proceso solicitante con un código de terminación de error
+c) Solicita al sistema operativo la terminación del proceso solicitante
+d) Solicita al sistema operativo la terminación del proceso indicado
+e) Envía una señal a un proceso
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La técnica de buffering permite
+a) Efectuar las transferencias sobre un dispositivo virtual (disco) en lugar de hacerlo sobre el real
+b) Ninguna de las otras respuestas es correcta
+c) Amortiguar los picos en las tasas de solicitudes de entrada/salida
+d) Utilizar dispositivos a una velocidad media superior a la de su funcionamiento
+e) Utilizar dispositivos compartidos a varios usuarios
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una red de área de almacenamiento (SAN) es
+a) Un sistema de almacenamiento al que se accede a través de un interfaz de llamadas a procedimientos remotos
+b) Un sistema de almacenamiento al que se accede de forma remota a través de una red de datos
+c) La generalización del protocolo iSCSI
+d) Una red privada que conecta los servidores con las unidades de almacenamiento
+e) Un tipo concreto de sistema de archivos distribuido
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Cuando el gestor de compilación gcc de GNU tiene que procesar un archivo en cuyo nombre figura la extensión i
+a) Producirá un error porque esa extensión es ilegal para gcc
+b) Compilará el archivo sin preprocesarlo
+c) Compilará el archivo preprocesándolo previamente
+d) Enlazará el archivo sin compilarlo
+e) No necesita hacer nada con el archivo porque sólo contendrá comentarios
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una diferencia entre una interrupción hardware y una excepción es
+a) Ninguna de las otras respuestas es correcta
+b) En una excepción se almacena el registro de estado del procesador en la pila y en una interrupción no
+c) En una interrupción se cambia automáticamente al modo supervisor de ejecución del procesador y en una excepción no
+d) En una excepción se aborta la instrucción-máquina en ejecución y en una interrupción no
+e) En una interrupción hardware se almacena el registro de estado del procesador en la pila y en una excepción no
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuánto vale argc y cuántos elementos contiene argv en la ejecución de la siguiente orden en un terminal?
+a.out argumento1 argumento2
+a) argc = 3 y argv contiene 5 elementos
+b) argc = 2 y argv contiene 2 elementos
+c) argc = 3 y argv contiene 3 elementos
+d) argc = 2 y argv contiene 3 elementos
+e) argc = 3 y argv contiene 4 elementos
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La orden del shell
+rmdir -p practicas/p3 && echo 'Error de concepto'
+a) Escribirá en la salida estándar Error de concepto si se ha logrado eliminar el directorio practicas/p3
+b) Escribirá en la salida estándar Error de concepto si se ha logrado eliminar los directorios practicas/p3 y practicas
+c) No escribirá nada en la salida estándar en ningún caso
+d) Escribirá en la salida estándar Error de concepto tanto si se eliminan los directorios practicas/p3 y practicas como si no
+e) Escribirá en la salida estándar Error de concepto si no se ha logrado eliminar los directorios practicas/p3 y practicas
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Dada la siguiente carga de trabajo (las unidades de tiempo son arbitrarias y la E/S puede ser realizada por varios procesos simultáneamente) y utilizando
+una planificación por turno rotatorio (valor del quantum de tiempo Q = 1)
+Trabajo T. de Llegada Rf. 1 de CPU Rf. de E/S Rf. 2 de CPU
+1 0 3 3 1
+2 1 1 3 1
+3 2 1 2 3
+¿Cuál es el tiempo de retorno del trabajo 3?
+a) 7
+b) 9
+c) 10
+d) 8
+e) 6
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El truncamiento de un archivo en UNIX es
+a) El borrado del contenido de un archivo, manteniendo sus atributos excepto la longitud del archivo que pasa a ser 0
+b) La compresión del contenido de un archivo para reducir su tamaño
+c) La eliminación incondicional de un archivo del sistema
+d) La división del contenido de un archivo en múltiples archivos
+e) La escritura del valor 0 en todo el contenido del archivo
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En un sistema de paginación con una tabla de páginas de un solo nivel almacenada en memoria, si una referencia a memoria física se efectúa en 80
+nanosegundos, ¿en cuántos nanosegundos se realizará una referencia a memoria paginada?
+a) 40
+b) 160
+c) 80
+d) 240
+e) 120
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si al utilizar el gestor de compilación gcc para procesar un archivo fuente ejemplo.c necesitamos obtener una salida que sea el código ensamblador
+equivalente pero no el archivo objeto, debemos usar la(s) opción(es)
+a) -S
+b) -std
+c) -O
+d) -I -l
+e) -g -o
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El registro de reubicación de una unidad de gestión de memoria principal (MMU) tiene un valor
+a) Que es fijo en un sistema operativo multiprogramado y sólo depende del tamaño del núcleo del sistema operativo
+b) Que es cargado por la parte del código del sistema operativo que se ejecuta en la unidad de gestión de memoria principal (MMU), con un valor que depende del programa que se va a ejecutar
+c) Que es calculado por el compilador para el programa que se va a ejecutar
+d) Que es calculado por el enlazador cuando se genera el archivo con el código reubicable del programa que se va a ejecutar
+e) Que es cargado por el código del sistema operativo con un valor que depende del programa que se va a ejecutar
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El método de acceso directo a los archivos
+a) Es una simulación del acceso secuencial en archivos con almacenamiento en disco
+b) Obliga a incluir un nº de registro en los archivos creados para usar este método
+c) Permite acceder aleatoriamente a los registros del archivo
+d) Permite el acceso a los registros del archivo a través de un índice
+e) Sólo es utilizado en sistemas operativos multiprogramados
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La llamada al sistema rmdir
+a) Elimina un directorio del sistema que sólo puede contener las entradas "." y ".."
+b) Elimina un directorio del sistema y su contenido según los flags elegidos en la llamada al sistema
+c) Elimina un directorio del sistema y todo su contenido
+d) Elimina un directorio del sistema y todo su contenido sólo cuando se tiene permiso de escritura en el directorio a eliminar
+e) Elimina un directorio del sistema sólo cuando se tiene permiso de escritura en los archivos que contiene el directorio
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una llamada al sistema operativo para el cierre de un archivo permite
+a) Inicializar el puntero de lectura/escritura al comienzo del archivo
+b) Desbloquear el acceso de otros procesos al archivo
+c) Redirigir el archivo a una tubería abierta por el proceso
+d) Eliminar la información sobre el archivo de la tabla de archivos del proceso
+e) Evitar múltiples búsquedas del nombre del archivo en el directorio
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En un sistema UNIX, un proceso que desea recibir datos de un dispositivo de entrada/salida debe
+a) Tener permiso de lectura en el nodo del sistema de archivos asociado al dispositivo
+b) Utilizar la llamada al sistema dup para redirigir la entrada de datos del dispositivo al proceso
+c) Solicitar permiso de recepción de datos a través de la llamada al sistema ioctl
+d) Tener los permisos del superusuario del sistema (uid=0)
+e) Utilizar la llamada al sistema recvmsg
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuál de los siguientes elementos no es típico del componente de gestión del sistema de entrada/salida de un sistema operativo?
+a) Ninguna de las otras respuestas es correcta
+b) Un interfaz general de manejadores de dispositivos
+c) Gestión del espacio libre en los discos magnéticos
+d) Manejadores para dispositivos hardware concretos
+e) Un sistema de almacenamiento temporal
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En un sistema de memoria segmentada con una tabla de segmentos de dos niveles almacenada en memoria, si una referencia a memoria física se efectúa
+en 75 nanosegundos, ¿en cuántos nanosegundos se realizará una referencia a memoria segmentada?
+a) 225
+b) 150
+c) 50
+d) 75
+e) 25
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La orden del depurador gdb que permite poner un breakpoint en la línea número 17 del archivo fuente problema.c es
+a) br problema.c:17
+b) br problema.c - 17
+c) bk problema.c - 17
+d) bp problema.c:17
+e) run problema.c - 17
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La técnica de gestión de memoria basada en intercambios (swap-in - swap-out)
+a) No necesita el soporte del sistema operativo para su implementación
+b) Consiste en expulsar procesos a memoria secundaria para cargar nuevos procesos
+c) Permite disminuir el grado de multiprogramación del sistema
+d) Consiste en código para localizar las funciones de la biblioteca en memoria que es sustituido por la dirección en memoria de la función
+e) Consiste en mantener en memoria sólo las instrucciones y datos que son necesarios en cada momento
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Qué es el programa de arranque de un computador?
+a) Es un sinónimo del núcleo del sistema operativo
+b) Es la parte del núcleo del sistema operativo que inicializa el sistema
+c) Es el programa almacenado en ROM que se utiliza en los computadores con varios sistemas operativos instalados para seleccionar uno de ellos
+d) Es el programa almacenado en ROM que utilizan los computadores sin disco para localizar el núcleo del sistema operativo en un servidor de la
+red y cargarlo en memoria principal e iniciar su ejecución
+e) Es un programa almacenado en ROM que se encarga de localizar el núcleo del sistema operativo, cargarlo en memoria principal e iniciar su ejecución
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La primitiva signal
+a) Sirve para enviar una señal a un proceso
+b) Sirve para que nuestro proceso se bloquee hasta recibir una señal
+c) No permite instalar como manejadores ni SIG_DFL ni SIG_IGN
+d) Permite instalar un manejador de señal
+e) Sirve para manejar una señal procedente de un proceso aunque éste no sea del mismo usuario
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si queremos preprocesar un archivo denominado asunto.c, pero no compilar ni enlazar debemos utilizar la orden
+a) gcc -L asunto.c
+b) gcc -I asunto.c
+c) gcc -S asunto.c
+d) gcc -O asunto.c
+e) gcc -E asunto.c
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Dada la siguiente carga de trabajo (las unidades de tiempo son arbitrarias y la E/S puede ser realizada por varios procesos simultáneamente) y utilizando
+una planificación SJF no apropiativa
+Trabajo T. de Llegada Rf. 1 de CPU Rf. de E/S Rf. 2 de CPU
+1 0 3 3 1
+2 1 1 3 1
+3 2 1 2 3
+¿Cuál es el tiempo de espera del trabajo 1?
+a) 4
+b) 2
+c) 1
+d) 0
+e) 3
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El diseño de sistema operativo con mayor rapidez en suministrar servicios corresponde a
+a) El diseño no influye en el tiempo necesario para suministrar servicios
+b) Un sistema operativo basado en un micronúcleo
+c) Un sistema operativo monolítico
+d) Un sistema operativo monoprogramado
+e) Un sistema operativo multiprogramado
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un proceso que desea redireccionar la salida estándar de un proceso hijo a un archivo
+a) Debe crear una tubería con el proceso hijo y el proceso padre debe enviar el contenido del archivo por esa tubería
+b) Debe tener un descriptor válido asociado al archivo y realizar un duplicado de ese descriptor que tenga como valor el 1
+c) Debe utilizar la llamada al sistema waitpid hasta que el proceso hijo termine de utilizar la salida estándar
+d) El proceso padre debe crear una tubería cuyo descriptor de escritura sea un descriptor asociado al archivo
+e) Debe crear una tubería con el proceso hijo, realizar un duplicado del descriptor de la tubería y asociarlo al archivo
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El desmontaje de un sistema de archivos en UNIX es
+a) La operación física de retirar un dispositivo de almacenamiento de un sistema UNIX a través del interruptor correspondiente
+b) La operación por la cual se eliminan las estructuras de datos necesarias para almacenar archivos en un dispositivo de almacenamiento
+c) La operación por la cual, en la finalización del sistema operativo, se reorganizan los bloques físicos de un dispositivo de almacenamiento para disminuir el tiempo medio de acceso a los archivos
+d) La operación por la cual el sistema de archivos de un dispositivo de almacenamiento no es accesible a los procesos de un sistema a partir de ese momento
+e) La preparación de un dispositivo de almacenamiento para su utilización en UNIX
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Dados los siguientes permisos para el directorio trabajos y sabiendo que el usuario jacinto pertenece al grupo informa
+drwxr-x--- 2 root informa 4096 2006-11-11 11:29 trabajos
+¿Podría el usuario jacinto crear subdirectorios del directorio trabajos?
+a) Sí, si el directorio lo ha creado él
+b) Sí, pero no podrá entrar en el directorio trabajos
+c) No podemos saberlo porque no sabemos los permisos de todos los usuarios
+d) No
+e) Sí en cualquier caso
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Queremos ver el índice del contenido de un fichero p1.tar creado mediante la utilidad tar sin deserializarlo. La orden que deberá usarse es
+a) tar -t p1.tar
+b) tar -pf p1.tar
+c) tar -xv p1.tar
+d) tar -tf p1.tar
+e) tar -vf p1.tar
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Qué es la utilidad make?
+a) Una utilidad para editar código en C
+b) Un manejador inteligente de programas que mantiene la integridad de una colección de módulos de un proyecto
+c) Una herramienta que permite al programador seguir la ejecución de su programa paso a paso
+d) Un compilador inteligente de programas en C
+e) Ninguna de las otras respuestas es correcta
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La llamada al sistema alarm
+a) Termina la ejecución de un proceso al cabo del tiempo indicado
+b) Envía a un proceso hijo una señal SIGALRM al cabo del tiempo indicado
+c) Envía al proceso solicitante una señal SIGALRM al cabo del tiempo indicado
+d) Desbloquea al proceso solicitante al cabo del tiempo indicado
+e) Solicita un cambio de prioridad en el uso del procesador para el proceso solicitante
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Generalmente, los dispositivos orientados a caracteres
+a) Utilizan direccionamiento a través de puertos de entrada/salida mapeados en memoria
+b) Son dispositivos utilizados para la comunicación entre el usuario y el sistema de cómputo
+c) Son dispositivos con comunicación serie con el sistema
+d) Son dispositivos utilizados para el almacenamiento de datos
+e) Son dispositivos con comunicación paralela con el sistema
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una excepción es producida
+a) Por la solicitud incorrecta de un servicio al sistema operativo
+b) Ninguna de las otras respuestas es correcta
+c) Por la ejecución incorrecta de una instrucción-máquina
+d) Por la ejecución incorrecta de una instrucción-máquina o por el mal funcionamiento de un dispositivo de entrada/salida
+e) Por el mal funcionamiento de un dispositivo de entrada/salida
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La orden gcc -E problema.c
+a) Generará, si no hay errores, un archivo preprocesado, con el código correspondiente al archivo problema.c que será enviado a la salida estándar
+b) Producirá, si no hay errores, un archivo ejecutable sin generar ningún informe de errores o warnings
+c) Generará, si no hay errores, un archivo objeto de nombre problema.o
+d) Generará, si no hay errores, un archivo en ensamblador, con el código correspondiente al archivo problema.c
+e) Intentará producir, si no hay errores, un archivo ejecutable sin usar ninguna biblioteca y sin incluir ninguna cabecera
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La orden del shell ps
+a) Se usa para enviar una señal a un proceso
+b) La utiliza el superusuario para cancelar los procesos que desea
+c) Sólo permite obtener información sobre el estado de los procesos de un usuario que dependan del terminal cuando se usa la opción -h
+d) Permite obtener información del estado de todos los procesos si se usa con la opción -e
+e) Permite al usuario obtener la misma información que la orden jobs pero con más opciones de formato
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En un sistema de memoria paginada con una tabla de páginas invertida
+a) Se tiene una tabla de páginas con un número de entradas igual al número de marcos del sistema
+b) Se simplifica el proceso de compartir memoria entre varios procesos
+c) Se tiene una tabla de páginas por cada proceso del sistema
+d) No es necesaria una unidad de gestión de memoria (MMU)
+e) Se acelera el proceso de traducción de direcciones lógicas a direcciones físicas
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La respuesta correcta es: En la configuración y generación de un sistema operativo para su utilización en un computador concreto
+La orden del shell users
+a) Permite determinar qué usuarios del sistema tienen alguna sesión abierta en un momento dado
+b) Sólo puede ejecutarla con éxito el administrador del sistema
+c) Permite saber qué usuarios tienen cuenta en el sistema
+d) Permite saber qué usuarios han iniciado sesiones desde el último arranque del sistema
+e) Seguida de un nombre de usuario, nos dice cuánto tiempo hace que se conectó el usuario correspondiente
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Los registros típicos de un controlador de dispositivo son de las siguientes clases
+a) Estado y control
+b) Entrada y salida
+c) Entrada, salida, estado y control en dispositivos basados en interrupciones y sólo de entrada y salida en dispositivos basados en transferencias DMA
+d) Entrada, salida y estado
+e) Entrada, salida, estado y control
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una semejanza entre una llamada a función y una llamada al sistema es que
+a) Ninguna de las otras respuestas es correcta
+b) Alteran el contador de programa
+c) Son ejecutadas en modo supervisor del procesador
+d) Utilizan las mismas instrucciones-máquina
+e) Son igual de rápidas en su ejecución
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El cambio de estado de un proceso de bloqueado a ejecución
+a) Sólo es posible con planificación apropiativa
+b) Sólo es posible con planificadores de medio plazo
+c) No es posible en ninguna circunstancia
+d) Sólo es posible en computadores con un temporizador hardware
+e) Sólo es posible con planificación no apropiativa
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La llamada al sistema link
+a) Comprueba si existe un enlace físico para un archivo
+b) Devuelve el número de enlaces de un archivo
+c) Crea un nuevo enlace físico o simbólico para un archivo según la opción elegida
+d) Crea un enlace entre dos nombres de un mismo archivo
+e) Crea un nuevo enlace físico para un archivo
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuántos procesos del usuario pueden como máximo estar simultáneamente en el estado de espera?
+a) Todos los procesos
+b) El nº de procesadores del sistema
+c) El nº de procesadores o núcleos de ejecución del sistema
+d) Todos los procesos menos el nº de dispositivos de entrada/salida
+e) Un solo proceso
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La utilización de los servicios del sistema operativo se realiza a través de
+a) Los drivers de dispositivos
+b) Las subrutinas de tratamiento de interrupciones hardware
+c) Las llamadas al sistema
+d) Las sentencias del lenguaje de programación utilizado
+e) El interfaz de las operaciones de entrada/salida
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La llamada al sistema dup2 permite
+a) Duplicar el nº de procesos que pueden acceder concurrentemente a un archivo
+b) Duplicar el descriptor de archivo cerrando el descriptor original (el primer argumento de la primitiva)
+c) Duplicar un descriptor de archivo
+d) Crear dos descriptores de archivo
+e) Duplicar el tamaño máximo del archivo
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La orden gcc -Ipracticas fuente.c
+a) Producirá exclusivamente un archivo preprocesado denominado practicas a partir del archivo fuente.c
+b) No se se podrá ejecutar correctamente porque debe haber un espacio en blanco después del carácter "I"
+c) No generará un ejecutable porque no se ha indicado un nombre para él
+d) Buscará las bibliotecas necesarias en el directorio practicas
+e) Intentará generar un ejecutable tomando los archivos de cabecera necesarios preferentemente del directorio practicas
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un computador tiene suficiente espacio para contener cuatro programas en su memoria principal. Si se ejecutan en solitario, cada uno de estos programas está ocioso la mitad del tiempo esperando una
+entrada/salida. ¿Qué fracción del tiempo de CPU se desperdicia?
+a) 6,25%
+b) 25%
+c) 12,5%
+d) 50%
+e) 100%
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La unidad de gestión de memoria principal (MMU)
+a) Es la parte del núcleo del sistema operativo encargado de traducir las direcciones lógicas a direcciones físicas
+b) Es el dispositivo físico encargado de traducir las direcciones lógicas a direcciones físicas
+c) Es el componente que realiza la traducción de direcciones lógicas a direcciones físicas en la carga en memoria de un programa
+d) Cualquiera de las otras respuestas es correcta en función del sistema operativo y el hardware del computador utilizado
+e) Es el componente de la unidad aritmético-lógica encargado de traducir las direcciones lógicas a direcciones físicas
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una llamada al sistema operativo para la apertura de un archivo permite
+a) Evitar múltiples búsquedas del nombre del archivo en el directorio
+b) Cargar el archivo en memoria principal para su lectura/escritura
+c) Establecer el puntero de lectura/escritura en el inicio del archivo si estaba apuntando a otro lugar
+d) La lectura/escritura de un archivo utilizando el método de acceso secuencial
+e) Compartir el archivo entre múltiples procesos
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El método de acceso directo a los archivos es más rápido que el método de acceso secuencial en
+a) La lectura completa de un archivo
+b) La búsqueda de un contenido en el archivo
+c) Ningún caso. Se diferencian por el soporte físico utilizado para el almacenamiento de los archivos
+d) La anexión de datos al final del archivo
+e) Las operaciones de lectura/escritura a zonas arbitrarias del archivo
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La llamada al sistema execl
+a) Crea un proceso hijo que ejecuta un programa con los argumentos y las variables de entorno indicados en la llamada al sistema a través de matrices de punteros a cadenas de caracteres
+b) Ejecuta un nuevo programa cuyo archivo ejecutable se busca en los directorios indicados por la variable de entorno PATH
+c) Devuelve al proceso solicitante un 0 en caso de éxito y -1 en caso de error
+d) Ejecuta un nuevo programa con unos argumentos para su línea de órdenes indicados por la lista de argumentos de la llamada al sistema. Esta lista debe terminar con un puntero nulo
+e) Ejecuta un nuevo programa sobre el espacio de direcciones de un nuevo proceso
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En UNIX, la llamada al sistema write
+a) Fallará si el proceso que la ejecuta no es el propietario del archivo
+b) Incrementa el tamaño del archivo si se escribe detrás del fin de archivo actual
+c) Devuelve el valor 0 si se han escrito en el archivo correctamente todos los bytes o -1 en caso de error
+d) Trunca el archivo si se solicita escribir 0 bytes
+e) Actualiza la información del fichero respecto al origen del puntero de escritura indicado en el tercer argumento
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El campo st_mode de una estructura de tipo stat correspondiente a un nodo del sistema de archivo UNIX, contiene información relativa a
+a) Los permisos del nodo
+b) El número de i-nodo correspondiente al nodo
+c) El número de enlaces físicos del nodo
+d) El tipo del nodo y los permisos de uso de éste
+e) Ninguna de las otras respuestas es correcta
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una función típica del nivel de manejador del dispositivo es
+a) Cambiar el formato de los datos para realizar la operación de entrada/salida
+b) Enviar comandos al controlador del dispositivo
+c) Almacenar datos temporalmente en las transferencias de entrada/salida
+d) Reservar y liberar dispositivos dedicados
+e) Informar a los procesos de los errores producidos en una operación de entrada/salida
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si en la línea de órdenes del shell ejecutamos
+find /usr -type f ! -user root obtendremos
+a) Un listado de los nombres de todos los nodos del directorio /usr, pero no de sus subdirectorios, que no son propiedad del administrador del sistema
+b) Un listado de los nombres de los archivos regulares del directorio /usr, recorrido recursivamente, que no son propiedad del administrador del sistema
+c) Un listado de los nombres de los archivos regulares del directorio /usr, pero no de sus subdirectorios, que no son propiedad del administrador del sistema
+d) Un listado de los nombres de los archivos regulares del directorio /usr, recorrido recursivamente, que son propiedad del administrador del sistema
+e) Un listado de los nombres de los nodos del directorio /usr, recorrido recursivamente, que o bien son archivos regulares o bien no son propiedad del administrador del sistema
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Qué clase de sistema operativo es necesario para un computador con un procesador de dos núcleos y múltiples usuarios que usan terminales alfanuméricos o gráficos? Elija el sistema operativo con la menor
+complejidad posible para atender las necesidades indicadas.
+a) Sistema operativo distribuido
+b) Sistema operativo multiprocesador
+c) Sistema operativo basado en middleware
+d) Sistema operativo de red
+e) Sistema operativo localizado
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Cuando el sistema operativo realiza una operación de entrada/salida. ¿Cuál es la forma más sencilla y universal de conocer cuándo se ha realizado la operación?
+a) Esperar que el procesador genere la interrupción hardware de fin de operación
+b) Leyendo repetidamente el registro de estado del controlador del dispositivo hasta que la operación termina
+c) Esperar a que se desbloquee la llamada al sistema que solicitó la operación
+d) Esperar que el controlador DMA genere la interrupción hardware de fin de operación
+e) Consultar si la variable global errno tiene el valor de 0
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En los sistemas de gestión de memoria mediante asignación contigua ¿en que zona de memoria se encuentra normalmente el sistema operativo y por qué?
+a) En la zona baja de memoria para coincidir con la zona habitual de asignación del vector de interrupciones por parte del procesador
+b) En cualquier zona de memoria pues es irrelevante
+c) En la zona alta de memoria para dejar el resto de memoria libre para los procesos de usuarios
+d) En la zona alta de memoria para facilitar la asignación contigua de memoria a los procesos
+e) En la zona baja de memoria para proteger al sistema operativo de los accesos de los procesos de usuario
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La orden interna de shell bg
+a) Permite suspender un proceso que está ejecutando en primer plano y pasarlo al segundo plano
+b) Permite pasar un proceso, que estaba ejecutándose en segundo plano, al primer plano
+c) Permite pasar un proceso suspendido al estado de ejecución en segundo plano
+d) Permite pasar un proceso al segundo plano conservando su estado de ejecución
+e) No afecta nunca a un proceso que está suspendido en segundo plano
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Los primeros sistemas de computación se caracterizaban por
+a) La baja velocidad del procesador respecto a los dispositivos de entrada/salida
+b) No disponer de ningún software de apoyo al programador/operador
+c) El uso exclusivo de sistemas operativos monoprogramados
+d) La utilización de operadores como intermediarios de los usuarios con el sistema
+e) La utilización de drivers de dispositivos proporcionados por los fabricantes de éstos
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si necesitamos cambiar la fecha y hora del último acceso al archivo ejemplo.txt, presente en nuestro directorio de trabajo actual, para que pasen a ser la fecha y hora actuales, la orden del shell que debemos usar es
+a) change -a ejemplo.txt
+b) touch -m ejemplo.txt
+c) change -t ejemplo.txt
+d) change -m ejemplo.txt
+e) touch -a ejemplo.txt
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Dado el programa Conpal y sus funciones main, procesar e imprimir, ¿con qué comando del gdb puedo establecer un punto de ruptura en la función procesar una vez iniciada la sesión del depurador?
+a) l procesar
+b) No se pueden establecer puntos de ruptura sobre funciones
+c) br procesar
+d) run procesar
+e) br main:procesar
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un proceso UNIX
+a) Está asociado a un único programa que es compartido obligatoriamente con todos sus procesos hijos
+b) Puede crear múltiples tuberías anónimas de comunicación con su proceso padre
+c) Tiene una única tabla de archivos abiertos aunque tenga múltiples hilos de ejecución
+d) Ninguna de las otras respuestas es correcta
+e) Con múltiples hilos de ejecución tiene una única pila y múltiples zonas de datos
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Cuál de los siguientes elementos no es un componente de un proceso
+a) La actividad actual (representada normalmente en registros del procesador) e información de control del proceso
+b) La pila en memoria con datos temporales
+c) El código del programa en lenguaje de alto nivel
+d) La sección de datos con variables estáticas
+e) El código-máquina del programa
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La orden del depurador gdb que permite entrar a depurar una función desde una sentencia de programa que llame a aquella es
+a) n
+b) s
+c) p
+d) l
+e) r
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El manejador de interrupciones del reloj de un computador determinado requiere 1 milisegundo por cada pulso de reloj (incluido el tiempo de conmutación entre procesos). El reloj funciona a 60 Hz. ¿Qué
+porcentaje del procesador está dedicado al reloj?
+a) 6%
+b) 0,2%
+c) 12%
+d) 60%
+e) 2%
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Cuando al compilar un programa con la opción -c se muestran solamente warnings pero ningún error
+a) Se genera un archivo objeto, pero no un archivo ejecutable
+b) Se aborta la compilación y no se genera otra salida que el informe de errores/warnings
+c) Es un problema del compilador, nuestro programa está correcto
+d) Se genera el programa ejecutable, aunque se recomienda corregir los warnings
+e) No se genera el ejecutable porque un warning es un error grave
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Necesitamos cambiar el propietario y el grupo del archivo ArchivoPrueba para que sean respectivamente alumno y users. Si hemos abierto la sesión como el usuario root, la orden del shell que debemos ejecutar es
+a) chown alumno:users ArchivoPrueba
+b) chprgr alumno users ArchivoPrueba
+c) chmod alumno users ArchivoPrueba
+d) chown alumno,users ArchivoPrueba
+e) No puede hacerse ese trabajo mediante una sola orden. Se necesitan dos distintas
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Qué clase de sistema operativo es necesario para un computador con un procesador, un terminal alfanumérico y aplicaciones que necesitan utilizar métodos Java de aplicaciones de otros computadores junto
+con otras aplicaciones para controlar robots en una cadena de producción? Elija el sistema operativo con la menor complejidad posible para atender las necesidades indicadas.
+a) Sistema operativo localizado
+b) Sistema operativo distribuido
+c) Sistema operativo de tiempo real
+d) Sistema operativo basado en middleware
+e) Sistema operativo de red
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En un sistema de paginación con un tabla de páginas almacenada en memoria con dos niveles se reduce respecto a un sistema con un sólo nivel
+a) La fragmentación externa de la memoria principal del sistema
+b) El tiempo medio de acceso a memoria paginada
+c) La fragmentación interna de la memoria asignada a los procesos
+d) El tiempo medio de acceso a memoria física
+e) La cantidad de memoria física utilizada por las tablas de páginas
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El planificador a corto plazo no suele ejecutarse cuando
+a) Un proceso termina su ejecución
+b) Se produce una excepción en la ejecución de una instrucción-máquina
+c) Ninguna de las otras respuestas es correcta
+d) Un proceso pide realizar una operación de entrada/salida
+e) Un proceso solicita una llamada al sistema
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Sea un sistema de memoria paginada con direcciones físicas y lógicas de 8 bits. La máquina usa palabras de 1 byte y el tamaño de una página es de 16 palabras. Para almacenar las tablas de páginas de los
+procesos no se emplean más bits de los estrictamente necesarios.
+En un momento dado, el contenido de una parte de la memoria principal corresponde a los valores de la siguiente tabla, donde todos los datos se expresan en hexadecimal
+Dirección +0 +1 +2 +3 +4 +5 +6 +7
+00 29 1A 43 8E 23 9F 12 89
+08 2A 3F ED 77 45 01 10 57
+10 D4 19 57 98 8A 12 55 43
+18 98 76 8A A4 43 90 64 44
+20 44 92 B5 76 43 92 C9 65
+28 55 77 34 21 98 76 56 43
+30 33 87 69 6C 43 7E A5 C3
+38 38 52 ED 32 EE 89 0F F4
+40 F3 B7 88 95 B3 64 D4 FF
+¿Cuál es el tamaño máximo en palabras de la tabla de páginas de un proceso?
+a) 16
+b) 4
+c) 8
+d) 248
+e) 2
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Para la función closedir()
+int closedir(DIR *dir);
+es falso que
+a) La función devuelve 0 si tiene éxito
+b) Cierra un directorio
+c) El descriptor del canal del directorio dir estará disponible después de esta llamada
+d) La función devuelve -1 si falla
+e) La función cierra el canal del directorio asociado con dir
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Cuando se tienen que realizar transferencias de datos de gran tamaño con dispositivos de entrada/salida ¿qué mecanismo se suele utilizar?
+a) Interrupciones hardware
+b) Un controlador DMA
+c) Programación de entrada/salida controlada por programa
+d) Instrucciones-máquina específicas para la transferencia de grandes volúmenes de datos
+e) Manejadores de interrupciones
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Los atributos de un archivo son meta-información asociada al
+a) Nombre de un archivo
+b) Proceso creador del archivo
+c) Archivo
+d) Directorio de un archivo
+e) Método de acceso al archivo
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un sistema con múltiples tipos de archivos permite
+a) Un acceso concurrente a los archivos más eficiente
+b) Adecuar el proceso del archivo con la finalidad de éste
+c) Simplificar la implementación del sistema de archivos
+d) Cambiar la estructura interna del archivo según las necesidades de los procesos
+e) Asignar múltiples nombres a un archivo
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Qué archivo genera la orden
+gcc -S prueba.c
+a) Un archivo en lenguaje ensamblador llamado a.s
+b) Un archivo objeto llamado prueba.o
+c) Un archivo en lenguaje ensamblador llamado prueba.s
+d) Un error, porque no le damos el nombre del archivo de salida
+e) Un archivo equivalente a prueba.c pero preprocesado
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Cuando se arranca el sistema, ¿en qué modo de ejecución se encuentra el procesador?
+a) En modo de inicialización
+b) Indefinido
+c) En modo usuario
+d) En modo supervisor
+e) No tiene ningún modo hasta que el sistema operativo lo asigne
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si quiero preprocesar un archivo fuente ejercicio.c y generar código ensamblador a partir del código fuente pero no ensamblar, debo ejecutar
+a) gcc -Wall ejercicio.c
+b) gcc -E ejercicio.c -o ejercicio
+c) gcc -S ejercicio.c
+d) gcc -c ejercicio.c
+e) gcc -g ejercicio.c -o ejercicio
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si al utilizar el gestor de compilación gcc para procesar un archivo fuente programa.c necesitamos especificar un directorio en el que buscar ciertas cabeceras, debemos usar la(s) opción(es)
+a) -S
+b) -L
+c) -c -L
+d) -l -o
+e) -I
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una partición de un sistema de archivos
+a) Puede coexistir en el mismo disco con otras particiones lógicamente independientes
+b) No permite tener varios nombres asociados a un mismo archivo
+c) No permite tener archivos con varios métodos de acceso
+d) No puede contener un área con los metadatos de los archivos incluidos en la partición
+e) Necesita de un temporizador hardware para su implementación
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Qué clase de sistema operativo ofrece una mejor protección entre aplicaciones?
+a) Cualquier clase de sistema operativo
+b) Un sistema operativo basado en un micronúcleo
+c) Un sistema operativo estructurado en niveles
+d) Un sistema operativo monolítico
+e) Un sistema operativo basado en máquinas virtuales
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si se desea obtener información sobre la cantidad de memoria física disponible, la orden del shell adecuada es
+a) head
+b) tar
+c) free
+d) tree
+e) env
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En un sistema operativo multiprogramado genérico
+a) De un programa pueden generarse n procesos concurrentes y un proceso puede estar asociado a n programas
+b) De un programa pueden generarse n procesos concurrentes y un proceso sólo puede estar asociado a un programa
+c) Sólo los programas multihilo pueden generar n procesos concurrentes y un proceso multihilo puede estar asociado a n programas
+d) Sólo los programas con múltiples pilas de memoria pueden generar n procesos concurrentes
+e) De un programa sólo se puede generar un proceso concurrente y un proceso sólo puede estar asociado a un programa
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La fragmentación interna de la memoria puede reducirse
+a) Utilizando bibliotecas de enlace dinámico
+b) Asignando más memoria a los procesos
+c) Utilizando un sistema de paginación de memoria
+d) Compactando los huecos libres
+e) Asignando menos memoria para la pila de los procesos
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El concepto de archivo no permite
+a) Tener una visión uniforme del almacenamiento
+b) Que múltiples procesos utilicen de forma concurrente un mismo archivo con diferentes métodos de acceso
+c) Utilizar distintas colecciones de información interrelacionadas con el mismo nombre
+d) Abstraerse de las características físicas de los dispositivos de almacenamiento 
+e) Almacenar información con un ciclo de vida más largo que la aplicación que lo creó
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuál es la orden del shell para obtener un listado en formato largo de los nodos descendientes recursivamente del directorio /var/log que sean archivos regulares con permisos de lectura y escritura para el
+propietario y de lectura solamente para todos los demás usuarios?
+a) ls -type f -perm 644 /var/log
+b) find -type f -perm 422 /var/log -ls
+c) find -type r -perm 644 -ls /var/log
+d) find -type d -perm 766 /var/log -ls
+e) find /var/log -type f -perm 644 -ls
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes acciones se puede ejecutar en cualquier modo de ejecución del procesador (usuario o supervisor)?
+a) Establecer el reloj de hora del día
+b) Utilizar las instrucciones-máquina para realizar entrada/salida con los dispositivos
+c) Desactivar las interrupciones hardware
+d) Utilizar las operaciones aritméticas con números en coma flotante del procesador
+e) Escribir en los registros del módulo hardware de gestión de memoria
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El programa almacenado en ROM que se encarga de localizar el sistema operativo, cargarlo en memoria principal e iniciar su ejecución es
+a) La tabla de vectores de interrupción
+b) El núcleo del sistema operativo
+c) El cargador de programas del sistema operativo
+d) El micronúcleo del sistema operativo
+e) El programa de arranque de un computador
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Supongamos que el tiempo medio que el brazo de un disco tarda en cambiar de posición desde una pista a otra adyacente es 1 ms. El disco tiene 200 pistas numeradas de 0 a 199. El brazo del disco se encuentra
+colocado sobre la pista 50 y la última vez se ha movido en sentido ascendente (hacia las pistas de índice mayor). Al manejador del disco le han llegado, por este orden, peticiones para operaciones en las pistas
+siguientes: 30, 90 y 150. ¿Cuál es el tiempo total necesario para satisfacer todas las operaciones con el algoritmo de planificación SSTF?
+a) 318 ms
+b) 220 ms
+c) 170 ms
+d) 140 ms
+e) 378 ms
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: De entre los siguientes, el algoritmo de planificación con mayor eficiencia de uso del procesador para una carga de trabajo dada es
+a) SJF apropiativo
+b) FCFS
+c) Turno rotatorio con un cuanto cercano a cero
+d) Cualquier planificador de tiempo real estricto (duro)
+e) Turno rotatorio con un cuanto menor al tiempo medio de las ráfagas de CPU
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un objetivo de la tabla de archivos abiertos es
+a) Implementar el método de acceso indexado a los archivos
+b) Gestionar el espacio libre de los dispositivos de almacenamiento
+c) Evitar que varios procesos accedan simultáneamente a un archivo
+d) Evitar que se asignen dos nombres de archivos idénticos en un mismo directorio
+e) Evitar los múltiples accesos a la estructura de directorios en las operaciones con un archivo
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El descriptor de un archivo en UNIX es
+a) El identificador único del archivo en el sistema
+b) El puntero a una estructura que sirve para referenciar el archivo en las operaciones realizadas por el proceso
+c) El índice que se comunica a un proceso hijo para la creación de tuberías
+d) Ninguna de las otras respuestas es correcta
+e) El índice en la tabla de archivos abiertos de un proceso que sirve para referenciar al archivo en las operaciones realizadas por el proceso
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La orden del shell chmod 640 .. || cat > salida.txt
+a) Concatenará la entrada estándar con el archivo salida.txt del directorio padre del actual y luego cambiará los permisos de éste
+b) Cambiará los permisos del directorio padre del actual si el archivo salida.txt existe
+c) Puede ser ejecutada por cualquier usuario normal (no root) si tiene permiso de escritura en el directorio padre del actual
+d) Cambiará los permisos del directorio padre del actual, y si ello no es posible, enviará el contenido de la entrada estándar al archivo salida.txt
+e) Cambiará los permisos del directorio padre del actual y enviará la salida de la orden chmod a la orden cat para concatenarla con el archivo salida.txt
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Queremos que el número de líneas del archivo texto.c, que está situado en el directorio actual, se escriba en otro archivo del directorio actual llamado n-lineas. La orden del shell adecuada es
+a) wc -l texto.c > n-lineas
+b) wc texto.c < n-lineas
+c) wc -n texto.c > n-lineas
+d) lc texto.c < n-lineas
+e) cw -l texto.c n-lineas
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Todos los intérpretes de comandos
+a) Forman parte del núcleo del sistema operativo
+b) Se ejecutan en modo de ejecución supervisor del procesador
+c) Permiten ejecutar programas almacenados en ficheros ejecutables
+d) Permiten modificar los permisos de los archivos del usuario
+e) Ninguna de las otras respuestas es correcta
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En un sistema de paginación con una tabla de páginas de dos niveles almacenada en memoria, si una referencia a memoria física se efectúa en 60 nanosegundos, ¿en cuántos nanosegundos se realizará una
+referencia a memoria paginada?
+a) 120
+b) 20
+c) 60
+d) 180
+e) 30
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si necesitamos forzar la cancelación de un proceso de identificador PID utilizaríamos
+a) kill jobs PID
+b) kill -9 PID
+c) kill %1
+d) kill -f PID
+e) ps -u %1
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El sistema operativo
+a) Implementa instrucciones especiales en el procesador para su uso por las aplicaciones
+b) Ofrece un lenguaje de alto nivel para su uso por los programadores
+c) Oculta al programador los detalles del hardware y le proporciona una interfaz cómoda para utilizar el sistema
+d) Activa la aceleración de instrucciones-máquina del procesador
+e) Usa los servicios ofrecidos por las aplicaciones servidoras del sistema
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Actualmente, la mayoría de sistemas operativos
+a) Se escriben en lenguaje ensamblador excepto el intérprete de comandos
+b) Se escriben en lenguajes de alto nivel, excepto aquellas partes que manipulan directamente el hardware, que se escriben en lenguaje ensamblador
+c) Se escriben en su totalidad en lenguaje ensamblador
+d) Se escriben en su totalidad en lenguajes de alto nivel
+e) Tienen el núcleo escrito en lenguaje ensamblador y el resto del sistema operativo escrito en lenguajes de alto nivel
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Considerar la siguiente tabla de segmentos
+Segmento Base Longitud
+0 1350 145
+1 8200 235
+2 7640 220
+3 170 310
+4 4675 1670
+¿Cuál es la dirección física correspondiente a la dirección lógica (2, 205) que tiene el formato (página, desplazamiento) con números en base decimal?
+a) 205
+b) 7845
+c) Excepción
+d) 7860
+e) 7420
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La adaptación del sistema a las distintas velocidades de los dispositivos de entrada/salida se consigue con
+a) Un sistema operativo multiprogramado
+b) El monitor residente por primera vez
+c) Los sistemas de operación fuera de línea
+d) El mecanismo de excepciones del procesador
+e) La técnica de bufferingl
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una diferencia entre una instrucción de llamada a función y una de llamada al sistema es
+a) Las instrucciones de llamada al sistema alteran el contador de programa y las de llamada a función no
+b) Ninguna de las otras respuestas es correcta
+c) Las instrucciones de llamada al sistema no conocen la dirección de la subrutina llamada
+d) Las instrucciones de llamada a función no alteran la pila
+e) Las instrucciones de llamada a función son más lentas que las de llamada al sistema
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En los sistemas de gestión de memoria mediante asignación contigua ¿en que zona de memoria se encuentra normalmente el sistema operativo y por
+qué?
+a) En la zona baja de memoria para proteger al sistema operativo de los accesos de los procesos de usuario
+b) En cualquier zona de memoria pues es irrelevante
+c) En la zona alta de memoria para facilitar la asignación contigua de memoria a los procesos
+d) En la zona alta de memoria para dejar el resto de memoria libre para los procesos de usuarios
+e) En la zona baja de memoria para coincidir con la zona habitual de asignación del vector de interrupciones por parte del procesador
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Dada la siguiente carga de trabajo (las unidades de tiempo son arbitrarias y la E/S puede ser realizada por varios procesos simultáneamente) y utilizando
+una planificación SJF no apropiativa
+Trabajo T. de Llegada Rf. 1 de CPU Rf. de E/S Rf. 2 de CPU
+1 0 3 3 1
+2 1 1 3 1
+3 2 1 2 3
+¿Cuál es el tiempo de retorno del trabajo 3?
+a) 10
+b) 9
+c) 7
+d) 11
+e) 6
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Supóngase que estamos ejecutando cierto programa en una sesión de depuración y la siguiente línea a ejecutar es una llamada a una función. Si
+quisiéramos entrar a depurar la función deberemos introducir el comando
+a) n
+b) i
+c) l
+d) s
+e) c
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La orden del shell para obtener el nombre completo del directorio actual sería
+a) pwd
+b) ls -d
+c) passwd
+d) dir
+e) ls
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La primitiva execvp
+a) Ejecuta un programa sólo si el archivo ejecutable correspondiente está en el directorio de trabajo actual
+b) Devuelve un valor nulo si tiene éxito
+c) No permite cambiar los valores de las variables de entorno del proceso que la ejecuta
+d) Tiene al menos tres argumentos
+e) Tiene que ejecutarse en la rama del proceso hijo cuando se ejecuta después de una llamada a fork
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una señal UNIX
+a) Provoca un cambio de estado en el proceso emisor
+b) Puede ser bloqueada, ignorada o atendida por una función del proceso receptor de la señal (no en todos los casos se pueden realizar estas acciones)
+c) Provoca un cambio de estado en el proceso emisor y receptor
+d) Provoca un cambio de estado en el proceso receptor
+e) Puede ser mandada a cualquier proceso del sistema
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si ejecutamos la orden
+gcc ejemplo.o -lm
+y no hay errores
+a) Ninguna de las otras respuestas es correcta
+b) Se obtendrá un nuevo archivo objeto incorporando el módulo m al archivo ejemplo.o
+c) Se generará un archivo ejecutable denominado ejemplo.exe sin usar la biblioteca estándar
+d) Se generará un ejecutable enlazando ejemplo.o con la biblioteca matemática estándar
+e) Se actualizará la biblioteca libm.a con el contenido del archivo ejemplo.o
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La llamada al sistema lseek
+a) Devuelve el tamaño del archivo
+b) Cambia el método de acceso al archivo
+c) Cambia de posición el puntero de un archivo según el desplazamiento indicado y respecto a uno de los tres orígenes posibles
+d) Devuelve 0 en caso de éxito o -1 en caso de error
+e) Busca una cadena de caracteres en un archivo y devuelve su posición en caso de éxito
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La diferencia entre las llamadas al sistema execlp y execv para el recubrimiento de procesos en UNIX
+a) Consiste en la utilización de una lista en vez de una matriz de punteros para pasar los argumentos y utilizar los mismos valores de las variables de entorno para el nuevo programa
+b) Consiste en la utilización de una lista en vez de una matriz de punteros para pasar los argumentos y la definición de las variables de entorno del nuevo programa
+c) Consiste en el cierre de todos los descriptores de archivo antes de la ejecución del nuevo programa
+d) Consiste en la utilización de una lista en vez de una matriz de punteros para pasar los argumentos y en la utilización de la variable de entorno PATH para la búsqueda del nuevo programa
+e) Consiste en la comprobación de los permisos de ejecución del nuevo programa
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Sea un espacio de direcciones lógicas de 32 páginas de 512 palabras traducidas a una memoria física de un tamaño máximo de 64 marcos. ¿Cuántos bits
+tiene una dirección del espacio lógico de direcciones?
+a) 5
+b) 15
+c) 9
+d) 14
+e) 6
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Para realizar el empaquetado y compresión del directorio /home/usuario y todo su contenido debería ejecutarse el siguiente comando
+a) Ninguna de las otras respuestas es correcta
+b) tar cvf prueba.tar.gz /home/usuario
+c) tar cvfz prueba.tar.gz /home/usuario
+d) tar xvfz prueba.tar.gz /home/usuario
+e) tar cvfw prueba.tar.gz /home/usuario
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un proceso es
+a) El formato del fichero que contiene un programa para ser cargado por el sistema operativo
+b) Un programa en ejecución
+c) El identificador de un programa para el sistema operativo
+d) La representación en memoria principal de un programa
+e) La representación en código-máquina de un algoritmo
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un sistema operativo es
+a) El mecanismo de protección basado en software para el uso de un computador
+b) El interfaz del usuario de la computadora
+c) Un programa que controla todos los recursos del computador y establece la base sobre la que pueden escribirse los programas de aplicación
+d) Un programa de sistema para ofrecer una máquina virtual al desarrollador de aplicaciones
+e) Un programa de sistema para optimizar el uso del procesador, la memoria y la entrada/salida
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El acceso a los registros de un controlador de dispositivo a través de la memoria principal permite
+a) Utilizar líneas de control en el bus del sistema dedicadas a la entrada/salida
+b) Utilizar los dispositivos de forma síncrona con el procesador
+c) Espacios de direcciones diferentes para la memoria principal y los registros de todos los controladores de dispositivo
+d) Un mejor sistema de protección en la utilización de los dispositivos por parte de los procesos de usuario
+e) La utilización de la mismas instrucciones-máquina para acceder a los registros que a cualquier dato
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Para implementar un programa que muestre por la salida estándar los atributos de los archivos contenidos en un directorio ¿qué secuencia debería seguir?
+a) Ninguna de las otras respuestas es correcta
+b) Abrir el directorio con opendir, luego realizar la lectura de las entradas del directorio abierto con readdir y a cada lectura obtener el nombre del fichero y pasárselo a stat para obtener los atributos
+c) Abrir el directorio con opendir, utilizar la funciones seekdir y rewindir para posicionarnos y con stat mostrar los atributos
+d) Abrir el directorio con opendir, luego realizar la lectura de las entradas del directorio abierto con telldir y a cada lectura obtener el nombre del fichero y pasárselo a stat para obtener los atributos
+e) Abrir el directorio con fopen, pasarle el descriptor de archivo a fstat y mostrar los atributos de los archivos
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El spooling de impresoras
+a) Permite que varios procesos que necesitan de una impresora puedan progresar concurrentemente sin bloquearse por el uso de la impresora
+b) Elimina el bucle de espera activa en el manejador de las impresoras
+c) Sólo es necesario cuando el sistema tiene más de una impresora
+d) Sólo es aplicable en sistemas monoprogramados
+e) Acelera la impresión por la transferencia directa de datos entre la memoria principal y el controlador de la impresora
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Queremos que el fichero p1.c sólo pueda ser leído y modificado por el propietario y el grupo, y que pueda ser ejecutado por el resto del mundo. Para
+ello, los permisos en formato octal que se deberán asignar al fichero mediante el comando chmod serán
+a) 712
+b) 616
+c) 661
+d) 116
+e) 115
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Para poder ejecutar una sesión de depuración de un programa ¿con qué opción debemos compilarlo y enlazarlo?
+a) -c
+b) -u
+c) -g
+d) -o
+e) -h
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En un sistema de segmentación con una tabla de segmentos de un sólo nivel almacenada en memoria, si una referencia a memoria física se efectúa en 40
+nanosegundos, ¿en cuántos nanosegundos se realizará una referencia a memoria segmentada?
+a) 80
+b) 20
+c) 40
+d) 10
+e) 120
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Es posible que un programa esté asociado simultáneamente a dos procesos?
+a) Sólo es posible en sistemas operativos con soporte de procesos con múltiples hilos
+b) Sí pero el sistema debe tener dos procesadores
+c) No
+d) Sí pero el programa debe estar diseñado para su utilización simultánea por dos procesos
+e) Sí
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Qué son los demonios de un sistema?
+a) Es una clase de software malicioso
+b) Son los procesos que el administrador utiliza para monitorizar el sistema
+c) Es el componente del sistema operativo encargado de la gestión de los periféricos
+d) Es el interfaz de llamadas al sistema operativo en UNIX
+e) Son procesos especiales correspondientes a programas de sistema que reciben conexiones de otros procesos
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El concepto de directorio actual es común en las siguientes estructuras de directorio
+a) En todas las estructuras de directorio
+b) Estructura de dos niveles y estructura de árbol
+c) Estructura de grafo acíclico y de grafo general
+d) Estructura de árbol, de grafo acíclico y de grafo general
+e) Estructura de árbol
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En un sistema UNIX, un proceso que desee enviar datos a un dispositivo de entrada/salida debe utilizar la siguiente llamada al sistema
+a) iowrite
+b) read
+c) ioctl
+d) sendmsg
+e) write
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Qué sistema operativo se debe utilizar en un servidor blade}? }
+a) Un sistema operativo basado en middleware
+b) Cada subsistema del servidor blade puede utilizar un sistema operativo distinto de cualquier clase
+c) Un sistema operativo de red
+d) Un sistema operativo multiprocesador
+e) Un sistema operativo distribuido
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una función típica del nivel de software independiente del dispositivo es
+a) Enviar comandos al controlador del dispositivo
+b) La reactivación del manejador del dispositivo cuando se completa una operación de entrada/salida
+c) Cambiar el formato de los datos para realizar la operación de entrada/salida
+d) Informar a los procesos de los errores producidos en una operación de entrada/salida
+e) La escritura en los registros de los controladores
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La primitiva lseek
+a) Necesita ser utilizada si se quiere realizar un proceso secuencial de un archivo completo
+b) Permite determinar el carácter de un archivo que se encuentra en una determinada posición
+c) No permite usar desplazamientos negativos del cursor de un archivo cuando se utiliza el argumento SEEK_CUR
+d) Permite posicionarse en un archivo de modo que la siguiente escritura pueda tener lugar más allá del final actual del archivo
+e) Devuelve como resultado el número de bytes que hay en el archivo contados desde la posición actual del cursor hasta el final del archivo
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La primitiva dup2
+a) Informará de un error si el segundo argumento es un descriptor que está abierto
+b) No permite especificar cuál es el descriptor que se quiere hacer equivalente al que se pasa como argumento
+c) Permite especificar cuál es el descriptor que se quiere hacer equivalente al que se pasa como primer argumento
+d) Permite duplicar el contenido de un archivo cuyo descriptor se pasa en el primer argumento
+e) Sólo puede usarse cuando el primer argumento es uno de los descriptores 0, 1 ó 2
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Qué información no suele almacenarse en el bloque de control de proceso?
+a) El contenido de la pila del proceso
+b) Información para realizar el cambio de contexto del proceso
+c) El estado del proceso
+d) Información sobre el uso de recursos del sistema por parte del proceso
+e) Información sobre la planificación del proceso
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Dada la siguiente carga de trabajo (las unidades de tiempo son arbitrarias y la E/S puede ser realizada por varios procesos simultáneamente) y utilizando
+una planificación por turno rotatorio (valor del quantum de tiempo Q = 1)
+Trabajo T. de Llegada Rf. 1 de CPU Rf. de E/S Rf. 2 de CPU
+1 0 3 3 1
+2 1 1 3 1
+3 2 1 2 3
+¿Cuál es el porcentaje de utilización del procesador?
+a) 30% (3/10 * 100)
+b) 90,9% (10/11 * 100)
+c) 0%
+d) 100%
+e) 83,3% (10/12 * 100)
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un sistema de gestión de memoria es más flexible si la vinculación de direcciones físicas se realiza
+a) En el momento de la carga del programa en memoria
+b) En cualquier momento
+c) En el momento de la compilación o en la carga del programa en memoria
+d) En el momento de la ejecución de las instrucciones-máquina
+e) En el momento de la compilación
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si al utilizar el gestor de compilación gcc para procesar un archivo fuente programa.c necesitamos especificar un directorio en el que buscar ciertas bibliotecas,
+debemos usar la(s) opción(es)
+a) -I
+b) -S
+c) -c -I
+d) -l -o
+e) -L
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La llamada pipe nos permite
+a) Tomar como argumento una matriz de enteros, asignando descriptores para la lectura, escritura y la salida de error
+b) Crear una tubería que contiene dos descriptores, uno para la escritura y otro para la lectura
+c) Crear un canal para la duplicación del espacio de memoria del proceso padre, generando así un proceso hijo
+d) Configurar la entrada y la salida estándar de un proceso
+e) Únicamente comunicar un proceso padre con un proceso hijo
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El modo de funcionamiento de un controlador DMA por ráfagas
+a) Toma el control del bus durante un solo ciclo
+b) Transfiere datos de varias operaciones a diferentes dispositivos intercalándolos entre sí
+c) Toma el control del bus y no lo libera hasta que termina la operación de transferencia
+d) Está diseñado para utilizar ciclos sólo cuando el procesador no necesita el bus del sistema
+e) Está diseñado para sistemas operativos monoprogramados
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El sistema operativo da servicio
+a) Al hardware del computador
+b) A las bibliotecas de interfaz de llamadas al sistema
+c) Al intérprete de comandos utilizado por los usuarios
+d) A las aplicaciones
+e) A las aplicaciones y al hardware del computador
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Típicamente, ¿cómo se entera el procesador de que el controlador DMA ha terminado una transferencia de datos?
+a) Por una interrupción hardware
+b) Por el manejador del controlador DMA
+c) Depende del tipo de controlador: por una ráfaga, por un robo de ciclo o de forma transparente
+d) Por la consulta al registro de estado del controlador DMA
+e) Por la activación de una línea del bus del sistema
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Señale el comando que nos permite conocer el path de los comandos del shell
+a) which
+b) who am i
+c) pwd
+d) cat
+e) who
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Qué clase de sistema operativo es necesario para un conjunto de computadores con un procesador cada uno, múltiples usuarios que usan terminales
+alfanuméricos o gráficos y que utilizan aplicaciones servidoras en algunos computadores y aplicaciones cliente en el resto? Elija el sistema operativo con
+la menor complejidad posible para atender las necesidades indicadas.
+a) Sistema operativo localizado
+b) Sistema operativo basado en middleware
+c) Sistema operativo distribuido
+d) Sistema operativo de red
+e) Sistema operativo multiprocesador
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si varias entradas de la tabla de páginas de dos procesos apuntan a los mismos marcos esto implica que
+a) Los dos procesos comparten esa zona de memoria aunque no coincidan sus direcciones lógicas
+b) Es imposible, pues se produciría un bucle en la asignación de memoria física
+c) La tabla de páginas de los dos procesos es más pequeña pues se comparten algunos marcos
+d) El registro de reubicación de la unidad de gestión de memoria (MMU) tiene el mismo valor para los dos procesos
+e) Se está utilizando la técnica de gestión de memoria conocida como carga dinámica
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La llamada al sistema dup de UNIX permite
+a) Asignar la entrada estándar al descriptor del archivo indicado
+b) Crear un proceso hijo que es un duplicado del proceso padre
+c) Crear un duplicado del archivo indicado
+d) Crear un duplicado del descriptor del archivo indicado
+e) Asignar un nuevo nombre al archivo indicado
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Sea un espacio de direcciones lógicas de 128 páginas de 512 palabras cada una, traducidas a una memoria física de un tamaño máximo de 64 marcos.
+¿Cuántos bits tiene una dirección del espacio lógico de direcciones?
+a) 16
+b) 14
+c) 9
+d) 7
+e) 15
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El efecto convoy en una planificación del procesador
+a) Aumenta el tiempo medio de espera y de retorno pero disminuye el tiempo medio de respuesta
+b) Es el algoritmo óptimo respecto al tiempo de respuesta para cualquier carga de trabajo
+c) Consiste en un aumento del tiempo medio de espera y de retorno si se ejecutan las ráfagas largas antes que las cortas
+d) Se produce por una carga de trabajo con muchos procesos acotados por el procesador
+e) No se produce en los planificadores que usan el algoritmo FCFS
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una tubería UNIX sin nombre
+a) Es el mecanismo, por el cual, un proceso hijo comunica al proceso padre su código de terminación
+b) Es un canal de comunicación, con capacidad limitada, entre procesos de una misma máquina
+c) Es un canal de comunicación entre dos procesos cualesquiera
+d) Es una abstracción de ficheros con almacenamiento en memoria
+e) Es un mecanismo de sincronización entre procesos que utiliza intercambio de mensajes
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Qué archivo genera la orden
+gcc -S prueba.c
+a) Un archivo llamado a.s
+b) No genera ningún archivo. Sólo analiza el archivo fuente
+c) Un archivo llamado prueba.s pero no ensambla
+d) Un archivo llamado prueba.o pero no enlaza
+e) Un error, porque no le damos el nombre del archivo de salida
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La macros S-IRWXU significa:
+a) Permiso de escritura al usuario, y se obtiene mediante AND de bits the st_mode y ese s_ifdir
+b) Permiso de lectura, escritura y ejecución al propietario, y se obtiene el OR y bits de s_irusr, s_iwusr y i_ixusr
+c) Permiso de lectura, escritura y ejecución al grupo al que pertenece al propietario del archivo. Esta macro no se puede obtener de otras macros
+d) Esa macro no existe
+e) El tipo de dispositivo de fichero
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Al ejecutar la utilidad MAKE:
+a) No se puede indicar qué regal debe disparar se
+b) Es necesario indicar como argumento de la orden el nombre del archivo de reglas que debe usarse
+c) Ninguna de las otras respuestas es correecta
+d) Se disparará la regla all si no se dice explícitamente qué regla debe dispararse
+e) Se disparará la primera regla que se encuentre en el archivo de reglas si no se dice explícitamente qué regla debe dispararse
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuál es la orden del shell que permite copiar recursivamente en el directorio /tmp los nodos descendientes del directorio /etc cuyo nombre no termine en el carácter "d" o en el carácter "r"?
+a) cp -r /etc/?[-dr] /tmp
+b) cp -R /etc/*[dr] /tmp
+c) copy -r /etc/?[dr] /tmp
+d) cp -r /tmp /etc/*[dr]
+e) cp -r /etc/*[!dr] /tmp
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Los dos tipos de sistemas operativos de tiempo real son:
+a) Sistemas con un reloj de precisión de nanosegundos y sistemas con un reloj de precisión de milisegundos
+b) Sistemas con almacenamiento permanente y sistemas con almacenamiento temporal
+c) Sistemas de alta disponibilidad y sistemas de disponibilidad temporal
+d) Sistemas de tiempo real duro que garantiza que las tareas críticas se terminarán a tiempo y sistemas de tiempo real blando, en los que una tarea de tiempo critíca goza de prioridad respecto a otras tareas
+e) Sistemas de teimpo real duro que necesitan hardware específico y sistemas de tiempo real blando que operan en hardware de propósito general
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un sistema operativo es:
+a) Un programa que actúa como intermediario entre el usuario de un computador y el hardware del computador
+b) Un programa que gestiona el procesador del computador
+c) El software imprescindible para el uso de una computador
+d) Un interfaz gráfica de usuario para el uso del computador
+e) Un interfaz al hardware del computador
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En un sistema de paginación con una tabla de páginas almacenada en memoria con dos niveles se reduce respecto a un sistema con un sólo nivel:
+a) El tiempo medio de acceso a memoria paginada
+b) La fragmentación externa de la memoria principal del sistemas
+c) El tiempo medio de acceso a memoria física
+d) La fragmentación interna de la memoria asgignada a los procesos
+e) La cantidad de memoria física utilizada por las tablas de páginas
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El método de acceso indexado a los archivos permite:
+a) El acceso a los registros del archivo a través un índice
+b) La utilización eficiente del método de acceso directo con archivo de gran tamaño
+c) Simular el acceso secuencial utilizando un método de acceso directo
+d) Simular el acceso directo utilizando un método de acceso secuencial
+e) Acceder aleatoriamente a los registros de un archivo mediante el número del registro
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuál de los siguientes enunciados corresponde a una característica de los sistemas distribuidos?
+a) La potencia de cálculo es un recurso crítico
+b) No existe paralelismo real
+c) Ausencia de memoria común
+d) No permiten un crecimiento incremental de los recursos
+e) Son independientes de los sistemas de comunicación
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La llamada al sistema lchown permite
+a) Cambiar el usuario propietario y el grupo de cualquier nodo del sistema de archivos indicando el nombre del nodo
+b) Cambiar el usuario propietario y el grupo de un nodo del sistema de archivos indicando un descriptor de archivo válido
+c) Cambiar el usuario propietario y el grupo de un enlace simbólico (sin seguir el enlace) indicando el nombre del enlace
+d) Cambiar los permisos de un nodo del sistema de archivos indicando el nombre del nodo
+e) Cambiar la máscara de creación de archivos para el proceso solicitante
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El objetivo de la llamada al sistema operativo para la apertura de un archivo es
+a) Compartir el archivo con los procesos hijos
+b) Acelerar la lectura/escritura física de los datos del archivo
+c) Cargar el archivo en memoria principal para su acceso más rápido
+d) Bloquear el acceso de otros procesos al archivo
+e) Ninguna de las otras respuestas es correcta
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Los planificadores por turno rotatorio tienen normalmente una lista de todos los procesos preparados, cada uno de los cuales
+aparece una sola vez en la misma. ¿Qué sucedería si un proceso apareciese dos veces en la lista?
+a) Se produciría un bucle en el algoritmo de planificación y el sistema operativo se bloquearía
+b) Se asignarían dos cuantos de tiempo de CPU a ese proceso por cada ronda de ejecución
+c) En sistemas con dos o más procesadores se podría ejecutar en paralelo ese proceso sin requerir ninguna modificación en el programa del proceso
+d) Se asignaría medio cuanto de tiempo de CPU a ese proceso por cada ronda de ejecución
+e) Se produciría una excepción en el algoritmo de planificación y el proceso terminaría por error de ejecución
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si tenemos un archivo de código fuente HolaMundo.c, que, una vez compilado, queremos depurar con el gdb, ¿que opción tendremos
+que incluir en la compilación?
+a) -Wall
+b) -dep
+c) -c
+d) -o
+e) -g
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El modelo de programación de entrada/salida controlada por interrupciones
+a) Utiliza direccionamiento a través de puertos de entrada/salida mapeados en memoria
+b) No tiene un bucle de espera activa
+c) Tiene un bajo rendimiento de utilización del procesador
+d) Es el único adecuado para sistemas operativos monoprogramados
+e) Es más sencillo de programar que el modelo de programación de entrada/salida controlada por programa
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si queremos saber el valor de una variable del shell debemos usar la orden
+a) which
+b) export
+c) echo
+d) tee
+e) who
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La orden del shell find salida -type f -a ( -perm 755 -o -size +256c ) -exec chmod 444 {} \;
+a) Explorará recursivamente el directorio salida y concederá permiso de escritura al propietario para cada archivo cuyo tamaño sea igual a 256 bytes
+b) No podrá ejecutarse porque contiene errores sintácticos
+c) Explorará recursivamente el directorio salida y concederá permiso de lectura a todos los usuarios del sistema para los archivos en los cuales los usuarios del grupo del archivo respectivo tengan permiso de escritura y además el archivo ocupe más de 256 bytes
+d) Explorará recursivamente el directorio salida y concederá permiso de lectura a todos los usuarios del sistema para cada archivo cuyo tamaño sea mayor de 256 bytes
+e) Explorará recursivamente el directorio salida y concederá permiso de lectura al propietario para cada archivo cuyo tamaño sea menor de 256 kilobytes
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La orden del shell rmdir -p practicas/p3 && echo 'Error de concepto'
+a) Escribirá en la salida estándar Error de concepto si se ha logrado eliminar los directorios practicas/p3 y practicas
+b) Escribirá en la salida estándar Error de concepto tanto si se eliminan los directorios practicas/p3 y practicas como si no
+c) Escribirá en la salida estándar Error de concepto si no se ha logrado eliminar los directorios practicas/p3 y practicas
+d) No escribirá nada en la salida estándar en ningún caso
+e) Escribirá en la salida estándar Error de concepto si se ha logrado eliminar el directorio practicas/p3
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En UNIX cuando un proceso padre termina
+a) El sistema operativo hace que todos sus procesos hijos sean adoptados por el proceso init (pid = 1)
+b) El proceso recibe la señal SIGCHLD si tiene algún proceso hijo
+c) El proceso pasa al estado zombie hasta que todos sus procesos hijos terminen
+d) Todos sus procesos hijos reciben la señal SIGCHLD
+e) Todos sus procesos hijos terminan
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Complete la siguiente frase: Las primitivas de tipo exec son una familia de llamadas al sistema, cada una de las cuales realiza la
+misma función:
+a) La creación de procesos mediante la duplicación del proceso llamador
+b) La sincronización de procesos mediante un sistema rudimentario
+c) La identificación de un proceso (PID) con un numero entero
+d) La transformación de un proceso mediante el recubrimiento de su espacio de memoria con un nuevo programa
+e) El rearranque de un proceso padre que espera la terminación de un hijo
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Los dispositivos orientados a caracteres se caracterizan por
+a) La alta velocidad en la transferencia de datos
+b) La complejidad del controlador asociado
+c) No tener direccionamiento en su utilización
+d) Su utilización en el almacenamiento de datos
+e) Realizar entrada/salida mediante bloques de tamaño fijo
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si ejecutamos la orden gcc ejemplo.o -lm y no hay errores
+a) Se actualizará la biblioteca libm.a con el contenido del archivo ejemplo.o
+b) Se obtendrá un nuevo archivo objeto incorporando el módulo m al archivo ejemplo.o
+c) Se generará un archivo ejecutable denominado ejemplo.exe sin usar la biblioteca estándar
+d) Ninguna de las otras respuestas es correcta
+e) Se generará un ejecutable enlazando ejemplo.o con la biblioteca matemática estándar
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una función típica del nivel de manejador de interrupciones de un sistema de entrada/salida es
+a) Manejar la concurrencia de procesos en el uso del dispositivo
+b) Seleccionar el siguiente proceso que va a utilizar un dispositivo con entrada/salida controlada por interrupciones
+c) La reactivación del manejador del dispositivo cuando se completa una operación de entrada/salida
+d) El control de acceso a los dispositivos por parte de los procesos
+e) La lectura y escritura en los registros de los controladores
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una diferencia en la implementación de una llamada a función y una llamada al sistema es
+a) Las llamadas a función alteran el contador de programa
+b) Ninguna de las otras respuestas es correcta
+c) Las llamadas al sistema son más rápidas que las llamadas a función
+d) La utilización de distintas instrucciones-máquina para realizar las llamadas a función y las llamadas al sistema
+e) Las llamadas al sistema sólo se pueden realizar en modo de ejecución supervisor del procesador
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuál es el objetivo principal de diseño del sistema operativo para un mainframe?
+a) Ofrecer soporte para la multiprogramación
+b) Llegar a un compromiso entre la usabilidad individual y la utilización de recursos
+c) Facilidad de uso prestando cierta atención al rendimiento (del usuario) y ninguna a la utilización de recursos
+d) La eficiencia en el uso del hardware
+e) La facilidad de uso para interactuar fácilmente con el computador con el fin de ejecutar programas
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuántos procesos de usuario pueden como máximo estar simultáneamente en el estado de ejecución?
+a) Todos los procesos
+b) Todos los procesos menos el nº de procesos expulsados temporalmente de memoria principal
+c) El nº de procesadores o núcleos de ejecución del sistema
+d) Un solo proceso
+e) Todos los procesos menos el nº de procesadores o núcleos de ejecución del sistema
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El intercambio de un proceso en memoria por otro suspendido en disco (swapping)
+a) Aumenta la fragmentación externa del sistema
+b) Permite ejecutar simultáneamente más programas que los que cabrían en la memoria disponible
+c) Permite disminuir el grado de multiprogramación del sistema
+d) Disminuye la fragmentación interna
+e) Reduce el número de procesos en estado de espera
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Para ejecutar un programa y pasarle como argumento las cadenas ''tierra'' y ''mar'' ¿qué orden deberíamos ejecutar en el gdb?
+a) run tierra mar
+b) run arg[1]=tierra arg[2]=mar
+c) Ninguna de las otras respuestas es correcta
+d) run arg[1]=tierra arg[2]=mar argc=3
+e) Llamar al gdb desde el shell en la forma gdb a.out tierra mar
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si en la línea de órdenes del shell ejecutamos find /usr -type f ! -user root obtendremos
+a) Un listado de los nombres de los nodos del directorio /usr, recorrido recursivamente, que o bien son archivos regulares o bien no son propiedad del administrador del sistema
+b) Un listado de los nombres de los archivos regulares del directorio /usr, recorrido recursivamente, que no son propiedad del administrador del sistema
+c) Un listado de los nombres de todos los nodos del directorio /usr, pero no de sus subdirectorios, que no son propiedad del administrador del sistema
+d) Un listado de los nombres de los archivos regulares del directorio /usr, recorrido recursivamente, que son propiedad del administrador del sistema
+e) Un listado de los nombres de los archivos regulares del directorio /usr, pero no de sus subdirectorios, que no son propiedad del administrador del sistema
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un archivo es
+a) Un conjunto de bloques secuenciales para un propósito concreto
+b) Una generalización del concepto de independencia de dispositivo
+c) Una colección de información relacionada, definida por su creador
+d) La representación en un dispositivo de almacenamiento secundario de una estructura de datos utilizada por un programa
+e) La serialización de un objeto del sistema operativo en un dispositivo de almacenamiento
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El modo de funcionamiento de un controlador DMA transparente
+a) Toma el control del bus y no lo libera hasta que termina la operación de transferencia
+b) Está diseñado para sistemas operativos monoprogramados
+c) Toma el control del bus durante un solo ciclo
+d) Transfiere datos de varias operaciones a diferentes dispositivos intercalándolos entre sí
+e) Está diseñado para robar ciclos sólo cuando el procesador no necesita el bus del sistema
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Dada la siguiente carga de trabajo (las unidades de tiempo son arbitrarias y la E/S puede ser realizada por varios procesos
+simultáneamente) y utilizando una planificación por turno rotatorio (valor del quantum de tiempo Q = 1)
+Trabajo T. de Llegada Rf. 1 de CPU Rf. de E/S Rf. 2 de CPU
+1 0 3 3 1
+2 1 1 3 1
+3 2 1 2 3
+¿Cuál es el tiempo de retorno del trabajo 3?
+a) 10
+b) 8
+c) 7
+d) 6
+e) 9
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Qué orden debemos ejecutar para salir del gdb?
+a) exit
+b) stop
+c) -c
+d) Ninguna de las otras respuestas es correcta
+e) quit
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Queremos establecer como argumentos para la ejecución del programa las cadenas ''-m'' y ''fichero.out''. Si ya hemos abierto una
+sesión con el depurador, deberemos introducir el siguiente comando antes comenzar a ejecutar el programa
+a) No es posible establecer argumentos en una sesión de depuración
+b) set args -m fichero.out
+c) args -m fichero.out
+d) args set -m fichero.out
+e) setargs -m fichero.out
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La ventaja principal del funcionamiento fuera de línea era
+a) La alta capacidad de almacenamiento de las cintas magnéticas respecto de las tarjetas perforadas
+b) El bajo coste de las unidades auxiliares
+c) Aumentar la eficiencia de la técnica de buffering
+d) La utilización de dispositivos de acceso aleatorio como los discos magnéticos para permitir la multiprogramación
+e) Que el computador no estaba limitado por la velocidad de los lectores de tarjetas e impresoras sino sólo por la de las unidades de cinta magnética
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: No se necesita ningún soporte especial del sistema operativo en la gestión de memoria principal a través de
+a) El enlace dinámico
+b) En todos los sistemas de gestión de memoria principal se necesita el soporte del sistema operativo
+c) La carga dinámica y las superposiciones (Overlays)
+d) Las superposiciones (Overlays)
+e) La carga dinámica
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La llamada al sistema read
+a) Necesita como primer argumento un puntero a un stream asociado a los datos del archivo
+b) Devuelve un valor entero que es siempre menor o igual que el valor de su tercer argumento
+c) Causa, si no falla, que el puntero del archivo se incremente en el valor del tercer argumento
+d) Fallará si el proceso que la ejecuta no pertenece al propietario del archivo
+e) Tiene como segundo argumento la dirección de un bloque cuya longitud en bytes debe ser idéntica a su tercer argumento
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un sistema operativo basado en un micronúcleo
+a) Utiliza una memoria EPROM que contiene el micronúcleo para cargar el resto del sistema operativo
+b) Consta de un pequeño núcleo escrito en lenguaje-máquina que está siempre residente en memoria
+c) Delega en varios procesos auxiliares para realizar muchas tareas típicas del sistema operativo
+d) Ninguna de las otras respuestas es correcta
+e) Se utiliza en sistemas de tiempo real con procesadores de 8 bits
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Cuando se realiza una llamada al sistema operativo
+a) Se produce una excepción en el procesador
+b) Se aborta la ejecución de la instrucción-máquina actual
+c) Se desbloquean las interrupciones hardware
+d) Se produce una interrupción hardware
+e) Se cambia el modo de ejecución del procesador
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuál es la orden del shell que nos permite saber qué tipos de sistemas de archivos se están utilizando en el sistema?
+a) du -T
+b) df -t
+c) du -type
+d) du -t
+e) df -T
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si al generar un ejecutable a partir del archivo fuente ejemplo.c presente en nuestro directorio de trabajo actual necesitamos
+enlazar una biblioteca denominada libex.a presente en el directorio dirlib la orden que debemos ejecutar es
+a) gcc -S dirlib ejemplo.c -l libex.a
+b) gcc -L dirlib -o ejemplo ejemplo.c -l libex.a
+c) gcc -L dirlib -o ejemplo ejemplo.c -lex
+d) gcc -I dirlib -o ejemplo ejemplo.c -lex
+e) gcc -I dirlib -o ejemplo ejemplo.c -l libex.a
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Las estructuras de directorio usadas más comunmente para la organización de un número elevado de archivos son
+a) La estructura de árbol, la de grafo acíclico y la de grafo general
+b) Grafo acíclico o grafo general
+c) Un sólo nivel
+d) Grafo general
+e) Todas las estructuras son igualmente eficientes para organizar un número elevado de archivos
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Al ejecutar la orden gcc -E prueba.c
+a) Se realiza una compilación de prueba.c produciendo un archivo objeto si no hay errores
+b) Se produce (si no hay errores) un archivo de cabecera denominado prueba.h
+c) Se produce (si no hay errores) a partir de un archivo fuente prueba.c un archivo preprocesado que se envía a la salida estándar
+d) Se crea un archivo ensamblador con los módulos de la biblioteca estándar que sean necesarios ya incorporados
+e) Se genera un archivo ejecutable a partir de prueba.c sin enlazar
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El tratamiento de excepciones por parte del sistema operativo permite
+a) Recuperar el control del sistema cuando se produzca un mal funcionamiento de los programas
+b) Planificar el uso del procesador en un sistema operativo multiprogramado
+c) Gestionar las solicitudes de los dispositivos de entrada/salida
+d) Recuperar el control del sistema cuando se produzca un mal funcionamiento de los dispositivos de entrada/salida
+e) Tratar las peticiones de los usuarios para abortar programas
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La traducción de direcciones de memoria en tiempo de compilación
+a) Implica que el enlazador debe modificar el registro de reubicación de la unidad de gestión de memoria cuando se produce la compilación del rograma
+b) Implica utilizar lenguaje-máquina para la codificación de los programas
+c) Implica que el cargador del sistema operativo debe conocer las direcciones físicas
+d) Implica conocer las direcciones físicas en el momento de la compilación
+e) Implica tener una unidad de gestión de memoria
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Cuando queramos obtener información sobre los procesos dependientes de un shell, y en particular los números de trabajo, nombres de los ejecutables y estado en que se encuentra cada uno (ejecutando en segundo plano o suspendido) debemos usar la orden
+a) nohup
+b) kill
+c) bg
+d) fg
+e) jobs
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La llamada al sistema stat permite
+a) Conocer si un nodo del sistema de archivos es un enlace simbólico
+b) Obtener información sobre los atributos de un nodo del sistema de archivos
+c) Conocer los métodos de acceso a un archivo
+d) Acceder a un archivo conociendo el i-nodo de éste
+e) Modificar los atributos de un nodo del sistema de archivos
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un controlador de dispositivo
+a) Es el software del sistema operativo que conoce los detalles del dispositivo manejado
+b) Es la parte específica del bus de sistema que permite gestionar físicamente el dispositivo
+c) Permite gestionar los dispositivos como si fuesen archivos
+d) Es el software que suministra el fabricante del dispositivo y que debe ser instalado en el núcleo del sistema operativo para poder gestionar el dispositivo
+e) Es el hardware del sistema que permite la gestión del dispositivo por parte del sistema operativo
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Qué clase de sistema operativo es necesario para un computador con un procesador y múltiples usuarios que usan terminales
+alfanuméricos o gráficos? Elija el sistema operativo con la menor complejidad posible para atender las necesidades indicadas
+a) Sistema operativo localizado
+b) Sistema operativo basado en middleware
+c) Sistema operativo distribuido
+d) Sistema operativo de tiempo real
+e) Sistema operativo de red
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El dispatcher es
+a) La parte del sistema operativo que se ocupa de pasar de un modo de ejecución usuario a supervisor
+b) La parte del sistema operativo que se ocupa de la reactivación de los procesos cuando termina la operación de entrada/salida solicitada
+c) El tiempo que se gasta para parar la ejecución de un proceso y reanudar la ejecución de otro
+d) La parte del sistema operativo que se ocupa de seleccionar el proceso que debe pasar a usar el procesador
+e) La parte del sistema operativo que se ocupa de realizar el cambio del proceso que usa el procesador por el determinado por el planificador
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si en la línea de órdenes del shell ejecutamos grep -n VBox /etc/[a-c]* obtendremos
+a) Un error, porque el patrón de búsqueda VBox debería ir entre comillas simples
+b) Las líneas (con su número de línea) de los archivos del directorio /etc, recorrido recursivamente, cuyo nombre comienza por cualquiera de las letras 'a', '-', o 'c' que contengan la palabra VBox
+c) Las líneas (con su número de línea) de los archivos del directorio /etc, recorrido recursivamente, cuyo nombre comienza por cualquiera de las letras 'a', 'b', o 'c' que contengan la palabra VBox
+d) Las líneas (con su número de línea) de los archivos del directorio /etc cuyo nombre comienza por cualquiera de los caracteres 'a', '-', o 'c' que contengan la palabra VBox
+e) Las líneas (con su número de línea) de los archivos del directorio /etc cuyo nombre comienza por cualquiera de las letras 'a', 'b', o 'c' que contengan la palabra VBox
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La primitiva mkfifo
+a) Permite crear una tubería anónima
+b) No permite especificar los permisos de uso de una tubería al crearla
+c) Permite crear una tubería que sólo podrán usar los procesos del usuario que la crea
+d) Crea un nodo del sistema de archivo que aparece en los listados de la orden ls -l etiquetado con el tipo t
+e) Permite crear una tubería con nombre de forma análoga a como se crean archivos con creat
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En un proceso multihilo
+a) Cada hilo usa los recursos solicitados al sistema operativo de forma exclusiva
+b) Cada hilo usa una zona de datos independiente de las de los otros hilos
+c) Los diferentes hilos de control del proceso se ejecutan uno tras otro durante el tiempo en que el proceso tiene asignada la CPU
+d) Cada hilo usa una pila de proceso independiente de las de los otros hilos
+e) Cada hilo usa una zona de código independiente de las de los otros hilos
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuáles son las ventajas del modelo de memoria compartida para la comunicación entre procesos?
+a) La facilidad en su utilización y la velocidad de comunicación
+b) La facilidad de su implementación y que no existen problemas en la coordinación entre procesos
+c) La facilidad de su implementación
+d) La velocidad de comunicación en sistemas distribuidos
+e) La ausencia de problemas de coordinación entre procesos
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si acabamos de iniciar una sesión de depuración de un ejecutable mediante el depurador gdb y tenemos que pasarle al
+programa una serie de argumentos de la línea de órdenes
+a) Podemos hacerlo mediante la orden br
+b) Ninguna de las otras respuestas es correcta
+c) Tenemos que hacerlo mediante la orden set args
+d) Podemos hacerlo mediante la orden args
+e) Podemos hacerlo mediante la orden run
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes acciones sólo debe permitirse en el modo de ejecución supervisor del procesador?
+a) Una división con un denominador con valor cero
+b) Activar las interrupciones hardware
+c) Acceder a la memoria reservada para la pila del programa
+d) Utilizar las operaciones aritméticas con números en coma flotante del procesador
+e) Utilizar instrucciones-máquina con el modo de acceso a memoria indexado
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El modo de funcionamiento de un controlador DMA por robo de ciclos
+a) Toma el control del bus durante un solo ciclo y más tarde repite la operación
+b) Está diseñado para utilizar ciclos sólo cuando el procesador no necesita el bus del sistema
+c) Toma el control del bus y no lo libera hasta que termina la operación de transferencia
+d) Está diseñado para sistemas operativos monoprogramados
+e) Transfiere datos de varias operaciones a diferentes dispositivos intercalándolos entre sí
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El objetivo principal de un sistema operativo es
+a) Gestionar únicamente los recursos físicos del computador
+b) Aumentar la velocidad de ejecución de las aplicaciones
+c) Definir un interfaz de servicios para las aplicaciones
+d) Definir un interfaz de servicios para los usuarios
+e) Proporcionar comodidad en el uso del computador de una forma eficiente
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En la estructura stat el campo st_atime indica
+a) La hora del último acceso
+b) La hora del último cambio de atributos
+c) Los permisos de protección
+d) La hora de la última modificación 
+e) El i-nodo
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una diferencia entre el mecanismo de una llamada a función y una llamada al sistema es
+a) La llamada al sistema no cambia el modo de ejecución del procesador
+b) Ninguna de las otras respuestas es correcta
+c) La llamada a función no cambia el modo de ejecución del procesador
+d) Las llamadas al sistema alteran la pila del programa
+e) Las llamadas a función no conocen la dirección de la subrutina llamada
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una vez ejecutada la llamada fork, ¿cómo sabemos que estamos en el espacio de memoria del proceso padre?
+a) Para saberlo es necesario utilizar llamada dup
+b) La llamada devuelve un valor negativo cuyo valor absoluto es el identificador del hijo
+c) La llamada retorna la cadena "notChild" indicando que no es el hijo
+d) La llamada nos devuelve un valor entero mayor que cero
+e) La llamada nos devuelve un cero, que es el identificador del padre
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Los dispositivos orientados a bloques se caracterizan por
+a) Realizar la entrada/salida mediante un flujo de datos
+b) Su utilización en sistemas operativos multiprogramados
+c) Tener un acceso aleatorio mediante direccionamiento
+d) Su utilización en sistemas diseñados para soportar altas cargas de trabajo
+e) Utilizar direccionamiento a través de los puertos de entrada/salida mapeados en memoria
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un proceso en un sistema UNIX que desee recibir datos de un dispositivo de entrada/salida debe utilizar la siguiente llamada al sistema
+a) iowrite
+b) write
+c) read
+d) ioctl
+e) sendmsg
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La traducción de direcciones de memoria en tiempo de carga
+a) Implica utilizar lenguaje-máquina para la codificación de los programas
+b) Implica tener una unidad de gestión de memoria
+c) Implica que el enlazador debe modificar el registro de reubicación de la unidad de gestión de memoria cuando se produce la compilación del programa
+d) Implica que el cargador del sistema operativo debe generar código reubicable
+e) Implica que el compilador debe generar código reubicable
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Cuando al utilizar make el destino está fuera de fecha con respecto a las partes de las que depende, ¿qué sucede?
+a) Se usan las reglas de construcción siguiendo las reglas de dependencia
+b) Se muestra una advertencia por pantalla y continúa la ejecucion sin modificar nada más
+c) No se utiliza ninguna de las reglas asociadas
+d) Se para la ejecución de make y se crea un registro de error
+e) Ninguna de las otras respuestas es correcta
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En la orden gcc, la opción -L permite
+a) Especificar en qué directorio deber ponerse los archivos objeto resultantes de las compilaciones
+b) Indicar los directorios en los que se encuentran los archivos de cabecera
+c) Especificar directorios en los que se deben buscar las bibliotecas
+d) Indicar en qué directorios se encuentran los archivos objeto necesarios para enlazar
+e) Indicar qué biblioteca debe ser usada para realizar el proceso de enlace
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una partición de un sistema de archivos no puede
+a) Contener un área con metadatos de los archivos incluidos en la partición
+b) Ninguna de las otras respuestas es correcta
+c) Coexistir en el mismo disco con otras particiones lógicamente independientes
+d) Contener un área con los datos de los archivos incluidos en la partición
+e) Unir dos discos en una única entidad lógica
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El problema de la inanición en la planificación por prioridad
+a) Sólo se produce en sistemas con procesos acotados por el procesador
+b) Sólo se produce cuando las prioridades asignadas son constantes
+c) Sólo se produce en la planificación apropiativa
+d) Sólo se produce en la planificación no apropiativa
+e) Sólo se produce en las planificaciones con una única cola de procesos preparados
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un sistema operativo para un ordenador personal no necesita obligatoriamente de
+a) Un interprete de comandos
+b) Un cargador de programas
+c) Un gestor de entrada/salida
+d) La multiprogramación
+e) Un gestor de memoria principal
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En UNIX, la llamada al sistema chroot permite
+a) Crear una única jerarquía de archivos independiente del número de dispositivos de almacenamiento
+b) Cambiar el directorio raíz del sistema
+c) Cambiar el directorio raíz para el proceso solicitante y los procesos hijos que genere
+d) Dividir o agrupar dispositivos de almacenamiento en particiones
+e) Activar la protección discrecional del sistema de archivos
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La estructura de un sistema operativo que permite la mayor velocidad en la prestación de servicios es
+a) La de los sistemas monolíticos
+b) Una estructura mixta entre sistemas basados en micronúcleos y de máquina virtual
+c) La de los sistemas de máquina virtual
+d) La de los sistemas basados en micronúcleos
+e) La de los sistemas estructurados en niveles
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En un sistema de paginación con una tabla de páginas de tres niveles almacenada en memoria, si una referencia a memoria
+física se efectúa en 60 nanosegundos, ¿en cuántos nanosegundos se realizará una referencia a memoria paginada?
+a) 180
+b) 30
+c) 120
+d) 240
+e) 20
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si se ejecuta en el terminal la orden gcc -L. prueba.s
+a) Se producirá, si no hay errores, un archivo objeto denominado prueba.o
+b) Se producirá, si no hay errores, un archivo preprocesado de nombre prueba.h
+c) Se producirá un error porque el archivo citado en la orden debería llamarse prueba.c
+d) Se compilará el archivo prueba.s pero no se enlazará
+e) Se generará, si no hay errores, un ejecutable a partir del archivo en ensamblador prueba.s
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Qué clase de sistema operativo es necesario para un computador con un procesador, un único usuario que usa un terminal gráfico y aplicaciones que necesitan utilizar métodos Java de aplicaciones de otros computadores? Elija el sistema operativo con la menor complejidad posible para atender las necesidades indicadas.
+a) Sistema operativo basado en middleware
+b) Sistema operativo localizado
+c) Sistema operativo de tiempo real
+d) Sistema operativo de red
+e) Sistema operativo distribuido
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Para qué sirve la llamada al sistema rewinddir?
+a) Reinicia la posición de un flujo de directorio, poniéndola al principio del flujo
+b) Ninguna de las otras respuestas es correcta
+c) Modifica la posición de un flujo de directorio, poniéndola apuntando al registro anterior del flujo
+d) No hace nada, porque no existe
+e) Reinicia la posición de un flujo de directorio, poniéndola al final del flujo
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La orden del shell rmdir -p practicas/p3/source
+a) Intentará eliminar el subdirectorio del directorio actual denominado practicas/p3/source exclusivamente
+b) Eliminará el subdirectorio del directorio actual denominado practicas/p3/source e imprimirá su contenido en la salida estándar
+c) Intentará eliminar los subdirectorios del directorio actual denominados practicas, practicas/p3 y practicas/p3/source
+d) Eliminará el subdirectorio del directorio actual denominado practicas/p3/source sólo si tiene permiso de escritura en él
+e) Eliminará el subdirectorio del directorio actual denominado practicas/p3/source aunque no esté vacío
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un sistema de archivos con estructura de grafo acíclico permite
+a) Tener varios nombres asociados a un mismo archivo
+b) Tener nombres de archivo de longitud ilimitada
+c) Acelerar los accesos directos de datos dentro de un archivo
+d) Acelerar los accesos secuenciales de datos dentro de un archivo
+e) Implementar los métodos de acceso indexados en los archivos
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En una planificación de turno rotatorio, si se aumenta demasiado el quantum de tiempo
+a) El tiempo medio de respuesta disminuye
+b) Se tienen características semejantes a la planificación SJF no apropiativa
+c) La eficiencia del procesador se reduce
+d) Se tienen características semejantes a la planificación de promedio exponencial
+e) Ninguna de las otras respuestas es correcta
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un sistema operativo con diseño monolítico
+a) No permite la utilización de técnicas de buffering e interrupciones en la gestión de dispositivos de entrada/salida 
+b) Permite la mayor rapidez en sus servicios
+c) Sólo se puede utilizar en sistemas monousuario
+d) Permite una mayor protección en el mal funcionamiento de programas
+e) Sólo se puede utilizar en sistemas monoprogramados
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un sistema operativo de tiempo compartido no es posible en
+a) Un sistema operativo dirigido por interrupciones
+b) Un sistema operativo multiusuario
+c) Un sistema operativo multiprogramado
+d) Un sistema operativo monoprogramado
+e) Un sistema operativo multiprocesador
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Sea un sistema de memoria paginada con direcciones físicas y lógicas de 8 bits. La máquina usa palabras de 1 byte y el tamaño
+de una página es de 16 palabras. Para almacenar las tablas de páginas de los procesos no se emplean más bits de los
+estrictamente necesarios.
+En un momento dado, el contenido de una parte de la memoria principal corresponde a los valores de la siguiente tabla, donde
+todos los datos se expresan en hexadecimal
+Dirección +0 +1 +2 +3 +4 +5 +6 +7
+00 29 1A 43 8E 23 9F 12 89
+08 2A 3F ED 77 45 01 10 57
+10 D4 19 57 98 8A 12 55 43
+18 98 76 8A A4 43 90 64 44
+20 44 92 B5 76 43 92 C9 65
+28 55 77 34 21 98 76 56 43
+30 33 87 69 6C 43 7E A5 C3
+38 38 52 ED 32 EE 89 0F F4
+40 F3 B7 88 95 B3 64 D4 FF
+¿Cuál es la dirección física asociada a la dirección lógica 2A (hex) para el proceso actual? La tabla de páginas del proceso actual
+empieza en la dirección de memoria 08 (hex)
+a) 34
+b) 2A
+c) 0A
+d) ED
+e) 3A
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Consideremos que ejecutamos en el terminal la siguiente orden del shell ./prog aqui los argumentos
+Suponiendo que argc es el primer argumento recibido por la función main del programa prog escrito en C y que su valor no ha
+sido modificado, indique el valor de la expresión *argc++
+a) La expresión citada es errónea
+b) 5
+c) 4
+d) 4, pero argc queda después con el valor 5
+e) 3
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Supongamos que el tiempo medio que el brazo de un disco tarda en cambiar de posición desde una pista a otra adyacente es 1
+ms. El disco tiene 200 pistas numeradas de 0 a 199. El brazo del disco se encuentra colocado sobre la pista 50 y la última vez se
+ha movido en sentido ascendente (hacia las pistas de índice mayor). Al manejador de disco le han llegado, por este orden,
+peticiones para operaciones en las pistas siguientes: 30, 90 y 150. ¿Cuál es el tiempo total necesario para satisfacer todas las
+operaciones con el algoritmo de planificación C-SCAN?
+a) 220 ms
+b) 140 ms
+c) 318 ms
+d) 170 ms
+e) 378 ms
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El algoritmo de asignación de memoria de peor ajuste
+a) Es utilizado en los sistemas de asignación no contigua de memoria
+b) Asigna el mayor hueco suficientemente grande
+c) Minimiza la fragmentación interna de la memoria
+d) Es el algoritmo óptimo de los planificadores no apropiativos
+e) Permite una planificación de procesos a medio plazo
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuántos procesos de usuario pueden como máximo estar simultáneamente en el estado de bloqueado?
+a) Todos los procesos
+b) Un solo proceso
+c) Todos los procesos menos el nº de procesos expulsados temporalmente de memoria principal
+d) El nº de procesadores o núcleos de ejecución del sistema
+e) Todos los procesos menos el nº de procesadores o núcleos de ejecución del sistema
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En un sistema UNIX, un proceso que desee enviar datos a un dispositivo de entrada/salida debe
+a) Utilizar la llamada al sistema dup para redirigir la salida de datos del dispositivo al proceso
+b) Utilizar la llamada al sistema sendmsg
+c) Tener permiso de escritura en el nodo del sistema de archivos asociado al dispositivo
+d) Solicitar permiso de envío de datos a través de la llamada al sistema ioctl
+e) Utilizar la llamada al sistema read
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La fragmentación interna de un disco es
+a) El espacio dentro de los bloques físicos de un disco que no se utiliza para almacenar información útil
+b) La división de un disco en particiones
+c) La división de un disco en bloques físicos
+d) La división de los archivos en bloques físicos de un disco
+e) La asignación no contigua de bloques físicos a los archivos
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Para ejecutar directamente un programa compilado, que está escrito en el lenguaje A y para el sistema operativo X, en otra
+máquina de la misma arquitectura hardware pero con sistema operativo Y, es necesario que
+a) Ningún cambio es necesario pues tienen la misma arquitectura hardware
+b) Utilicemos una biblioteca de portabilidad del sistema operativo X en el sistema operativo Y
+c) El sistema operativo Y tenga el mismo interfaz de llamadas al sistema que X
+d) El compilador del lenguaje A tenga un modo dual de ejecución para los dos sistemas operativos
+e) Utilicemos un programa intérprete
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La traducción de direcciones de memoria en tiempo de ejecución
+a) Implica tener una unidad de gestión de memoria
+b) Implica que el compilador debe generar código reubicable
+c) Implica que el enlazador debe modificar el registro de reubicación de la unidad de gestión de memoria cuando se produce la compilación del programa
+d) Implica que el cargador del sistema operativo debe generar código reubicable
+e) Implica utilizar lenguaje-máquina para la codificación de los programas
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un monitor residente está estructurado en
+a) Intérprete de comandos y biblioteca de drivers de entrada/salida
+b) Ninguna de las otras respuestas es correcta
+c) Cargador de programas e intérprete de comandos
+d) Cargador de programas, intérprete de comandos y biblioteca de drivers de entrada/salida
+e) Cargador de programas y biblioteca de drivers de entrada/salida
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Queremos establecer como argumentos para la ejecución del programa las cadenas ''-m'' y ''fichero.out''. Si ya hemos abierto una sesión con el
+depurador, deberemos introducir el siguiente comando antes comenzar a ejecutar el programa
+a) No es posible establecer argumentos en una sesión de depuración
+b) setargs -m fichero.out
+c) set args -m fichero.out
+d) args set -m fichero.out
+e) args -m fichero.out
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un proceso necesita escribir secuencialmente un archivo byte por byte siendo el tamaño del bloque del disco utilizado de 512 bytes. La escritura física del archivo se producirá
+a) Cuando el proceso haya solicitado al sistema operativo la escritura de un mínimo de 512 bytes o bien cuando se agote el temporizador de escritura del disco
+b) Cuando el proceso haya solicitado al sistema operativo la escritura de un mínimo de 512 bytes
+c) Depende de si el archivo es utilizado concurrentemente por otros procesos
+d) Depende de la prioridad asociada al proceso
+e) Cuando se agote el temporizador de escritura del disco
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si al ejecutar el gestor de compilación gcc utilizamos la opción -std=c89
+a) Tendremos que usar a la vez la opción -I
+b) Obtendremos un error si no usamos a la vez la opción -o
+c) Obtendremos un error porque esa opción no existe
+d) El efecto será el mismo que si usamos la opción -ansi
+e) Tendremos que usar a la vez la opción -c
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La macro S_ISDIR(m) se utiliza para
+a) Determinar si el nodo es un directorio
+b) No es una macro, es la máscara de un directorio
+c) Averiguar si el nodo está protegido contra escritura
+d) No representa una macro, ya que está mal escrita; su nombre correcto sería S_IMDIR
+e) Determinar si el nodo es un archivo
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La orden del shell para obtener el tamaño total del directorio practicas en Kilobytes sería
+a) ls -a practicas
+b) sort -u practicas
+c) df -h practicas
+d) ls -l practicas
+e) du -h practicas
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La llamada al sistema fork
+a) Crea un nuevo proceso hijo que se ejecuta concurrentemente con el proceso padre
+b) Ejecuta un nuevo programa en el espacio de direcciones del proceso solicitante
+c) Ejecuta un nuevo programa en el espacio de direcciones de un proceso hijo creado por el proceso solicitante
+d) Crea una tubería entre el proceso padre y el proceso hijo para mandar el código de terminación del proceso hijo al proceso padre
+e) Devuelve al proceso solicitante un 0 en caso de éxito y -1 en caso de error
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Considerar la siguiente tabla de segmentos
+Segmento Base Longitud
+0 219 600
+1 2300 14
+2 90 100
+3 1327 580
+4 1952 96
+¿Cuál es la dirección física correspondiente a la dirección lógica (2, 95) que tiene el formato (página, desplazamiento) con números en base decimal?
+a) 185
+b) 95
+c) 195
+d) 285
+e) Excepción
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Típicamente, ¿qué servicios ofrece un microkernel?
+a) Exclusivamente un mecanismo de comunicaciones
+b) Gestión de memoria y procesos mínima, además de un mecanismo de comunicaciones
+c) Una abstracción del hardware de la computadora formando varios entornos de ejecución diferentes
+d) Un cargador de programas y un intérprete de comandos
+e) Exclusivamente un cargador de programas
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Habitualmente ¿con qué coinciden las dos primeras entradas de un directorio?
+a) No hay un orden preestablecido
+b) Con los dos primeros ficheros colocados alfabéticamente que vemos al ejecutar un ls en la línea de ordenes.
+c) Con los dos ficheros que se hubieran modificado en último lugar
+d) Con los dos ficheros de mayor tamaño
+e) Con el directorio actual . y el directorio padre ..
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Queremos que el fichero p1.c sólo pueda ser leído y modificado por el propietario y el grupo, y que pueda ser ejecutado por el resto del mundo. Para ello, los permisos en formato octal que se deberán asignar al
+fichero mediante el comando chmod serán
+a) 116
+b) 712
+c) 616
+d) 661
+e) 115
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Sea un sistema de memoria paginada con direcciones físicas y lógicas de 8 bits. La máquina usa palabras de 1 byte y el tamaño de una página es de 16 palabras. Para almacenar las tablas de páginas de los
+procesos no se emplean más bits de los estrictamente necesarios.
+En un momento dado, el contenido de una parte de la memoria principal corresponde a los valores de la siguiente tabla, donde todos los datos se expresan en hexadecimal
+Dirección +0 +1 +2 +3 +4 +5 +6 +7
+00 29 1A 43 8E 23 9F 12 89
+08 2A 3F ED 77 45 01 10 57
+10 D4 19 57 98 8A 12 55 43
+18 98 76 8A A4 43 90 64 44
+20 44 92 B5 76 43 92 C9 65
+28 55 77 34 21 98 76 56 43
+30 33 87 69 6C 43 7E A5 C3
+38 38 52 ED 32 EE 89 0F F4
+40 F3 B7 88 95 B3 64 D4 FF
+¿Cuál es el contenido de la dirección lógica 2A para el proceso actual? La tabla de páginas del proceso actual empieza en la dirección de memoria 08 (hex)
+a) Es una dirección lógica ilegal
+b) ED
+c) B5
+d) 87
+e) 01
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La independencia de dispositivos
+a) Es la adaptación del sistema a las distintas velocidades de los dispositivos
+b) Permite cambiar los dispositivos de un sistema sin cambiar el código de las aplicaciones
+c) Es la capacidad del sistema de instalar o desinstalar dispositivos sin apagar el sistema
+d) Permite utilizar dispositivos de otros sistemas como dispositivos locales
+e) Es la capacidad del sistema de gestionar dispositivos semejantes de distintos fabricantes
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Se desea crear un archivo llamado cuenta en nuestro directorio de trabajo. El archivo cuenta debe contener el número de líneas del listado en formato largo del directorio /home incluyendo los nodos ocultos. La
+orden que debe usarse es
+a) ls -al | wc -l /home >cuenta
+b) ls -al /home | wc -l >cuenta
+c) ls | wc -l >cuenta -al /home
+d) wc -l cuenta | ls -al /home
+e) wc -l | ls -al /home cuenta
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si el propietario del archivo miarchivo ejecuta la llamada al sistema
+chmod("miarchivo", 426);
+a) Se obtendría un error porque los permisos deberían ponerse en octal
+b) El archivo pasaría a tener los permisos x---w-xw
+c) Ninguna de las otras respuestas es correcta
+d) El archivo pasaría a tener los permisos r---wrw
+e) El archivo pasaría a tener los permisos rw-r-x-w-
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuál es el objetivo principal de diseño del sistema operativo para una estación de trabajo?
+a) Facilidad de uso prestando cierta atención al rendimiento (del usuario) y ninguna a la utilización de recursos
+b) La eficiencia en el uso del hardware
+c) Llegar a un compromiso entre la usabilidad individual y la utilización de recursos
+d) La facilidad de uso para interactuar fácilmente con el computador con el fin de ejecutar programas
+e) Ofrecer soporte para la multiprogramación
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Si necesitamos que se impriman en la salida estándar los 100 primeros caracteres del archivo ejemplo.txt presente en nuestro directorio de trabajo actual, la orden del shell que debemos usar es
+a) tail -c100 ejemplo.txt
+b) head -100 ejemplo.txt
+c) head -n100 ejemplo.txt
+d) head -c100 ejemplo.txt
+e) cab -n100 ejemplo.txt
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Un sistema de planificación de colas multinivel
+a) Es un modelo teórico de planificación que no es posible de implementar
+b) Consiste en la asignación de los procesos a varios niveles en función de su prioridad
+c) Divide la cola de procesos preparados en varias colas y cada cola tiene su propio algoritmo de planificación
+d) Consta de planificación a largo plazo, planificación a medio plazo y planificación a corto plazo
+e) No tiene el problema de la inanición de procesos
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La fragmentación externa de la memoria se reduce
+a) Utilizando librerías de enlace dinámico
+b) Utilizando un sistema de segmentación de memoria
+c) Asignando menos memoria para la pila de los procesos
+d) Compactando los huecos libres
+e) Asignando más memoria a los procesos
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Una función típica del nivel de manejador del dispositivo es
+a) Informar a los procesos de los errores producidos en una operación de entrada/salida
+b) Reservar y liberar dispositivos dedicados
+c) Cambiar el modo de ejecución del procesador para una ejecución correcta del código del manejador de dispositivo
+d) La asignación de nombres a los dispositivos
+e) Ninguna de las otras respuestas es correcta
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuántos procesos de usuario pueden como máximo estar simultáneamente en el estado de ejecución?
+a) Un solo proceso
+b) El nº de procesadores o núcleos de ejecución del sistema
+c) Todos los procesos menos el nº de procesadores o núcleos de ejecución del sistema
+d) Todos los procesos menos el nº de procesos expulsados temporalmente de memoria principal
+e) Todos los procesos
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: ¿Cuál es la orden del shell que nos permite saber qué tipos de sistemas de archivos se están utilizando en el sistema?
+a) df -t
+b) du -T
+c) du -type
+d) df -T
+e) du -t
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La ventaja principal del funcionamiento fuera de línea era
+a) Aumentar la eficiencia de la técnica de buffering
+b) La utilización de dispositivos de acceso aleatorio como los discos magnéticos para permitir la multiprogramación
+c) La alta capacidad de almacenamiento de las cintas magnéticas respecto de las tarjetas perforadas
+d) Que el computador no estaba limitado por la velocidad de los lectores de tarjetas e impresoras sino sólo por la de las unidades de cinta magnética
+e) El bajo coste de las unidades auxiliares
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Dada la siguiente carga de trabajo (las unidades de tiempo son arbitrarias y la E/S puede ser realizada por varios procesos simultáneamente) y utilizando una planificación por turno rotatorio (valor del quantum
+de tiempo Q = 1)
+Trabajo T. de Llegada Rf. 1 de CPU Rf. de E/S Rf. 2 de CPU
+1 0 3 3 1
+2 1 1 3 1
+3 2 1 2 3
+¿Cuál es el tiempo de espera del trabajo 1?
+a) 4
+b) 3
+c) 2
+d) 0
+e) 1
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: Todo sistema operativo
+a) Gestiona terminales para la interacción con los usuarios
+b) Mantiene una tabla con los nombres y claves de acceso de los usuarios autorizados
+c) Ninguna de las otras respuestas es correcta
+d) Facilita la ejecución de programas de usuario
+e) Gestiona el modo dual de ejecución del procesador
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: En las bibliotecas de enlace dinámico
+a) Existe código para localizar las funciones de la biblioteca en memoria que es sustituido por la dirección en memoria de la función
+b) Se expulsa a los procesos a memoria secundaria para cargar nuevos procesos
+c) Se reduce la fragmentación interna de la memoria
+d) Se ejecutan más rápido las funciones que en las bibliotecas estáticas
+e) Se ejecutan funciones del proceso del usuario en modo supervisor
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El acceso a los registros de un controlador de dispositivo a través de un
+direccionamiento distinto a la memoria da lugar a
+a) Utilizar los dispositivos de forma síncrona con el procesador
+b) Un mejor sistema de protección en la utilización de los dispositivos por parte de los procesos de usuario
+c) Una mayor velocidad de transferencia de datos entre procesador y controlador de dispositivo
+d) La utilización de la mismas instrucciones-máquina para acceder a los registros que
+a cualquier dato en memoria
+e) No poder utilizar transferencias de datos con un mecanismo basado en DMA
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: La planificación de promedio exponencial
+a) Es el algoritmo óptimo entre los planificadores no apropiativos
+b) Requiere una cantidad importante de memoria para almacenar la duración de las ráfagas pasadas
+c) Asigna el procesador al proceso con la mayor estimación de duración de la siguiente ráfaga de CPU
+d) Permite implementar aproximadamente la planificación SJF realizando una estimación de la duración de las ráfagas de CPU de cada proceso
+e) No tiene el problema de la inanición de procesos
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---
+P: El proceso que lee de una tubería UNIX
+a) Debe crear un duplicado del descriptor de lectura de la tubería
+b) Recibe una señal SIGPIPE cuando la tubería está vacía
+c) Se puede bloquear si la tubería está vacía
+d) Recibe una señal SIGPIPE cuando la tubería está llena
+e) Debe cerrar previamente su entrada estándar
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, Preguntas.txt
+Verificación: comprobada
+---

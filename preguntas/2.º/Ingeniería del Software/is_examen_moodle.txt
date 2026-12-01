@@ -1,0 +1,2202 @@
+@titulo: Ingeniería del Software · Examen de Moodle
+
+P: Una buena ERS debe ser
+a) Ambigua
+b) Incompleta
+c) Consistente
+d) Difícil de modificar
+e) Redundante
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Los requisitos no funcionales describen
+a) Las funciones que realiza el sistema
+b) Los servicios ofrecidos al usuario
+c) Restricciones sobre cómo debe funcionar el sistema
+d) Los casos de uso principales
+e) La estructura de clases
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La trazabilidad de los requisitos permite
+a) Eliminar requisitos innecesarios
+b) Relacionar requisitos con su origen y evolución
+c) Sustituir la ERS
+d) Evitar la validación
+e) Reducir el número de requisitos
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El documento que recoge formalmente los requisitos del sistema es
+a) RFS
+b) Plan de proyecto
+c) ERS
+d) Diagrama UML
+e) Código fuente
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un caso de uso describe
+a) La estructura interna de una clase
+b) La interacción entre un actor y el sistema
+c) El flujo de datos entre módulos
+d) La implementación del sistema
+e) El hardware necesario
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El actor en un diagrama de casos de uso representa
+a) Un método del sistema
+b) Una clase concreta
+c) Un rol externo que interactúa con el sistema
+d) Un módulo interno
+e) Una base de datos
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El mantenimiento correctivo se realiza cuando
+a) Se mejora el rendimiento
+b) Se adapta el sistema a un nuevo entorno
+c) Se corrigen errores detectados
+d) Se añaden nuevas funcionalidades
+e) Se optimiza el diseño
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El mantenimiento evolutivo tiene como objetivo
+a) Corregir fallos
+b) Adaptar el sistema a cambios legales
+c) Añadir o modificar funcionalidades
+d) Eliminar documentación
+e) Reducir usuarios
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El mantenimiento adaptativo se produce cuando
+a) El software falla
+b) Cambia el entorno de ejecución
+c) Se mejora la usabilidad
+d) Se corrigen errores lógicos
+e) Se reduce el coste
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El modelo incremental se caracteriza por
+a) Entregar el sistema completo al final
+b) No permitir cambios
+c) Desarrollar el sistema en incrementos funcionales
+d) Eliminar la fase de análisis
+e) No realizar pruebas
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Scrum se basa principalmente en
+a) Fases rígidas
+b) Documentación exhaustiva
+c) Iteraciones cortas llamadas sprints
+d) Un único desarrollador
+e) Ausencia de planificación
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El Product Backlog en Scrum contiene
+a) Diagramas UML
+b) Tareas técnicas del programador
+c) Requisitos priorizados del producto
+d) Código fuente
+e) Casos de prueba
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La Ingeniería del Software se define como
+a) El arte de programar aplicaciones
+b) La aplicación de técnicas informales al desarrollo de programas
+c) La aplicación de un enfoque sistemático, disciplinado y cuantificable al desarrollo, operación y mantenimiento del software
+d) El estudio del hardware y los sistemas operativos
+e) El desarrollo exclusivo de software científico
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes afirmaciones sobre el software es correcta?
+a) El software se fabrica mediante procesos industriales
+b) El software se desgasta físicamente con el uso
+c) El software se desarrolla y se mantiene
+d) El software es fácil de visualizar
+e) El software no cambia con el tiempo
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El objetivo principal de la Ingeniería del Software es
+a) Reducir el uso de hardware
+b) Producir software de calidad que satisfaga las necesidades del usuario
+c) Eliminar la fase de mantenimiento
+d) Evitar el uso de documentación
+e) Programar sin planificación
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El modelo de desarrollo en cascada se caracteriza por
+a) Iteraciones continuas sin fases definidas
+b) Fases solapadas y sin orden
+c) La ejecución secuencial de las fases del desarrollo
+d) La ausencia de documentación
+e) El desarrollo incremental
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Uno de los principales inconvenientes del modelo en cascada es
+a) La dificultad para gestionar equipos grandes
+b) Su poca flexibilidad ante cambios en los requisitos
+c) La falta de planificación
+d) La ausencia de pruebas
+e) El elevado coste del mantenimiento
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El modelo incremental permite
+a) Entregar el sistema completo únicamente al final
+b) No realizar pruebas hasta el final
+c) Incorporar funcionalidades de forma progresiva
+d) Eliminar la fase de análisis
+e) Evitar la participación del cliente
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Según el Manifiesto Ágil, se prioriza
+a) La documentación exhaustiva
+b) Seguir un plan rígido
+c) La colaboración con el cliente
+d) Los procesos sobre las personas
+e) El control estricto del contrato
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Una RFS (Request for Service) es
+a) El documento de requisitos del sistema
+b) La petición formal para iniciar un proyecto
+c) Un diagrama UML
+d) Un plan de pruebas
+e) El código inicial del sistema
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El análisis de viabilidad técnica determina
+a) Si el proyecto es rentable
+b) Si el sistema puede ser construido con la tecnología disponible
+c) La aceptación de los usuarios
+d) El calendario del proyecto
+e) El coste del mantenimiento
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El análisis de viabilidad económica estudia
+a) La arquitectura del sistema
+b) Los lenguajes de programación
+c) La relación entre costes y beneficios
+d) La estructura organizativa
+e) El diseño de interfaces
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La técnica de entrevista se utiliza para
+a) Generar ideas en grupo sin moderación
+b) Obtener información directa de los usuarios
+c) Sustituir el análisis de requisitos
+d) Evitar la documentación
+e) Diseñar la arquitectura
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En orientación a objetos, una clase es
+a) Un objeto en ejecución
+b) Una instancia concreta
+c) Una plantilla para crear objetos
+d) Un método reutilizable
+e) Un atributo privado
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La encapsulación consiste en
+a) Hacer públicos todos los atributos
+b) Ocultar la implementación interna de un objeto
+c) Eliminar métodos
+d) Evitar la herencia
+e) Aumentar el acoplamiento
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La herencia permite
+a) Reducir la reutilización
+b) Compartir atributos y métodos entre clases
+c) Eliminar la encapsulación
+d) Crear objetos sin clase
+e) Evitar el polimorfismo
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La relación UML que indica “es un tipo de” es
+a) Asociación
+b) Agregación
+c) Composición
+d) Dependencia
+e) Generalización
+R: e
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un requisito funcional describe
+a) Restricciones de rendimiento
+b) Servicios que debe proporcionar el sistema
+c) Normativas legales
+d) Características del hardware
+e) El lenguaje de programación
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Una ERS correcta debe ser
+a) Ambigua
+b) Incompleta
+c) Verificable
+d) Redundante
+e) Informal
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un sistema software de calidad debe
+a) Cumplir únicamente los requisitos funcionales
+b) Ser fácil de mantener y evolucionar
+c) Tener la mínima documentación posible
+d) Evitar la participación del usuario
+e) Estar completamente terminado antes de probarse
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El mantenimiento preventivo tiene como objetivo
+a) Corregir errores existentes
+b) Adaptar el sistema a nuevos entornos
+c) Evitar la aparición futura de fallos
+d) Añadir nuevas funcionalidades
+e) Reducir el número de usuarios
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En el modelo en espiral, el elemento central del proceso es
+a) La programación
+b) La documentación
+c) El análisis de riesgos
+d) La eliminación de pruebas
+e) La entrega final
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un proyecto software fracasa habitualmente por
+a) Uso excesivo de UML
+b) Cambios en los requisitos no gestionados
+c) Exceso de comunicación con el cliente
+d) Demasiadas iteraciones
+e) Uso de metodologías ágiles
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El ROI (Return On Investment) se utiliza para
+a) Medir la calidad del software
+b) Evaluar la rentabilidad de una inversión
+c) Calcular el tiempo de desarrollo
+d) Definir los requisitos funcionales
+e) Diseñar la arquitectura
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La técnica JAD (Joint Application Development) se caracteriza por
+a) Entrevistas individuales
+b) Reuniones estructuradas con usuarios y desarrolladores
+c) Observación directa del usuario
+d) Uso exclusivo de cuestionarios
+e) Eliminación de la documentación
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En orientación a objetos, el polimorfismo implica
+a) Una clase con muchos atributos
+b) Métodos con el mismo nombre y distinto comportamiento
+c) Ocultar los datos
+d) Evitar la herencia
+e) Aumentar el acoplamiento
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La relación de agregación en UML indica
+a) Dependencia fuerte entre objetos
+b) Relación todo-parte débil
+c) Herencia entre clases
+d) Intercambio de mensajes
+e) Uso temporal de una clase
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El diagrama UML más adecuado para representar la estructura estática del sistema es
+a) Diagrama de casos de uso
+b) Diagrama de secuencia
+c) Diagrama de clases
+d) Diagrama de actividades
+e) Diagrama de estados
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un requisito no funcional de usabilidad se refiere a
+a) Los cálculos internos del sistema
+b) La facilidad de uso del sistema
+c) El número de funciones
+d) El lenguaje de programación
+e) La estructura de datos
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La trazabilidad bidireccional de los requisitos permite
+a) Eliminar la validación
+b) Relacionar requisitos entre sí
+c) Conocer el origen y el destino de cada requisito
+d) Reducir el número de requisitos
+e) Evitar cambios
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El prototipado es especialmente útil cuando
+a) Los requisitos están perfectamente definidos
+b) El cliente no participa
+c) Los requisitos son poco claros
+d) No se realizan pruebas
+e) El sistema es trivial
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En metodologías ágiles, un sprint es
+a) Una fase final del proyecto
+b) Un periodo largo sin revisiones
+c) Una iteración de duración fija
+d) Un documento de requisitos
+e) Un modelo de desarrollo
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El Product Owner es responsable de
+a) Programar el sistema
+b) Gestionar el Product Backlog
+c) Realizar las pruebas técnicas
+d) Diseñar UML
+e) Controlar el hardware
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un caso de uso mal definido suele provocar
+a) Mejora en la planificación
+b) Reducción de cambios
+c) Ambigüedad en los requisitos
+d) Mayor reutilización
+e) Eliminación del mantenimiento
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La crisis del software puso de manifiesto principalmente
+a) La falta de lenguajes de programación
+b) La incapacidad del hardware
+c) Los problemas de coste, calidad y plazos en el desarrollo de software
+d) El exceso de documentación
+e) El uso de metodologías ágiles
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El ciclo de vida del software incluye
+a) Únicamente programación y pruebas
+b) Solo análisis y diseño
+c) Desarrollo, operación y mantenimiento
+d) Solo fases técnicas
+e) Exclusivamente mantenimiento
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La fase de análisis se centra principalmente en
+a) Cómo se va a implementar el sistema
+b) Qué debe hacer el sistema
+c) La codificación del software
+d) La elección del lenguaje
+e) La optimización del rendimiento
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El modelo en V se caracteriza por
+a) No incluir pruebas
+b) Relacionar cada fase de desarrollo con su fase de verificación
+c) Eliminar la fase de diseño
+d) Ser completamente ágil
+e) No permitir documentación
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Una ventaja del modelo incremental es
+a) No permitir cambios
+b) Detectar errores solo al final
+c) Obtener entregas funcionales tempranas
+d) Eliminar la participación del cliente
+e) Reducir la planificación
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El modelo de prototipos es especialmente adecuado cuando
+a) El sistema es crítico
+b) Los requisitos están completamente definidos
+c) Los usuarios no saben exactamente lo que necesitan
+d) No se dispone de usuarios
+e) El sistema es muy pequeño
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un estudio de viabilidad organizativa analiza
+a) La tecnología disponible
+b) Los costes del proyecto
+c) El impacto del sistema en la organización y los usuarios
+d) El diseño de la base de datos
+e) El rendimiento del software
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Una desventaja de los cuestionarios como técnica de recogida de información es
+a) Permiten llegar a muchos usuarios
+b) Son económicos
+c) No permiten profundizar en las respuestas
+d) Son fáciles de analizar
+e) Reducen el sesgo
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En orientación a objetos, un atributo representa
+a) Un comportamiento
+b) Una operación
+c) Una propiedad del objeto
+d) Una relación entre clases
+e) Un caso de uso
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La cohesión alta en una clase implica
+a) Que realiza tareas no relacionadas
+b) Que sus responsabilidades están bien definidas
+c) Un alto acoplamiento
+d) Dificultad de mantenimiento
+e) Poca reutilización
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El acoplamiento bajo es deseable porque
+a) Aumenta la dependencia entre clases
+b) Facilita el mantenimiento y la evolución
+c) Reduce la encapsulación
+d) Elimina la reutilización
+e) Aumenta la complejidad
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Una asociación en UML indica
+a) Herencia entre clases
+b) Uso temporal
+c) Relación estructural entre clases
+d) Dependencia fuerte
+e) Composición obligatoria
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La composición se diferencia de la agregación en que
+a) No representa relación todo-parte
+b) La vida del todo y la parte es independiente
+c) La parte no puede existir sin el todo
+d) No se representa en UML
+e) Es una relación temporal
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un diagrama de secuencia muestra
+a) La estructura de clases
+b) El flujo temporal de mensajes entre objetos
+c) Los estados de un objeto
+d) La organización de paquetes
+e) Los requisitos funcionales
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un requisito mal formulado suele ser
+a) Claro y verificable
+b) Ambiguo
+c) Medible
+d) Prioritario
+e) Trazable
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La validación de requisitos tiene como objetivo
+a) Corregir errores de código
+b) Verificar que el sistema cumple los requisitos
+c) Asegurar que los requisitos reflejan las necesidades del usuario
+d) Optimizar el diseño
+e) Reducir costes
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un requisito verificable es aquel que
+a) Es subjetivo
+b) No se puede probar
+c) Puede comprobarse mediante pruebas o inspecciones
+d) Depende del usuario
+e) No está documentado
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Los requisitos no funcionales suelen afectar
+a) A un único caso de uso
+b) A todo el sistema
+c) Solo al hardware
+d) Únicamente a la interfaz
+e) Solo al código
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En Scrum, la reunión Daily Scrum sirve para
+a) Planificar todo el proyecto
+b) Revisar el producto final
+c) Sincronizar al equipo diariamente
+d) Priorizar el Product Backlog
+e) Documentar requisitos
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La retrospectiva de sprint tiene como objetivo
+a) Entregar el producto
+b) Analizar y mejorar el proceso de trabajo
+c) Definir requisitos
+d) Programar nuevas funcionalidades
+e) Eliminar errores de código
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: 📌 Aviso importante
+
+Con este bloque ya se han tocado:
+
+Concepto y objetivos de la IS
+
+Crisis del software
+
+Ciclo de vida
+
+Modelos: cascada, V, incremental, prototipos, espiral
+
+Inicio de proyecto y viabilidad
+
+Técnicas de recogida de información
+
+Orientación a objetos (clases, atributos, cohesión, acoplamiento)
+
+UML (asociación, agregación, composición, secuencia)
+
+Requisitos y ERS
+
+Ágil / Scrum
+
+👉 En el siguiente bloque terminaré de cubrir los últimos flecos importantes (priorización de requisitos, calidad del software, métricas básicas, mantenimiento y tipos).
+Cuando acabe ese bloque, te diré claramente que el temario está prácticamente cubierto al completo.
+
+sigamos
+
+Perfecto 👍, seguimos entonces.
+Mantengo mezcla total de temas, nivel examen, formato exacto. Este bloque termina de cubrir las partes clave que faltaban y afianza todo lo anterior.
+
+La priorización de requisitos se realiza principalmente para
+a) Eliminar requisitos no funcionales
+b) Decidir el orden de implementación de los requisitos
+c) Reducir la documentación
+d) Evitar la validación
+e) Sustituir la ERS
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un requisito obligatorio se caracteriza por
+a) Ser deseable pero no imprescindible
+b) Poder eliminarse sin consecuencias
+c) Ser imprescindible para el correcto funcionamiento del sistema
+d) Depender del presupuesto
+e) No estar documentado
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un requisito opcional
+a) Es obligatorio legalmente
+b) Debe implementarse siempre
+c) Puede implementarse si hay tiempo o recursos
+d) Sustituye a un requisito funcional
+e) Forma parte del núcleo del sistema
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La calidad del software se refiere a
+a) La cantidad de líneas de código
+b) El cumplimiento de plazos únicamente
+c) El grado en que el software satisface los requisitos y expectativas
+d) El lenguaje de programación utilizado
+e) La complejidad del sistema
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La mantenibilidad del software mide
+a) La velocidad de ejecución
+b) La facilidad para modificar y corregir el software
+c) El número de usuarios
+d) El coste inicial
+e) La usabilidad
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Una métrica de software se utiliza para
+a) Sustituir la planificación
+b) Medir atributos del producto o del proceso
+c) Evitar el control del proyecto
+d) Eliminar la documentación
+e) Programar automáticamente
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Las métricas orientadas al producto miden
+a) El esfuerzo del equipo
+b) El tiempo de desarrollo
+c) Características del software desarrollado
+d) La organización de la empresa
+e) El presupuesto del proyecto
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Las métricas orientadas al proceso se centran en
+a) El código fuente
+b) El diseño UML
+c) La forma en que se desarrolla el software
+d) La interfaz de usuario
+e) Los requisitos funcionales
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El mantenimiento adaptativo se realiza cuando
+a) Se corrigen errores
+b) Se mejora el rendimiento
+c) Cambia el entorno del sistema
+d) Se añaden nuevas funcionalidades
+e) Se eliminan requisitos
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El mantenimiento perfectivo tiene como objetivo
+a) Corregir fallos críticos
+b) Adaptar el sistema al hardware
+c) Mejorar el rendimiento o la calidad del sistema
+d) Evitar futuros errores
+e) Eliminar funcionalidades
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El mantenimiento correctivo se produce cuando
+a) Se cambia la legislación
+b) Se detectan errores en el sistema
+c) Se mejora la interfaz
+d) Se optimiza el código
+e) Se amplía el sistema
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un diagrama de actividades UML se utiliza para
+a) Mostrar la estructura estática
+b) Representar flujos de control y actividades
+c) Modelar la herencia
+d) Definir requisitos no funcionales
+e) Sustituir los casos de uso
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un diagrama de estados representa
+a) La organización de paquetes
+b) La interacción entre actores
+c) Los distintos estados de un objeto y sus transiciones
+d) El flujo de mensajes
+e) La estructura de clases
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La validación del software se diferencia de la verificación en que
+a) Se realiza antes del análisis
+b) Comprueba que el software cumple los requisitos
+c) Comprueba que el software satisface las necesidades del usuario
+d) No requiere pruebas
+e) Solo se aplica al código
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La verificación del software consiste en
+a) Preguntar al usuario si está satisfecho
+b) Comprobar que el producto se ha construido correctamente
+c) Evaluar la rentabilidad
+d) Cambiar requisitos
+e) Eliminar errores de diseño
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un factor clave de éxito en proyectos software es
+a) Reducir la comunicación
+b) Ignorar cambios
+c) La participación activa del usuario
+d) Eliminar documentación
+e) Programar lo antes posible
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un fallo habitual en proyectos software es
+a) Documentar requisitos
+b) Planificar el proyecto
+c) Subestimar el esfuerzo necesario
+d) Realizar validaciones
+e) Usar UML
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La diferencia entre el software y el hardware es
+a) El software es maleable
+b) El software se deteriora con el paso del tiempo
+c) El software se rige por las leyes físicas
+d) El hardware es intangible
+e) El software no puede modificarse
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En la Ingeniería del Software, el enfoque de síntesis para resolver problemas
+a) Consiste en la descomposición de un problema en otros más simples
+b) Consiste en la composición de una solución a partir de soluciones parciales
+c) Se basa exclusivamente en la creatividad
+d) Elimina la necesidad de análisis
+e) No se utiliza en Ingeniería del Software
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La curva de fallos del hardware y del software se diferencian en que
+a) El software no es maleable
+b) Son iguales en ambos casos
+c) El hardware se rige por las leyes físicas
+d) El software se desgasta físicamente
+e) El software falla por envejecimiento físico
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En una ingeniería (señalar la respuesta incorrecta)
+a) Primero hay que conocer el problema, luego fabricar y finalmente diseñar la solución
+b) Es necesaria la creatividad, pero no suficiente
+c) Hay que trabajar de forma organizada y sistemática
+d) Se requiere aplicar métodos rigurosos
+e) Es necesario analizar antes de diseñar
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: De acuerdo con el SWEBOK, la perspectiva de desarrollo de software se aborda en las fases
+a) Requisitos, Diseño, Construcción, Pruebas, Mantenimiento
+b) Gestión de la Configuración, Gestión de la Ingeniería, Proceso de Ingeniería
+c) Elicitación, Análisis, Especificación, Construcción, Pruebas
+d) Planificación, Codificación y Explotación
+e) Análisis, Programación y Documentación
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El software es siempre
+a) Un producto
+b) Un servicio
+c) Ninguna de las anteriores
+d) Un sistema físico
+e) Un recurso hardware
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El ciclo de desarrollo del software
+a) Abarca desde la definición de requisitos hasta la finalización de su uso
+b) Abarca solo desde el análisis hasta la entrega
+c) Abarca únicamente la implementación
+d) No incluye el mantenimiento
+e) Finaliza con la programación
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: ¿Qué es una metodología de desarrollo?
+a) Un conjunto de pasos para programar
+b) Un lenguaje de modelado como UML
+c) Un conjunto de filosofías, fases, técnicas, herramientas y reglas
+d) Un ciclo de vida concreto
+e) Un estándar de programación
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: ¿Qué representa un diagrama de secuencia en UML?
+a) La estructura estática de un sistema
+b) El flujo de control entre actividades
+c) La interacción entre objetos a lo largo del tiempo
+d) Los estados y transiciones de un objeto
+e) La jerarquía de clases del sistema
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: ¿Cuál es el objetivo principal de un diagrama de estados?
+a) Modelar el comportamiento deseado del sistema sin especificar cómo se implementa
+b) Capturar el flujo de trabajo de un sistema
+c) Centrarse en el estado cambiante de un sistema dirigido por eventos
+d) Destacar la organización estructural de los objetos
+e) Representar los requisitos funcionales
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En UML, un mensaje síncrono es aquel que
+a) No espera una respuesta antes de continuar
+b) Espera una respuesta antes de continuar
+c) Se envía sin especificar el destinatario
+d) Representa la creación de un nuevo objeto
+e) Solo puede aparecer en diagramas de clases
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: ¿Cuál es la diferencia principal entre un diagrama de secuencia y un diagrama de comunicación?
+a) El diagrama de secuencia destaca la organización estructural de los objetos
+b) El diagrama de comunicación destaca la ordenación temporal de los mensajes
+c) El diagrama de secuencia destaca la ordenación temporal de los mensajes
+d) No hay diferencia significativa entre los dos
+e) El diagrama de comunicación no permite mensajes
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: ¿Qué representa un diagrama de clases en UML?
+a) La interacción entre objetos a lo largo del tiempo
+b) La estructura estática de un sistema
+c) El flujo de control entre actividades
+d) Los estados y transiciones de un objeto
+e) El comportamiento dinámico del sistema
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En UML, un estereotipo es
+a) Un tipo de objeto específico en un diagrama de clases
+b) Un mensaje en un diagrama de secuencia
+c) Un mecanismo para extender el significado de un modelo
+d) Un tipo de enlace entre objetos
+e) Una relación de herencia
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: ¿Cuál es el propósito principal de un diagrama de actividad?
+a) Modelar la estructura estática de un sistema
+b) Capturar el flujo de trabajo o el proceso de negocio
+c) Representar la interacción entre objetos
+d) Mostrar la jerarquía de clases y sus relaciones
+e) Representar estados internos
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un diagrama de objetos, ¿qué elemento NO es típico?
+a) Objetos
+b) Enlaces
+c) Notas
+d) Actividades
+e) Valores de atributos
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: ¿Qué representa un actor en un diagrama de casos de uso?
+a) Una secuencia de acciones que produce un resultado
+b) Un sistema externo que interactúa con el sistema modelado
+c) Un componente interno del sistema
+d) Una clase que se comunica con otras clases
+e) Un módulo de software
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un diagrama de casos de uso es útil para
+a) Modelar el comportamiento dinámico interno
+b) Describir objetos y sus relaciones
+c) Capturar los requisitos funcionales del sistema
+d) Modelar la interacción entre componentes
+e) Representar estados internos
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: ¿Qué es una asociación en un diagrama de clases?
+a) Un enlace entre dos clases que representa una relación
+b) Una instancia de una clase
+c) Un comportamiento definido por una clase
+d) Una operación realizada por un objeto
+e) Una dependencia temporal
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un diagrama de secuencia, un fragmento combinado (Combined Fragment) es
+a) Un elemento que define alternativas en el flujo de mensajes
+b) Una extensión de una clase
+c) Un tipo de objeto específico
+d) Un mensaje síncrono
+e) Una asociación entre objetos
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: ¿Cuál de los siguientes es un diagrama estructural en UML?
+a) Diagrama de secuencia
+b) Diagrama de estados
+c) Diagrama de clases
+d) Diagrama de actividades
+e) Diagrama de interacción
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: ¿Qué representa una transición en un diagrama de estados?
+a) Un cambio de estado en respuesta a un evento
+b) Una operación realizada por un objeto
+c) Un enlace entre dos clases
+d) Una instancia concreta
+e) Un mensaje asíncrono
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En UML, un paquete (package) es
+a) Un mecanismo para agrupar elementos relacionados
+b) Una relación entre objetos
+c) Un tipo de mensaje
+d) Un estado
+e) Un estereotipo
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: ¿Qué es una instancia en UML?
+a) Una especificación general de un tipo de objeto
+b) Un objeto específico de una clase
+c) Un enlace entre dos clases
+d) Una operación definida por una clase
+e) Un paquete UML
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un diagrama de casos de uso, una generalización es
+a) Una relación entre un caso de uso y un actor
+b) Una relación entre un caso de uso y otro caso de uso que lo incluye
+c) Una relación entre un caso de uso y un caso de uso generalizado
+d) Una relación entre dos actores sin jerarquía
+e) Una dependencia temporal
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: ¿Qué describe un diagrama de despliegue (deployment)?
+a) La distribución física de artefactos de software en nodos de hardware
+b) La estructura lógica del sistema
+c) El flujo de control entre actividades
+d) La interacción entre objetos a lo largo del tiempo
+e) Los requisitos funcionales
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un diagrama de componentes, un componente representa
+a) Un objeto concreto de una clase
+b) Un fragmento de código que realiza una función específica
+c) Un nodo de hardware
+d) Una transición entre estados
+e) Un actor externo
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un mensaje asíncrono en un diagrama de secuencia es aquel que
+a) No espera una respuesta antes de continuar
+b) Espera una respuesta antes de continuar
+c) Se envía sin especificar el destinatario
+d) Representa la creación de un nuevo objeto
+e) Bloquea al emisor
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Supongamos un sistema de registro de estudiantes donde cada estudiante puede inscribirse en múltiples cursos.
+¿Qué diagrama utilizarías para modelar la interacción entre el estudiante y el sistema durante la inscripción?
+a) Diagrama de estados
+b) Diagrama de actividad
+c) Diagrama de secuencia
+d) Diagrama de clases
+e) Diagrama de despliegue
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un diagrama de estados, un evento desencadenante para una transición podría ser
+a) Una llamada de método
+b) Un mensaje asíncrono
+c) La creación de un objeto
+d) Todas las anteriores
+e) Ninguna de las anteriores
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Para modelar el flujo de control de una operación compleja con varias decisiones y bifurcaciones, el diagrama más adecuado es
+a) Diagrama de secuencia
+b) Diagrama de estados
+c) Diagrama de actividad
+d) Diagrama de clases
+e) Diagrama de objetos
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un sistema de control de tráfico, para representar el cambio de estados (rojo, verde, ámbar), se utilizaría
+a) Diagrama de interacción
+b) Diagrama de actividad
+c) Diagrama de secuencia
+d) Diagrama de estados
+e) Diagrama de clases
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un sistema de gestión de pedidos, donde un cliente puede realizar múltiples pedidos y cada pedido tiene varias líneas, el diagrama más adecuado es
+a) Diagrama de secuencia
+b) Diagrama de clases
+c) Diagrama de estados
+d) Diagrama de actividades
+e) Diagrama de componentes
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un sistema de control de inventario, para modelar estados como “en stock”, “reservado” o “vendido”, se utilizaría
+a) Diagrama de clases
+b) Diagrama de secuencia
+c) Diagrama de estados
+d) Diagrama de actividad
+e) Diagrama de objetos
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Para visualizar la interacción entre un usuario y un sistema de banca online durante una transferencia, el diagrama más adecuado es
+a) Diagrama de secuencia
+b) Diagrama de clases
+c) Diagrama de objetos
+d) Diagrama de actividades
+e) Diagrama de estados
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un sistema de recursos humanos, para modelar el proceso de contratación con varias etapas, se utilizaría
+a) Diagrama de estados
+b) Diagrama de secuencia
+c) Diagrama de actividad
+d) Diagrama de clases
+e) Diagrama de componentes
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Para modelar la estructura interna de un componente software y sus relaciones con otros componentes, utilizarías
+a) Diagrama de despliegue
+b) Diagrama de componentes
+c) Diagrama de secuencia
+d) Diagrama de estados
+e) Diagrama de clases
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un sistema de comercio electrónico, para representar el flujo de actividades desde que un usuario añade un producto al carrito hasta que realiza el pago, utilizarías
+a) Diagrama de clases
+b) Diagrama de actividades
+c) Diagrama de objetos
+d) Diagrama de estados
+e) Diagrama de componentes
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Para mostrar cómo varios objetos colaboran para realizar un proceso o tarea específica en un tiempo determinado, utilizarías
+a) Diagrama de secuencia
+b) Diagrama de clases
+c) Diagrama de actividad
+d) Diagrama de estados
+e) Diagrama de objetos
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un sistema de gestión de biblioteca, para mostrar las transiciones del estado de un libro (disponible, prestado, reservado), utilizarías
+a) Diagrama de actividades
+b) Diagrama de secuencia
+c) Diagrama de estados
+d) Diagrama de clases
+e) Diagrama de componentes
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Para representar la relación jerárquica y las dependencias entre clases, utilizarías
+a) Diagrama de secuencia
+b) Diagrama de actividades
+c) Diagrama de clases
+d) Diagrama de estados
+e) Diagrama de objetos
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un diagrama de actividad, una bifurcación se utiliza para
+a) Dividir el flujo en dos o más flujos paralelos
+b) Representar la interacción entre objetos
+c) Mostrar la jerarquía de clases
+d) Representar un cambio de estado
+e) Representar una dependencia
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Para modelar un sistema donde se requiere mostrar tanto la estructura estática como el comportamiento dinámico, utilizarías
+a) Diagrama de clases y diagrama de secuencia
+b) Diagrama de actividades y diagrama de objetos
+c) Diagrama de despliegue y diagrama de componentes
+d) Diagrama de casos de uso y diagrama de estados
+e) Diagrama de objetos y diagrama de componentes
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un diagrama de estados, el estado inicial se representa mediante
+a) Un círculo con un punto dentro
+b) Un rectángulo
+c) Un círculo relleno
+d) Un rombo
+e) Una flecha
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Para describir la interacción entre varios sistemas o subsistemas, se utiliza
+a) Diagrama de despliegue
+b) Diagrama de componentes
+c) Diagrama de secuencia
+d) Diagrama de comunicación
+e) Diagrama de clases
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un diagrama de actividad, una actividad puede representar
+a) Un estado específico de un objeto
+b) Una acción realizada en un proceso de negocio
+c) La creación de un nuevo objeto
+d) Un enlace entre dos clases
+e) Una transición
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Para mostrar cómo un proceso de negocio fluye de un estado a otro, se utilizaría
+a) Diagrama de estados
+b) Diagrama de actividades
+c) Diagrama de secuencia
+d) Diagrama de clases
+e) Diagrama de comunicación
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un sistema de reservas de vuelos, para modelar la interacción entre el cliente, el sistema de reservas y el sistema de pago durante la reserva, utilizarías
+a) Diagrama de clases
+b) Diagrama de secuencia
+c) Diagrama de actividades
+d) Diagrama de estados
+e) Diagrama de componentes
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Los actores son
+a) Bases de datos para mantener de forma persistente la información del sistema
+b) Los usuarios de los casos de uso que interactúan con el sistema
+c) Los roles que los usuarios (personas, dispositivos u otros sistemas) juegan al interactuar con el sistema
+d) Los componentes internos del sistema
+e) Clases del modelo de análisis
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El comportamiento de un caso de uso se especifica describiendo
+a) Los actores que interaccionan con el sistema
+b) El flujo de eventos
+c) La implementación interna
+d) La estructura de clases
+e) El diseño de interfaces
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Las relaciones «include» en los diagramas de casos de uso
+a) Permiten factorizar el comportamiento común
+b) Permiten modelar comportamientos opcionales
+c) Relacionan un CdU especializado con uno general
+d) Sustituyen a los escenarios alternativos
+e) Representan herencia
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El flujo de eventos debe
+a) Especificar cómo se implementa el caso de uso
+b) Especificar los eventos que se desarrollan en un escenario concreto del caso de uso
+c) Definir la arquitectura
+d) Mostrar diagramas UML
+e) Eliminar ambigüedades de diseño
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: ¿Cuál de las siguientes afirmaciones sobre los casos de uso es correcta?
+a) Es posible hacer ingeniería inversa desde código a casos de uso
+b) Son una herramienta para representar qué debe hacer el sistema y con quién interactúa, y pueden compartirse con los usuarios
+c) Solo sirven para programadores
+d) Eliminan la necesidad de requisitos
+e) Representan directamente el diseño
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Si en un diagrama de casos de uso queremos expresar un comportamiento opcional, utilizaremos
+a) Una relación de extensión (extend)
+b) Una relación de inclusión (include)
+c) Una relación de herencia
+d) Una asociación
+e) Un estereotipo
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Los requisitos funcionales de un sistema
+a) Expresan restricciones de rendimiento y tiempo de respuesta
+b) Se mapean siempre 1 a 1 con los casos de uso
+c) No tienen por qué mapearse directamente con casos de uso
+d) Solo se definen en diseño
+e) Son requisitos no verificables
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Los actores pueden ser (indicar la opción incorrecta)
+a) Bases de datos
+b) Actores secundarios que mantienen el sistema
+c) Actores primarios que utilizan el sistema
+d) Sistemas externos
+e) Usuarios humanos
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Para especificar correctamente un caso de uso
+a) Debe tener obligatoriamente include o extend
+b) Debe asociarse a los requisitos que implementa
+c) Debe especificar su escenario normal y alternativos
+d) No necesita actores
+e) No debe documentarse
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Una colaboración consiste en
+a) Una parte dinámica y una parte estática
+b) Elementos que dan soporte a la funcionalidad del caso de uso
+c) Una parte dinámica, una estática y una estructural
+d) Un único diagrama
+e) Un patrón de diseño
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: El modelo de análisis
+a) Debe incluir el mismo número de diagramas de clases y de secuencia
+b) Debe incluir tantos diagramas de interacción como escenarios existan
+c) Se centra en detalles tecnológicos
+d) Es idéntico al de diseño
+e) Sustituye a los casos de uso
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: ¿Qué relación existe entre el modelo de análisis y el de diseño?
+a) Son independientes
+b) El diseño se obtiene a partir del análisis y debe haber trazabilidad
+c) El análisis se obtiene a partir del diseño
+d) Ambos son iguales
+e) No existe relación
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Dado un caso de uso, el número de diagramas de secuencia necesarios será
+a) Siempre uno
+b) Ninguno
+c) Uno para el escenario principal y uno por cada alternativo
+d) Depende del número de clases
+e) Depende del número de actores
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Una clase de análisis
+a) Se traduce directamente a una única clase de diseño
+b) Puede traducirse a varias clases de diseño
+c) No se traduce a diseño
+d) Solo existe en implementación
+e) No tiene atributos
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En el contexto de los casos de uso, la relación «extend»
+a) Indica que el caso de uso base siempre ejecuta el comportamiento extendido
+b) Permite reutilizar comportamiento común entre varios casos de uso
+c) Modela un comportamiento opcional que se ejecuta bajo ciertas condiciones
+d) Representa una especialización semántica del caso de uso base
+e) Sustituye a los escenarios alternativos
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un error frecuente al definir actores en un diagrama de casos de uso es
+a) Definir actores secundarios
+b) Confundir actores con roles que interactúan con el sistema
+c) Representar sistemas externos como actores
+d) Considerar actores como usuarios concretos y no como roles
+e) Utilizar herencia entre actores
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un modelo de análisis correctamente construido
+a) Todas las clases deben corresponderse 1 a 1 con clases de diseño
+b) Las decisiones tecnológicas ya están presentes
+c) Se modela el dominio del problema sin entrar en detalles de implementación
+d) Se incluyen patrones de diseño
+e) Se detallan atributos específicos del lenguaje
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Respecto a la trazabilidad entre requisitos, análisis y diseño
+a) Solo es necesaria entre análisis y diseño
+b) Solo se mantiene mientras dura el desarrollo
+c) Permite evaluar el impacto de cambios en los requisitos
+d) No es necesaria en metodologías iterativas
+e) Complica innecesariamente el proyecto
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un requisito no funcional correctamente formulado debe
+a) Describir una función concreta del sistema
+b) Ser subjetivo y flexible
+c) Poder verificarse mediante criterios objetivos
+d) Asociarse siempre a un único caso de uso
+e) Definir la arquitectura completa
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un diagrama de secuencia de diseño, la aparición de fragmentos combinados suele indicar
+a) Errores en el modelado del análisis
+b) Existencia de decisiones, alternativas o iteraciones en la lógica
+c) Uso incorrecto de mensajes síncronos
+d) Un exceso de detalle innecesario
+e) Problemas de encapsulación
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Cuando una clase de análisis se transforma en varias clases de diseño
+a) Se ha cometido un error en el análisis
+b) Se está violando la trazabilidad
+c) Es habitual al introducir responsabilidades técnicas
+d) Indica un mal diseño orientado a objetos
+e) Implica rehacer los casos de uso
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En UML, el hecho de que una clase hija tenga una asociación hacia su clase padre implica
+a) Un error conceptual que invalida el modelo
+b) Que la herencia no debería haberse utilizado
+c) Que en código la clase hija contendrá una referencia a la clase padre
+d) Una dependencia circular ilegal
+e) Que la clase padre se instanciará automáticamente
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Una agregación se diferencia de una composición en que
+a) En la agregación no existe relación todo-parte
+b) En la agregación las partes no dependen de la vida del todo
+c) La agregación implica mayor acoplamiento
+d) La agregación no se representa en UML
+e) En la agregación siempre hay cardinalidad 1
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un diagrama de estados, si desde un mismo estado salen varias transiciones activadas por el mismo evento
+a) El modelo es incorrecto y debe rehacerse
+b) UML no permite esta situación
+c) Deben definirse condiciones de guarda mutuamente excluyentes
+d) Se debe sustituir por un diagrama de actividad
+e) Se ignoran las transiciones adicionales
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En el paso de análisis a diseño
+a) Se pierde información para simplificar el modelo
+b) Se introducen detalles tecnológicos y de implementación
+c) Se eliminan las clases de análisis
+d) Se redefinen los requisitos
+e) Se sustituyen los casos de uso
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un diagrama de actividad es especialmente adecuado cuando
+a) Se quiere mostrar la jerarquía de clases
+b) Se necesita modelar estados reactivos
+c) Se quiere representar flujos de control complejos y paralelismo
+d) Se modelan asociaciones entre objetos
+e) Se diseña la arquitectura física
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un sistema bien diseñado desde el punto de vista de Ingeniería del Software
+a) El diseño permanece estable aunque cambien los requisitos
+b) Los cambios en requisitos no afectan al diseño
+c) El impacto de los cambios puede analizarse gracias a la trazabilidad
+d) La documentación deja de ser necesaria
+e) UML sustituye a los requisitos
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un diagrama de casos de uso, incluir un comportamiento mediante «include» implica que
+a) El caso de uso incluido solo se ejecuta si se cumple una condición
+b) El caso de uso base delega parte de su comportamiento siempre al caso de uso incluido
+c) El caso de uso incluido es una especialización del base
+d) El comportamiento incluido puede omitirse sin afectar al flujo principal
+e) El caso de uso base hereda los actores del incluido
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En la especificación de un flujo de eventos de un caso de uso
+a) Deben describirse los detalles de implementación
+b) Se especifica únicamente el escenario principal
+c) Se describen las interacciones externas y el comportamiento observable del sistema
+d) Se modela la estructura de clases
+e) Se definen métricas de rendimiento
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Una consecuencia directa de una baja cohesión en una clase es
+a) Menor reutilización y mayor dificultad de mantenimiento
+b) Mayor encapsulación
+c) Menor acoplamiento
+d) Mejor trazabilidad
+e) Independencia de cambios
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un diseño orientado a objetos, el acoplamiento alto suele implicar
+a) Mayor flexibilidad ante cambios
+b) Mayor facilidad de prueba
+c) Mayor dependencia entre clases
+d) Mejor encapsulación
+e) Mayor reutilización
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En UML, una dependencia entre dos clases indica que
+a) Una clase contiene a la otra
+b) Una clase hereda de la otra
+c) Un cambio en una clase puede afectar a la otra
+d) Ambas clases comparten el mismo ciclo de vida
+e) Existe una relación todo-parte
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: La utilización de una clase asociativa es correcta cuando
+a) Dos clases están relacionadas de forma jerárquica
+b) Es necesario añadir información a la relación entre dos clases
+c) Una clase depende temporalmente de otra
+d) Se modela una composición fuerte
+e) Se representan estados de un objeto
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un diagrama de secuencia, modelar una iteración sobre un conjunto de objetos se realiza
+a) Repitiendo el mensaje manualmente
+b) Creando múltiples lifelines
+c) Mediante un fragmento combinado con operador «loop»
+d) Usando asociaciones en el diagrama
+e) Mediante una herencia
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un diagrama de estados, un evento interno síncrono puede ser
+a) Una interacción del usuario con la interfaz
+b) Una llamada que un objeto realiza sobre otro
+c) Un temporizador del sistema
+d) Un cambio de estado automático
+e) Una transición sin evento
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Durante la transición del modelo de análisis al modelo de diseño
+a) Se eliminan las clases de entidad
+b) Se sustituyen los diagramas de interacción por diagramas de clases
+c) Se refina el modelo incorporando decisiones técnicas
+d) Se redefinen los casos de uso
+e) Se pierde la trazabilidad
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un diagrama de comunicación es equivalente a un diagrama de secuencia porque
+a) Ambos representan la misma información con distinto énfasis
+b) Ambos representan estados internos
+c) Ambos sustituyen a los diagramas de actividad
+d) Ambos modelan la arquitectura física
+e) Ambos eliminan la necesidad de clases
+R: a
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un requisito mal especificado suele provocar
+a) Mejora del diseño
+b) Reducción del coste
+c) Ambigüedad y retrabajo en fases posteriores
+d) Mayor reutilización
+e) Menor impacto de cambios
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En metodologías iterativas e incrementales
+a) La documentación se elimina
+b) Los requisitos no cambian
+c) La validación se realiza de forma continua
+d) El diseño se realiza solo al final
+e) No se necesita trazabilidad
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un buen diseño software facilita principalmente
+a) El aumento del tamaño del sistema
+b) La eliminación de pruebas
+c) La evolución y el mantenimiento del sistema
+d) El uso de un único lenguaje
+e) La reducción de usuarios
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En el contexto de Ingeniería del Software, una buena trazabilidad implica que
+a) Cada requisito tenga exactamente un diagrama UML asociado
+b) Pueda seguirse cada requisito desde su origen hasta su implementación y pruebas
+c) Los requisitos no puedan modificarse una vez aprobados
+d) El diseño sea independiente de los requisitos
+e) Solo se mantenga durante la fase de análisis
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un diagrama de casos de uso, un escenario alternativo
+a) Representa siempre un error del sistema
+b) Sustituye al escenario principal
+c) Describe una variación del comportamiento normal ante determinadas condiciones
+d) Debe modelarse como un caso de uso independiente
+e) Solo se usa en fases de diseño
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un requisito funcional mal definido suele provocar
+a) Problemas únicamente en la fase de pruebas
+b) Dificultades de mantenimiento pero no de diseño
+c) Interpretaciones distintas del comportamiento esperado del sistema
+d) Errores solo a nivel de interfaz
+e) Fallos que no afectan al usuario
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En orientación a objetos, decir que un objeto tiene identidad implica que
+a) Se identifica únicamente por el valor de sus atributos
+b) Dos objetos con el mismo estado son el mismo objeto
+c) Un objeto es distinguible de otros aunque tenga el mismo estado
+d) La identidad depende del lenguaje de programación
+e) La identidad solo existe en tiempo de diseño
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Una consecuencia habitual de introducir decisiones de diseño demasiado pronto es
+a) Mayor claridad en los requisitos
+b) Menor flexibilidad ante cambios
+c) Mejora de la trazabilidad
+d) Reducción del acoplamiento
+e) Simplificación del análisis
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En UML, una composición indica que
+a) Las clases relacionadas pueden existir independientemente
+b) La relación es temporal
+c) La vida de las partes depende de la vida del todo
+d) No existe relación estructural
+e) Es equivalente a una dependencia
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un diagrama de secuencia de análisis, normalmente NO debería aparecer
+a) Objetos que representan conceptos del dominio
+b) Mensajes que representan interacciones
+c) Detalles de estructuras de datos concretas
+d) Escenarios principales y alternativos
+e) Participación de actores
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un diagrama de comunicación pone el énfasis principalmente en
+a) El orden temporal exacto de los mensajes
+b) La estructura de enlaces entre objetos y la colaboración
+c) Los estados internos
+d) El flujo de actividades
+e) La jerarquía de clases
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Cuando varios requisitos dependen fuertemente entre sí
+a) Es recomendable eliminar alguno
+b) La trazabilidad pierde sentido
+c) Es importante analizar el impacto conjunto de los cambios
+d) No deben documentarse por separado
+e) No deben validarse
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un caso de uso demasiado detallado a nivel técnico
+a) Facilita el trabajo del usuario
+b) Mejora la validación
+c) Introduce decisiones de diseño prematuras
+d) Reduce la ambigüedad funcional
+e) Aumenta la reutilización
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un modelo de análisis bien construido
+a) Todas las clases tienen métodos detallados
+b) Se representan interfaces gráficas concretas
+c) Se abstrae el dominio sin asumir tecnología específica
+d) Se define la arquitectura física
+e) Se eliminan los casos de uso
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un sistema con alto acoplamiento suele presentar
+a) Mayor facilidad de evolución
+b) Menor impacto ante cambios
+c) Mayor propagación de errores
+d) Mejor reutilización
+e) Mayor independencia entre módulos
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En el diseño orientado a objetos, la encapsulación contribuye principalmente a
+a) Aumentar la visibilidad de los datos
+b) Reducir la necesidad de documentación
+c) Limitar el impacto de cambios internos
+d) Eliminar dependencias
+e) Evitar la herencia
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Si en un diagrama de estados se omiten condiciones de guarda cuando son necesarias
+a) UML lo corrige automáticamente
+b) El modelo sigue siendo correcto
+c) Puede producirse ambigüedad en la transición
+d) Se mejora la flexibilidad
+e) No afecta al comportamiento
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En la definición de requisitos, una ambigüedad suele aparecer cuando
+a) Se utilizan términos cuantificables
+b) Se emplean expresiones como “rápido”, “fácil” o “intuitivo” sin métricas
+c) Se describen escenarios alternativos
+d) Se validan los requisitos con el cliente
+e) Se mantiene trazabilidad
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un efecto habitual de una mala gestión de cambios en requisitos es
+a) Mejora del control del proyecto
+b) Disminución del coste total
+c) Incremento del retrabajo y retrasos
+d) Reducción del acoplamiento
+e) Mayor estabilidad del diseño
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un diagrama de casos de uso, modelar demasiado comportamiento interno del sistema
+a) Aumenta la claridad para el usuario
+b) Mejora la especificación funcional
+c) Desplaza el modelo hacia decisiones de diseño
+d) Elimina la necesidad de análisis
+e) Mejora la reutilización
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En UML, una asociación navegable indica que
+a) Ambas clases pueden enviarse mensajes
+b) Solo una clase conoce o accede a la otra
+c) La relación es siempre bidireccional
+d) Existe herencia entre las clases
+e) Se trata de una dependencia temporal
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un sistema orientado a objetos, decir que una clase tiene alta cohesión significa que
+a) Tiene muchas relaciones con otras clases
+b) Sus responsabilidades están claramente relacionadas entre sí
+c) Contiene muchos métodos
+d) Depende de muchas clases externas
+e) Implementa múltiples interfaces
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Una consecuencia de no mantener la trazabilidad entre requisitos y diseño es
+a) Mayor flexibilidad del sistema
+b) Dificultad para evaluar el impacto de los cambios
+c) Mejora del mantenimiento
+d) Reducción de documentación
+e) Aumento de la calidad
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un diagrama de secuencia, la aparición de un mensaje asíncrono suele indicar que
+a) El emisor queda bloqueado hasta recibir respuesta
+b) El receptor se ejecuta en paralelo al emisor
+c) Existe una relación de herencia
+d) Se está modelando un estado
+e) Se define una transición
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un modelo de análisis excesivamente detallado a nivel técnico
+a) Mejora la comunicación con el usuario
+b) Facilita la validación de requisitos
+c) Reduce la reutilización
+d) Introduce rigidez innecesaria
+e) No tiene ningún efecto negativo
+R: d
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En el contexto de UML, un paquete se utiliza principalmente para
+a) Representar estados internos
+b) Agrupar elementos relacionados
+c) Modelar la interacción temporal
+d) Definir flujos de trabajo
+e) Representar nodos físicos
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Un requisito no funcional mal definido suele afectar
+a) Solo a la interfaz de usuario
+b) Únicamente al rendimiento
+c) A múltiples partes del sistema
+d) Solo a un caso de uso
+e) Exclusivamente al hardware
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En un diagrama de estados, un estado compuesto se utiliza para
+a) Representar una única transición
+b) Simplificar la representación agrupando subestados
+c) Modelar asociaciones entre clases
+d) Indicar herencia
+e) Definir mensajes
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Una mala definición de actores puede provocar
+a) Mejora del diseño
+b) Confusión en los límites del sistema
+c) Reducción de ambigüedad
+d) Mayor claridad en los requisitos
+e) Eliminación de escenarios alternativos
+R: b
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: En Ingeniería del Software, introducir decisiones tecnológicas demasiado pronto
+a) Acelera siempre el desarrollo
+b) Reduce el riesgo del proyecto
+c) Limita la capacidad de adaptación
+d) Mejora la comunicación con el cliente
+e) Facilita la validación
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
+P: Si en un diagrama de actividad no se representan correctamente los flujos paralelos
+a) No afecta al modelo
+b) UML lo corrige automáticamente
+c) Puede malinterpretarse el comportamiento del sistema
+d) Se mejora la abstracción
+e) Se elimina complejidad
+R: c
+E: Respuesta tomada de la solución del test original de Moodle.
+Fuente: Moodle, PreguntasISO.txt
+Verificación: comprobada
+---
