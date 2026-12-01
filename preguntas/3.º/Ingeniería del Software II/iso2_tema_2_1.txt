@@ -1,0 +1,616 @@
+% Banco de ISO II (Tema 2.1: Gestión de la Configuración del Software).
+% Origen: banco compartido de preguntas tipo test (curso 2025-26). Las respuestas se han
+% tomado tal cual del archivo original y no están contrastadas con los apuntes.
+
+@titulo: ISO II - Tema 2.1 - Gestión de la Configuración del Software
+
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Cuál es el propósito de la gestión de la configuración?:
+a) Gestionar y controlar los elementos y configuraciones del sistema durante el ciclo de vida.
+b) Documentar los requisitos funcionales y no funcionales del sistema antes del desarrollo.
+c) Coordinar las tareas del equipo de pruebas y generar informes de calidad del software.
+d) Realizar copias de seguridad automáticas del sistema operativo y sus controladores.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué es la gestión de liberaciones?:
+a) Coordinar las reuniones entre los desarrolladores y los clientes antes de iniciar un nuevo proyecto.
+b) Definir las especificaciones técnicas del hardware donde se ejecutará el software.
+c) Preparar el software para la entrega externa y hacer un seguimiento de las versiones del sistema que se entregaron para uso del cliente.
+d) Controlar los permisos de acceso de los usuarios a los módulos internos del sistema.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué es el branching?:
+a) Proceso de eliminación de versiones antiguas del código fuente para liberar espacio en el repositorio.
+b) La creación de una nueva línea base a partir de una versión existente. La nueva línea base y la existente pueden desarrollarse de manera independiente.
+c) Técnica para fusionar automáticamente ramas de código sin intervención manual.
+d) Método para comprimir archivos del repositorio y mejorar su rendimiento.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué es una release Beta?:
+a) Una versión del software distribuida internamente al equipo de desarrollo antes de cualquier prueba funcional.
+b) Una versión final destinada a la publicación comercial del producto.
+c) Una versión descartada del software que se utiliza solo para realizar pruebas de rendimiento del hardware.
+d) Fase secundaria para comenzar las pruebas de software después de que todas las características del código estén completas y después de que los errores encontrados durante el lanzamiento Alfa hayan sido corregidos.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Cuál es el objetivo principal de la Gestión de la Configuración (CM)?:
+a) Documentar únicamente el código fuente del sistema.
+b) Establecer y proteger la integridad de un producto y sus componentes durante todo su ciclo de vida.
+c) Reducir el tiempo de desarrollo eliminando revisiones formales.
+d) Evitar el control de cambios para mantener la estabilidad.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué describe mejor una línea base (baseline)?:
+a) Un conjunto de pruebas unitarias que se ejecutan en cada commit.
+b) Una colección de versiones de componentes que construyen un sistema y que solo puede cambiarse mediante procedimientos formales.
+c) Un repositorio temporal para cambios no revisados.
+d) Una rama efímera creada para corregir un error.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Cuál de las siguientes NO es una actividad básica de CM tratada en el tema?:
+a) Gestión del cambio.
+b) Gestión de versiones.
+c) Construcción del sistema.
+d) Diseño de la interfaz de usuario.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué es el CCB (Configuration Control Board)?:
+a) El repositorio de artefactos donde se guardan los binarios.
+b) El grupo responsable de evaluar y aprobar o rechazar los cambios propuestos a los elementos de configuración.
+c) Un sistema automático de integración continua.
+d) Un plan de despliegue en producción.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué es el “informe del estado de la configuración” (status accounting)?:
+a) Un documento que solo enumera los requisitos funcionales.
+b) El registro y reporte del estado de los elementos de configuración, cambios y versiones a lo largo del tiempo.
+c) Un manual de usuario para el sistema.
+d) Un backlog de historias priorizadas.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué representa una “línea de código” (codeline) en la gestión de versiones?:
+a) Una copia de seguridad completa del repositorio.
+b) Una secuencia de versiones de código fuente derivadas unas de otras.
+c) Un conjunto de parches aplicados sobre versiones previas.
+d) Una línea base aprobada tras cada liberación.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué define el Semantic Versioning en su estructura básica?:
+a) Versión.Documentación.Compilación.
+b) Major.Minor.Patch.
+c) Alpha.Beta.Release.
+d) Cambio.Prueba.Lanzamiento.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Cuál es el propósito principal del proceso de Gestión de Cambios?:
+a) Automatizar las compilaciones del sistema.
+b) Garantizar que la evolución del sistema sea un proceso controlado y priorizado.
+c) Aumentar la velocidad de desarrollo sin revisiones.
+d) Eliminar versiones antiguas del repositorio.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: Según el PDF, ¿qué actividad implica ensamblar, compilar y vincular los componentes del sistema?:
+a) Gestión de versiones.
+b) Construcción del sistema.
+c) Control de configuración.
+d) Gestión de liberaciones.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué fase del Git Flow corresponde a la rama donde se preparan las versiones antes de pasar a producción?:
+a) Rama develop.
+b) Rama reléase.
+c) Rama master.
+d) Rama hotfix.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: En Git Flow, ¿para qué se utiliza la rama develop?:
+a) Para código listo para producción en todo momento.
+b) Para el desarrollo y mantenimiento, integrando características antes de preparar una release.
+c) Para almacenar binarios generados por la build.
+d) Para probar cambios directamente en producción.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Cuál es el propósito de una rama hotfix en Git Flow?:
+a) Desarrollar nuevas funcionalidades a largo plazo.
+b) Preparar una versión candidata en pre-producción.
+c) Corregir defectos graves encontrados en producción y liberar rápidamente una corrección.
+d) Gestionar experimentos que no se fusionarán.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: Según Semantic Versioning, ¿cuándo se incrementa el número MAJOR (X.y.z)?:
+a) Cuando se corrigen errores compatibles con versiones anteriores.
+b) Cuando se introduce nueva funcionalidad compatible con versiones anteriores.
+c) Cuando se introducen cambios incompatibles en la API pública.
+d) Cuando se actualiza la documentación del proyecto.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Cuándo debe incrementarse la versión MINOR (x.Y.z) en SemVer?:
+a) Al introducir únicamente arreglos compatibles.
+b) Al introducir nueva funcionalidad compatible o marcar funcionalidades como deprecated.
+c) Al introducir cambios incompatibles.
+d) Al actualizar metadatos de compilación (+build).
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué incluye típicamente una liberación (release) de software?:
+a) Únicamente el código fuente y un README.
+b) Código ejecutable, archivos de configuración, datos necesarios, instalador y documentación.
+c) Solo scripts de despliegue y pruebas de carga.
+d) Reportes de estado sin artefactos ejecutables.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: La siguiente definición; Gestión de las actividades encaminadas a la publicación (release) de una o más versiones de software a uno o más clientes. Corresponde a:
+a) Software Release Management.
+b) Release plan.
+c) Configuration Management.
+d) Release Beta.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: La siguiente definición; El objetivo de las ramificaciones (branching) es:
+a) Compilar y vincular los componentes del sistema.
+b) Informar del estado del proyecto.
+c) Gestionar la configuración del trabajo.
+d) Evitar que el trabajo de varios programadores entren en conflicto por colisiones.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué número de versión representa la API pública?:
+a) 2.0.0.
+b) 1.0.0.
+c) 0.5.0.
+d) 0.0.0.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Cuáles son las actividades básicas de la gestión de configuración?:
+a) Gestión de cambios, gestión de versiones, de construcción de sistemas, gestión de liberaciones.
+b) Gestión de recursos, gestión de versiones, de construcción de sistemas, gestión de liberaciones.
+c) Gestión de cambios, gestión de versiones, de construcción de sistemas, gestión de seguridad.
+d) Gestión de pruebas, gestión de versiones, de construcción de sistemas, gestión de liberaciones.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: Hablando del proceso de liberación o entrega de versiones, que tipos liberaciones hay?:
+a) Microsoftware y software a medida.
+b) Microsoftware, software a medida y software masivo.
+c) Software masivo y software a medida.
+d) Solo hay un tipo y es software a medida.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué es el Configuración Management Plan?:
+a) Un documento que establece los elementos necesarios para ejercer la gestión de configuración.
+b) Documento que contiene las identidades de las personas designadas a ser responsables.
+c) Documento que contiene la explicación general del proyecto y está firmado por los directivos.
+d) Documento que detalla la temporalidad y recursos a utilizar en el proyecto.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué significa Producto Mínimo Viable (MVP)?:
+a) Es una versión del producto que tiene lo necesario para que sea viable empezar a realizar pruebas con el.
+b) Es una versión de un producto con las características mínimas pero suficientes que permite determinar si se satisfacen los requisitos más importantes para los clientes.
+c) Es la versión mínima del producto que se puede empezar a comercializar.
+d) Es la versión mínima del producto que se debe alcanzar en un periodo de tiempo concreto.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Cuál es la diferencia principal entre una versión Alpha y una versión Beta?:
+a) La versión Alpha es la primera fase de pruebas y puede tener problemas de estabilidad.
+b) La versión Alpha se lanza después de la Beta y está lista para empezar a generar dinero.
+c) La versión Beta se lanza antes que la Alpha y contiene más errores.
+d) La versión Beta es la primera fase de pruebas y puede tener problemas de estabilidad.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Cómo tiene que ser evaluada una petición de cambio?:
+a) Se tiene que hacer un estudio viabilidad económica.
+b) Se tiene que hacer un estudio de viabilidad temporal.
+c) Se tiene que hacer un estudio de viabilidad técnica.
+d) Todas las anteriores son correctas.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué tipo de información se almacena en una Base de Datos de Gestión de Configuración (CMDB)?:
+a) Los registros de auditoría de seguridad del sistema operativo.
+b) El estado y las relaciones de los elementos de configuración a lo largo del ciclo de vida.
+c) Las métricas de rendimiento del sistema en ejecución.
+d) Ninguna de las opciones es correcta.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Cuál es la función de la actividad de Gestión del cambio?:
+a) Hacer el seguimiento de las peticiones de cambios al software por parte de clientes y desarrolladores, estimar los costes y el efecto de realizar dichos cambios.
+b) Cuando cambiamos de versión, tenemos que documentar cada cambio que se ha producido entre la anterior versión y la nueva y el por qué se ha hecho.
+c) La gestión del cambio sirve como historial de todos los cambios que ya se han hecho en el Proyecto y el por qué se hizo el cambio y por quién.
+d) Esa actividad no existe en la gestión de la configuración.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué es la gestión de versiones?:
+a) Es el seguimiento de las diferentes versiones de los componentes y comprobar que los cambios hechos por los diferentes desarrolladores no interfieren entre sí.
+b) Es la gestión de las peticiones de cambio al software para estimar costes, el efecto de realizar los cambios, y si debemos implementarlos o no para crear una nueva versión.
+c) Es el ensamblado de los componentes del programa para crear una nueva versión con todos los cambios desde la anterior.
+d) Esa gestión no existe.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué son los deltas o incrementos?:
+a) Son, únicamente, los avances que hagamos en la fase de implementación del proyecto.
+b) Los deltas son solo la documentación que hacemos cada vez que pasamos de una versión a otra.
+c) Cualquier avance generado tras una iteración del desarrollo, puede ser un módulo, una clase, un documento, etc.
+d) Cada vez que nos reunimos con el cliente, generamos un incremento con todos los cambios que hayamos hecho hasta ese momento.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Cuál de las siguientes aportaciones de las herramientas de gestión de versiones NO es correcta?:
+a) Gestión de almacenamiento.
+b) Registro del historial de cambios.
+c) Identificación de versión y liberalización.
+d) Eliminación automática de versiones antiguas sin aprobación.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Cuál es la diferencia entre una línea de código y una línea base?:
+a) Una línea de código es una secuencia evolutiva de versiones del código fuente a lo largo del tiempo, mientras que una línea base es un punto concreto y aprobado que define una versión específica y completa del sistema.
+b) Una línea de código contiene solo librerías y configuraciones, mientras que una línea base contiene únicamente el código fuente.
+c) No hay diferencia, ambos términos se refieren a lo mismo en el contexto de la gestión de versiones.
+d) Una línea de código es una versión estable y aprobada del sistema completo, mientras que una línea base es simplemente una secuencia histórica de cambios de código.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Cuál de los siguientes elementos forma parte del Plan de Gestión de Configuración (CM Plan)?:
+a) Solo las políticas de control de versiones.
+b) Los criterios para la identificación de los elementos de configuración y las responsabilidades de CM.
+c) Únicamente el cronograma de entregas del proyecto.
+d) El listado de incidencias detectadas durante las pruebas.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: Según la IEEE 828, ¿en qué fase del ciclo de vida comienza la gestión de la configuración?:
+a) Solo durante el mantenimiento del software.
+b) Desde la determinación de las necesidades de los usuarios y la definición de requisitos.
+c) Únicamente en la fase de pruebas y entrega del producto.
+d) Cuando se crea la primera versión estable del sistema.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Cuál de los siguientes elementos NO forma parte de los productos de trabajo de la Gestión de la Configuración según Pino et al. (2018) ?:
+a) Registro de gestión de configuración.
+b) Informe de entrega del sistema.
+c) Especificación de requisitos del usuario.
+d) Línea base de configuración.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Cuál de los siguientes no es un concepto de la gestión de la configuración?
+a) Baseline.
+b) Stakeholder.
+c) Branching.
+d) Change request.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: Introduce en su proyecto con versión 2.0.1 un cambio menor, compatible con la versión anterior. ¿Cómo deberá incrementar el versionado?:
+a) 3.0.0.
+b) 2.0.2.
+c) 2.1.0.
+d) 2.1.1
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: Si realiza un cambio no compatible con versiones anteriores en su proyecto con versión 3.2.2 y después realiza un parche menor, ¿Con qué versión queda el proyecto?:
+a) 4.2.2.
+b) 3.2.3.
+c) 3.3.1.
+d) 4.0.1.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Para qué sirve el versionado?:
+a) B y D son correctas.
+b) Para la publicación/liberación de un producto software.
+c) Para marcar grandes cambios en el proyecto.
+d) Para la especificación de una baseline concreta.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué es un Change Request (Petición de Cambio)?:
+a) Una petición para hacer un cambio a la línea base de la configuración.
+b) Una lista de errores encontrados en el sistema.
+c) Un documento de diseño del sistema.
+d) Una solicitud de creación de un nuevo proyecto.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué representa una versión?:
+a) Una publicación o republicación de un elemento de configuración software.
+b) Un cambio menor sin importancia.
+c) Un registro de auditoría del código fuente.
+d) Un documento de requisitos de usuario.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué es un Elemento de Configuración (Configuration Item - CI)?:
+a) Un registro informal de cambios menores.
+b) Un conjunto de especificaciones funcionales que se modifican libremente.
+c) Agregación de productos de trabajo designados para ser integrados en el control de configuración y tratados como una entidad simple.
+d) El servidor donde se almacena el código fuente.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué se entiende por Control de Configuración (Configuration Control)?:
+a) La tarea de compilar y vincular el sistema ejecutable.
+b) La identificación y documentación inicial de las características físicas y funcionales de un elemento.
+c) La evaluación, coordinación, aprobación o desaprobación, y la aplicación de cambios a los elementos de configuración, después de su identificación formal.
+d) El registro y seguimiento de la agenda del equipo de desarrollo.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: En el contexto de la Gestión de la Configuración, ¿qué es un Build (Construcción) como sustantivo?:
+a) El acto de compilar y vincular el código fuente.
+b) Un programa de instalación para el entorno de destino.
+c) Una versión operativa del sistema o de un componente que incorpora un subconjunto específico de las capacidades que la versión final deberá tener.
+d) La base de datos de gestión de configuración (CMDB).
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Cuál es el propósito principal de una Etiqueta (Tag) en el control de versiones?:
+a) Iniciar una nueva rama de desarrollo independiente (branching).
+b) Marcar automáticamente todos los cambios incompatibles con versiones anteriores.
+c) Un identificador explícito e inmutable de una versión de software usado para identificar la versión exacta de un elemento de configuración en el repositorio.
+d) Determinar la precedencia de una versión pre-release.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Quién es la Autoridad de Gestión de Configuración (Configuration Management Authority)?:
+a) El gestor de proyectos que elabora el plan de CM.
+b) Cualquier persona o grupo designado para ser responsable de que las actividades de la CM sean planificadas y ejecutadas.
+c) El Configuration Control Board (CCB).
+d) El equipo de pruebas y control de calidad.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué representa una rama de feature (característica) en el modelo Git Flow?:
+a) Un entorno temporal para pruebas en producción.
+b) Una rama creada para desarrollar nuevas funcionalidades de forma aislada.
+c) Una copia de la rama master para implementar correcciones críticas.
+d) Una línea base congelada que no admite cambios.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Que es el proceso de Ramificación: Git Flow?:
+a) Modelo de Ramificación de Git ofrecido por su creador, Bill Gates.
+b) Modelo de Ramificación de Git ofrecido por su comunidad.
+c) Modelo de Ramificación de Git Autoimpuesto por Linux Torvalds.
+d) Git Hub de Código abierto, libre del dominio de Microsoft.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: En Git Flow la Rama Master:
+a) Siempre tiene el código listo para desplegar en el entorno de producción.
+b) Es la rama donde el cliente descarga el programa.
+c) Esta todo el código lleno de fallos para arreglar en las distintas ramas.
+d) Solo esta pintada, nunca se toca.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Cuál de estas afirmaciones es incorrecta sobre el “Semantic Versioning”?:
+a) El versionado semántico es un conjunto sencillo de reglas para asignar números de versión a un software.
+b) El formato de versión MMP (Major Minor Patch), donde el “Major” representa cambios y adiciones que rompen la compatibilidad.
+c) Cada número en el Semantic Versioning se incrementa según crea conveniente el desarrollador.
+d) El “Pacht” se incrementa cuando se introducen arreglos compatibles con la versión anterior.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿En qué se diferencian una línea base de una build?:
+a) La build representa una versión del sistema ya compilada y la línea base es una referencia controlada que puede reconstruirse.
+b) La línea base se utiliza únicamente en pruebas de desarrollador mientras que la build se utiliza para auditorías con el cliente.
+c) La línea base es un ejecutable del sistema mientras que la build se trata de un conjunto estático de componentes.
+d) Ambas son sinónimos y se utilizan indistintamente.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué son los deltas en los sistemas de control de versiones?:
+a) Copias completas del proyecto en cada commit.
+b) Los incrementos o diferencias entre versiones que optimizan el almacenamiento.
+c) Las etiquetas (tags) de lanzamiento.
+d) Metadatos de compilación que no afectan a la precedencia de versiones.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: Según Semantic Versioning, al incrementar la parte minor (por ejemplo 1.2.3 → 1.3.0), ¿qué debe hacerse con el patch?:
+a) Incrementarlo en 1.
+b) Reiniciarlo a 0.
+c) Conservar su valor anterior.
+d) Convertirlo en metadato de build.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: La afirmación "GitHub es una de las herramientas de gestión de versiones más utilizadas y aceptadas hoy en día." es...:
+a) Verdadera.
+b) Falsa, la herramienta de gestión de versiones por excelencia es Maven.
+c) Falsa, GitHub no es una herramienta de gestión de versiones, sino de gestión de recursos humanos.
+d) Falsa, Git es una de las herramientas más utilizadas para el control de versiones, mientras que GitHub es una plataforma utilizada por Git para gestionar repositorios.
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Cuál de las siguientes ventajas no es aportada por las herramientas de gestión de versiones?
+a) Gestión de almacenamiento.
+b) Soporte al proyecto.
+c) Seguridad al código implementado.
+d) Identificación de versión y liberalización.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: Estoy desarrollando un proyecto que he liberado y actualmente se encuentra en la versión 1.5.8, ¿Si quiero añadirle una nueva interfaz con nuevas funcionalidad, y después de un tiempo arreglo unos "bugs", que versión tendría?
+a) 1.6.9
+b) 2.6.8
+c) 2.1.0
+d) 2.0.1
+R: d
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué propósito tiene la auditoría de configuración dentro del proceso de Gestión de la Configuración?
+a) Detectar errores de programación antes de la compilación.
+b) Verificar que los elementos de configuración y sus versiones cumplen con los estándares y procedimientos establecidos.
+c) Sustituir la gestión de versiones en el control del proyecto.
+d) Automatizar la documentación del sistema.
+R: b
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: El propósito de la gestión de la configuración es...
+a) Gestionar y controlar los elementos y configuraciones del sistema durante el ciclo de vida.
+b) Gestionar la coherencia entre un producto y su definición de configuración asociada.
+c) Todas las anteriores son correctas.
+d) Ninguna de las anteriores.
+R: c
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
+---
+T: Tema 2.1 - Gestión de la Configuración del Software
+P: ¿Qué entendemos por versioning?
+a) Es la asignación de un único identificador de versión a estados específicos de elementos de configuración del software.
+b) Una publicación o republicación de un elemento de configuración software, asociado con una compilación completa o recompilación del elemento de configuración
+c) Gestión de las actividades encaminadas a la publicación de una o más versiones de software a uno o más clientes.
+d) Todas son correctas.
+R: a
+E: Respuesta tomada del banco original, sin comprobar con los apuntes.
+Verificación: sin revisar
