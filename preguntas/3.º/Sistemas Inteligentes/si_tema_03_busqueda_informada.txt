@@ -13,8 +13,12 @@ b) h
 c) g + h
 d) Depth
 R: b
-E: Voraz mira solo la estimación h.
+E: La correcta es la b). La búsqueda voraz ordena la frontera solo por h, lo que se estima que falta, y no mira lo ya gastado.
+a) Incorrecta. Ordenar por g (lo ya gastado) es la búsqueda de coste uniforme.
+c) Incorrecta. Ordenar por g + h es A*.
+d) Incorrecta. Ordenar por la profundidad es BFS (o DFS al revés).
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: An admissible heuristic:
 a) Is always greater than g
@@ -22,8 +26,12 @@ b) Equals g + h
 c) Is always less than 0
 d) Never overestimates the true remaining cost
 R: d
-E: Admisible = no sobrestima el coste real restante.
+E: La correcta es la d). Una heurística admisible nunca sobrestima: su estimación es menor o igual que el coste real que falta, h(s) ≤ h*(s).
+a) Incorrecta. No se compara con g (lo ya gastado): se compara con el coste real que falta.
+b) Incorrecta. g + h es el valor f que usa A*; no define la admisibilidad.
+c) Incorrecta. Una heurística no tiene por qué ser negativa; lo que importa es que no se pase del coste real.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: If h2 ≥ h1 and both are admissible, A* with h2:
 a) Expands more nodes
@@ -31,53 +39,75 @@ b) Expands fewer or the same number of nodes
 c) Is not optimal
 d) Gives a different cost
 R: b
-E: Mayor h admisible = más informada = menos expansiones.
+E: La correcta es la b). Si h2 es mayor o igual que h1 y las dos son admisibles, h2 está más cerca del coste real, así que A* con h2 expande menos nodos o los mismos.
+a) Incorrecta. Una heurística mejor ayuda a podar: no expande más.
+c) Incorrecta. Con una heurística admisible A* sigue siendo óptimo.
+d) Incorrecta. Una solución óptima tiene el mismo coste; solo cambia el esfuerzo de encontrarla.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: A* normally orders the frontier using…
 a) h only
 b) g+h
 c) g−h
 R: b
-E: A* combines cost paid with an estimate of cost remaining.
+E: La correcta es la b). A* ordena la frontera por f = g + h: lo ya gastado más lo que se estima que falta.
+a) Incorrecta. Solo h es la búsqueda voraz.
+c) Incorrecta. g − h no tiene sentido para estimar el coste total.
 Fuente: web del curso, tema 3.
+Verificación: comprobada
 ---
 P: An admissible heuristic satisfies…
 a) h(s)≤h*(s)
 b) h(s)≥h*(s)
 c) h(s)=g(s)
 R: a
-E: It never overestimates the optimal remaining cost.
+E: La correcta es la a). Admisible quiere decir que h(s) ≤ h*(s): nunca estima más que el coste real h*.
+b) Incorrecta. h(s) ≥ h*(s) es lo contrario: sobrestimar.
+c) Incorrecta. h = g mezclaría lo ya gastado con lo que falta; no es la definición.
 Fuente: web del curso, tema 3.
+Verificación: comprobada
 ---
 P: Consistency requires, on each edge s→s′,…
 a) h(s)≤c(s,a,s′)+h(s′)
 b) h(s)=h(s′)
 c) g(s)≤h(s′)
 R: a
-E: This local inequality prevents f from decreasing along a path.
+E: La correcta es la a). Consistencia significa que en cada arista s→s′ se cumple h(s) ≤ coste(s→s′) + h(s′): h no baja más rápido que el coste real de dar un paso.
+b) Incorrecta. h no tiene que ser igual en dos estados vecinos.
+c) Incorrecta. No se compara g de un estado con h del siguiente.
 Fuente: web del curso, tema 3.
+Verificación: comprobada
 ---
 P: With an inconsistent heuristic, graph A* may need…
 a) to ignore cheaper paths to closed states
 b) to reopen a state when a better g is found
 c) to replace all costs with one
 R: b
-E: Reopening allows the improved path to propagate to successors.
+E: La correcta es la b). Con una heurística inconsistente, A* en grafo puede encontrar un camino mejor a un estado que ya había cerrado, y entonces debe reabrirlo.
+a) Incorrecta. Ignorar los caminos más baratos haría perder la optimalidad.
+c) Incorrecta. Sustituir todos los costes por uno cambiaría el problema.
 Fuente: web del curso, tema 3.
+Verificación: comprobada
 ---
 P: A single geared move affects seven distinct positions. A lower bound based on m misplaced tiles is…
 a) m
 b) ceil(m/7)
 c) 7m
 R: b
-E: One action can correct at most seven misplaced positions.
+E: La correcta es la b). Cada acción arregla como mucho 7 fichas a la vez, así que con m fichas mal colocadas hacen falta al menos ⌈m/7⌉ acciones. Esa cota no se pasa del coste real.
+a) Incorrecta. m sobrestimaría: una sola acción puede arreglar varias fichas.
+c) Incorrecta. 7m es mucho más que el coste real, así que sobrestima.
 Fuente: web del curso, tema 3.
+Verificación: comprobada
 ---
 P: Does greedy best-first search guarantee a least-cost path?
 a) Yes, for any heuristic
 b) No, h alone ignores cost already paid
 c) Yes, if it expands fewer states
 R: b
-E: Expansion count alone does not establish path optimality.
+E: La correcta es la b). La voraz solo mira h y no el coste ya pagado, así que puede devolver un camino más caro.
+a) Incorrecta. Con una h cualquiera, voraz puede elegir un camino malo.
+c) Incorrecta. Expandir menos estados no tiene relación con que el camino sea el más barato.
 Fuente: web del curso, tema 3.
+Verificación: comprobada

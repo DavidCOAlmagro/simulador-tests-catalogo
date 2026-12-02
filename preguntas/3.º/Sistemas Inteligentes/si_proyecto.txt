@@ -13,8 +13,12 @@ b) 70%
 c) 20%
 d) 140%
 R: b
-E: 14 / 20 = 0,70.
+E: La correcta es la b). La tasa de resueltos es resueltos / total: 14/20 = 0,7 = 70 %.
+a) Incorrecta. 14 es el número de instancias resueltas, no un porcentaje.
+c) Incorrecta. 20 es el total de instancias.
+d) Incorrecta. 140 % es multiplicar por 10 sin pasar por la división.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: A method goes from solving 70% to solving 80%. The difference is:
 a) 10 percentage points
@@ -22,8 +26,12 @@ b) 10%
 c) 80 points
 d) 2 points
 R: a
-E: La diferencia entre porcentajes se da en puntos porcentuales.
+E: La correcta es la a). La diferencia entre dos porcentajes se da en puntos porcentuales: 80 − 70 = 10 puntos porcentuales.
+b) Incorrecta. «10 %» sería un cambio relativo, que no es lo mismo (10 sobre 70 es más del 14 %).
+c) Incorrecta. 80 es el nivel final, no la diferencia.
+d) Incorrecta. 2 no sale de ninguna cuenta con estos datos.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: Which conclusion is best supported?
 a) A expands fewer nodes, so it takes less time
@@ -31,5 +39,9 @@ b) A is always faster
 c) On the instances both solve, A has a lower median time in this sample
 d) Timeouts do not count
 R: c
-E: La conclusión debe limitarse a la muestra y a las instancias comparadas.
+E: La correcta es la c). Hay que concluir solo lo que apoyan los datos: en las instancias que ambos resuelven, A tiene menor mediana de tiempo en esta muestra.
+a) Incorrecta. Expandir menos nodos no siempre significa menos tiempo.
+b) Incorrecta. «Siempre más rápido» es demasiado general para una muestra.
+d) Incorrecta. Los timeouts (se agotó el tiempo) sí cuentan: son fallos.
 Fuente: artifact de estudio.
+Verificación: deducida por IA

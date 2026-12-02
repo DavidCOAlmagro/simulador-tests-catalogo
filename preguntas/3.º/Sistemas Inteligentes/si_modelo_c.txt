@@ -19,8 +19,12 @@ b) A model-based agent with an internal state.
 c) A simple reflex agent with no memory.
 d) An agent that necessarily uses reinforcement learning.
 R: b
-E: Solo ve su casilla y mantiene un mapa interno: agente basado en modelos, con estado interno.
+E: La correcta es la b). Un agente basado en modelos guarda un estado interno del mundo: aquí el mapa que va actualizando, aunque ahora solo vea su casilla.
+a) Incorrecta. Solo observa su casilla actual, no todo el mundo.
+c) Incorrecta. Un agente reactivo simple no tiene memoria, y este recuerda un mapa.
+d) Incorrecta. Usar un mapa interno no obliga a usar aprendizaje por refuerzo.
 Fuente: Modelo C, pregunta 1.
+Verificación: deducida por IA
 ---
 P: The frontier contains A(g=9,h=1), B(g=3,h=4) and C(g=2,h=6). Which node does A* remove first?
 a) C.
@@ -28,8 +32,12 @@ b) B.
 c) There is insufficient information.
 d) A.
 R: b
-E: A* saca la menor f = g+h: A=10, B=7, C=8. Sale B.
+E: La correcta es la b). A* saca de la frontera el nodo con menor f = g + h: A = 9+1 = 10, B = 3+4 = 7, C = 2+6 = 8. El menor es B.
+a) Incorrecta. C tiene f = 8, mayor que la de B (7).
+c) Incorrecta. Hay información suficiente: con g y h se calcula f.
+d) Incorrecta. A tiene la h más baja, pero su f = 10 es la mayor; A* mira g + h.
 Fuente: Modelo C, pregunta 2.
+Verificación: deducida por IA
 ---
 P: After assigning X=2 in a CSP with X≠Y and X≠Z, forward checking is applied. D(Y)={1,2,3} and D(Z)={2}. What happens?
 a) Y is reduced to {1,3}, Z becomes empty and the search backtracks.
@@ -37,8 +45,12 @@ b) The values 1 and 3 are removed from Y.
 c) Y becomes empty and Z remains {2}.
 d) Z remains {2} until it is assigned a value.
 R: a
-E: X=2 quita el 2 de sus vecinas: Y={1,3} y Z=∅. Dominio vacío, así que se vuelve atrás.
+E: La correcta es la a). Forward checking (paso adelante) al asignar X = 2 quita el 2 de los dominios de las vecinas con X≠. Y pasa a {1,3} y Z={2} pierde su único valor y queda vacía. Si un dominio se vacía, esa asignación no sirve y se vuelve atrás.
+b) Incorrecta. Se quitan el 2 de Y, no el 1 ni el 3.
+c) Incorrecta. Y no queda vacío ({1,3}), y Z no puede quedarse en {2} porque X ya vale 2.
+d) Incorrecta. Z no puede conservar el 2 porque debe ser distinta de X, que vale 2.
 Fuente: Modelo C, pregunta 3.
+Verificación: deducida por IA
 ---
 P: If alpha–beta and full minimax search the same tree to the same search horizon, what is preserved?
 a) The pruning order for every order of successors.
@@ -46,8 +58,12 @@ b) The need to expand every state.
 c) The minimax value at the root.
 d) The number of leaves evaluated.
 R: c
-E: Alfa-beta da el MISMO valor minimax en la raíz; lo que cambia es cuántas hojas se miran.
+E: La correcta es la c). Alfa-beta da el mismo valor en la raíz que minimax completo. Solo se ahorra mirar hojas que no pueden cambiar el resultado.
+a) Incorrecta. Cuánta poda hay depende del orden de los sucesores; no se conserva siempre.
+b) Incorrecta. Justo se evita expandir todos los estados: esa es la ventaja de podar.
+d) Incorrecta. El número de hojas evaluadas suele ser menor con alfa-beta.
 Fuente: Modelo C, pregunta 4.
+Verificación: deducida por IA
 ---
 P: An ε-greedy policy chooses uniformly among four actions when exploring, including the one greedy action. If ε=0.4, what is the probability of selecting the greedy action?
 a) 0.10.
@@ -55,8 +71,12 @@ b) 0.40.
 c) 0.60.
 d) 0.70.
 R: d
-E: Explota: 1−0.4 = 0.6. Al explorar también puede tocarle: 0.4·(1/4) = 0.1. Total 0.7.
+E: La correcta es la d). Con probabilidad 1 − ε = 0,6 se elige la mejor acción. Con probabilidad ε = 0,4 se elige al azar entre las 4 acciones, y la mejor también puede salir: 0,4·(1/4) = 0,1. Total: 0,6 + 0,1 = 0,7.
+a) Incorrecta. 0,10 es la probabilidad de cada una de las otras acciones cuando explora.
+b) Incorrecta. 0,40 es ε, la probabilidad de explorar, no la de la mejor.
+c) Incorrecta. 0,60 olvida que al explorar la mejor también puede tocar.
 Fuente: Modelo C, pregunta 5.
+Verificación: deducida por IA
 ---
 P: With binary encoding and neighbours at Hamming distance 1, when does strict hill climbing stop?
 a) Only when it certifies the global maximum.
@@ -64,8 +84,12 @@ b) When any neighbour has equal fitness, even if another is better.
 c) As soon as any neighbour is worse, even if another is better.
 d) When no neighbour has higher fitness.
 R: d
-E: Hill climbing estricto se para cuando ningún vecino es mejor. Puede ser solo un óptimo local.
+E: La correcta es la d). El hill climbing estricto se para cuando ningún vecino (cadenas que difieren en un bit, distancia de Hamming 1) tiene mayor aptitud. Puede ser un máximo local, no el global.
+a) Incorrecta. No garantiza el máximo global: solo sabe que sus vecinos no mejoran.
+b) Incorrecta. Un vecino igual no lo detiene si hay otro vecino mejor; mira el mejor.
+c) Incorrecta. Tener vecinos peores no lo detiene: se mueve al mejor vecino mientras mejore.
 Fuente: Modelo C, pregunta 6.
+Verificación: deducida por IA
 % ======================================================================
 % Problem formulation
 % ======================================================================
@@ -77,8 +101,12 @@ b) The identity of the door and the route length.
 c) Position and number of actions, omitting the door status.
 d) Only the last action and the total number of orders.
 R: a
-E: Hace falta la posición, si la puerta está abierta y qué pedidos se han recogido. La puerta cambia lo que es posible después.
+E: La correcta es la a). Hay que guardar la posición, si la puerta sigue abierta (ya no se puede reabrir) y qué pedidos se han recogido, porque todo eso cambia lo que se puede hacer después.
+b) Incorrecta. La longitud de la ruta no dice dónde está ni qué falta recoger.
+c) Incorrecta. Omitir el estado de la puerta es justo lo que no se puede hacer: cambia las rutas posibles.
+d) Incorrecta. La última acción y el total de pedidos no dicen cuáles ya se recogieron.
 Fuente: Modelo C, pregunta 7.
+Verificación: deducida por IA
 ---
 P: Regions U and V are adjacent. Region W touches neither. Each can be red or green. Which CSP expresses only the rule that adjacent regions have different colours?
 a) D(U)=D(V)=D(W)={red,green} and all three are equal.
@@ -86,8 +114,12 @@ b) D(W)=∅ and U≠V.
 c) D(U)=D(V)=D(W)={red,green} and U≠V.
 d) U≠V, U≠W and V≠W.
 R: c
-E: Solo U y V son vecinas: U≠V. W queda libre con sus dos colores.
+E: La correcta es la c). Los dominios son los colores de cada región, y la única regla es que U y V (vecinas) sean distintas: U≠V. W no toca a ninguna, así que no tiene restricción.
+a) Incorrecta. Pide que las tres sean iguales, lo contrario de la regla.
+b) Incorrecta. D(W)=∅ deja a W sin colores y el problema no tendría solución.
+d) Incorrecta. Añade U≠W y V≠W, y W no toca a ninguna, así que esas restricciones sobran.
 Fuente: Modelo C, pregunta 8.
+Verificación: deducida por IA
 ---
 P: A schedule assigns four operations to two machines. Each operation goes to one machine, and the largest workload is to be minimised. Which local-search model fits?
 a) An assignment vector, a neighbour obtained by moving one operation, and the number of machines used as the objective.
@@ -95,8 +127,12 @@ b) The previous best time as the state, without storing any assignments.
 c) An assignment vector, a neighbour obtained by moving one operation, and the maximum workload as the objective.
 d) An ordered list of durations, a neighbour obtained by removing one operation, and the sum of durations as the objective.
 R: c
-E: Estado = a qué máquina va cada operación. Vecino = mover una. Objetivo = la carga máxima, que es lo que se quiere minimizar.
+E: La correcta es la c). En búsqueda local el estado es un reparto (a qué máquina va cada operación), el vecino cambia una operación de máquina y el objetivo a minimizar es la mayor carga de trabajo.
+a) Incorrecta. El objetivo no es cuántas máquinas se usan: se pide minimizar la mayor carga.
+b) Incorrecta. Sin guardar las asignaciones no hay solución que mejorar ni vecinos.
+d) Incorrecta. Quitar una operación no produce una solución completa, y sumar duraciones no mide la mayor carga.
 Fuente: Modelo C, pregunta 9.
+Verificación: deducida por IA
 % ======================================================================
 % Problem solving
 % ======================================================================
@@ -109,8 +145,12 @@ b) 11 and 6.
 c) 11 and 11.
 d) 6 and 11.
 R: b
-E: Voraz: saca A (h=1), inserta G desde A y como h(G)=0 sale: S→A→G = 2+9 = 11. A* encuentra S→B→G = 4+2 = 6.
+E: La correcta es la b). Voraz ordena por h: saca S, inserta A (h=1) y B (h=2); saca A, inserta C y G (G con h=0), y saca G: S→A→G = 2 + 9 = 11. A* ordena por f = g + h: llega a G por B con g = 6 (S→B→G = 4 + 2) y lo saca con ese coste: 6.
+a) Incorrecta. Voraz no devuelve 6: se lanza hacia G por A porque h(A) es más pequeña.
+c) Incorrecta. A* no devuelve 11: tiene en cuenta g y encuentra el camino de 6.
+d) Incorrecta. Están cambiados: voraz da 11 y A* da 6.
 Fuente: Modelo C, pregunta 10.
+Verificación: deducida por IA
 ---
 P: The diagram represents X<Y and Y<Z. After running AC-3 to a fixed point, what are the remaining domains?
 ![X < Y < Z; X: {1, 2, 3, 4}; Y: {2, 3, 4}; Z: {2, 4, 5}](img/modelo_c_11.png)
@@ -119,8 +159,12 @@ b) X={1,2,3,4}, Y={2,3,4}, Z={2,4,5}.
 c) X=∅, Y=∅, Z=∅.
 d) X={1,2,3}, Y={2,3,4}, Z={2,4,5}.
 R: a
-E: Z debe ser mayor que 2: {4,5}. Y<5: se queda {2,3,4}. X<4: {1,2,3}.
+E: La correcta es la a). AC-3 quita valores sin pareja. Z debe ser mayor que algún valor de Y (el menor es 2): Z={4,5}. Y debe ser menor que el mayor de Z (5): Y={2,3,4}. X debe ser menor que el mayor de Y (4): X={1,2,3}.
+b) Incorrecta. Son los dominios de partida: AC-3 sí quita valores.
+c) Incorrecta. Hay solución (por ejemplo X=1, Y=2, Z=4), así que no quedan vacíos.
+d) Incorrecta. Se olvida de quitar el 2 de Z, que no puede ser mayor que ningún valor de Y.
 Fuente: Modelo C, pregunta 11.
+Verificación: deducida por IA
 ---
 P: Apply alpha–beta pruning from left to right and cut off a branch when β≤α. Which branch does MAX choose, what is its value and how many leaves are pruned?
 ![MAX; +-- MIN A: 8 5; +-- MIN B: 6 7; +-- MIN C: 4 11 3](img/modelo_c_12.png)
@@ -129,8 +173,12 @@ b) B, value 6, 0 leaves pruned.
 c) B, value 6, 2 leaves pruned.
 d) B, value 11, 2 leaves pruned.
 R: c
-E: MIN A = 5, α=5. MIN B = min(6,7) = 6, α=6. MIN C ve 4 ≤ 6 y poda 11 y 3 (2 hojas). MAX elige B con 6.
+E: La correcta es la c). Alfa-beta de izquierda a derecha, cortando si β ≤ α. MIN A = min(8, 5) = 5, α = 5. MIN B = min(6, 7) = 6 (sin cortar, β=6 > 5), α = 6. En MIN C la primera hoja es 4: β = 4 ≤ 6, se corta y se podan 11 y 3 (2 hojas). MAX elige B con 6.
+a) Incorrecta. A vale 5, no 6.
+b) Incorrecta. Sí hay poda: en C se cortan 11 y 3.
+d) Incorrecta. 11 es una hoja podada y nunca se mira; el valor de B es 6.
 Fuente: Modelo C, pregunta 12.
+Verificación: deducida por IA
 ---
 P: Q(s,a)=4, α=0.5, γ=0.5 and r=-1. At the non-terminal state s′, max Q=6 and the next action actually taken has Q=2. What new values do Q-learning and SARSA return, in that order?
 a) 2 and 3.
@@ -138,8 +186,12 @@ b) 2 and 0.
 c) 4 and 4.
 d) 3 and 2.
 R: d
-E: Q-learning: 4 + 0.5·(−1 + 0.5·6 − 4) = 3. SARSA: 4 + 0.5·(−1 + 0.5·2 − 4) = 2.
+E: La correcta es la d). Q ← Q + α·(objetivo − Q). Q-learning usa el máximo de s′: objetivo −1 + 0,5·6 = 2; Q = 4 + 0,5·(2 − 4) = 3. SARSA usa la acción tomada (Q=2): objetivo −1 + 0,5·2 = 0; Q = 4 + 0,5·(0 − 4) = 2.
+a) Incorrecta. 2 y 3 son los valores buenos pero al revés: Q-learning da 3 y SARSA da 2.
+b) Incorrecta. 2 es el objetivo de Q-learning, no la Q nueva, y 0 es el objetivo de SARSA: falta aplicar α.
+c) Incorrecta. 4 y 4 serían las Q sin cambio (como con α = 0), pero α = 0,5.
 Fuente: Modelo C, pregunta 13.
+Verificación: deducida por IA
 ---
 P: Fitness is maximised in the population shown. A tournament draws two distinct individuals, with every unordered pair equally likely. What is the probability that A is selected?
 ![Individual A B C D; Fitness 8 3 9 6](img/modelo_c_14.png)
@@ -148,8 +200,12 @@ b) 2/6.
 c) 3/6.
 d) 4/6.
 R: b
-E: Hay 6 parejas. A (8) gana a B (3) y a D (6), y pierde con C (9): 2 de 6.
+E: La correcta es la b). Hay 6 parejas (AB, AC, AD, BC, BD, CD). En un torneo gana el de mayor aptitud: A (8) gana contra B (3) y D (6), y pierde contra C (9). Gana en 2 de 6 parejas: 2/6.
+a) Incorrecta. 1/6 sería ganar en una sola pareja, y A gana en dos.
+c) Incorrecta. 3/6 sería ganar también contra C, pero C tiene más aptitud (9 frente a 8).
+d) Incorrecta. 4/6 es un valor demasiado alto: A solo gana en 2 parejas.
 Fuente: Modelo C, pregunta 14.
+Verificación: deducida por IA
 % ======================================================================
 % Loopover laboratory
 % ======================================================================
@@ -162,8 +218,12 @@ b) [08, 09, 10, 07].
 c) [07, 08, 06, 10].
 d) [09, 10, 14, 08].
 R: d
-E: Fila 2 a la izquierda: [09, 10, 07, 08]. Columna 2 hacia arriba: era 01, 06, 07, 14 y pasa a 06, 07, 14, 01. En la fila 2 cambia el 07 por el 14.
+E: La correcta es la d). Primero la fila 2 a la izquierda: [08, 09, 10, 07] pasa a [09, 10, 07, 08]. Después la columna 2 hacia arriba en el tablero ya girado: sus fichas eran 01, 06, 07, 14 y pasan a 06, 07, 14, 01. En la fila 2 la ficha de la columna 2 pasa de 07 a 14: [09, 10, 14, 08].
+a) Incorrecta. Es el resultado de girar solo la fila: falta girar la columna 2.
+b) Incorrecta. Es la fila 2 sin girar.
+c) Incorrecta. Mezcla fichas de otras filas: no es el contenido de la fila 2.
 Fuente: Modelo C, pregunta 15.
+Verificación: deducida por IA
 ---
 P: The Loopover action code uses bits 0–1 for the row, bits 2–3 for the column and bit 4 set to 1 for the + sign. Which decimal value encodes 32+?
 a) 28.
@@ -171,8 +231,12 @@ b) 30.
 c) 11.
 d) 27.
 R: d
-E: código = fila + 4·columna + 16 si es +. 32+ → 3 + 4·2 + 16 = 27.
+E: La correcta es la d). Código = fila + 4·columna + 16 si el signo es +. En 32+ la fila es 3 y la columna 2: 3 + 4·2 + 16 = 27.
+a) Incorrecta. 28 = 12 + 16 es el código de 03+ (fila 0, columna 3): están cambiadas fila y columna.
+b) Incorrecta. 30 es el código de 23+ (fila 2, columna 3): se equivoca en fila y columna.
+c) Incorrecta. 11 = 3 + 8 es el código de 32− (sin sumar 16): olvida que el signo + suma 16.
 Fuente: Modelo C, pregunta 16.
+Verificación: deducida por IA
 ---
 P: For a Loopover board, the summed toroidal distances are Σdf=8 along the vertical axis and Σdc=14 along the horizontal axis. A rotation moves up to four tiles one step along its axis. What are the raw and admissible Manhattan heuristic values, respectively?
 a) 22 and 2.
@@ -180,8 +244,12 @@ b) 22 and 6.
 c) 22 and 4.
 d) 4 and 22.
 R: c
-E: Sin dividir: 8+14 = 22. Admisible: max(ceil(8/4), ceil(14/4)) = max(2,4) = 4 (3.5 se redondea hacia arriba).
+E: La correcta es la c). Sin dividir, Manhattan suma: 8 + 14 = 22. La admisible divide cada eje entre 4 y redondea hacia arriba: ⌈8/4⌉ = 2 y ⌈14/4⌉ = ⌈3,5⌉ = 4. Se toma el máximo: 4.
+a) Incorrecta. 2 es solo el eje vertical; el máximo es 4.
+b) Incorrecta. 6 suma 2 + 4, pero una acción ayuda a los dos ejes a la vez: se toma el máximo.
+d) Incorrecta. Están al revés: el valor sin dividir (22) es el mayor y el admisible (4) el menor.
 Fuente: Modelo C, pregunta 17.
+Verificación: deducida por IA
 ---
 P: In the lab version of Loopover, an action rotates the row first and then the column. What is the physical order for undoing it?
 a) Repeat the original rotations in the same direction.
@@ -189,8 +257,12 @@ b) Undo the column rotation first, then the row rotation.
 c) Use two row rotations in either order.
 d) Undo the row rotation first, then the column rotation.
 R: b
-E: Para deshacer se va al revés: primero la columna (lo último que se hizo) y después la fila.
+E: La correcta es la b). Para deshacer una acción hay que ir al revés: primero se deshace lo último que se hizo (la columna, girándola en sentido contrario) y después la fila.
+a) Incorrecta. Repetir las rotaciones en el mismo sentido sigue moviendo las fichas hacia delante, no las devuelve.
+c) Incorrecta. Dos giros de fila no deshacen el giro de una columna.
+d) Incorrecta. El orden está al revés: lo último que se hizo fue la columna.
 Fuente: Modelo C, pregunta 18.
+Verificación: deducida por IA
 % ======================================================================
 % Individual project
 % ======================================================================
@@ -202,8 +274,12 @@ b) H and J require exactly the same computational effort.
 c) J returns a lower-cost solution.
 d) H runs faster because it expands fewer nodes.
 R: a
-E: H expande menos nodos, pero J tarda menos en esta instancia. El coste de la solución es el mismo.
+E: La correcta es la a). H expande menos nodos (60 frente a 90), pero J tarda menos tiempo (22 ms frente a 32 ms). Las dos devuelven el mismo coste. Eso es lo que dicen los datos en esta instancia.
+b) Incorrecta. No es el mismo esfuerzo: cambian los nodos y el tiempo.
+c) Incorrecta. Las dos soluciones tienen el mismo coste.
+d) Incorrecta. H expande menos nodos, pero no es más rápido: tarda 32 ms frente a los 22 ms de J.
 Fuente: Modelo C, pregunta 19.
+Verificación: deducida por IA
 ---
 P: A project claims H is admissible after obtaining optimal solutions on ten boards. What would support the general claim?
 a) Prove H(s)≤h*(s) for every state, for instance through a suitable relaxation.
@@ -211,5 +287,9 @@ b) Count the ten successful instances and extrapolate.
 c) Calculate H's average run time and compare it with J's.
 d) Check only that H(goal)=0.
 R: a
-E: Admisible significa h(s) ≤ h*(s) en TODOS los estados. Diez ejemplos no lo demuestran; una relajación del problema sí puede hacerlo.
+E: La correcta es la a). Admisible quiere decir que h(s) ≤ h*(s) en todos los estados. Para afirmarlo en general hay que demostrarlo, por ejemplo con una relajación del problema.
+b) Incorrecta. Diez instancias resueltas no demuestran nada sobre todos los estados.
+c) Incorrecta. El tiempo medio no tiene relación con la admisibilidad.
+d) Incorrecta. Que H(meta) = 0 es necesario pero no suficiente: faltan todos los demás estados.
 Fuente: Modelo C, pregunta 20.
+Verificación: deducida por IA

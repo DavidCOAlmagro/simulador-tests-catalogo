@@ -13,8 +13,12 @@ b) The add list
 c) The delete list
 d) The current state
 R: b
-E: Si el objetivo todavía no se cumple, hace falta una acción que lo vuelva verdadero, y eso es la lista de adición (add). El estado actual es donde estás ahora: ahí el objetivo aún no está. La precondición es lo que necesita la acción antes de hacerse, y la lista de borrar quita hechos.
+E: La correcta es la b). Si el objetivo todavía no se cumple en el estado, hace falta una acción que lo haga verdadero, y eso es lo que contiene la lista de adición (add).
+a) Incorrecta. Las precondiciones son lo que la acción necesita antes de hacerse.
+c) Incorrecta. La lista de borrar quita hechos, no los crea.
+d) Incorrecta. El estado actual es donde estás ahora: ahí el objetivo aún no está.
 Fuente: test de junio de 2019 (reescrito).
+Verificación: deducida por IA
 ---
 P: In STRIPS, when has the goal been reached?
 a) When the state is exactly equal to the goal
@@ -22,8 +26,12 @@ b) When the goal mixes positive and negative literals
 c) When the state contains all the goal literals
 d) When the state has negative literals
 R: c
-E: El estado puede tener más cosas: basta con que contenga todo el objetivo.
+E: La correcta es la c). En STRIPS se llega a la meta cuando el estado contiene todos los literales del objetivo. El estado puede tener más cosas.
+a) Incorrecta. No hace falta que el estado sea exactamente igual al objetivo: basta con que lo contenga.
+b) Incorrecta. Mezclar literales positivos y negativos no es una condición para alcanzar la meta.
+d) Incorrecta. Que el estado tenga literales negativos no significa que se haya llegado a la meta.
 Fuente: test de junio de 2019 (reescrito).
+Verificación: deducida por IA
 ---
 P: Simulated annealing that minimises. Δe = candidate value − current value and Δe < 0. When is the candidate accepted, with U random in [0, 1]?
 a) If U < e^(Δe/T)
@@ -31,8 +39,12 @@ b) If U < e^(−Δe/T)
 c) Never
 d) Always
 R: d
-E: Al minimizar, Δe < 0 significa que la candidata es mejor: se acepta sin sorteo.
+E: La correcta es la d). Al minimizar, Δe < 0 significa que la candidata es mejor que la actual, así que se acepta siempre, sin sorteo.
+a) Incorrecta. e^(Δe/T) con Δe < 0 es menor que 1 y sería la regla de un empeoramiento al maximizar; aquí la candidata mejora.
+b) Incorrecta. Esa es la fórmula para cuando la candidata empeora (Δe > 0). Con Δe < 0 da un número mayor que 1: no hace falta sorteo, lo directo es aceptar siempre.
+c) Incorrecta. Rechazar una candidata mejor no tiene sentido.
 Fuente: test de junio de 2019 (reescrito).
+Verificación: deducida por IA
 ---
 P: MIN node with α = 3, β = 1000, v = 1000 and children worth 2, 4 and 6 (written in any order). Which statement is true?
 a) They are certainly explored in the order 2, 4, 6
@@ -40,8 +52,12 @@ b) The order is unknown, but the best one for pruning would be 2, 4, 6
 c) They are certainly explored in the order 6, 4, 2
 d) The order does not change efficiency
 R: b
-E: En MIN conviene ver primero el menor: con 2 ≤ α se podan los otros dos.
+E: La correcta es la b). En un nodo MIN conviene ver primero los hijos pequeños: con el 2 se cumple 2 ≤ α = 3 y se podan el 4 y el 6. Como el enunciado dice que están escritos en cualquier orden, no se sabe el orden, pero el mejor para podar es 2, 4, 6.
+a) Incorrecta. No se sabe que se exploren en ese orden: el enunciado dice que están escritos en cualquier orden.
+c) Incorrecta. Tampoco se sabe que se exploren de mayor a menor, y ese sería el peor orden para podar.
+d) Incorrecta. El orden sí cambia cuántas hojas se podan.
 Fuente: test de junio de 2019 (reescrito).
+Verificación: deducida por IA
 ---
 P: What is a solution of a CSP?
 a) The path up to assigning a node
@@ -49,8 +65,12 @@ b) A partial assignment that can be completed
 c) A complete assignment that satisfies the constraints
 d) A non-empty domain
 R: c
-E: Completa y consistente. El examen antiguo escribía solo «asignación completa».
+E: La correcta es la c). Una solución de un PSR es una asignación completa (todas las variables con valor) que cumple las restricciones.
+a) Incorrecta. El camino hasta asignar un nodo es de búsqueda en grafos.
+b) Incorrecta. Una asignación parcial no es solución: faltan variables.
+d) Incorrecta. Un dominio no vacío es una condición para poder asignar, no una solución.
 Fuente: test de junio de 2019 (reescrito).
+Verificación: deducida por IA
 ---
 P: The MRV (minimum remaining values) heuristic chooses the variable…
 a) With the fewest legal values
@@ -58,8 +78,12 @@ b) With the most legal values
 c) With the fewest constraints
 d) With the most constraints
 R: a
-E: La de más restricciones es la heurística de grado.
+E: La correcta es la a). MRV elige la variable con menos valores legales: es la que antes se queda sin opciones.
+b) Incorrecta. Es lo contrario: elegir la que más valores tiene.
+c) Incorrecta. Contar restricciones no es MRV.
+d) Incorrecta. Elegir la variable con más restricciones es la heurística de grado.
 Fuente: test de junio de 2019 (reescrito).
+Verificación: deducida por IA
 ---
 P: What is special about CSPs compared with other search problems?
 a) The number of variables is a multiple of the depth
@@ -67,8 +91,12 @@ b) Binary constraints are always symmetric
 c) Every variable has unary constraints
 d) The order in which variables are assigned can be changed
 R: d
-E: Son conmutativos: otro orden de asignación llega a las mismas soluciones.
+E: La correcta es la d). En un PSR el orden de asignación de las variables se puede cambiar sin alterar las soluciones (son conmutativos), lo que permite elegir la mejor variable cada vez.
+a) Incorrecta. El número de variables no tiene relación con la profundidad.
+b) Incorrecta. Una restricción binaria como X < Y no es simétrica.
+c) Incorrecta. No toda variable tiene restricciones unarias.
 Fuente: test de junio de 2019 (reescrito).
+Verificación: deducida por IA
 ---
 P: Fitness values [10, 30, 20, 40], roulette with r = 0.39 accumulating in the given order, without sorting. Which individual is selected?
 a) The one with 30
@@ -76,8 +104,12 @@ b) The one with 40
 c) The one with 20
 d) The one with 10
 R: a
-E: q = 0,10 / 0,40 / 0,60 / 1: 0,39 cae en el de 30, como en la solución de 2019. Ordenando de mayor a menor (método de GA_ES) saldría el de 40.
+E: La correcta es la a). En el orden dado se acumula: q = 0,10 / 0,40 / 0,60 / 1. Con r = 0,39, el primero con q ≥ r es el de 30.
+b) Incorrecta. El de 40 saldría si se ordenara de mayor a menor aptitud, pero el enunciado pide el orden dado.
+c) Incorrecta. El de 20 necesitaría r entre 0,40 y 0,60.
+d) Incorrecta. El de 10 necesitaría r ≤ 0,10.
 Fuente: test de junio de 2019 (reescrito).
+Verificación: deducida por IA
 ---
 P: When is mutation applied in a genetic algorithm?
 a) Before crossover, after selection
@@ -85,8 +117,12 @@ b) During selection
 c) To each generated child, before adding it to the population
 d) By joining the two children
 R: c
-E: Orden: selección, cruce, mutación y reemplazo.
+E: La correcta es la c). El orden en un algoritmo genético es: selección, cruce, mutación y reemplazo. La mutación se aplica a cada hijo generado antes de meterlo en la población.
+a) Incorrecta. La mutación se hace después del cruce, no antes.
+b) Incorrecta. En la selección solo se eligen padres.
+d) Incorrecta. Juntar los dos hijos no es mutación.
 Fuente: test de junio de 2019 (reescrito).
+Verificación: deducida por IA
 ---
 P: In simulated annealing, the probability of moving to a worse solution…
 a) Decreases over time and the worse the candidate is
@@ -94,5 +130,9 @@ b) Increases as the algorithm advances
 c) Increases the worse the candidate is
 d) Depends only on the precision of T
 R: a
-E: P = e^(−empeoramiento / T): T baja con el tiempo y más empeoramiento da menos probabilidad.
+E: La correcta es la a). En el enfriamiento simulado, P = e^(−empeoramiento/T). T baja con el tiempo y cuanto peor es la candidata, menor es la probabilidad.
+b) Incorrecta. Baja según avanza el algoritmo, porque T baja.
+c) Incorrecta. Cuanto peor es la candidata, menos probabilidad.
+d) Incorrecta. Depende de T y del empeoramiento, no de su precisión.
 Fuente: test de junio de 2019 (reescrito).
+Verificación: deducida por IA
