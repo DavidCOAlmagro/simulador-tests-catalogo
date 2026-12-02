@@ -1,0 +1,66 @@
+name: Aportar un banco de preguntas
+description: Para aportar un banco completo sin usar Git. Pega las preguntas o arrastra un archivo .txt / .md y el bot abrirá una PR borrador para revisión.
+title: "Banco: "
+labels: ["aportar-banco"]
+body:
+  - type: dropdown
+    id: curso
+    attributes:
+      label: Curso
+      description: Carpeta de curso donde se guardará el banco (preguntas/<curso>/<asignatura>/<banco>.txt).
+      options:
+        - "1.º"
+        - "2.º"
+        - "3.º"
+        - "4.º"
+        - "Optativas"
+      default: 2
+    validations:
+      required: true
+  - type: input
+    id: asignatura
+    attributes:
+      label: Asignatura
+      description: Nombre exacto de la asignatura (si ya existe en preguntas/, usa el mismo nombre).
+      placeholder: "Ingeniería del Software II"
+    validations:
+      required: true
+  - type: input
+    id: banco
+    attributes:
+      label: Nombre del archivo
+      description: Nombre del archivo sin extensión .txt (minúsculas y guiones bajos). Si el archivo ya existe, se añadirán solo las preguntas nuevas.
+      placeholder: "iso2_2026_a02"
+    validations:
+      required: true
+  - type: input
+    id: titulo
+    attributes:
+      label: Título del banco
+      description: Título legible que aparecerá en el simulador (@titulo). Opcional si ya viene indicado en el archivo.
+      placeholder: "ISO II - Banco 2026-27 (Grupo A02)"
+    validations:
+      required: false
+  - type: textarea
+    id: preguntas
+    attributes:
+      label: Preguntas
+      description: "Pega las preguntas o arrastra un único archivo .txt o .md en UTF-8. Admite el formato del simulador (P: / a) / R: / E:) o el formato Aiken (A. o 1. + ANSWER: / RESPUESTA:). Las preguntas nuevas sin etiqueta se marcarán como «Verificación: sin revisar»."
+      placeholder: |
+        P: ¿Cuál es la ventaja principal del desarrollo incremental?
+        a) Entrega temprana de incrementos funcionales.
+        b) No requiere pruebas.
+        c) Elimina la gestión de requisitos.
+        d) Solo funciona en proyectos pequeños.
+        R: a
+        ---
+        (También puedes pegar o arrastrar un archivo en formato Aiken con A. B. C. D. y ANSWER: A)
+    validations:
+      required: true
+  - type: checkboxes
+    id: permiso
+    attributes:
+      label: Confirmación
+      options:
+        - label: No incluye datos personales y tengo permiso para compartir este material.
+          required: true

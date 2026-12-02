@@ -1,0 +1,156 @@
+name: Preparar PR desde issue de banco
+
+on:
+  issues:
+    types: [opened, reopened, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: banco-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  aportar-banco:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'aportar-banco') &&
+      (github.event.action == 'opened' || github.event.action == 'reopened' || github.event.label.name == 'aportar-banco')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener rama main de confianza
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Procesar y validar banco
+        id: procesar
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/base-preguntas"
+          cp -R preguntas "$RUNNER_TEMP/base-preguntas"
+          {
+            python scripts/procesar_issue.py \
+              --event "$GITHUB_EVENT_PATH" \
+              --preguntas-dir preguntas \
+              --base-dir "$RUNNER_TEMP/base-preguntas" \
+              --summary-json "$RUNNER_TEMP/resumen.json"
+            python validar.py preguntas --base "$RUNNER_TEMP/base-preguntas"
+          } > "$RUNNER_TEMP/resultado.txt" 2>&1
+
+      - name: Abrir PR borrador y comentar en la issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+
+          temp = Path(os.environ["RUNNER_TEMP"])
+          issue = os.environ["ISSUE_NUMBER"]
+          summary = json.loads((temp / "resumen.json").read_text(encoding="utf-8"))
+
+          bank_path = summary["path"]
+          branch = summary["branch"]
+          pr_title = summary["pr_title"]
+          pr_body = summary["pr_body"]
+          added = summary["added"]
+          skipped = summary["skipped_duplicates"]
+
+          if not bank_path.startswith("preguntas/") or not bank_path.endswith(".txt") or ".." in Path(bank_path).parts:
+              raise SystemExit(f"Ruta de banco no permitida: {bank_path}")
+
+          existing = subprocess.run(
+              ["gh", "pr", "list", "--state", "all", "--head", branch, "--base", "main", "--json", "url", "--jq", ".[0].url // empty"],
+              text=True,
+              capture_output=True,
+              check=True,
+          ).stdout.strip()
+          if existing:
+              print(f"PR ya existente: {existing}")
+              raise SystemExit(0)
+
+          subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+          subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+
+          remote_exists = subprocess.run(
+              ["git", "ls-remote", "--exit-code", "--heads", "origin", f"refs/heads/{branch}"],
+              stdout=subprocess.DEVNULL,
+              stderr=subprocess.DEVNULL,
+          ).returncode == 0
+          if not remote_exists:
+              subprocess.run(["git", "switch", "-c", branch], check=True)
+              subprocess.run(["git", "add", "--", bank_path], check=True)
+              subprocess.run(["git", "commit", "-m", pr_title], check=True)
+              subprocess.run(["git", "push", "origin", f"HEAD:refs/heads/{branch}"], check=True)
+
+          pr_body_file = temp / "pr-body.md"
+          pr_body_file.write_text(pr_body, encoding="utf-8")
+          pr_url = subprocess.run(
+              [
+                  "gh", "pr", "create",
+                  "--draft",
+                  "--base", "main",
+                  "--head", branch,
+                  "--title", f"{pr_title} (#{issue})",
+                  "--body-file", str(pr_body_file),
+              ],
+              text=True,
+              capture_output=True,
+              check=True,
+          ).stdout.strip()
+
+          skipped_note = f" ({skipped} duplicadas omitidas)" if skipped else ""
+          comment = (
+              f"Validación correcta con `validar.py --base`: +{added} preguntas nuevas en `{bank_path}`{skipped_note}.\n\n"
+              f"Se ha abierto una PR en borrador para revisión de @DavidCOAlmagro: {pr_url}\n"
+          )
+          comment_file = temp / "pr-comment.md"
+          comment_file.write_text(comment, encoding="utf-8")
+          subprocess.run(["gh", "issue", "comment", issue, "--body-file", str(comment_file)], check=True)
+          PY
+
+      - name: Publicar errores de validación y cerrar issue
+        if: failure() && steps.procesar.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+
+          temp = Path(os.environ["RUNNER_TEMP"])
+          issue = os.environ["ISSUE_NUMBER"]
+          log_path = temp / "resultado.txt"
+          log = log_path.read_text(encoding="utf-8", errors="replace") if log_path.is_file() else "No se generó registro de error."
+          if len(log) > 54000:
+              log = (
+                  log[:26000]
+                  + "\n[… consulta el registro de la ejecución para ver el detalle completo …]\n"
+                  + log[-26000:]
+              )
+          fence_len = max((len(run) for run in re.findall(r"`+", log)), default=0) + 1
+          fence = "`" * max(3, fence_len)
+          body = (
+              "No se pudo procesar o validar el banco, así que cierro esta issue automáticamente. "
+              "Corrige los errores y **reabre la issue** (o abre una nueva) para volver a intentarlo.\n\n"
+              f"{fence}text\n{log.rstrip()}\n{fence}\n"
+          )
+          comment_file = temp / "error-comment.md"
+          comment_file.write_text(body, encoding="utf-8")
+          subprocess.run(["gh", "issue", "comment", issue, "--body-file", str(comment_file)], check=True)
+          subprocess.run(["gh", "issue", "close", issue, "--reason", "not planned"], check=True)
+          PY
