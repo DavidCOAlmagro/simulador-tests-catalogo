@@ -1,0 +1,9 @@
+# Usuarios de GitHub que pueden aportar bancos completos abriendo una issue
+# con la plantilla «Aportar un banco de preguntas». Uno por línea.
+# Para añadir a alguien, abre una PR que añada su usuario aquí.
+DavidCOAlmagro
+JavierVilla5
+igrt08-uclm
+AdamGouram
+MarcosLorCar
+RodrigoMunozMartin
