@@ -450,15 +450,39 @@ def process_submission(
     }
 
 
+def read_aportadores(path: Path) -> set[str]:
+    """Lee la lista de usuarios de GitHub autorizados (uno por línea, # para comentarios)."""
+    users = set()
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.split("#", 1)[0].strip().lstrip("@")
+        if line:
+            users.add(line.casefold())
+    return users
+
+
+def check_aportador(issue: dict, aportadores: Path) -> None:
+    """Rechaza la issue si su autor no está en la lista de aportadores autorizados."""
+    allowed = read_aportadores(aportadores)
+    author = ((issue.get("user") or {}).get("login") or "").casefold()
+    if not author or author not in allowed:
+        raise ValueError(
+            "Solo pueden aportar bancos por issue las personas de la lista de aportadores "
+            f"({aportadores.as_posix()}). Pide a David que te añada o abre una PR a mano."
+        )
+
+
 def process_event_file(
     event_path: Path,
     *,
     preguntas_dir: Path = Path("preguntas"),
     base_dir: Path | None = None,
     opener=None,
+    aportadores: Path | None = None,
 ) -> dict:
     event = json.loads(event_path.read_text(encoding="utf-8"))
     issue = event.get("issue") or {}
+    if aportadores is not None:
+        check_aportador(issue, aportadores)
     fields = parse_issue_body(issue.get("body") or "")
     repo = (event.get("repository") or {}).get("full_name") or ""
     issue_number = issue.get("number")
@@ -490,6 +514,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--preguntas-dir", type=Path, default=Path("preguntas"), help="Carpeta raíz de preguntas")
     parser.add_argument("--base-dir", type=Path, help="Carpeta base de preguntas para validar --base")
     parser.add_argument("--summary-json", type=Path, help="Ruta donde escribir el resumen JSON")
+    parser.add_argument("--aportadores", type=Path,
+                        help="Lista de usuarios autorizados; si se indica, la issue debe ser de uno de ellos")
     args = parser.parse_args(argv)
 
     try:
@@ -535,6 +561,7 @@ def main(argv: list[str] | None = None) -> int:
                 event_path,
                 preguntas_dir=args.preguntas_dir,
                 base_dir=args.base_dir,
+                aportadores=args.aportadores,
             )
     except (OSError, ValueError, json.JSONDecodeError) as error:
         print(error, file=sys.stderr)
