@@ -28,5 +28,6 @@ R: puede tener varias letras separadas por comas. Usa --- entre preguntas, tres 
 - Generar el catálogo con python catalogo.py preguntas dist/catalogo.json.
 - Al publicar el archivo con GitHub Pages, su URL HTTPS se puede introducir en «Actualizar preguntas» en web o escritorio. El workflow «Publicar catálogo» se inicia manualmente.
 - La Action de PR ejecuta el validador de la rama base, con permiso de lectura y sin credenciales persistentes. Los bancos del cambio se leen como datos. Configura la protección de la rama para requerir esta comprobación y revisión de una persona.
+- Para aportar un banco completo sin usar Git, abre una issue con la plantilla «Aportar un banco de preguntas» (.github/ISSUE_TEMPLATE/aportar-banco.yml): admite el formato del simulador o Aiken y abre una PR borrador validada para revisión.
 
 El formato y su lector provienen del simulador iniciado por Rodrigo Muñoz Martín y ampliado por David Calzado Olmo. Se conserva la licencia MIT del código.
