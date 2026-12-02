@@ -1,12 +1,13 @@
 % Preguntas de test del simulacro de convocatoria ordinaria 2026/27 de Sistemas Inteligentes (Semana 2, Modelos A-D, versión en inglés).
-% Solo están las preguntas tipo test (A-D) sin repetir: las 40 del simulacro se reducen a las que tienen enunciado u opciones distintas.
+% Primero las 19 preguntas tipo test (A-D) sin repetir (las 40 del simulacro se reducen a las que tienen enunciado u opciones distintas),
+% y al final 14 preguntas abiertas del simulacro convertidas a test (las opciones incorrectas son errores típicos añadidos).
 % Las explicaciones están escritas por IA a partir del solucionario docente del propio simulacro.
 % Qué se ha quitado por repetido: Q.1a (Modelos A y D iguales), Q.1d (iguales en A-D), Q.3c (solo cambian los números),
 % Q.5a, Q.5b, Q.5c, Q.5d (solo cambian los nombres de los lugares) y Q.5f del A y C.
 
 @titulo: Sistemas Inteligentes - Simulacro Semana 2 (test)
 @penalizacion: 0
-@preguntas: 19
+@preguntas: 33
 
 ---
 T: Agents and learning
@@ -346,3 +347,199 @@ b) Incorrecta. El orden alfabético de los objetos no tiene nada que ver con el 
 c) Incorrecta. La longitud de un plan clásico anterior no indica si el planificador entiende acciones durativas.
 Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo B, Q.5f, con su solucionario docente; Planning_PDDL.pdf (planificadores temporales, POPF y OPTIC).
 Verificación: comprobada
+---
+T: Agents and learning
+P: A sensor reveals only the current cell. Two different maps produce identical readings but require different routes. Which property does this illustrate?
+a) Nondeterministic transitions
+b) A dynamic environment
+c) Partial observability
+d) A multiagent environment
+R: c
+E: La correcta es la c). Observabilidad parcial significa que el agente no ve todo el estado relevante, solo una parte (aquí, la casilla actual). Dos estados distintos (dos mapas) pueden dar la misma observación y pedir rutas diferentes, así que con lo que ve no puede saber en cuál está. Ejemplo: misma casilla y paredes visibles, pero en un mapa el pasillo oculto acaba en salida y en el otro acaba cerrado.
+a) Incorrecta. Las transiciones no deterministas son otra cosa: que una misma acción pueda acabar en estados distintos. Aquí el problema es lo que ve el sensor, no el resultado de las acciones.
+b) Incorrecta. Un entorno dinámico es el que cambia mientras el agente decide. Aquí el mapa no cambia: lo que falla es que el agente no lo ve entero.
+d) Incorrecta. Multiagente quiere decir que hay más agentes actuando. El enunciado solo habla de un sensor y de dos mapas.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.1b (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Agents and learning
+P: What does a stationary policy represent in a Markov decision process?
+a) A rule that gives an action for each state and does not change over time
+b) A fixed list of actions that is executed in order, whatever state is reached
+c) The table of Q-values, which is updated after every step
+d) The probability of moving from each state to the next one
+R: a
+E: La correcta es la a). Una política dice qué acción tomar en cada estado. Es estacionaria cuando esa regla es la misma en todos los instantes de tiempo: en el mismo estado el agente siempre hace lo mismo (o elige igual entre las mismas opciones).
+b) Incorrecta. Una lista fija de acciones es un plan, no una política: no mira en qué estado estás. Una política responde a cada estado.
+c) Incorrecta. La tabla Q guarda lo bueno que es cada acción (el valor), y se actualiza al aprender. La política es la regla de decisión; se puede sacar de la tabla Q, pero no es la tabla.
+d) Incorrecta. Esa probabilidad es el modelo de transiciones del entorno, no lo que decide el agente.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.1c (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Problem formulation
+P: A robot collects a key and keeps it. Passing a gate requires the item. The map is fixed. Which state suffices to generate successors?
+a) Its position only
+b) Its position and whether it holds the key
+c) Only whether it holds the key
+d) The full list of cells it has visited, in order
+R: b
+E: La correcta es la b). Un estado debe guardar lo justo para saber qué acciones se pueden hacer y adónde llevan. La puerta se cruza solo con la llave, así que dos visitas a la misma casilla pueden permitir acciones distintas según se tenga la llave o no. Posición más un booleano (tiene la llave: sí/no) lo distingue todo. El mapa es fijo, así que no hace falta guardarlo.
+a) Incorrecta. Solo la posición no basta: en la casilla de la puerta, con llave se puede pasar y sin llave no, y el estado no lo diría.
+c) Incorrecta. Sin la posición no se sabe dónde está el robot ni qué movimientos tiene.
+d) Incorrecta. El recorrido entero contiene más de lo necesario: lo único del pasado que importa es si ya tiene la llave. Un estado debe ser lo más pequeño posible que baste para generar los sucesores.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.2a (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Constraint satisfaction
+P: X < Y, with X in {1,2} and Y in {2}. After revising X against Y, what remains in X?
+a) {1}
+b) {2}
+c) {1, 2}
+d) { } (it becomes empty)
+R: a
+E: La correcta es la a). Revisar X respecto de Y (como en AC-3) es quitar de X los valores que no tienen soporte en Y: un valor de X tiene soporte si existe algún valor de Y con el que cumple X < Y. Con Y = 2: el 1 cumple 1 < 2, así que se queda; el 2 no cumple 2 < 2, así que se elimina. Queda {1}.
+b) Incorrecta. Es justo el valor que se elimina: 2 < 2 es falso, no tiene soporte.
+c) Incorrecta. No se ha quitado nada, pero el 2 no tiene ningún valor de Y con el que cumpla la restricción.
+d) Incorrecta. Quedaría vacío si ningún valor tuviera soporte. Pero el 1 sí lo tiene (1 < 2), así que no es vacío.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.2b (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Uninformed search
+P: Directed edges: S→A = 4, A→G = 7, S→B = 2, B→G = 4. What cost does UCS return from S to G?
+a) 11
+b) 6
+c) 2
+d) 17
+R: b
+E: La correcta es la b). UCS (búsqueda de coste uniforme) siempre saca de la frontera el nodo con menor coste acumulado g y, con costes positivos, devuelve el camino más barato. Hay dos caminos: S→A→G = 4+7 = 11 y S→B→G = 2+4 = 6. El menor es 6.
+a) Incorrecta. 11 es el coste de S→A→G, que es la ruta más cara; UCS no se queda con ella porque existe otra de 6.
+c) Incorrecta. 2 es solo el coste de la primera arista S→B. Falta llegar a G: B→G suma 4 más.
+d) Incorrecta. 17 es la suma de todas las aristas del grafo; ningún camino pasa por las cuatro.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.2c (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Uninformed search
+P: Directed edges: S→A = 6, A→G = 9, S→B = 2, B→G = 6. What cost does UCS return from S to G?
+a) 15
+b) 2
+c) 23
+d) 8
+R: d
+E: La correcta es la d). UCS (búsqueda de coste uniforme) siempre saca de la frontera el nodo con menor coste acumulado g y, con costes positivos, devuelve el camino más barato. Hay dos caminos: S→A→G = 6+9 = 15 y S→B→G = 2+6 = 8. El menor es 8.
+a) Incorrecta. 15 es el coste de S→A→G, que es la ruta más cara; UCS no se queda con ella porque existe otra de 8.
+b) Incorrecta. 2 es solo el coste de la primera arista S→B. Falta llegar a G: B→G suma 6 más.
+c) Incorrecta. 23 es la suma de todas las aristas del grafo; ningún camino pasa por las cuatro.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo C, Q.2c (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Games
+P: MAX chooses between two MIN nodes. Their leaves are (4, 8) and (6, 3). What value reaches the root?
+a) 8
+b) 6
+c) 4
+d) 3
+R: c
+E: La correcta es la c). Minimax propaga desde las hojas: un nodo MIN se queda con el menor de sus hijos y un nodo MAX con el mayor. MIN izquierdo = min(4, 8) = 4. MIN derecho = min(6, 3) = 3. La raíz MAX = max(4, 3) = 4.
+a) Incorrecta. 8 es la hoja más grande; sería si MAX eligiera entre todas las hojas, pero MIN decide antes y escogería el menor de cada pareja.
+b) Incorrecta. 6 es el mayor de las dos hojas de la derecha, pero ahí MIN elegiría el 3.
+d) Incorrecta. 3 es el valor del MIN derecho. La raíz es MAX y prefiere el 4 del MIN izquierdo.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.2d (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Reinforcement learning
+P: Action Cash gives reward 3 and ends in a terminal state. Action Try goes to G (terminal) with probability 0.5 and reward 4, or to T with probability 0.5 and reward 0. V(T) = 8 and γ = 0.5. What is the value of Try, before choosing the optimal action in S?
+a) 6.0
+b) 2.0
+c) 3.0
+d) 4.0
+R: d
+E: La correcta es la d). El valor de una acción es la media de lo que da cada rama, con su probabilidad: P · (recompensa + γ · V del sucesor). Rama G: 0.5 × 4 = 2.00 (G es terminal, no hay futuro). Rama T: 0.5 × (0 + 0.5 × 8) = 2.00. Suma: 4.0. Comparada con Cash (3), Try es mejor.
+a) Incorrecta. 6.0 sale de olvidar γ en la rama T: el valor futuro hay que multiplicarlo por γ = 0.5.
+b) Incorrecta. 2.0 es solo la rama G; falta sumar la rama T.
+c) Incorrecta. 3.0 es lo que vale la otra acción (Cash), no Try.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.3a (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Reinforcement learning
+P: Action Cash gives reward 5 and ends in a terminal state. Action Try goes to G (terminal) with probability 0.25 and reward 6, or to T with probability 0.75 and reward 0. V(T) = 12 and γ = 0.5. What is the value of Try, before choosing the optimal action in S?
+a) 10.5
+b) 6.0
+c) 1.5
+d) 5.0
+R: b
+E: La correcta es la b). El valor de una acción es la media de lo que da cada rama, con su probabilidad: P · (recompensa + γ · V del sucesor). Rama G: 0.25 × 6 = 1.50 (G es terminal, no hay futuro). Rama T: 0.75 × (0 + 0.5 × 12) = 4.50. Suma: 6.0. Comparada con Cash (5), Try es mejor.
+a) Incorrecta. 10.5 sale de olvidar γ en la rama T: el valor futuro hay que multiplicarlo por γ = 0.5.
+c) Incorrecta. 1.5 es solo la rama G; falta sumar la rama T.
+d) Incorrecta. 5.0 es lo que vale la otra acción (Cash), no Try.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo B, Q.3a (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Reinforcement learning
+P: You observe reward 1. The next state offers two actions with Q = 6 and Q = 2, and the second one is selected. With old Q = 2, γ = 0.5 and α = 0.5, which value does SARSA write to the table?
+a) 2.0
+b) 3.0
+c) 4.0
+d) 1.5
+R: a
+E: La correcta es la a). SARSA usa la acción que de verdad se elige en el estado siguiente (Q = 2). Objetivo = r + γ·Q(s′,a′) = 1 + 0,5·2 = 2.0. Q nueva = Q vieja + α·(objetivo − Q vieja) = 2 + 0,5·(2.0 − 2) = 2.0.
+b) Incorrecta. 3.0 es lo que daría Q-learning (con el máximo, 6): objetivo 1 + 0,5·6 = 4.0 y Q = 3.0. SARSA no usa el máximo, usa la acción elegida.
+c) Incorrecta. 4.0 es el objetivo de Q-learning sin mezclar con la Q vieja. Además hay que aplicar α para actualizar.
+d) Incorrecta. 1.5 sale de olvidar el término futuro: el objetivo es r + γ·Q(s′,a′), no solo r.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.3b (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Reinforcement learning
+P: You observe reward 2. The next state offers two actions with Q = 6 and Q = 2, and the second one is selected. With old Q = 2, γ = 0.5 and α = 0.5, which value does Q-learning write to the table?
+a) 2.5
+b) 5.0
+c) 3.5
+d) 2.0
+R: c
+E: La correcta es la c). Q-learning usa el máximo Q del estado siguiente (6), aunque luego se elija otra acción. Objetivo = r + γ·máx Q = 2 + 0,5·6 = 5.0. Q nueva = 2 + 0,5·(5.0 − 2) = 3.5.
+a) Incorrecta. 2.5 es lo que da SARSA (con la acción elegida, Q = 2): objetivo 3.0. Q-learning usa el máximo, no la acción elegida.
+b) Incorrecta. 5.0 es el objetivo; falta actualizar la Q vieja con α: 2 + 0,5·(5.0 − 2).
+d) Incorrecta. 2.0 sale de olvidar el término futuro γ·máx Q.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo B, Q.3b (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Loopover laboratory
+P: In 4×4 Loopover, action 00+ (zero-based) rotates row 0 right, then column 0 down. The row starts as [0, 1, 2, 3]. Which tile reaches the intersection immediately before the column rotates?
+a) 3
+b) 0
+c) 1
+d) 2
+R: a
+E: La correcta es la a). Girar la fila 0 a la derecha mueve cada ficha una casilla a la derecha y la última pasa al principio: [0, 1, 2, 3] → [3, 0, 1, 2]. La intersección con la columna 0 es la primera casilla de esa fila, y ahora allí está el 3.
+b) Incorrecta. 0 es la ficha que había antes del giro. Tras girar la fila ya se ha movido a la derecha.
+c) Incorrecta. 1 acaba en la tercera casilla tras el giro, no en la primera.
+d) Incorrecta. 2 acaba en la cuarta casilla tras el giro, no en la primera.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.4a (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Loopover laboratory
+P: L pattern. Digits (9, 9, 7, 0, 8, 6), coefficients (240240, 17160, 1320, 110, 10, 1). The even, odd and L lookup costs are 5, 6, 4. Calculate the L index and MAX_L.
+a) 1579589 / 6
+b) 2325926 / 4
+c) 2325926 / 15
+d) 2325926 / 6
+R: d
+E: La correcta es la d). El índice L se calcula multiplicando cada dígito por su coeficiente y sumando: 9×240240 + 9×17160 + 7×1320 + 0×110 + 8×10 + 6×1 = 2325926. Después, MAX = máximo de los costes de pares e impares = max(5, 6) = 6, y MAX_L = máximo entre MAX y el coste L = max(6, 4) = 6.
+a) Incorrecta. 1579589 sale de poner los coeficientes al revés (el primer dígito va con 240240, no con 1). El coste 6 sí está bien.
+b) Incorrecta. El índice está bien, pero 4 es solo el coste L: MAX_L también tiene en cuenta MAX = 6, y el mayor es 6.
+c) Incorrecta. El índice está bien, pero 15 es la suma de los tres costes; MAX_L es un máximo, no una suma.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.4c (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: deducida por IA
+---
+T: Loopover laboratory
+P: L pattern. Digits (5, 1, 4, 5, 7, 0), coefficients (240240, 17160, 1320, 110, 10, 1). The even, odd and L lookup costs are 4, 4, 5. Calculate the L index and MAX_L.
+a) 127175 / 5
+b) 1224260 / 5
+c) 1224260 / 4
+d) 1224260 / 13
+R: b
+E: La correcta es la b). El índice L se calcula multiplicando cada dígito por su coeficiente y sumando: 5×240240 + 1×17160 + 4×1320 + 5×110 + 7×10 + 0×1 = 1224260. Después, MAX = máximo de los costes de pares e impares = max(4, 4) = 4, y MAX_L = máximo entre MAX y el coste L = max(4, 5) = 5.
+a) Incorrecta. 127175 sale de poner los coeficientes al revés (el primer dígito va con 240240, no con 1). El coste 5 sí está bien.
+c) Incorrecta. El índice está bien, pero 4 es solo el MAX de pares e impares: MAX_L también compara con el coste L (5), y el mayor es 5.
+d) Incorrecta. El índice está bien, pero 13 es la suma de los tres costes; MAX_L es un máximo, no una suma.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo C, Q.4c (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: deducida por IA
