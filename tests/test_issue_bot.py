@@ -293,7 +293,7 @@ ANSWER: A
             summary = procesar_issue.process_submission(
                 curso="3.º",
                 asignatura="ingeniería del software ii",
-                banco="ISO2 2026 A02.txt",
+                banco="ISO2 prueba bot Aiken.txt",
                 titulo="ISO II - Grupo A02",
                 preguntas=fenced_aiken,
                 preguntas_dir=preguntas_dir,
@@ -303,9 +303,9 @@ ANSWER: A
             self.assertEqual(summary["action"], "created")
             self.assertEqual(summary["format"], "aiken")
             self.assertEqual(summary["subject"], "Ingeniería del Software II")
-            self.assertEqual(summary["bank"], "iso2_2026_a02")
+            self.assertEqual(summary["bank"], "iso2_prueba_bot_aiken")
             self.assertEqual(summary["added"], 1)
-            created = preguntas_dir / "3.º" / "Ingeniería del Software II" / "iso2_2026_a02.txt"
+            created = preguntas_dir / "3.º" / "Ingeniería del Software II" / "iso2_prueba_bot_aiken.txt"
             text = created.read_text(encoding="utf-8")
             self.assertIn("@titulo: ISO II - Grupo A02", text)
             self.assertIn("Verificación: sin revisar", text)
@@ -575,6 +575,66 @@ Verificación: comprobada
                 cwd=ROOT,
             )
             self.assertEqual(val_proc.returncode, 0, val_proc.stderr)
+
+
+class AportadoresTests(unittest.TestCase):
+    def _event(self, root: Path, login: str | None) -> Path:
+        body = make_issue_body(
+            curso="3.º",
+            asignatura="Sistemas Distribuidos",
+            banco="ssdd_aportador",
+            titulo="",
+            preguntas="¿Qué es un nodo?\nA. Un proceso\nB. Un cable\nANSWER: A\n",
+        )
+        issue = {"number": 7, "body": body}
+        if login is not None:
+            issue["user"] = {"login": login}
+        path = root / "event.json"
+        path.write_text(json.dumps({"issue": issue, "repository": {"full_name": "x/y"}}), encoding="utf-8")
+        return path
+
+    def _lista(self, root: Path) -> Path:
+        path = root / "aportadores.txt"
+        path.write_text("# comentario\nMarcosLorCar\n@JavierVilla5  # compañero\n\n", encoding="utf-8")
+        return path
+
+    def test_lee_usuarios_ignorando_comentarios_y_arroba(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            users = procesar_issue.read_aportadores(self._lista(Path(tmp)))
+        self.assertEqual(users, {"marcoslorcar", "javiervilla5"})
+
+    def test_autor_de_la_lista_pasa_sin_importar_mayusculas(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            procesar_issue.check_aportador({"user": {"login": "MARCOSLORCAR"}}, self._lista(root))
+
+    def test_autor_desconocido_o_sin_usuario_se_rechaza(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lista = self._lista(Path(tmp))
+            for issue in ({"user": {"login": "intruso"}}, {"user": {}}, {}):
+                with self.assertRaises(ValueError):
+                    procesar_issue.check_aportador(issue, lista)
+
+    def test_cli_rechaza_autor_no_autorizado_sin_escribir_nada(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            preguntas_dir = root / "preguntas"
+            shutil.copytree(ROOT / "preguntas", preguntas_dir)
+            proc = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "procesar_issue.py"),
+                 "--event", str(self._event(root, "intruso")),
+                 "--aportadores", str(self._lista(root)),
+                 "--preguntas-dir", str(preguntas_dir)],
+                text=True, capture_output=True, cwd=ROOT,
+            )
+            self.assertEqual(proc.returncode, 1)
+            self.assertIn("lista de aportadores", proc.stderr)
+            self.assertFalse((preguntas_dir / "3.º" / "Sistemas Distribuidos" / "ssdd_aportador.txt").exists())
+
+    def test_lista_real_incluye_a_los_aportadores_acordados(self):
+        users = procesar_issue.read_aportadores(ROOT / ".github" / "aportadores.txt")
+        self.assertTrue({"davidcoalmagro", "javiervilla5", "igrt08-uclm", "adamgouram",
+                         "marcoslorcar", "rodrigomunozmartin"} <= users)
 
 
 if __name__ == "__main__":

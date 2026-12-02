@@ -39,6 +39,7 @@ jobs:
           {
             python scripts/procesar_issue.py \
               --event "$GITHUB_EVENT_PATH" \
+              --aportadores .github/aportadores.txt \
               --preguntas-dir preguntas \
               --base-dir "$RUNNER_TEMP/base-preguntas" \
               --summary-json "$RUNNER_TEMP/resumen.json"
