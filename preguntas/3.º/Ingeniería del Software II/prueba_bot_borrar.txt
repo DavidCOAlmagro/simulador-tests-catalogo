@@ -1,0 +1,12 @@
+@titulo: PRUEBA DEL BOT (se borra)
+
+T: General
+
+P: ¿Qué significa la sigla PDCA?
+a) Plan-Do-Check-Act
+b) Print-Debug-Compile-Archive
+c) Pull-Deploy-Commit-Approve
+R: a
+E: Respuesta importada en formato Aiken, sin revisar.
+Verificación: sin revisar
+---
