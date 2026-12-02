@@ -1,0 +1,545 @@
+% Preguntas de test del simulacro de convocatoria ordinaria 2026/27 de Sistemas Inteligentes (Semana 2, Modelos A-D, versión en inglés).
+% Primero las 19 preguntas tipo test (A-D) sin repetir (las 40 del simulacro se reducen a las que tienen enunciado u opciones distintas),
+% y al final 14 preguntas abiertas del simulacro convertidas a test (las opciones incorrectas son errores típicos añadidos).
+% Las explicaciones están escritas por IA a partir del solucionario docente del propio simulacro.
+% Qué se ha quitado por repetido: Q.1a (Modelos A y D iguales), Q.1d (iguales en A-D), Q.3c (solo cambian los números),
+% Q.5a, Q.5b, Q.5c, Q.5d (solo cambian los nombres de los lugares) y Q.5f del A y C.
+
+@titulo: Sistemas Inteligentes - Simulacro Semana 2 (test)
+@penalizacion: 0
+@preguntas: 33
+
+---
+T: Agents and learning
+P: A robot updates its policy from rewards after actions. Which learning paradigm is this?
+a) Unsupervised
+b) Supervised
+c) Minimax
+d) Reinforcement
+R: d
+E: La correcta es la d). El aprendizaje por refuerzo es el que ajusta su comportamiento (su política) a partir de recompensas que recibe tras actuar, sin que nadie le diga cuál era la acción correcta. Aquí el robot recibe recompensas tras cada acción y con ellas mejora: es refuerzo.
+a) Incorrecta. El no supervisado no usa recompensas ni etiquetas: solo busca estructura en los datos, por ejemplo agrupar cosas parecidas.
+b) Incorrecta. El supervisado aprende de ejemplos con la respuesta correcta ya puesta (etiquetas). Aquí no hay etiquetas, solo recompensas.
+c) Incorrecta. Minimax no es un tipo de aprendizaje: es un algoritmo para elegir jugadas en juegos de dos jugadores.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.1a, con su solucionario docente.
+Verificación: comprobada
+---
+T: Agents and learning
+P: A classifier learns from labelled images. Which learning paradigm is this?
+a) Unsupervised
+b) Minimax
+c) Reinforcement
+d) Supervised
+R: d
+E: La correcta es la d). Aprendizaje supervisado: se entrena con ejemplos que ya traen la respuesta correcta (aquí, imágenes con su etiqueta). El error entre lo que predice el modelo y la etiqueta guía el ajuste.
+a) Incorrecta. El no supervisado trabaja sin etiquetas. Aquí las imágenes sí están etiquetadas.
+b) Incorrecta. Minimax no es un tipo de aprendizaje, es un algoritmo de búsqueda para juegos.
+c) Incorrecta. El refuerzo aprende de recompensas tras actuar, no de ejemplos con su etiqueta.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo B, Q.1a, con su solucionario docente.
+Verificación: comprobada
+---
+T: Agents and learning
+P: Trajectories are clustered by similarity without labels. Which learning paradigm is this?
+a) Reinforcement
+b) Unsupervised
+c) Supervised
+d) Minimax
+R: b
+E: La correcta es la b). Aprendizaje no supervisado: no hay etiquetas ni respuesta correcta; el algoritmo agrupa los datos por parecido. Aquí se agrupan trayectorias por similitud sin etiquetas, que es justo eso (clustering).
+a) Incorrecta. El refuerzo necesita recompensas tras actuar. Aquí no hay recompensas, solo se agrupan trayectorias.
+c) Incorrecta. El supervisado necesita etiquetas, y el enunciado dice que no las hay.
+d) Incorrecta. Minimax es un algoritmo para elegir jugadas en juegos, no un tipo de aprendizaje.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo C, Q.1a, con su solucionario docente.
+Verificación: comprobada
+---
+T: Agents and learning
+P: In basic SARSA, which future value enters the target for a nonterminal successor?
+a) Always the maximum Q
+b) The uniform average of all Q values
+c) Q of the selected next action
+d) Always zero
+R: c
+E: La correcta es la c). SARSA es un algoritmo de aprendizaje por refuerzo «on-policy»: aprende con la acción que de verdad va a tomar. Su objetivo es r + γ·Q(s′,a′), donde a′ es la acción siguiente que se selecciona (a veces por exploración). Si el sucesor es terminal no hay futuro y el término vale 0.
+a) Incorrecta. Usar siempre el máximo Q de s′ es lo que hace Q-learning (off-policy), no SARSA.
+b) Incorrecta. La media de todos los Q no es el objetivo de ningún método básico: SARSA usa la acción realmente elegida, no un promedio.
+d) Incorrecta. El valor futuro es cero solo cuando el sucesor es terminal. Aquí el sucesor es no terminal, así que sí cuenta.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.1d, con su solucionario docente; diapositivas del Tema 6 (aprendizaje por refuerzo).
+Verificación: comprobada
+---
+T: Genetic algorithms
+P: In roulette selection ordered A,B,C, fitnesses are 2, 4, 2. The draw is u=0.60. Who is selected?
+a) C
+b) A
+c) Tie
+d) B
+R: d
+E: La correcta es la d). En la selección por ruleta cada individuo ocupa una porción proporcional a su aptitud. La suma es 2 + 4 + 2 = 8, así que las fracciones acumuladas (con el orden A, B, C) son A = 2/8 = 0,25, B = 6/8 = 0,75 y C = 8/8 = 1,00. Como u = 0,60 cae entre 0,25 y 0,75, se selecciona B.
+a) Incorrecta. C ocuparía el tramo de 0,75 a 1,00. Con u = 0,60 no se llega a ese tramo.
+b) Incorrecta. A ocupa solo el tramo de 0 a 0,25. Con u = 0,60 nos hemos pasado.
+c) Incorrecta. No hay empate: cada valor de u cae en un único tramo, y 0,60 está dentro del de B.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.3c, con su solucionario docente.
+Verificación: comprobada
+---
+T: Loopover laboratory
+P: T3 board 1. Σdf=14, Σdc=4, ordFilas=0, ordCols=6. Compute TOROIDAL / ADMISIBLE / PERMUTACIONES in order.
+a) 19 / 4 / 6
+b) 18 / 5 / 11
+c) 18 / 4 / 6
+d) 14 / 4 / 0
+R: c
+E: La correcta es la c). TOROIDAL es la suma de distancias: 14 + 4 = 18. Para la ADMISIBLE se divide cada suma entre 4 (una acción mueve hasta 4 fichas, y se redondea hacia arriba): posFilas = ⌈14/4⌉ = 4 y posCols = ⌈4/4⌉ = 1; se toma el máximo, 4. PERMUTACIONES = max(posFilas, posCols, ordFilas, ordCols) = max(4, 1, 0, 6) = 6. (Los tres números salen de las fórmulas de la Tarea 3: TOROIDAL suma las distancias, ADMISIBLE las divide entre 4 y PERMUTACIONES añade el orden de filas y columnas.)
+a) Incorrecta. Toroidal da 18, no 19.
+b) Incorrecta. Admisible da 4, no 5; permutaciones da 6, no 11.
+d) Incorrecta. Toroidal da 18, no 14; permutaciones da 6, no 0. Son las dos sumas sin procesar (Σdf = 14, Σdc = 4), pero ni se suman ni se dividen entre 4.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.4b, con su solucionario docente; diapositivas de la Tarea 3, Sesión 1, pp. 39-40 (Manhattan admisible y PERMUTACIONES).
+Verificación: comprobada
+---
+T: Loopover laboratory
+P: T3 board 2. Σdf=2, Σdc=14, ordFilas=6, ordCols=0. Compute TOROIDAL / ADMISIBLE / PERMUTACIONES in order.
+a) 16 / 4 / 6
+b) 2 / 14 / 6
+c) 17 / 4 / 0
+d) 16 / 5 / 11
+R: a
+E: La correcta es la a). TOROIDAL = 2 + 14 = 16. posFilas = ⌈2/4⌉ = 1 y posCols = ⌈14/4⌉ = 4, así que ADMISIBLE = max(1, 4) = 4. PERMUTACIONES = max(1, 4, 6, 0) = 6. (Los tres números salen de las fórmulas de la Tarea 3: TOROIDAL suma las distancias, ADMISIBLE las divide entre 4 y PERMUTACIONES añade el orden de filas y columnas.)
+b) Incorrecta. Toroidal da 16, no 2; admisible da 4, no 14. Son las dos sumas sin procesar (Σdf = 2, Σdc = 14), pero ni se suman ni se dividen entre 4.
+c) Incorrecta. Toroidal da 16, no 17; permutaciones da 6, no 0.
+d) Incorrecta. Admisible da 4, no 5; permutaciones da 6, no 11.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo B, Q.4b, con su solucionario docente; diapositivas de la Tarea 3, Sesión 1, pp. 39-40 (Manhattan admisible y PERMUTACIONES).
+Verificación: comprobada
+---
+T: Loopover laboratory
+P: T3 board 3. Σdf=12, Σdc=20, ordFilas=0, ordCols=0. Compute TOROIDAL / ADMISIBLE / PERMUTACIONES in order.
+a) 33 / 5 / 0
+b) 12 / 20 / 0
+c) 32 / 8 / 8
+d) 32 / 5 / 5
+R: d
+E: La correcta es la d). TOROIDAL = 12 + 20 = 32. posFilas = ⌈12/4⌉ = 3 y posCols = ⌈20/4⌉ = 5, así que ADMISIBLE = max(3, 5) = 5. PERMUTACIONES = max(3, 5, 0, 0) = 5. (Los tres números salen de las fórmulas de la Tarea 3: TOROIDAL suma las distancias, ADMISIBLE las divide entre 4 y PERMUTACIONES añade el orden de filas y columnas.)
+a) Incorrecta. Toroidal da 32, no 33; permutaciones da 5, no 0.
+b) Incorrecta. Toroidal da 32, no 12; admisible da 5, no 20; permutaciones da 5, no 0. Son las dos sumas sin procesar (Σdf = 12, Σdc = 20), pero ni se suman ni se dividen entre 4.
+c) Incorrecta. Admisible da 5, no 8; permutaciones da 5, no 8.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo C, Q.4b, con su solucionario docente; diapositivas de la Tarea 3, Sesión 1, pp. 39-40 (Manhattan admisible y PERMUTACIONES).
+Verificación: comprobada
+---
+T: Loopover laboratory
+P: T3 board 4. Σdf=26, Σdc=10, ordFilas=0, ordCols=1. Compute TOROIDAL / ADMISIBLE / PERMUTACIONES in order.
+a) 26 / 10 / 0
+b) 37 / 7 / 1
+c) 36 / 10 / 11
+d) 36 / 7 / 7
+R: d
+E: La correcta es la d). TOROIDAL = 26 + 10 = 36. posFilas = ⌈26/4⌉ = 7 y posCols = ⌈10/4⌉ = 3, así que ADMISIBLE = max(7, 3) = 7. PERMUTACIONES = max(7, 3, 0, 1) = 7. (Los tres números salen de las fórmulas de la Tarea 3: TOROIDAL suma las distancias, ADMISIBLE las divide entre 4 y PERMUTACIONES añade el orden de filas y columnas.)
+a) Incorrecta. Toroidal da 36, no 26; admisible da 7, no 10; permutaciones da 7, no 0. Son las dos sumas sin procesar (Σdf = 26, Σdc = 10), pero ni se suman ni se dividen entre 4.
+b) Incorrecta. Toroidal da 36, no 37; permutaciones da 7, no 1.
+c) Incorrecta. Admisible da 7, no 10; permutaciones da 7, no 11.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo D, Q.4b, con su solucionario docente; diapositivas de la Tarea 3, Sesión 1, pp. 39-40 (Manhattan admisible y PERMUTACIONES).
+Verificación: comprobada
+---
+T: Classical planning
+P: Classical planning. Every move costs 1. Domain action:
+```
+(:action move
+  :parameters (?x ?y - place)
+  :precondition (and (at ?x) (road ?x ?y))
+  :effect (and (not (at ?x)) (at ?y)))
+```
+Problem:
+```
+:init (at hub), (road hub lab), (road lab dock), (road hub dock), (ready)
+:goal (at dock)
+```
+The plan goes via the intermediate location before reaching the goal (hub → lab → dock). How is it classified?
+a) Valid, cost 2
+b) Optimal, cost 2
+c) Optimal, cost 0
+d) Inapplicable
+R: a
+E: La correcta es la a). El plan hub → lab → dock llega a la meta, así que es válido, y tiene 2 acciones de coste 1, o sea coste 2. Pero no es óptimo: existe el camino directo hub → dock, de coste 1. Válido significa que alcanza la meta; óptimo significa además que ningún otro plan cuesta menos.
+b) Incorrecta. Cuesta 2, pero hay un plan de coste 1 (hub → dock), así que no es óptimo.
+c) Incorrecta. El coste no es 0: hacen falta dos acciones y cada una cuesta 1.
+d) Incorrecta. Es aplicable: move(hub,lab) y move(lab,dock) tienen sus precondiciones ciertas (at y road) en cada paso.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.5a, con su solucionario docente.
+Verificación: comprobada
+---
+T: Classical planning
+P: Classical planning. Every move costs 1. Domain action:
+```
+(:action move
+  :parameters (?x ?y - place)
+  :precondition (and (at ?x) (road ?x ?y))
+  :effect (and (not (at ?x)) (at ?y)))
+```
+Problem:
+```
+:init (at hub), (road hub lab), (road lab dock), (road hub dock), (ready)
+:goal (at dock)
+```
+After move(hub,lab), which pair is true?
+a) (at lab), (at hub)
+b) (at lab), (ready)
+c) (at dock), (ready)
+d) (at hub), (ready)
+R: b
+E: La correcta es la b). move(hub,lab) borra (at hub) y añade (at lab); lo que ningún efecto toca se queda igual, y (ready) sigue siendo cierto. Por tanto son verdaderos (at lab) y (ready).
+a) Incorrecta. (at hub) ya no es cierto: el efecto (not (at ?x)) lo borra al salir de hub.
+c) Incorrecta. Todavía no se ha llegado a dock: solo se ha avanzado de hub a lab.
+d) Incorrecta. (at hub) se ha borrado al ejecutar el movimiento.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.5b, con su solucionario docente.
+Verificación: comprobada
+---
+T: Classical planning
+P: Where is the concrete initial fact (at hub) declared?
+a) :predicates
+b) :requirements
+c) :parameters
+d) In the problem’s :init
+R: d
+E: La correcta es la d). En PDDL hay dos ficheros. El dominio describe las reglas (predicados y acciones) y el problema describe el caso concreto: los objetos, el estado inicial y la meta. El hecho (at hub) es parte del estado inicial, así que va en :init del problema.
+a) Incorrecta. En :predicates del dominio solo se declara que existe el predicado (por ejemplo at ?x), no qué hechos son ciertos.
+b) Incorrecta. En :requirements se indican las características de PDDL que usa el dominio (por ejemplo :typing), no hechos.
+c) Incorrecta. En :parameters van las variables de una acción (?x, ?y), no el estado inicial.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.5c, con su solucionario docente.
+Verificación: comprobada
+---
+T: Classical planning
+P: The package should also arrive if it is being carried. Which PDDL construct expresses this directly?
+a) (and (carrying) (delivered))
+b) (:metric minimize (total-cost))
+c) (when (carrying) (delivered))
+d) (:goal (carrying))
+R: c
+E: La correcta es la c). Un efecto que solo ocurre si se cumple una condición se llama efecto condicional y en PDDL se escribe con (when condición efecto). Aquí (when (carrying) (delivered)): si lleva el paquete, también se añade delivered. Es una extensión de STRIPS básico (viene con :conditional-effects, propio de ADL).
+a) Incorrecta. and solo junta varios elementos; no pone ninguna condición. Haría que delivered se añadiera siempre.
+b) Incorrecta. :metric define qué se quiere minimizar (el coste del plan), no un efecto de una acción.
+d) Incorrecta. :goal es la meta del problema; no describe efectos de acciones.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.5d, con su solucionario docente; Planning_PDDL.pdf (:conditional-effects, when).
+Verificación: comprobada
+---
+T: Classical planning
+P: Classical planning. Every move costs 1. Domain action:
+```
+(:action move
+  :parameters (?x ?y - place)
+  :precondition (and (at ?x) (road ?x ?y))
+  :effect (and (not (at ?x)) (at ?y)))
+```
+Problem:
+```
+:init (at hub), (road hub lab), (road lab dock), (road hub dock), (ready)
+:goal (at dock)
+```
+Starting from the initial state, the sequence move(lab,dock) is attempted. When attempting its final action, which precondition is missing?
+a) (road hub lab)
+b) (at hub)
+c) (ready)
+d) (at lab)
+R: d
+E: La correcta es la d). Solo se ejecuta move(lab,dock) desde el estado inicial, donde el robot está en hub. Esa acción necesita (at lab) y (road lab dock). (road lab dock) sí está en :init, pero (at lab) no es cierto: el robot sigue en hub.
+a) Incorrecta. (road hub lab) está en :init, pero esa acción no la usa: pide (road lab dock).
+b) Incorrecta. move(lab,dock) pide estar en lab, no en hub; (at hub) no es una de sus precondiciones.
+c) Incorrecta. (ready) está en :init y la acción move ni siquiera lo pide.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.5e, con su solucionario docente.
+Verificación: comprobada
+---
+T: Classical planning
+P: Classical planning. Every move costs 1. Domain action:
+```
+(:action move
+  :parameters (?x ?y - place)
+  :precondition (and (at ?x) (road ?x ?y))
+  :effect (and (not (at ?x)) (at ?y)))
+```
+Problem:
+```
+:init (at base), (road base store), (road store yard), (road base yard), (ready)
+:goal (at yard)
+```
+Starting from the initial state, the sequence move(base,store), then move(base,yard) is attempted. When attempting its final action, which precondition is missing?
+a) (ready)
+b) (at base)
+c) (road base store)
+d) (at store)
+R: b
+E: La correcta es la b). Tras move(base,store) el robot está en store y (at base) ya se ha borrado. La segunda acción, move(base,yard), necesita (at base) y (road base yard). (road base yard) existe, pero (at base) ya no es cierto.
+a) Incorrecta. (ready) no es precondición de move.
+c) Incorrecta. Esa carretera está en :init y la acción final usa (road base yard), no esta.
+d) Incorrecta. La acción final es move(base,yard): pide (at base), no (at store).
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo B, Q.5e, con su solucionario docente.
+Verificación: comprobada
+---
+T: Classical planning
+P: Classical planning. Every move costs 1. Domain action:
+```
+(:action move
+  :parameters (?x ?y - place)
+  :precondition (and (at ?x) (road ?x ?y))
+  :effect (and (not (at ?x)) (at ?y)))
+```
+Problem:
+```
+:init (at port), (road port bay), (road bay hall), (road port hall), (ready)
+:goal (at hall)
+```
+Starting from the initial state, the sequence move(port,hall), then move(port,bay) is attempted. When attempting its final action, which precondition is missing?
+a) (at hall)
+b) (road port bay)
+c) (at port)
+d) (ready)
+R: c
+E: La correcta es la c). Tras move(port,hall) el robot está en hall y (at port) ya se ha borrado. La segunda acción, move(port,bay), necesita (at port) y (road port bay). (road port bay) existe, pero (at port) ya no es cierto.
+a) Incorrecta. La acción final es move(port,bay): pide (at port), no (at hall).
+b) Incorrecta. Esa carretera sí está en :init, así que no es lo que falta.
+d) Incorrecta. (ready) no es precondición de move.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo C, Q.5e, con su solucionario docente.
+Verificación: comprobada
+---
+T: Classical planning
+P: Classical planning. Every move costs 1. Domain action:
+```
+(:action move
+  :parameters (?x ?y - place)
+  :precondition (and (at ?x) (road ?x ?y))
+  :effect (and (not (at ?x)) (at ?y)))
+```
+Problem:
+```
+:init (at gate), (road gate room), (road room exit), (road gate exit), (ready)
+:goal (at exit)
+```
+Starting from the initial state, the sequence move(gate,room), then move(room,exit), then move(exit,room) is attempted. When attempting its final action, which precondition is missing?
+a) (at exit)
+b) (road exit room)
+c) (ready)
+d) (road gate room)
+R: b
+E: La correcta es la b). Tras las dos primeras acciones el robot está en exit y el último paso, move(exit,room), necesita (at exit) y (road exit room). (at exit) sí es cierto, pero en :init solo hay (road room exit), no la carretera de vuelta (road exit room): las carreteras tienen un solo sentido.
+a) Incorrecta. (at exit) sí es cierto tras move(room,exit), así que no es lo que falta.
+c) Incorrecta. (ready) no es precondición de move.
+d) Incorrecta. Esa carretera está en :init y no la usa la acción final, que es move(exit,room).
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo D, Q.5e, con su solucionario docente.
+Verificación: comprobada
+---
+T: Classical planning
+P: With n independent Boolean facts, how many assignments can an explicit representation contain?
+a) 2ⁿ
+b) 2n
+c) n²
+d) n+1
+R: a
+E: La correcta es la a). Con n hechos booleanos independientes cada uno puede ser cierto o falso, y las decisiones se multiplican: 2 · 2 · … · 2 (n veces) = 2ⁿ asignaciones posibles. Por eso representar los estados de forma explícita crece de forma exponencial. En la práctica la alcanzabilidad reduce los estados que de verdad se exploran.
+b) Incorrecta. 2n crecería de forma lineal; pero cada hecho nuevo duplica el número de combinaciones, no suma 2.
+c) Incorrecta. n² es crecimiento cuadrático; las combinaciones de n valores sí/no no se comportan así.
+d) Incorrecta. n+1 contaría solo cuántos hechos son ciertos (de 0 a n), no cuáles; las asignaciones distinguen cuáles.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.5f, con su solucionario docente; AIMA 4.ª ed., capítulo de planificación clásica (2^n estados).
+Verificación: comprobada
+---
+T: Classical planning
+P: Which criterion can rule out a planner before timing it on a domain with durative actions?
+a) Number of letters in its name
+b) Alphabetical order of objects
+c) Length of a previous classical plan
+d) Support for the temporal fragment
+R: d
+E: La correcta es la d). Si el dominio tiene acciones con duración (:durative-actions), hace falta un planificador que entienda PDDL temporal. Por eso antes de medir tiempos se descartan los que no son compatibles con ese fragmento; POPF y OPTIC son ejemplos de planificadores temporales.
+a) Incorrecta. El nombre del planificador no dice nada sobre lo que sabe resolver.
+b) Incorrecta. El orden alfabético de los objetos no tiene nada que ver con el fragmento de PDDL que soporta un planificador.
+c) Incorrecta. La longitud de un plan clásico anterior no indica si el planificador entiende acciones durativas.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo B, Q.5f, con su solucionario docente; Planning_PDDL.pdf (planificadores temporales, POPF y OPTIC).
+Verificación: comprobada
+---
+T: Agents and learning
+P: A sensor reveals only the current cell. Two different maps produce identical readings but require different routes. Which property does this illustrate?
+a) Nondeterministic transitions
+b) A dynamic environment
+c) Partial observability
+d) A multiagent environment
+R: c
+E: La correcta es la c). Observabilidad parcial significa que el agente no ve todo el estado relevante, solo una parte (aquí, la casilla actual). Dos estados distintos (dos mapas) pueden dar la misma observación y pedir rutas diferentes, así que con lo que ve no puede saber en cuál está. Ejemplo: misma casilla y paredes visibles, pero en un mapa el pasillo oculto acaba en salida y en el otro acaba cerrado.
+a) Incorrecta. Las transiciones no deterministas son otra cosa: que una misma acción pueda acabar en estados distintos. Aquí el problema es lo que ve el sensor, no el resultado de las acciones.
+b) Incorrecta. Un entorno dinámico es el que cambia mientras el agente decide. Aquí el mapa no cambia: lo que falla es que el agente no lo ve entero.
+d) Incorrecta. Multiagente quiere decir que hay más agentes actuando. El enunciado solo habla de un sensor y de dos mapas.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.1b (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Agents and learning
+P: What does a stationary policy represent in a Markov decision process?
+a) A rule that gives an action for each state and does not change over time
+b) A fixed list of actions that is executed in order, whatever state is reached
+c) The table of Q-values, which is updated after every step
+d) The probability of moving from each state to the next one
+R: a
+E: La correcta es la a). Una política dice qué acción tomar en cada estado. Es estacionaria cuando esa regla es la misma en todos los instantes de tiempo: en el mismo estado el agente siempre hace lo mismo (o elige igual entre las mismas opciones).
+b) Incorrecta. Una lista fija de acciones es un plan, no una política: no mira en qué estado estás. Una política responde a cada estado.
+c) Incorrecta. La tabla Q guarda lo bueno que es cada acción (el valor), y se actualiza al aprender. La política es la regla de decisión; se puede sacar de la tabla Q, pero no es la tabla.
+d) Incorrecta. Esa probabilidad es el modelo de transiciones del entorno, no lo que decide el agente.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.1c (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Problem formulation
+P: A robot collects a key and keeps it. Passing a gate requires the item. The map is fixed. Which state suffices to generate successors?
+a) Its position only
+b) Its position and whether it holds the key
+c) Only whether it holds the key
+d) The full list of cells it has visited, in order
+R: b
+E: La correcta es la b). Un estado debe guardar lo justo para saber qué acciones se pueden hacer y adónde llevan. La puerta se cruza solo con la llave, así que dos visitas a la misma casilla pueden permitir acciones distintas según se tenga la llave o no. Posición más un booleano (tiene la llave: sí/no) lo distingue todo. El mapa es fijo, así que no hace falta guardarlo.
+a) Incorrecta. Solo la posición no basta: en la casilla de la puerta, con llave se puede pasar y sin llave no, y el estado no lo diría.
+c) Incorrecta. Sin la posición no se sabe dónde está el robot ni qué movimientos tiene.
+d) Incorrecta. El recorrido entero contiene más de lo necesario: lo único del pasado que importa es si ya tiene la llave. Un estado debe ser lo más pequeño posible que baste para generar los sucesores.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.2a (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Constraint satisfaction
+P: X < Y, with X in {1,2} and Y in {2}. After revising X against Y, what remains in X?
+a) {1}
+b) {2}
+c) {1, 2}
+d) { } (it becomes empty)
+R: a
+E: La correcta es la a). Revisar X respecto de Y (como en AC-3) es quitar de X los valores que no tienen soporte en Y: un valor de X tiene soporte si existe algún valor de Y con el que cumple X < Y. Con Y = 2: el 1 cumple 1 < 2, así que se queda; el 2 no cumple 2 < 2, así que se elimina. Queda {1}.
+b) Incorrecta. Es justo el valor que se elimina: 2 < 2 es falso, no tiene soporte.
+c) Incorrecta. No se ha quitado nada, pero el 2 no tiene ningún valor de Y con el que cumpla la restricción.
+d) Incorrecta. Quedaría vacío si ningún valor tuviera soporte. Pero el 1 sí lo tiene (1 < 2), así que no es vacío.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.2b (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Uninformed search
+P: Directed edges: S→A = 4, A→G = 7, S→B = 2, B→G = 4. What cost does UCS return from S to G?
+a) 11
+b) 6
+c) 2
+d) 17
+R: b
+E: La correcta es la b). UCS (búsqueda de coste uniforme) siempre saca de la frontera el nodo con menor coste acumulado g y, con costes positivos, devuelve el camino más barato. Hay dos caminos: S→A→G = 4+7 = 11 y S→B→G = 2+4 = 6. El menor es 6.
+a) Incorrecta. 11 es el coste de S→A→G, que es la ruta más cara; UCS no se queda con ella porque existe otra de 6.
+c) Incorrecta. 2 es solo el coste de la primera arista S→B. Falta llegar a G: B→G suma 4 más.
+d) Incorrecta. 17 es la suma de todas las aristas del grafo; ningún camino pasa por las cuatro.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.2c (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Uninformed search
+P: Directed edges: S→A = 6, A→G = 9, S→B = 2, B→G = 6. What cost does UCS return from S to G?
+a) 15
+b) 2
+c) 23
+d) 8
+R: d
+E: La correcta es la d). UCS (búsqueda de coste uniforme) siempre saca de la frontera el nodo con menor coste acumulado g y, con costes positivos, devuelve el camino más barato. Hay dos caminos: S→A→G = 6+9 = 15 y S→B→G = 2+6 = 8. El menor es 8.
+a) Incorrecta. 15 es el coste de S→A→G, que es la ruta más cara; UCS no se queda con ella porque existe otra de 8.
+b) Incorrecta. 2 es solo el coste de la primera arista S→B. Falta llegar a G: B→G suma 6 más.
+c) Incorrecta. 23 es la suma de todas las aristas del grafo; ningún camino pasa por las cuatro.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo C, Q.2c (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Games
+P: MAX chooses between two MIN nodes. Their leaves are (4, 8) and (6, 3). What value reaches the root?
+a) 8
+b) 6
+c) 4
+d) 3
+R: c
+E: La correcta es la c). Minimax propaga desde las hojas: un nodo MIN se queda con el menor de sus hijos y un nodo MAX con el mayor. MIN izquierdo = min(4, 8) = 4. MIN derecho = min(6, 3) = 3. La raíz MAX = max(4, 3) = 4.
+a) Incorrecta. 8 es la hoja más grande; sería si MAX eligiera entre todas las hojas, pero MIN decide antes y escogería el menor de cada pareja.
+b) Incorrecta. 6 es el mayor de las dos hojas de la derecha, pero ahí MIN elegiría el 3.
+d) Incorrecta. 3 es el valor del MIN derecho. La raíz es MAX y prefiere el 4 del MIN izquierdo.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.2d (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Reinforcement learning
+P: Action Cash gives reward 3 and ends in a terminal state. Action Try goes to G (terminal) with probability 0.5 and reward 4, or to T with probability 0.5 and reward 0. V(T) = 8 and γ = 0.5. What is the value of Try, before choosing the optimal action in S?
+a) 6.0
+b) 2.0
+c) 3.0
+d) 4.0
+R: d
+E: La correcta es la d). El valor de una acción es la media de lo que da cada rama, con su probabilidad: P · (recompensa + γ · V del sucesor). Rama G: 0.5 × 4 = 2.00 (G es terminal, no hay futuro). Rama T: 0.5 × (0 + 0.5 × 8) = 2.00. Suma: 4.0. Comparada con Cash (3), Try es mejor.
+a) Incorrecta. 6.0 sale de olvidar γ en la rama T: el valor futuro hay que multiplicarlo por γ = 0.5.
+b) Incorrecta. 2.0 es solo la rama G; falta sumar la rama T.
+c) Incorrecta. 3.0 es lo que vale la otra acción (Cash), no Try.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.3a (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Reinforcement learning
+P: Action Cash gives reward 5 and ends in a terminal state. Action Try goes to G (terminal) with probability 0.25 and reward 6, or to T with probability 0.75 and reward 0. V(T) = 12 and γ = 0.5. What is the value of Try, before choosing the optimal action in S?
+a) 10.5
+b) 6.0
+c) 1.5
+d) 5.0
+R: b
+E: La correcta es la b). El valor de una acción es la media de lo que da cada rama, con su probabilidad: P · (recompensa + γ · V del sucesor). Rama G: 0.25 × 6 = 1.50 (G es terminal, no hay futuro). Rama T: 0.75 × (0 + 0.5 × 12) = 4.50. Suma: 6.0. Comparada con Cash (5), Try es mejor.
+a) Incorrecta. 10.5 sale de olvidar γ en la rama T: el valor futuro hay que multiplicarlo por γ = 0.5.
+c) Incorrecta. 1.5 es solo la rama G; falta sumar la rama T.
+d) Incorrecta. 5.0 es lo que vale la otra acción (Cash), no Try.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo B, Q.3a (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Reinforcement learning
+P: You observe reward 1. The next state offers two actions with Q = 6 and Q = 2, and the second one is selected. With old Q = 2, γ = 0.5 and α = 0.5, which value does SARSA write to the table?
+a) 2.0
+b) 3.0
+c) 4.0
+d) 1.5
+R: a
+E: La correcta es la a). SARSA usa la acción que de verdad se elige en el estado siguiente (Q = 2). Objetivo = r + γ·Q(s′,a′) = 1 + 0,5·2 = 2.0. Q nueva = Q vieja + α·(objetivo − Q vieja) = 2 + 0,5·(2.0 − 2) = 2.0.
+b) Incorrecta. 3.0 es lo que daría Q-learning (con el máximo, 6): objetivo 1 + 0,5·6 = 4.0 y Q = 3.0. SARSA no usa el máximo, usa la acción elegida.
+c) Incorrecta. 4.0 es el objetivo de Q-learning sin mezclar con la Q vieja. Además hay que aplicar α para actualizar.
+d) Incorrecta. 1.5 sale de olvidar el término futuro: el objetivo es r + γ·Q(s′,a′), no solo r.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.3b (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Reinforcement learning
+P: You observe reward 2. The next state offers two actions with Q = 6 and Q = 2, and the second one is selected. With old Q = 2, γ = 0.5 and α = 0.5, which value does Q-learning write to the table?
+a) 2.5
+b) 5.0
+c) 3.5
+d) 2.0
+R: c
+E: La correcta es la c). Q-learning usa el máximo Q del estado siguiente (6), aunque luego se elija otra acción. Objetivo = r + γ·máx Q = 2 + 0,5·6 = 5.0. Q nueva = 2 + 0,5·(5.0 − 2) = 3.5.
+a) Incorrecta. 2.5 es lo que da SARSA (con la acción elegida, Q = 2): objetivo 3.0. Q-learning usa el máximo, no la acción elegida.
+b) Incorrecta. 5.0 es el objetivo; falta actualizar la Q vieja con α: 2 + 0,5·(5.0 − 2).
+d) Incorrecta. 2.0 sale de olvidar el término futuro γ·máx Q.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo B, Q.3b (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Loopover laboratory
+P: In 4×4 Loopover, action 00+ (zero-based) rotates row 0 right, then column 0 down. The row starts as [0, 1, 2, 3]. Which tile reaches the intersection immediately before the column rotates?
+a) 3
+b) 0
+c) 1
+d) 2
+R: a
+E: La correcta es la a). Girar la fila 0 a la derecha mueve cada ficha una casilla a la derecha y la última pasa al principio: [0, 1, 2, 3] → [3, 0, 1, 2]. La intersección con la columna 0 es la primera casilla de esa fila, y ahora allí está el 3.
+b) Incorrecta. 0 es la ficha que había antes del giro. Tras girar la fila ya se ha movido a la derecha.
+c) Incorrecta. 1 acaba en la tercera casilla tras el giro, no en la primera.
+d) Incorrecta. 2 acaba en la cuarta casilla tras el giro, no en la primera.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.4a (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: comprobada
+---
+T: Loopover laboratory
+P: L pattern. Digits (9, 9, 7, 0, 8, 6), coefficients (240240, 17160, 1320, 110, 10, 1). The even, odd and L lookup costs are 5, 6, 4. Calculate the L index and MAX_L.
+a) 1579589 / 6
+b) 2325926 / 4
+c) 2325926 / 15
+d) 2325926 / 6
+R: d
+E: La correcta es la d). El índice L se calcula multiplicando cada dígito por su coeficiente y sumando: 9×240240 + 9×17160 + 7×1320 + 0×110 + 8×10 + 6×1 = 2325926. Después, MAX = máximo de los costes de pares e impares = max(5, 6) = 6, y MAX_L = máximo entre MAX y el coste L = max(6, 4) = 6.
+a) Incorrecta. 1579589 sale de poner los coeficientes al revés (el primer dígito va con 240240, no con 1). El coste 6 sí está bien.
+b) Incorrecta. El índice está bien, pero 4 es solo el coste L: MAX_L también tiene en cuenta MAX = 6, y el mayor es 6.
+c) Incorrecta. El índice está bien, pero 15 es la suma de los tres costes; MAX_L es un máximo, no una suma.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo A, Q.4c (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: deducida por IA
+---
+T: Loopover laboratory
+P: L pattern. Digits (5, 1, 4, 5, 7, 0), coefficients (240240, 17160, 1320, 110, 10, 1). The even, odd and L lookup costs are 4, 4, 5. Calculate the L index and MAX_L.
+a) 127175 / 5
+b) 1224260 / 5
+c) 1224260 / 4
+d) 1224260 / 13
+R: b
+E: La correcta es la b). El índice L se calcula multiplicando cada dígito por su coeficiente y sumando: 5×240240 + 1×17160 + 4×1320 + 5×110 + 7×10 + 0×1 = 1224260. Después, MAX = máximo de los costes de pares e impares = max(4, 4) = 4, y MAX_L = máximo entre MAX y el coste L = max(4, 5) = 5.
+a) Incorrecta. 127175 sale de poner los coeficientes al revés (el primer dígito va con 240240, no con 1). El coste 5 sí está bien.
+c) Incorrecta. El índice está bien, pero 4 es solo el MAX de pares e impares: MAX_L también compara con el coste L (5), y el mayor es 5.
+d) Incorrecta. El índice está bien, pero 13 es la suma de los tres costes; MAX_L es un máximo, no una suma.
+Fuente: Simulacro de convocatoria ordinaria 2026/27 (Semana 2), Modelo C, Q.4c (pregunta abierta convertida a test: las opciones incorrectas son errores típicos añadidos), con su solucionario docente.
+Verificación: deducida por IA
