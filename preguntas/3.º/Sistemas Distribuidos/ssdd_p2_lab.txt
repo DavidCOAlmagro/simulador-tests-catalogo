@@ -1,0 +1,834 @@
+% Banco del laboratorio de Sistemas Distribuidos para la Prueba 2 (segundo parcial de lab).
+% Sesiones 6 a 9: factoría de objetos y ciclo de vida, ejercicio 3 de Spotifice,
+% propagación de eventos (IceStorm) y contenedores de objetos; más la Factoría IceGrid
+% (el profesor avisó de que entraría en este parcial), IceGrid y replicación.
+% Fuentes: manual «Computación distribuida con ZeroC Ice» (ice-manual.pdf, capítulos 3,
+% 4, 6 y 7) y los ejemplos del repositorio hello.ice (py-factory, py-container,
+% py-default-servant, icegrid-factory, py-icestorm, replica-group, replicated-registry).
+% Estilo del primer parcial de lab: preguntas de «¿qué pasa si…?» y trozos de código.
+% Las preguntas que aplican los patrones a Spotifice son supuestos (el enunciado del
+% ejercicio 3 no está disponible): van marcadas como «deducida por IA».
+
+@titulo: SSDD Lab - Prueba 2 (factorías, IceStorm, IceGrid)
+@tiempo: 25
+@penalizacion: 3
+@preguntas: 15
+
+% ======================================================================
+% FACTORÍA DE OBJETOS Y CICLO DE VIDA (manual §6.2)
+% ======================================================================
+---
+T: Factoría de objetos
+P: ¿Qué es una factoría de objetos remotos en Ice?
+a) Un objeto remoto cuya operación crea nuevos objetos distribuidos (un sirviente nuevo registrado en un adaptador) y devuelve su proxy.
+b) La clase que genera slice2py a partir de un fichero .ice para crear los proxies del cliente.
+c) El servicio de IceGrid que arranca los servidores cuando un cliente los necesita.
+d) Un adaptador de objetos especial que acepta sirvientes de cualquier tipo.
+R: a
+E: La correcta es la a). Un cliente no puede crear objetos distribuidos por sí mismo (eso lo convertiría en servidor), pero sí puede pedírselo a un objeto remoto. La factoría crea el sirviente en su servidor, lo añade a un adaptador y devuelve el proxy al cliente. Así el cliente puede pasar los argumentos del «constructor» del sirviente.
+b) Incorrecta. slice2py genera código (proxies y esqueletos) al compilar el .ice. No crea objetos en tiempo de ejecución.
+c) Incorrecta. Eso es la activación bajo demanda de IceGrid, que arranca servidores, no crea objetos a petición de una operación.
+d) Incorrecta. Un adaptador ya acepta sirvientes de cualquier tipo. La factoría es un objeto, no un tipo de adaptador.
+Fuente: ice-manual.pdf, §6.2 (Factoría de objetos).
+Verificación: comprobada
+---
+P: La interfaz de la factoría es:
+```
+interface PrinterFactory {
+    Printer* make(string name) throws FactoryError;
+};
+```
+¿Qué recibe el cliente al invocar `make("printer1")`?
+a) Una copia del sirviente PrinterI, que se ejecuta en el proceso del cliente.
+b) Un proxy a un objeto Printer que vive en el servidor de la factoría.
+c) El nombre "printer1" confirmado, para crear el proxy con stringToProxy.
+d) Nada: la factoría solo registra el objeto y el cliente debe buscarlo en el Locator.
+R: b
+E: La correcta es la b). El tipo de retorno es Printer* (con asterisco): una referencia remota. El sirviente se queda en el servidor de la factoría y el cliente recibe un proxy para invocarlo.
+a) Incorrecta. Los objetos remotos no viajan: viaja su referencia. Una copia sería un paso por valor (una class), no un Printer*.
+c) Incorrecta. El valor de retorno es el proxy, no un texto. El cliente puede usarlo directamente.
+d) Incorrecta. make() devuelve el proxy en la propia respuesta; no hace falta buscarlo en ningún sitio.
+Fuente: ice-manual.pdf, §6.2, listado 6.3.
+Verificación: comprobada
+---
+P: ¿A qué método de la factoría pertenece este código?
+```
+def ???(self, name, current=None):
+    if name in self.objects:
+        return self.objects[name]
+    servant = PrinterI(name)
+    proxy = current.adapter.addWithUUID(servant)
+    printer = self.objects[name] = Example.PrinterPrx.checkedCast(proxy)
+    return printer
+```
+a) make
+b) link
+c) get
+d) destroy
+R: a
+E: La correcta es la a). Es el make() de PrinterFactoryI: crea un sirviente nuevo, lo registra en el adaptador con una identidad aleatoria (addWithUUID) y devuelve su proxy. Si ya existía un objeto con ese nombre, devuelve el existente.
+b) Incorrecta. link() es del contenedor: guarda un proxy que le pasan, no crea sirvientes.
+c) Incorrecta. get() del contenedor devuelve un proxy guardado o lanza NoSuchKey. No crea nada.
+d) Incorrecta. destroy() haría lo contrario: quitar el sirviente del adaptador con adapter.remove().
+Fuente: ice-manual.pdf, §6.2, listado 6.4 (py-factory/server.py).
+Verificación: comprobada
+---
+P: En el `make()` de la factoría se usa `current.adapter.addWithUUID(servant)`. ¿Qué es `current.adapter`?
+a) El adaptador de objetos por el que ha llegado la invocación a make(), es decir, el del propio servidor de la factoría.
+b) Un adaptador nuevo que Ice crea para cada objeto que fabrica la factoría.
+c) El adaptador del cliente que ha invocado make().
+d) El adaptador del Registry de IceGrid.
+R: a
+E: La correcta es la a). current lleva información de la invocación en curso, y current.adapter es el adaptador que la ha despachado. Usarlo es lo más cómodo para registrar el nuevo sirviente en el mismo servidor, sin tener que guardar el adaptador en el sirviente.
+b) Incorrecta. No se crea un adaptador por objeto. Todos los objetos fabricados comparten el adaptador del servidor.
+c) Incorrecta. El cliente ni siquiera necesita tener adaptador. current describe el lado del servidor.
+d) Incorrecta. El Registry no interviene: el objeto se registra en el adaptador local.
+Fuente: ice-manual.pdf, §6.2, listado 6.4.
+Verificación: comprobada
+---
+P: Un cliente invoca dos veces `factory.make("printer1")` sobre la factoría del manual. ¿Qué ocurre?
+a) Se crean dos objetos distintos con identidades UUID diferentes.
+b) La segunda llamada lanza FactoryError porque el nombre ya existe.
+c) La segunda llamada devuelve el mismo proxy que la primera, porque la factoría guarda los objetos por nombre.
+d) La segunda llamada sustituye el sirviente anterior por uno nuevo con la misma identidad.
+R: c
+E: La correcta es la c). La factoría guarda en self.objects los proxies que ya ha creado, indexados por nombre. Si el nombre ya existe, devuelve el proxy guardado en lugar de crear otro objeto.
+a) Incorrecta. Solo se crearía un objeto nuevo si el nombre no estuviera en self.objects.
+b) Incorrecta. El código no lanza ninguna excepción por nombres repetidos.
+d) Incorrecta. No se toca el sirviente existente: se reutiliza.
+Fuente: ice-manual.pdf, §6.2 («Si un cliente solicita un objeto con un nombre ya utilizado, la factoría retorna el objeto existente»).
+Verificación: comprobada
+---
+P: Se quiere que el argumento `name` de `make()` sea la identidad del nuevo objeto en lugar de un UUID. ¿Qué línea hay que cambiar?
+a) `proxy = current.adapter.add(servant, Ice.stringToIdentity(name))` en lugar de `addWithUUID(servant)`.
+b) `proxy = ic.stringToProxy(name)` en lugar de `addWithUUID(servant)`.
+c) `servant = PrinterI(Ice.stringToIdentity(name))` y dejar addWithUUID igual.
+d) No se puede: las factorías siempre deben usar identidades aleatorias.
+R: a
+E: La correcta es la a). add() registra el sirviente con la identidad que tú le das; addWithUUID() la inventa. Con stringToIdentity(name) se convierte el texto en una Ice::Identity.
+b) Incorrecta. stringToProxy solo crea un proxy a partir de texto: no registra ningún sirviente, así que el objeto no existiría.
+c) Incorrecta. Pasarle la identidad al sirviente no cambia con qué identidad se registra en el adaptador.
+d) Incorrecta. Se puede (es el ejercicio E 6.02 del manual). Solo hay que evitar identidades repetidas.
+Fuente: ice-manual.pdf, §6.2, ejercicio E 6.02.
+Verificación: deducida por IA
+---
+P: Para que el cliente pueda destruir los objetos que pidió a la factoría, se añade `void destroy()` a la interfaz Printer. ¿Qué debe hacer el sirviente en ese método?
+a) `current.adapter.remove(current.id)`
+b) `del self`
+c) `current.adapter.deactivate()`
+d) `ic.shutdown()`
+R: a
+E: La correcta es la a). Para que un objeto Ice deje de existir hay que quitar su sirviente del mapa de sirvientes activos (ASM) del adaptador. current.id es la identidad del objeto invocado, es decir, del propio objeto que se destruye.
+b) Incorrecta. Borrar la variable local no quita el sirviente del adaptador: el adaptador sigue guardando una referencia y el objeto seguiría atendiendo invocaciones.
+c) Incorrecta. Desactivar el adaptador dejaría sin servicio a todos los objetos de ese adaptador, no solo a este.
+d) Incorrecta. Apagaría el servidor entero.
+Fuente: ice-manual.pdf, §6.2, ejercicio E 6.03 (destrucción de objetos).
+Verificación: deducida por IA
+---
+P: Un cliente destruye un objeto Printer (su sirviente se ha quitado del adaptador con `remove()`). Otro cliente que tenía su proxy lo invoca después. ¿Qué obtiene?
+a) Ice.ObjectNotExistException
+b) Ice.ConnectionRefusedException
+c) La invocación funciona, porque el proxy sigue siendo válido.
+d) Ice.OperationNotExistException
+R: a
+E: La correcta es la a). El servidor sigue funcionando y el adaptador acepta la conexión, pero ya no hay ningún sirviente con esa identidad en el ASM. El servidor responde que el objeto no existe.
+b) Incorrecta. Esa excepción sale cuando no hay ningún servidor escuchando en ese puerto. Aquí el servidor sigue vivo.
+c) Incorrecta. El proxy es solo una referencia: si el objeto se ha quitado, la referencia apunta a algo que ya no existe.
+d) Incorrecta. OperationNotExist sale cuando el objeto existe pero no tiene esa operación. Aquí lo que falta es el objeto.
+Fuente: ice-manual.pdf, §6.2 (Destrucción de objetos). Comportamiento del adaptador de Ice al no encontrar la identidad en el ASM.
+Verificación: deducida por IA
+---
+P: ¿Por qué es complicado dejar que el servidor destruya él solo los objetos creados por una factoría cuando el cliente ya no los usa?
+a) Porque el cliente puede fallar sin avisar o haber pasado el proxy a otros, y saber si queda alguien que lo use es el problema de la recolección de basura distribuida.
+b) Porque Ice no permite quitar sirvientes de un adaptador una vez activado.
+c) Porque los objetos creados por una factoría no tienen identidad.
+d) Porque destruir un objeto obliga a reiniciar el servidor.
+R: a
+E: La correcta es la a). El servidor no puede saber si alguien sigue teniendo el proxy: el cliente pudo caerse (dejando el objeto «huérfano») o haber enviado la referencia a otro proceso. Averiguarlo exige conocer el estado global (incluidas referencias en mensajes en tránsito): es la recolección de basura distribuida, que no es trivial.
+b) Incorrecta. Sí se pueden quitar sirvientes en cualquier momento con adapter.remove().
+c) Incorrecta. Todos los objetos Ice tienen identidad (aunque sea un UUID).
+d) Incorrecta. No hace falta reiniciar nada para quitar un sirviente.
+Fuente: ice-manual.pdf, §6.2 (Destrucción de objetos).
+Verificación: comprobada
+---
+P: Se modifica la factoría para que destruya un objeto si no recibe invocaciones durante cierto tiempo (ejercicio E 6.04). ¿Qué problema puede causar?
+a) Un cliente legítimo que tarda en volver a usar el objeto se lo puede encontrar destruido.
+b) Ice no puede medir el tiempo entre invocaciones.
+c) Los objetos ya no podrían crearse con addWithUUID.
+d) Ninguno: es la solución completa a la recolección de basura distribuida.
+R: a
+E: La correcta es la a). Un temporizador no distingue entre un cliente que ha muerto y uno que simplemente está ocupado o tiene una red lenta. Si el plazo vence, el objeto se destruye aunque alguien todavía lo necesitara.
+b) Incorrecta. El sirviente puede guardar la hora de la última invocación sin problema.
+c) Incorrecta. La forma de crear los objetos no cambia.
+d) Incorrecta. Es una aproximación (parecida a los arrendamientos o leases), no una solución exacta.
+Fuente: ice-manual.pdf, §6.2, ejercicio E 6.04.
+Verificación: deducida por IA
+
+% ======================================================================
+% FACTORÍA ICEGRID (manual §6.3)
+% ======================================================================
+---
+T: Factoría IceGrid
+P: ¿Qué crea realmente la «Factoría IceGrid» del manual?
+a) Objetos dentro del mismo proceso de la factoría, igual que la factoría de §6.2.
+b) Servidores (procesos) a partir de una plantilla de IceGrid; cada servidor aloja un objeto Printer.
+c) Nodos IceGrid nuevos en otros ordenadores.
+d) Registries replicados para evitar el punto único de fallo.
+R: b
+E: La correcta es la b). IceGrid es un gestor de servidores: la factoría instancia una plantilla de servidor (server-template) y arranca ese servidor, que a su vez sirve un objeto Printer. Por eso el manual dice que, siendo precisos, es una factoría de servidores.
+a) Incorrecta. Esa es la factoría de §6.2. La de IceGrid crea un proceso nuevo por cada objeto.
+c) Incorrecta. Los nodos (icegridnode) los arranca quien administra el sistema; la factoría usa un nodo que ya existe (node1).
+d) Incorrecta. La replicación del Registry se configura aparte (capítulo 7). No es cosa de la factoría.
+Fuente: ice-manual.pdf, §6.3 (Factoría IceGrid).
+Verificación: comprobada
+---
+P: Comparada con la factoría de objetos de §6.2, ¿qué inconveniente y qué ventaja tiene la Factoría IceGrid?
+a) Inconveniente: crear procesos cuesta mucho más que crear objetos. Ventaja: puede repartir los servidores en distintos nodos y apagarlos solos cuando están ociosos.
+b) Inconveniente: no puede devolver proxies. Ventaja: no necesita el Registry.
+c) Inconveniente: solo funciona con proxies directos. Ventaja: usa menos memoria.
+d) No hay diferencias: las dos crean objetos en el mismo proceso.
+R: a
+E: La correcta es la a). Cada objeto supone un proceso nuevo, que consume muchos más recursos que un sirviente dentro de un proceso existente. A cambio aprovecha IceGrid: puede colocar servidores en distintos nodos y desactivarlos automáticamente con Ice.ServerIdleTime.
+b) Incorrecta. Sí devuelve el proxy del nuevo objeto, y necesita el Registry para crear y arrancar servidores.
+c) Incorrecta. Al contrario: se apoya en adaptadores registrados y proxies indirectos.
+d) Incorrecta. La de IceGrid crea procesos, no objetos en el mismo proceso.
+Fuente: ice-manual.pdf, §6.3.
+Verificación: comprobada
+---
+P: En la plantilla de la Factoría IceGrid aparece:
+```
+<server id="${name}" activation="on-demand" exe="./printer-server.py" pwd=".">
+  <properties>
+    <property name="Ice.ServerIdleTime" value="5"/>
+    <property name="Identity" value="${name}"/>
+  </properties>
+  <adapter name="PrinterAdapter" endpoints="default" id="${server}.PrinterAdapter"/>
+</server>
+```
+¿Qué consigue `Ice.ServerIdleTime` con valor 5?
+a) Que el servidor se apague solo tras 5 segundos sin actividad.
+b) Que el servidor tarde 5 segundos en arrancar.
+c) Que el cliente espere como máximo 5 segundos la respuesta (timeout).
+d) Que el Registry compruebe cada 5 segundos si el servidor sigue vivo.
+R: a
+E: La correcta es la a). Ice.ServerIdleTime hace que el communicator del servidor se apague tras ese número de segundos sin invocaciones. Junto con activation="on-demand", el servidor solo consume recursos mientras se usa: se arranca al pedirlo y se para al quedarse ocioso.
+b) Incorrecta. No retrasa el arranque.
+c) Incorrecta. El tiempo de espera del cliente se configura en el proxy (por ejemplo, ice_timeout), no con esta propiedad.
+d) Incorrecta. No es un intervalo de comprobación del Registry.
+Fuente: ice-manual.pdf, §3.7 (Activación y desactivación implícita) y §6.3, listado 6.8.
+Verificación: comprobada
+---
+P: En la misma plantilla, ¿qué significa `activation="on-demand"`?
+a) Que el Registry arranca el servidor automáticamente cuando un cliente intenta resolver (a través del Locator) un proxy indirecto de sus objetos.
+b) Que el servidor solo se arranca a mano desde icegridgui.
+c) Que el servidor se arranca siempre al arrancar el nodo y nunca se para.
+d) Que cada invocación arranca un proceso nuevo.
+R: a
+E: La correcta es la a). Con activación bajo demanda (implícita), el Registry usa las peticiones al Locator como señal: si un cliente quiere hablar con un adaptador de ese servidor y no está arrancado, IceGrid lo arranca en ese momento.
+b) Incorrecta. Eso es activation="manual".
+c) Incorrecta. Eso es activation="always".
+d) Incorrecta. El servidor se arranca una vez y atiende todas las invocaciones mientras esté en marcha.
+Fuente: ice-manual.pdf, §3.7 (Activación y desactivación implícita).
+Verificación: comprobada
+---
+P: En la plantilla aparece `id="${server}.PrinterAdapter"` para el adaptador. ¿Por qué el identificador del adaptador usa `${server}`?
+a) Para que cada servidor creado con la plantilla tenga un AdapterId distinto, aunque el nombre interno del adaptador (PrinterAdapter) sea el mismo en todos.
+b) Porque el AdapterId debe coincidir con el nombre del ejecutable.
+c) Para que todos los servidores compartan el mismo AdapterId y se repartan la carga.
+d) Porque IceGrid no permite adaptadores con puntos en el nombre.
+R: a
+E: La correcta es la a). ${server} se sustituye por el nombre del servidor (printer1, printer2…). Así cada instancia publica un identificador único (printer1.PrinterAdapter, printer2.PrinterAdapter) y el Locator puede distinguirlas, aunque el código use siempre createObjectAdapter("PrinterAdapter").
+b) Incorrecta. El AdapterId no tiene nada que ver con el ejecutable.
+c) Incorrecta. Dos adaptadores con el mismo AdapterId darían conflicto; para repartir carga se usan grupos de réplicas.
+d) Incorrecta. Los puntos están permitidos; precisamente aparecen en el resultado.
+Fuente: ice-manual.pdf, §3.5.2 (identificador público del adaptador) y §6.3.
+Verificación: comprobada
+---
+P: ¿Qué pasos sigue el `make()` de la Factoría IceGrid (icegrid-factory/factory.py)?
+a) Obtiene el Registry, crea una sesión de administración, comprueba el nodo y la plantilla, y si el servidor existe lo arranca si está inactivo; si no existe, lo instancia a partir de la plantilla y lo arranca.
+b) Crea un sirviente PrinterI con addWithUUID y devuelve su proxy.
+c) Lanza un proceso nuevo con subprocess y le pasa el nombre por la línea de órdenes.
+d) Busca el nombre en un contenedor de objetos y, si no lo encuentra, lanza NoSuchKey.
+R: a
+E: La correcta es la a). La factoría usa la API de administración de IceGrid: sesión con createAdminSession (credenciales de prueba), comprobación de que existen el nodo y la plantilla, y después getServerState/startServer si el servidor ya existe, o instantiateServer y startServer si no.
+b) Incorrecta. Eso hace la factoría de objetos de §6.2.
+c) Incorrecta. Los procesos los arranca IceGrid (el nodo), no la factoría directamente.
+d) Incorrecta. Eso describe el get() del contenedor de objetos.
+Fuente: ice-manual.pdf, §6.3 (resumen de make()), y hello.ice/icegrid-factory/factory.py.
+Verificación: comprobada
+---
+P: En la aplicación de ejemplo (app.xml), `printer1` ya está declarado como instancia de la plantilla y `printer2` no. El cliente llama a `make("printer1")` y a `make("printer2")`. ¿Qué hace la factoría?
+a) Con printer1, solo lo arranca si está parado; con printer2, crea el servidor a partir de la plantilla y lo arranca.
+b) Crea los dos desde cero, borrando antes printer1.
+c) Con printer1 lanza FactoryError porque ya existe.
+d) Con printer2 lanza FactoryError porque no está declarado en app.xml.
+R: a
+E: La correcta es la a). Si el servidor ya existe en la aplicación, la factoría consulta su estado y lo arranca si está inactivo. Si no existe, lo instancia a partir de la plantilla PrinterTemplate y lo arranca. En ambos casos devuelve el proxy al objeto Printer.
+b) Incorrecta. No borra servidores existentes: los reutiliza.
+c) Incorrecta. Que exista no es un error; simplemente se reutiliza.
+d) Incorrecta. Precisamente para eso sirve la factoría: crear servidores que no estaban declarados.
+Fuente: ice-manual.pdf, §6.3 (cliente de ejemplo con printer1 y printer2).
+Verificación: comprobada
+---
+P: ¿Por qué se dice que la Factoría IceGrid del manual es una factoría «concreta»?
+a) Porque solo puede crear servidores con objetos Printer (usa una plantilla fija).
+b) Porque se implementa en Python y no en C++.
+c) Porque los objetos que crea son persistentes.
+d) Porque solo puede ejecutarse en el nodo node1.
+R: a
+E: La correcta es la a). Una factoría concreta fabrica un único tipo de producto. Esta siempre usa PrinterTemplate. Una factoría abstracta y genérica recibiría la aplicación, el nodo, la plantilla y sus parámetros, por ejemplo: Object* make(string app, string node, string template, Parameters params).
+b) Incorrecta. El lenguaje no tiene nada que ver con que sea concreta o abstracta.
+c) Incorrecta. La persistencia no es lo que la hace concreta.
+d) Incorrecta. Que el nodo esté fijo es un detalle del ejemplo; lo que la hace concreta es el tipo fijo de objeto.
+Fuente: ice-manual.pdf, §6.3, listado 6.9 (factoría abstracta ServerFactory).
+Verificación: comprobada
+
+% ======================================================================
+% CONTENEDOR DE OBJETOS (manual §6.1)
+% ======================================================================
+---
+T: Contenedor de objetos
+P: La interfaz del contenedor de objetos es:
+```
+dictionary<string, Object*> ObjectPrxDict;
+interface Container {
+    void link(string key, Object* proxy) throws AlreadyExists;
+    void unlink(string key) throws NoSuchKey;
+    Object* get(string key) throws NoSuchKey;
+    ObjectPrxDict list();
+};
+```
+¿Qué almacena realmente el contenedor?
+a) Referencias (proxies) a objetos que existen en otros servidores; quitarlas del contenedor no afecta a esos objetos.
+b) Copias de los sirvientes de los objetos, que se ejecutan dentro del contenedor.
+c) Los objetos completos, que se destruyen al hacer unlink().
+d) Solo los nombres de los objetos, sin forma de invocarlos.
+R: a
+E: La correcta es la a). El tipo es Object*, es decir, proxies. El contenedor es como una agenda de direcciones: guarda cómo llegar a los objetos, pero los objetos viven en sus propios servidores. Añadir o quitar una referencia no les afecta.
+b) Incorrecta. Los sirvientes no viajan: solo viajan los proxies.
+c) Incorrecta. unlink() solo borra la entrada del diccionario; el objeto sigue existiendo.
+d) Incorrecta. Guarda proxies completos, con los que sí se puede invocar a los objetos.
+Fuente: ice-manual.pdf, §6.1 (Contenedor de objetos).
+Verificación: comprobada
+---
+P: Un cliente obtiene con `container.get("printer1")` un proxy de tipo `Object*` y quiere invocar `write()` sobre él. ¿Qué debe hacer antes?
+a) Convertirlo con `Example.PrinterPrx.checkedCast(proxy)`.
+b) Nada: un Object* ya permite invocar write().
+c) Pedirle al contenedor que lo convierta con `container.cast()`.
+d) Crear un nuevo sirviente PrinterI en el cliente.
+R: a
+E: La correcta es la a). El contenedor guarda proxies genéricos (Object*) para poder almacenar cualquier tipo de objeto. Es el cliente quien sabe qué tipo espera y aplica el molde (cast) al tipo concreto.
+b) Incorrecta. Un Object* genérico solo tiene las operaciones comunes (ice_ping, ice_isA…), no write().
+c) Incorrecta. La interfaz del contenedor no tiene ninguna operación cast().
+d) Incorrecta. Crear un sirviente en el cliente no tiene nada que ver con invocar un objeto remoto.
+Fuente: ice-manual.pdf, §6.1 («será el cliente del servicio el encargado de aplicar el molde al tipo concreto»).
+Verificación: comprobada
+---
+P: ¿Qué ocurre si un cliente hace `container.link("printer1", proxy)` cuando ya existe la clave "printer1"?
+a) Se lanza la excepción remota AlreadyExists y no se sobrescribe la entrada.
+b) Se sustituye el proxy anterior por el nuevo.
+c) Se guardan los dos proxies bajo la misma clave.
+d) Se lanza NoSuchKey.
+R: a
+E: La correcta es la a). El sirviente comprueba si la clave ya está en el diccionario y, si es así, lanza AlreadyExists. Así no se pueden sobrescribir entradas por error.
+b) Incorrecta. El código no sobrescribe: lanza la excepción antes de guardar nada.
+c) Incorrecta. Es un diccionario: cada clave tiene un solo valor.
+d) Incorrecta. NoSuchKey es la excepción de unlink() y get() cuando la clave no existe.
+Fuente: ice-manual.pdf, §6.1, listado 6.2.
+Verificación: comprobada
+---
+P: ¿Qué problema tiene el método `list()` del contenedor cuando guarda miles de referencias, y cómo se suele resolver?
+a) Intenta devolver todo en un solo mensaje, lo que es poco eficiente o imposible; se resuelve con iteradores o paginadores.
+b) Devuelve las referencias desordenadas; se resuelve ordenándolas en el servidor.
+c) No se puede invocar de forma remota; se resuelve haciéndolo oneway.
+d) Devuelve copias de los objetos; se resuelve devolviendo proxies.
+R: a
+E: La correcta es la a). list() devuelve el diccionario entero en una sola respuesta. Con muchos elementos el mensaje es enorme. Las soluciones son un iterador (un objeto con estado que va dando bloques) o un paginador (sin estado: el cliente pide la página que quiera).
+b) Incorrecta. El orden no es el problema de escalabilidad.
+c) Incorrecta. list() devuelve un valor, así que no puede ser oneway; y sí se puede invocar de forma remota.
+d) Incorrecta. list() ya devuelve proxies (ObjectPrxDict), no copias de objetos.
+Fuente: ice-manual.pdf, §6.1 (Escalabilidad).
+Verificación: comprobada
+---
+P: Para recorrer un contenedor enorme se plantean un iterador remoto y un paginador. ¿Qué diferencia hay?
+a) El iterador es un objeto con estado (y difícil de liberar, expuesto a ataques DoS); el paginador no tiene estado, pero obliga a tolerar cambios entre páginas.
+b) El iterador no tiene estado y el paginador sí.
+c) Los dos devuelven todo el contenido en un solo mensaje.
+d) El paginador solo funciona con proxies directos.
+R: a
+E: La correcta es la a). El iterador recuerda por dónde va cada cliente: el servidor no sabe cuándo dejará de usarse, y alguien podría crear miles para saturarlo (DoS). El paginador no guarda nada: el cliente pide la página N, pero si se añaden o quitan elementos entre peticiones, las páginas cambian y hay que aceptar esas inconsistencias.
+b) Incorrecta. Es al revés.
+c) Incorrecta. Los dos existen precisamente para no devolverlo todo de golpe.
+d) Incorrecta. El tipo de proxy no tiene nada que ver.
+Fuente: ice-manual.pdf, §6.1 (Escalabilidad).
+Verificación: comprobada
+---
+P: ¿Qué limitación de persistencia tiene el contenedor de objetos del manual?
+a) Si el servidor que lo aloja se reinicia o falla, se pierden todas las referencias guardadas.
+b) Los objetos referenciados se destruyen al reiniciar el contenedor.
+c) Las referencias caducan al cabo de 5 segundos.
+d) Ninguna: Ice guarda automáticamente el diccionario en disco.
+R: a
+E: La correcta es la a). El sirviente guarda los proxies en un diccionario en memoria. Si el proceso se reinicia, el diccionario empieza vacío. Habría que añadir persistencia (por ejemplo, un fichero o una base de datos).
+b) Incorrecta. Los objetos viven en otros servidores; reiniciar el contenedor no les afecta.
+c) Incorrecta. No hay caducidad en el código del ejemplo.
+d) Incorrecta. Ice no guarda el estado de los sirvientes por su cuenta.
+Fuente: ice-manual.pdf, §6.1 (Persistencia).
+Verificación: comprobada
+---
+P: ¿Qué servicio de IceGrid se parece al contenedor de objetos, porque permite obtener la referencia de un objeto solo con su nombre?
+a) Los objetos bien conocidos (well-known objects), que se invocan con un proxy formado solo por la identidad, por ejemplo `printer1`.
+b) Los grupos de réplicas.
+c) Las plantillas de servidor.
+d) La activación bajo demanda.
+R: a
+E: La correcta es la a). Un objeto bien conocido se registra en el Registry y el Locator lo resuelve solo por su identidad: el proxy «printer1» basta, sin «@ adaptador». El manual dice que el contenedor es más adecuado para objetos efímeros o menos importantes.
+b) Incorrecta. Un grupo de réplicas agrupa adaptadores para replicar, no asocia nombres a objetos sueltos.
+c) Incorrecta. Una plantilla describe cómo crear servidores.
+d) Incorrecta. La activación bajo demanda arranca servidores; no es un directorio de objetos.
+Fuente: ice-manual.pdf, §6.1 y §3.6 (Objetos bien conocidos).
+Verificación: comprobada
+
+% ======================================================================
+% DEFAULT SERVANT (manual §6.4)
+% ======================================================================
+---
+T: Default servant
+P: ¿Qué permite el patrón «default servant» (sirviente por defecto)?
+a) Que un único sirviente atienda a muchos objetos del mismo tipo (incluso un número indefinido), distinguiéndolos por current.id.
+b) Que un objeto tenga varios sirvientes que se reparten las invocaciones.
+c) Que un cliente invoque objetos sin necesidad de proxy.
+d) Que el adaptador cree un sirviente nuevo para cada invocación.
+R: a
+E: La correcta es la a). En lugar de registrar un sirviente por cada objeto, se registra uno solo que atiende a todas las identidades que no estén en el mapa de sirvientes activos (ASM). Dentro de cada método, current.id le dice para qué objeto es la invocación.
+b) Incorrecta. Es al revés: un sirviente para muchos objetos, no muchos sirvientes para un objeto.
+c) Incorrecta. El cliente sigue necesitando un proxy con la identidad del objeto.
+d) Incorrecta. No se crea nada por invocación: siempre se usa el mismo sirviente.
+Fuente: ice-manual.pdf, §6.4 (Default servant).
+Verificación: comprobada
+---
+P: Un adaptador tiene un sirviente por defecto con categoría vacía y además un sirviente añadido con `add()` con la identidad "printer-a". Llega una invocación para "printer-a". ¿Quién la atiende?
+a) El sirviente añadido con add(), porque el adaptador busca primero en el ASM y solo usa el sirviente por defecto si no encuentra la identidad.
+b) El sirviente por defecto, porque siempre tiene prioridad.
+c) Los dos, uno después del otro.
+d) Ninguno: se lanza una excepción por identidad duplicada.
+R: a
+E: La correcta es la a). El orden de búsqueda es: primero la tabla de sirvientes registrados de la forma habitual (ASM); si la identidad no está, entonces el sirviente por defecto de su categoría.
+b) Incorrecta. El sirviente por defecto es el último recurso, no el primero.
+c) Incorrecta. Cada invocación la atiende un solo sirviente.
+d) Incorrecta. No hay conflicto: el sirviente por defecto no ocupa ninguna identidad concreta.
+Fuente: ice-manual.pdf, §6.4.
+Verificación: comprobada
+---
+P: En el ejemplo de sirviente por defecto del manual aparece:
+```
+def ensure_valid_object(self, identity):
+    if identity.name not in self.valid_identities:
+        raise Ice.ObjectNotExistException()
+
+def ice_ping(self, current=None):
+    self.ensure_valid_object(current.id)
+```
+¿Por qué hace falta redefinir `ice_ping()`?
+a) Porque el sirviente por defecto atendería cualquier identidad, y así un ice_ping a un objeto que no existe responde ObjectNotExistException como debe.
+b) Porque Ice no implementa ice_ping en los sirvientes normales.
+c) Para que ice_ping mida la latencia de la red.
+d) Para registrar el objeto en el Locator.
+R: a
+E: La correcta es la a). Como el sirviente por defecto recibe invocaciones para cualquier identidad, sin esta comprobación un ice_ping a cualquier nombre inventado diría que el objeto existe. Al redefinirlo, solo las identidades válidas responden; el resto lanza ObjectNotExistException.
+b) Incorrecta. ice_ping existe en todos los objetos Ice; aquí se redefine para cambiar su comportamiento.
+c) Incorrecta. ice_ping solo comprueba que el objeto existe y responde.
+d) Incorrecta. ice_ping no registra nada.
+Fuente: ice-manual.pdf, §6.4, listado 6.10.
+Verificación: comprobada
+---
+P: ¿Cómo se registra un sirviente por defecto en el adaptador y cómo obtiene el servidor proxies para sus objetos?
+a) `adapter.addDefaultServant(servant, category='')` y `adapter.createDirectProxy(identidad)` para cada identidad.
+b) `adapter.add(servant, Ice.stringToIdentity('*'))` y `ic.stringToProxy('*')`.
+c) `adapter.addWithUUID(servant)` repetido para cada identidad.
+d) `ic.createObjectAdapter('default')` y `adapter.add(servant, identidad)`.
+R: a
+E: La correcta es la a). addDefaultServant() registra el sirviente para una categoría (vacía = cualquier identidad). Como no hay ninguna entrada en el ASM, los proxies se fabrican con createDirectProxy() para cada identidad que se quiera ofrecer.
+b) Incorrecta. '*' no es un comodín en las identidades de Ice; add() registraría un objeto con identidad literal «*».
+c) Incorrecta. Eso registraría el mismo sirviente muchas veces en el ASM: no es el patrón default servant.
+d) Incorrecta. El nombre del adaptador no tiene nada que ver con el sirviente por defecto.
+Fuente: ice-manual.pdf, §6.4, listado 6.11.
+Verificación: comprobada
+---
+P: ¿Para qué sirve la categoría al registrar un sirviente por defecto?
+a) Permite tener un sirviente por defecto distinto para cada categoría de identidad (la parte category de Ice::Identity); con categoría vacía se aplica a cualquier identidad.
+b) Indica el tipo de la interfaz que implementa el sirviente.
+c) Es el nombre del adaptador donde se registra.
+d) Limita el número máximo de objetos que puede atender.
+R: a
+E: La correcta es la a). Una identidad Ice tiene dos campos: name y category (por ejemplo, IceGrid/Locator tiene categoría IceGrid). Se puede registrar un sirviente por defecto por categoría, para que objetos de distintos tipos tengan cada uno el suyo.
+b) Incorrecta. El tipo lo da la clase del sirviente, no la categoría.
+c) Incorrecta. El adaptador ya está elegido (es el objeto sobre el que se llama al método).
+d) Incorrecta. No hay límite de objetos: esa es una de las ventajas del patrón.
+Fuente: ice-manual.pdf, §6.4.
+Verificación: comprobada
+---
+P: (Supuesto) En Spotifice, el provider quiere ofrecer cada pista como un objeto Ice con su propia identidad (el id de la pista), y hay miles de pistas. ¿Qué patrón ahorra crear un sirviente por pista?
+a) Default servant: un solo sirviente que usa current.id para saber de qué pista se trata.
+b) Factoría IceGrid: un servidor por pista.
+c) IceStorm: un canal por pista.
+d) Contenedor de objetos: guardar miles de sirvientes en un diccionario.
+R: a
+E: La correcta es la a). Todos los objetos son del mismo tipo y su comportamiento depende solo de la identidad (el id de la pista). Un sirviente por defecto atiende a todos y busca la pista con current.id.name, sin ocupar memoria por cada objeto.
+b) Incorrecta. Un proceso por pista sería carísimo en recursos.
+c) Incorrecta. IceStorm sirve para difundir eventos, no para dar identidad a muchos objetos.
+d) Incorrecta. El contenedor guarda proxies, no sirvientes, y seguiría haciendo falta crear un sirviente por pista.
+Fuente: ice-manual.pdf, §6.4, aplicado al proyecto Spotifice (supuesto propio).
+Verificación: deducida por IA
+
+% ======================================================================
+% ICESTORM (manual capítulo 4)
+% ======================================================================
+---
+T: IceStorm
+P: ¿Qué propaga IceStorm a los suscriptores, a diferencia de servicios como DDS o JMS?
+a) Invocaciones a métodos de una interfaz Slice.
+b) Objetos con datos (estilo DTO) que el suscriptor debe deserializar.
+c) Ficheros completos.
+d) Mensajes de texto plano sin tipo.
+R: a
+E: La correcta es la a). En IceStorm el publicador invoca un método (por ejemplo, write()) sobre el proxy del publicador del canal, y el canal repite esa invocación sobre cada suscriptor. Es una versión distribuida del patrón observador.
+b) Incorrecta. Eso es lo habitual en otros middlewares (CORBA Notification Service, DDS, JMS). IceStorm propaga invocaciones.
+c) Incorrecta. No es un servicio de transferencia de ficheros.
+d) Incorrecta. Los eventos tienen el tipo de la interfaz Slice, no son texto suelto.
+Fuente: ice-manual.pdf, capítulo 4 (Difusión de eventos).
+Verificación: comprobada
+---
+P: ¿Por qué el publicador de IceStorm usa `uncheckedCast` y no `checkedCast`?
+```
+publisher = topic.getPublisher()
+printer = Example.PrinterPrx.uncheckedCast(publisher)
+```
+a) Porque el objeto publicador del canal no implementa realmente ninguna interfaz concreta, así que checkedCast fallaría.
+b) Porque checkedCast no existe en Python.
+c) Porque uncheckedCast es más seguro.
+d) Porque el publicador es un proxy oneway y checkedCast solo funciona con oneway.
+R: a
+E: La correcta es la a). El publicador es un objeto especial que acepta cualquier invocación y la reenvía a los suscriptores. Si se le pregunta con checkedCast si es un Printer (ice_isA), dice que no. uncheckedCast no pregunta: simplemente da al proxy el tipo deseado.
+b) Incorrecta. checkedCast sí existe en Python (se usa con el TopicManager).
+c) Incorrecta. Es al revés: checkedCast es el que comprueba el tipo. Aquí se usa uncheckedCast porque la comprobación fallaría.
+d) Incorrecta. checkedCast necesita respuesta, así que no funciona con proxies oneway; y el motivo aquí es el tipo, no el modo.
+Fuente: ice-manual.pdf, capítulo 4, listado 4.2.
+Verificación: comprobada
+---
+P: ¿Qué hace este fragmento del suscriptor?
+```
+try:
+    topic = topic_mgr.retrieve(topic_name)
+except IceStorm.NoSuchTopic:
+    topic = topic_mgr.create(topic_name)
+topic.subscribeAndGetPublisher(qos, subscriber)
+```
+a) Obtiene el canal (o lo crea si no existe) y suscribe al objeto del suscriptor, pasándole al canal su proxy.
+b) Crea siempre un canal nuevo y publica un evento en él.
+c) Borra el canal y lo vuelve a crear para vaciarlo.
+d) Pide al canal el proxy del publicador para enviar eventos.
+R: a
+E: La correcta es la a). retrieve() busca el canal; si no existe lanza NoSuchTopic y entonces se crea. Después subscribeAndGetPublisher() le da al canal el proxy del objeto suscriptor para que le reenvíe los eventos.
+b) Incorrecta. Solo crea el canal si no existía, y aquí no se publica nada.
+c) Incorrecta. No se borra ningún canal.
+d) Incorrecta. Eso es getPublisher(), que usa el publicador.
+Fuente: ice-manual.pdf, capítulo 4, listado 4.1.
+Verificación: comprobada
+---
+P: En IceStorm, ¿qué papel tienen el suscriptor y el publicador desde el punto de vista de Ice?
+a) El suscriptor es un servidor (necesita un adaptador y un sirviente para recibir invocaciones) y el publicador es como un cliente.
+b) El suscriptor es un cliente y el publicador un servidor.
+c) Los dos son clientes; solo IceStorm es servidor.
+d) Los dos son servidores y se invocan directamente entre ellos.
+R: a
+E: La correcta es la a). El canal invoca métodos sobre el suscriptor, así que el suscriptor debe tener un adaptador activado y un sirviente (PrinterI). El publicador solo invoca métodos sobre el proxy del publicador del canal: no necesita adaptador.
+b) Incorrecta. Es al revés.
+c) Incorrecta. El suscriptor recibe invocaciones, así que es servidor.
+d) Incorrecta. Publicador y suscriptor no se conocen: todo pasa por el canal.
+Fuente: ice-manual.pdf, capítulo 4 («Si el suscriptor es como un servidor, el publicador es como un cliente»).
+Verificación: comprobada
+---
+P: ¿Qué tipo de invocaciones puede propagar un canal de IceStorm?
+a) Solo invocaciones oneway o datagram, es decir, operaciones sin valor de retorno.
+b) Cualquier invocación, y el canal devuelve al publicador la respuesta del primer suscriptor.
+c) Solo invocaciones twoway, para confirmar la entrega.
+d) Solo invocaciones AMI.
+R: a
+E: La correcta es la a). Si una operación devolviera un valor, el canal tendría que juntar las respuestas de todos los suscriptores hacia un único publicador, lo que no tiene sentido. Por eso solo se propagan operaciones sin retorno, enviadas como oneway o datagram.
+b) Incorrecta. El canal no devuelve respuestas de los suscriptores.
+c) Incorrecta. Twoway implicaría esperar respuesta, justo lo que IceStorm evita.
+d) Incorrecta. AMI es una forma de invocar en el cliente, no una restricción de IceStorm.
+Fuente: ice-manual.pdf, capítulo 4.
+Verificación: comprobada
+---
+P: Un canal de IceStorm se usa para eventos de la interfaz Printer. Por error, se suscribe un objeto que implementa otra interfaz. ¿Qué ocurre al publicar un evento?
+a) El suscriptor eleva una excepción al recibir la invocación y el canal lo des-suscribe inmediatamente.
+b) El suscriptor ignora el evento y sigue suscrito.
+c) El canal convierte el evento a la interfaz del suscriptor.
+d) El publicador recibe la excepción del suscriptor.
+R: a
+E: La correcta es la a). El canal reenvía la invocación (por ejemplo, write()) a todos sus suscriptores. Si un suscriptor no tiene esa operación, falla, y IceStorm lo saca del canal. Por eso hay que crear canales distintos para cada interfaz.
+b) Incorrecta. No lo ignora: la invocación falla.
+c) Incorrecta. IceStorm reenvía la invocación tal cual; no traduce entre interfaces.
+d) Incorrecta. Publicador y suscriptor están desacoplados: el publicador no se entera de los fallos de los suscriptores.
+Fuente: ice-manual.pdf, capítulo 4.
+Verificación: comprobada
+---
+P: ¿Qué objeto de IceStorm permite listar, crear y destruir canales, y dónde residen los canales?
+a) El TopicManager; los canales residen en el mismo servidor que el TopicManager, que es quien los crea.
+b) El Locator; los canales residen en cada suscriptor.
+c) El publicador; los canales residen en el proceso del publicador.
+d) IceBox; los canales residen en un fichero de configuración.
+R: a
+E: La correcta es la a). El TopicManager es el punto de entrada: se obtiene su proxy desde una propiedad (IceStorm.TopicManager.Proxy) y con él se crean o recuperan canales. Los canales son objetos del mismo servidor IceStorm.
+b) Incorrecta. El Locator resuelve proxies indirectos; no gestiona canales.
+c) Incorrecta. El publicador no aloja canales; solo usa el proxy publicador del canal.
+d) Incorrecta. IceBox es el servidor de aplicaciones que carga IceStorm, pero los canales son objetos gestionados por el TopicManager.
+Fuente: ice-manual.pdf, capítulo 4.
+Verificación: comprobada
+---
+P: ¿Cómo se arranca el servicio IceStorm?
+a) Como un servicio que carga IceBox (el servidor de aplicaciones de Ice): `icebox --Ice.Config=icebox.config`, con la propiedad `IceBox.Service.IceStorm=IceStormService,37:createIceStorm ...`.
+b) Ejecutando `icestorm.py` con Python.
+c) Lo arranca automáticamente el primer publicador que publica.
+d) Con `icegridregistry --Ice.Config=icestorm.config`.
+R: a
+E: La correcta es la a). IceStorm está implementado como una biblioteca dinámica (un servicio) que se lanza dentro de IceBox. La configuración de IceStorm (endpoints del TopicManager y de los publicadores, directorio de la base de datos) va en otro fichero, icestorm.config.
+b) Incorrecta. IceStorm no es un script de Python.
+c) Incorrecta. El servicio tiene que estar en marcha antes de que nadie publique o se suscriba.
+d) Incorrecta. icegridregistry arranca el Registry de IceGrid, no IceStorm.
+Fuente: ice-manual.pdf, §4.1 (Arranque del servicio).
+Verificación: comprobada
+---
+P: En la configuración de IceStorm aparece `IceStorm.LMDB.Path=db`. ¿Para qué sirve?
+a) Es el directorio donde IceStorm guarda su configuración (canales y suscripciones), que es persistente; hay que crearlo antes de arrancar.
+b) Es la ruta del ejecutable de IceStorm.
+c) Es el directorio donde se guardan todos los eventos publicados para reenviarlos más tarde.
+d) Es la base de datos del Registry de IceGrid.
+R: a
+E: La correcta es la a). IceStorm guarda en ese directorio su estado (los canales y sus suscriptores) para que sobreviva a reinicios. Por eso el manual hace mkdir db antes de arrancar IceBox.
+b) Incorrecta. El ejecutable se indica al lanzar icebox, no con esta propiedad.
+c) Incorrecta. IceStorm no es una cola: no almacena los eventos para quien se suscriba después.
+d) Incorrecta. La del Registry es IceGrid.Registry.LMDB.Path.
+Fuente: ice-manual.pdf, §4.1, listado 4.4.
+Verificación: comprobada
+---
+P: Un publicador de IceStorm envía 10 eventos y, después, arranca un suscriptor nuevo y se suscribe al canal. ¿Qué recibe el suscriptor?
+a) Solo los eventos que se publiquen a partir de su suscripción; los 10 anteriores no le llegan.
+b) Los 10 eventos anteriores y luego los nuevos.
+c) Solo el último de los 10 eventos anteriores.
+d) Nada: un canal solo admite suscriptores antes del primer evento.
+R: a
+E: La correcta es la a). IceStorm reenvía cada invocación a los suscriptores que hay en ese momento. No guarda los eventos para entregarlos más tarde: lo que se publicó antes de suscribirse se pierde para ese suscriptor (acoplamiento en tiempo).
+b) Incorrecta. Eso haría una cola o una suscripción persistente; IceStorm no guarda los eventos.
+c) Incorrecta. No hay mensajes retenidos como el retain de MQTT.
+d) Incorrecta. Se puede suscribir en cualquier momento.
+Fuente: ice-manual.pdf, capítulo 4 (el canal envía la invocación a todos sus suscriptores). Coulouris, cap. 6 (acoplamiento en tiempo).
+Verificación: deducida por IA
+---
+P: Durante las primeras fases de desarrollo de una aplicación con IceStorm, ¿qué ventaja da que los eventos sean invocaciones?
+a) Se puede quitar temporalmente el canal e invocar directamente a un suscriptor, porque el suscriptor es un objeto Ice normal.
+b) No hace falta definir ninguna interfaz Slice.
+c) Los eventos pueden devolver valores al publicador.
+d) Se puede prescindir del adaptador en el suscriptor.
+R: a
+E: La correcta es la a). Como el suscriptor implementa una interfaz normal (Printer), un cliente cualquiera puede invocarlo directamente con su proxy. Así se prueba el protocolo sin montar IceStorm.
+b) Incorrecta. Sí hace falta la interfaz: es justamente lo que se invoca.
+c) Incorrecta. Las operaciones propagadas por IceStorm no devuelven valores.
+d) Incorrecta. El suscriptor sigue necesitando adaptador para recibir invocaciones.
+Fuente: ice-manual.pdf, §4.1 («es posible eliminar temporalmente el canal de eventos e invocar directamente a un solo suscriptor»).
+Verificación: comprobada
+---
+P: En la federación de canales de eventos, ¿qué tipo de federación permite aplicar políticas complejas (por ejemplo, reenviar los eventos de presencia solo de noche como alarmas de intrusión)?
+a) La federación indirecta, a través de un componente de contexto.
+b) La federación directa.
+c) La federación remota.
+d) Ninguna: los canales federados siempre reenvían todos los eventos.
+R: a
+E: La correcta es la a). En la federación indirecta hay un objeto intermedio (componente de contexto) entre los dos canales que decide qué eventos pasan y cuándo. Además permite federar canales de distinto tipo.
+b) Incorrecta. La directa une canales del mismo tipo y reenvía según las políticas básicas del servicio.
+c) Incorrecta. La remota se refiere a atravesar redes ajenas o inseguras (con conexión segura); puede ser directa o indirecta.
+d) Incorrecta. Con costes y componentes de contexto se puede limitar lo que se reenvía.
+Fuente: ice-manual.pdf, §4.2 (Federación de canales).
+Verificación: comprobada
+---
+P: En la propagación entre canales federados, un enlace tiene coste 5. ¿Qué mensajes se propagan por él?
+a) Los mensajes cuyo coste sea igual o inferior a 5 (y los de coste 0, que se envían siempre).
+b) Solo los mensajes de coste mayor que 5.
+c) Todos los mensajes, el coste solo sirve para ordenarlos.
+d) Ninguno: un enlace con coste distinto de 0 no propaga mensajes.
+R: a
+E: La correcta es la a). La política de costes evita bucles y sobrecarga: un mensaje pasa por un enlace si su coste es igual o inferior al del enlace. Un mensaje de coste 0 pasa por todos, y un enlace de coste 0 deja pasar todos. Además, los mensajes nunca se propagan más allá de un solo enlace.
+b) Incorrecta. Es al revés: pasan los de coste menor o igual.
+c) Incorrecta. El coste sí filtra lo que se propaga.
+d) Incorrecta. Un enlace con coste mayor que 0 propaga los mensajes de coste menor o igual.
+Fuente: ice-manual.pdf, §4.2.1 (Propagación entre canales de eventos federados).
+Verificación: comprobada
+---
+P: (Supuesto) En Spotifice se quiere que todos los controles que estén abiertos se enteren cuando un render cambia de pista, sin que el render conozca a los controles. ¿Qué es lo más adecuado?
+a) Un canal de IceStorm: el render publica en él y los controles se suscriben con un objeto que implementa la interfaz de notificación.
+b) Que el render guarde una lista de proxies de los controles y los invoque uno a uno.
+c) Que cada control llame a get_current_track() cada segundo (polling).
+d) Una factoría de renders.
+R: a
+E: La correcta es la a). Es el caso típico de publicación-suscripción: un emisor y un número variable de interesados que no se conocen. IceStorm desacopla al render (publicador) de los controles (suscriptores).
+b) Incorrecta. Funcionaría, pero acopla el render a los controles: tendría que gestionar altas, bajas y fallos de cada uno, que es justo lo que hace IceStorm.
+c) Incorrecta. El polling gasta tráfico continuamente y detecta los cambios con retraso.
+d) Incorrecta. Una factoría crea objetos; no difunde notificaciones.
+Fuente: ice-manual.pdf, capítulo 4, aplicado a Spotifice (supuesto propio).
+Verificación: deducida por IA
+
+% ======================================================================
+% ICEGRID Y REPLICACIÓN (manual capítulos 3 y 7)
+% ======================================================================
+---
+T: IceGrid y replicación
+P: ¿Qué componentes forman IceGrid?
+a) El Registry (base de datos y servicio Locator), un IceGrid Node en cada nodo de cómputo y las herramientas de administración icegridadmin e icegridgui.
+b) Solo el Locator y los clientes.
+c) IceBox, IceStorm y el TopicManager.
+d) Un adaptador por cada objeto y un servidor web.
+R: a
+E: La correcta es la a). El Registry guarda la información de la aplicación (objetos, adaptadores, nodos) y ofrece el Locator. Cada ordenador que vaya a ejecutar servidores corre un icegridnode. icegridadmin (línea de órdenes) e icegridgui (gráfica) sirven para administrar.
+b) Incorrecta. El Locator forma parte del Registry, y faltan los nodos.
+c) Incorrecta. Eso son los componentes de IceStorm, otro servicio.
+d) Incorrecta. No describe IceGrid.
+Fuente: ice-manual.pdf, §3.2.1 (Componentes de IceGrid).
+Verificación: comprobada
+---
+P: ¿Copia IceGrid los programas de los servidores a los nodos donde se van a ejecutar?
+a) No: IceGrid solo los arranca y los para; el despliegue de los ficheros se hace aparte (en el manual, con Ansible).
+b) Sí: al guardar la aplicación en el Registry, se copian automáticamente.
+c) Sí, pero solo si el servidor tiene activation="on-demand".
+d) No hace falta, porque los servidores se ejecutan dentro del Registry.
+R: a
+E: La correcta es la a). El descriptor de la aplicación solo dice qué programa ejecutar y en qué directorio. Que los ficheros estén ahí es tarea nuestra: el manual usa un playbook de Ansible que copia la «distribución» a cada nodo.
+b) Incorrecta. Guardar en el Registry solo guarda la descripción.
+c) Incorrecta. El modo de activación no tiene nada que ver con copiar ficheros.
+d) Incorrecta. Los servidores se ejecutan en los nodos, como procesos separados.
+Fuente: ice-manual.pdf, §3.4 y §3.5.1 (Despliegue de la aplicación).
+Verificación: comprobada
+---
+P: ¿Qué diferencia hay entre los proxies `printer1 @ PrinterServer1.PrinterAdapter` y `printer1` en una aplicación IceGrid?
+a) Los dos son indirectos: el primero indica la identidad y el adaptador registrado; el segundo es un objeto bien conocido que el Locator resuelve solo por su identidad.
+b) El primero es directo y el segundo indirecto.
+c) El segundo no se puede resolver: le faltan los endpoints.
+d) Son idénticos: el segundo es una abreviatura que solo funciona en el mismo ordenador.
+R: a
+E: La correcta es la a). identidad@adaptador pide al Locator los endpoints de ese adaptador. La identidad sola funciona si el objeto se ha declarado como bien conocido (well-known) en el Registry. Ninguno lleva endpoints, así que ambos son indirectos.
+b) Incorrecta. Un proxy directo lleva endpoints (tcp -h ... -p ...); ninguno de los dos los tiene.
+c) Incorrecta. Se resuelve a través del Locator si el objeto está declarado como bien conocido.
+d) Incorrecta. Funciona desde cualquier ordenador que tenga configurado el Locator.
+Fuente: ice-manual.pdf, §3.6 (Objetos bien conocidos).
+Verificación: comprobada
+---
+P: Un cliente invoca muchas veces el mismo proxy indirecto. ¿Cuántas veces consulta al Locator?
+a) Solo la primera vez: cachea el proxy directo y solo vuelve a preguntar si falla una invocación.
+b) Antes de cada invocación.
+c) Nunca: el proxy indirecto ya lleva los endpoints.
+d) Cada 60 segundos, aunque no haya fallos.
+R: a
+E: La correcta es la a). La primera invocación resuelve el proxy indirecto con el Locator y el runtime del cliente guarda el resultado. Si una invocación posterior falla (por ejemplo, porque el servidor se ha movido), vuelve a preguntar de forma automática.
+b) Incorrecta. Eso sería muy ineficiente; por eso existe la caché.
+c) Incorrecta. Un proxy indirecto no lleva endpoints: por eso hace falta el Locator.
+d) Incorrecta. No hay consultas periódicas; solo se vuelve a preguntar tras un fallo.
+Fuente: ice-manual.pdf, §2.4 y §3.5.3.
+Verificación: comprobada
+---
+P: Un servidor publica el proxy `alarm:tcp -h server1 -p 10001:tcp -h server2 -p 10002`, sin IceGrid. ¿Qué hace el cliente al invocarlo?
+a) Reordena los endpoints al azar (por defecto) y los prueba uno a uno hasta conectar: es un mecanismo de respaldo (failover) transparente.
+b) Envía la invocación a los dos endpoints a la vez y se queda con la primera respuesta.
+c) Usa siempre el primer endpoint y falla si no responde.
+d) Lanza una excepción porque un proxy solo puede tener un endpoint.
+R: a
+E: La correcta es la a). Un proxy puede tener varios endpoints. Con Ice.Default.EndpointSelection=random (el valor por defecto) el runtime los baraja y prueba hasta que uno conecta. Con ordered los prueba en el orden escrito.
+b) Incorrecta. No se envía a los dos: se usa una sola conexión.
+c) Incorrecta. Si el primero falla, prueba el siguiente; y por defecto ni siquiera empieza por el primero.
+d) Incorrecta. Varios endpoints son perfectamente válidos.
+Fuente: ice-manual.pdf, capítulo 7 (Replicación).
+Verificación: comprobada
+---
+P: En un grupo de réplicas de IceGrid:
+```
+<replica-group id="ToolGroup">
+    <load-balancing type="random" n-replicas="1"/>
+</replica-group>
+```
+y el cliente usa el proxy `tool1 @ ToolGroup`. ¿Qué hace el Locator?
+a) Elige al azar uno de los adaptadores del grupo y devuelve sus endpoints; con n-replicas="1" el cliente no nota que el servidor está replicado.
+b) Devuelve los endpoints de todos los adaptadores y el cliente invoca a todos.
+c) Envía la invocación al adaptador con menos carga.
+d) Lanza una excepción porque ToolGroup no es un adaptador real.
+R: a
+E: La correcta es la a). El grupo de réplicas funciona como un adaptador virtual: al resolverlo, el Locator decide qué adaptador real usar. Con type="random" elige al azar, y con n-replicas="1" el proxy directo solo incluye uno, lo que da transparencia de replicación.
+b) Incorrecta. Con n-replicas="1" solo se incluye un adaptador, y aunque hubiera varios, el cliente usaría uno.
+c) Incorrecta. Elegir por carga es el tipo adaptive.
+d) Incorrecta. Se puede usar el identificador del grupo en lugar del de un adaptador.
+Fuente: ice-manual.pdf, §7.1 (Grupo de réplicas), listado 7.1.
+Verificación: comprobada
+---
+P: Se quiere que todas las invocaciones vayan a ToolServer1 y que, solo si se cae, las atienda ToolServer2 (y vuelvan a ToolServer1 cuando se recupere). ¿Qué tipo de balanceo hay que poner en el grupo de réplicas?
+a) ordered, con un atributo priority en cada adaptador (gana el valor menor).
+b) random
+c) round-robin
+d) adaptive
+R: a
+E: La correcta es la a). Con ordered, el Locator elige siempre el adaptador disponible con menor prioridad. Es un respaldo (failover) automático: cuando vuelve el de prioridad 1, las invocaciones regresan a él.
+b) Incorrecta. random reparte al azar entre todos.
+c) Incorrecta. round-robin reparte por turnos.
+d) Incorrecta. adaptive elige el nodo menos cargado según su carga media.
+Fuente: ice-manual.pdf, §7.1, listado 7.3.
+Verificación: comprobada
+---
+P: En un grupo de réplicas de tipo adaptive aparece `load-sample="5"`. ¿Qué significa?
+a) El intervalo, en minutos, de la carga media con la que se decide (solo admite 1, 5 o 15, como el comando uptime).
+b) Que el grupo tiene 5 réplicas.
+c) Que se reparte la carga cada 5 invocaciones.
+d) Que una réplica se considera caída tras 5 segundos sin responder.
+R: a
+E: La correcta es la a). El tipo adaptive elige el nodo menos cargado. load-sample indica qué media de carga usar: la de 1, 5 o 15 minutos, que son los intervalos estándar de los sistemas POSIX.
+b) Incorrecta. El número de réplicas lo da cuántos adaptadores pertenecen al grupo.
+c) Incorrecta. No se cuenta por invocaciones.
+d) Incorrecta. No es un tiempo de espera.
+Fuente: ice-manual.pdf, §7.1, listado 7.4.
+Verificación: comprobada
+---
+P: ¿Por qué se replica el Registry de IceGrid y cómo funciona su replicación?
+a) Porque es un punto único de fallo; se usa un esquema maestro-esclavo: las réplicas esclavas pueden resolver proxies (Locator) pero no desplegar ni modificar aplicaciones.
+b) Para repartir la carga de los servidores; todas las réplicas son iguales y pueden modificar aplicaciones.
+c) Para guardar los eventos de IceStorm.
+d) No se puede replicar: solo puede haber un Registry.
+R: a
+E: La correcta es la a). Si el Registry cae, los clientes no pueden resolver proxies indirectos y la aplicación deja de funcionar. Con varias réplicas (una Master y esclavas con nombre único), los clientes pueden consultar a cualquiera. Solo el maestro puede desplegar o modificar aplicaciones.
+b) Incorrecta. Las esclavas no tienen todas las funciones del maestro.
+c) Incorrecta. El Registry no tiene nada que ver con los eventos de IceStorm.
+d) Incorrecta. Sí se puede replicar (capítulo 7.2).
+Fuente: ice-manual.pdf, §7.2 (Registry replicado).
+Verificación: comprobada
+---
+P: Con el Registry replicado (Master en registry1 y Slave1 en registry2), ¿cómo debe ser `Ice.Default.Locator` en clientes y nodos?
+a) Debe incluir los endpoints de todas las réplicas: `IceGrid/Locator -t:tcp -h registry1 -p 4061:tcp -h registry2 -p 4061`.
+b) Solo el endpoint del maestro, porque las esclavas no responden a los clientes.
+c) Solo el de la esclava, para no cargar al maestro.
+d) No hace falta: los clientes descubren las réplicas solos.
+R: a
+E: La correcta es la a). Así, si una réplica no responde, el runtime prueba la otra (failover con varios endpoints). La esclava se configura además con IceGrid.Registry.ReplicaName=Slave1.
+b) Incorrecta. Si solo estuviera el maestro, al caer este los clientes no podrían resolver nada.
+c) Incorrecta. Si cayera la esclava, pasaría lo mismo.
+d) Incorrecta. Los clientes solo conocen los endpoints que les da la configuración.
+Fuente: ice-manual.pdf, §7.2, listado 7.6.
+Verificación: comprobada
+---
+P: ¿Qué exige la replicación a los servidores para que haya transparencia de replicación?
+a) Que el cliente obtenga el mismo comportamiento y el mismo resultado sea cual sea la réplica que atienda su invocación.
+b) Que cada réplica tenga un tipo de interfaz distinto.
+c) Que el cliente indique en cada invocación qué réplica quiere.
+d) Nada: IceGrid sincroniza automáticamente el estado de los sirvientes.
+R: a
+E: La correcta es la a). El cliente no sabe qué réplica le atiende. Si el resultado dependiera de la réplica, notaría la replicación. Por eso los servidores deben diseñarse pensando en ello (por ejemplo, sin estado, o con el estado sincronizado).
+b) Incorrecta. Todas las réplicas implementan la misma interfaz.
+c) Incorrecta. Precisamente la transparencia consiste en que el cliente no lo elija ni lo sepa.
+d) Incorrecta. IceGrid reparte las invocaciones, pero no copia el estado de los sirvientes.
+Fuente: ice-manual.pdf, capítulo 7 (introducción).
+Verificación: comprobada
