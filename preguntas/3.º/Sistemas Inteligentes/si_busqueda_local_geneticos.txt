@@ -13,8 +13,12 @@ b) No neighbour is better
 c) The temperature reaches 0
 d) The population runs out
 R: b
-E: Se para cuando ningún vecino mejora el valor actual.
+E: La correcta es la b). El hill climbing estricto se para cuando ningún vecino es mejor que la solución actual. Puede ser un óptimo local.
+a) Incorrecta. Encontrar un vecino peor no lo detiene: sigue mirando si hay uno mejor.
+c) Incorrecta. La temperatura es del enfriamiento simulado.
+d) Incorrecta. La población es de los algoritmos genéticos.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: In a tournament with k = 2, the winner is:
 a) The least fit individual
@@ -22,8 +26,12 @@ b) Always the first one drawn
 c) The fitter of the two
 d) The one with the shortest chromosome
 R: c
-E: Gana el más apto de los dos sorteados.
+E: La correcta es la c). En un torneo con k = 2 se sortean dos individuos y gana el más apto de los dos.
+a) Incorrecta. Ganaría el peor, al revés.
+b) Incorrecta. No gana el primero que sale: se compara la aptitud.
+d) Incorrecta. La longitud del cromosoma no decide.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: In roulette selection, after sorting pᵢ from highest to lowest, the next step is:
 a) Subtract the fitness
@@ -31,5 +39,9 @@ b) Accumulate the probabilities qᵢ
 c) Double F
 d) Delete the worst individual
 R: b
-E: Después de ordenar se acumulan las qᵢ.
+E: La correcta es la b). En la ruleta, tras ordenar de mayor a menor pᵢ (salvo que el enunciado pida otro orden), se acumulan las probabilidades para obtener qᵢ. Después cada número aleatorio elige al primer individuo con qᵢ ≥ r.
+a) Incorrecta. No se resta la aptitud: se calcula pᵢ = fᵢ / F.
+c) Incorrecta. F es la suma de las aptitudes y no se duplica.
+d) Incorrecta. No se elimina a nadie en la ruleta.
 Fuente: artifact de estudio.
+Verificación: deducida por IA

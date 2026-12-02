@@ -13,8 +13,12 @@ b) 6
 c) 25
 d) 18
 R: a
-E: 2 + 4·1 + 16 = 22.
+E: La correcta es la a). Código = fila + 4·columna + 16 si el signo es +. En 21+ la fila es 2 y la columna es 1: 2 + 4·1 + 16 = 22.
+b) Incorrecta. 6 es 2 + 4 sin sumar 16 por el signo +.
+c) Incorrecta. 25 es el código de 12+ (fila 1, columna 2): están cambiadas.
+d) Incorrecta. 18 es el código de 20+ (fila 2, columna 0).
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: With Σdf = 10 and Σdc = 6, the admissible Manhattan heuristic is:
 a) 5
@@ -22,8 +26,12 @@ b) 16
 c) 2
 d) 3
 R: d
-E: max(ceil(10/4), ceil(6/4)) = max(3, 2) = 3.
+E: La correcta es la d). Manhattan admisible = máximo(⌈Σdf/4⌉, ⌈Σdc/4⌉) = máximo(⌈10/4⌉, ⌈6/4⌉) = máximo(3, 2) = 3.
+a) Incorrecta. 5 no sale de la fórmula.
+b) Incorrecta. 16 es la suma sin dividir (10 + 6).
+c) Incorrecta. 2 es solo el valor de las columnas; falta tomar el máximo con las filas (3).
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: Two PDBs give 3 and 6, both charging the full cost. The valid combined bound is:
 a) 9
@@ -31,8 +39,12 @@ b) 3
 c) 6
 d) 12
 R: c
-E: Con el máximo, la cota es 6. Sumar podría contar dos veces una misma acción.
+E: La correcta es la c). Dos PDB que cobran el coste completo de cada acción se combinan con el máximo, que es una cota válida: 6.
+a) Incorrecta. La suma (9) cuenta dos veces las mismas acciones.
+b) Incorrecta. 3 es una cota válida pero más floja: el máximo es 6.
+d) Incorrecta. El doble (12) puede pasarse del coste real.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: In the lab assignment, what breaks ties in the frontier?
 a) The highest h
@@ -40,8 +52,12 @@ b) The lowest node identifier
 c) Chance
 d) The highest g
 R: b
-E: Diapositivas 10 y 16.
+E: La correcta es la b). En la práctica, los empates en la frontera se rompen por el menor identificador de nodo (el que se insertó antes).
+a) Incorrecta. No se compara h para desempatar.
+c) Incorrecta. No hay azar: la práctica debe ser determinista.
+d) Incorrecta. Tampoco se desempata por g.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: How many children does each Loopover node generate?
 a) 8
@@ -49,8 +65,12 @@ b) 16
 c) 32
 d) 64
 R: c
-E: 4 filas × 4 columnas × 2 signos.
+E: La correcta es la c). Cada nodo genera 32 hijos: 4 filas × 4 columnas × 2 signos.
+a) Incorrecta. 8 sería solo filas y signos.
+b) Incorrecta. 16 olvida el signo (+ y −).
+d) Incorrecta. 64 es el doble de las combinaciones posibles.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: GREEDY scores each node with:
 a) g
@@ -58,8 +78,12 @@ b) g + h
 c) −depth
 d) h
 R: d
-E: Solo la heurística.
+E: La correcta es la d). VORAZ puntúa cada nodo solo con la heurística h.
+a) Incorrecta. Puntuar por g es coste uniforme.
+b) Incorrecta. Puntuar por g + h es A*.
+c) Incorrecta. −profundidad es la búsqueda en profundidad.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: Which of these heuristics is admissible?
 a) Admissible Manhattan
@@ -67,8 +91,12 @@ b) Toroidal Manhattan
 c) PERMUTACIONES (permutations)
 d) All three
 R: a
-E: Las otras dos tienen contraejemplos.
+E: La correcta es la a). Solo la Manhattan admisible nunca sobrestima: divide entre 4 y toma el máximo de los dos ejes.
+b) Incorrecta. La Manhattan toroidal sin dividir puede dar 8 cuando faltaba solo una acción.
+c) Incorrecta. PERMUTACIONES tiene un contraejemplo con h = 8 y coste real 7.
+d) Incorrecta. Las otras dos no son admisibles.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: With Σdf = 5 and Σdc = 4, the admissible Manhattan value is:
 a) 1
@@ -76,8 +104,12 @@ b) 2
 c) 3
 d) 9
 R: b
-E: max(ceil(5/4), ceil(4/4)) = max(2, 1) = 2.
+E: La correcta es la b). Manhattan admisible = máximo(⌈5/4⌉, ⌈4/4⌉) = máximo(2, 1) = 2.
+a) Incorrecta. 1 es solo el valor de las columnas.
+c) Incorrecta. 3 no sale de ninguna parte de la fórmula.
+d) Incorrecta. 9 es la suma sin dividir (5 + 4).
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: The program option -c sets:
 a) The maximum depth
@@ -85,8 +117,12 @@ b) The heuristic
 c) The maximum number of nodes in the tree (SMA*)
 d) The initial state
 R: c
-E: Obligatoria con A_ESTRELLA_ACOTADA.
+E: La correcta es la c). La opción -c indica la capacidad máxima de nodos del árbol, que se usa con SMA*.
+a) Incorrecta. La profundidad máxima es otra opción (-p).
+b) Incorrecta. La heurística se elige con -h.
+d) Incorrecta. El estado inicial se pasa con -s.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: The option -s receives:
 a) 16 digits
@@ -94,8 +130,12 @@ b) A list of actions
 c) A seed number
 d) 32 digits: 16 tiles of 2 digits
 R: d
-E: Diapositiva 52.
+E: La correcta es la d). La opción -s recibe el estado inicial como 32 dígitos: 16 fichas de 2 dígitos cada una.
+a) Incorrecta. 16 dígitos no bastan para 16 fichas de 2 dígitos.
+b) Incorrecta. Una lista de acciones no es un estado.
+c) Incorrecta. Una semilla es para generar números aleatorios, no el estado inicial.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: What does the ordering term return for a row with 3 of its own tiles if at most 1 stays aligned?
 a) 2
@@ -103,5 +143,9 @@ b) 1
 c) 3
 d) 0
 R: a
-E: Penalización = 3 − 1 = 2.
+E: La correcta es la a). La penalización del término de orden es el número de fichas menos el máximo que quedan alineadas: 3 − 1 = 2.
+b) Incorrecta. 1 es el máximo de fichas alineadas, no la penalización.
+c) Incorrecta. 3 es el número de fichas, sin restar las alineadas.
+d) Incorrecta. 0 sería si estuvieran todas alineadas.
 Fuente: artifact de estudio.
+Verificación: deducida por IA

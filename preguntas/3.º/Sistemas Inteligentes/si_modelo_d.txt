@@ -19,8 +19,12 @@ b) Episodic.
 c) Adversarial multi-agent.
 d) Sequential, with effects carried over between decisions.
 R: b
-E: Cada decisión es independiente y cierra su episodio: entorno episódico.
+E: La correcta es la b). Un entorno es episódico cuando la experiencia se divide en episodios independientes: aquí cada imagen se decide por separado y la decisión cierra su episodio, sin afectar a las siguientes.
+a) Incorrecta. Nada en el enunciado impide que el clasificador vea la imagen completa: no tiene por qué ser parcialmente observable.
+c) Incorrecta. No hay otros agentes que compitan: solo se clasifican imágenes.
+d) Incorrecta. Secuencial es lo contrario de episódico: las decisiones se arrastran unas a otras. Aquí son independientes.
 Fuente: Modelo D, pregunta 1.
+Verificación: deducida por IA
 ---
 P: UCS has just generated a goal with cost 13. Valid nodes with g=4 and g=9 are still on the frontier. Which rule preserves the usual guarantee for non-negative costs in a finite graph?
 a) Prioritise the most recently generated node even if its g is higher.
@@ -28,8 +32,12 @@ b) Close the goal before comparing g-values.
 c) Stop immediately when that goal is inserted.
 d) Test for a goal on removal from the frontier, prioritising by g and keeping cost improvements.
 R: d
-E: UCS comprueba la meta al SACARLA, no al insertarla. Los nodos con g=4 y g=9 podrían llevar a una meta más barata que 13.
+E: La correcta es la d). UCS (búsqueda de coste uniforme) comprueba si un nodo es meta al sacarlo de la frontera, no al generarlo. Ordena por el coste g y conserva las mejoras de coste. Así los nodos con g = 4 y g = 9 se examinan antes de aceptar la meta de 13, porque podrían llevar a una meta más barata.
+a) Incorrecta. Priorizar el nodo más reciente es el comportamiento de una pila (como DFS) y no garantiza el coste mínimo.
+b) Incorrecta. Cerrar la meta antes de comparar los g impide ver caminos más baratos que aún están en la frontera.
+c) Incorrecta. Parar al insertar la meta de 13 podría dejar escapar una meta más barata que sale de los nodos con g = 4 o g = 9.
 Fuente: Modelo D, pregunta 2.
+Verificación: deducida por IA
 ---
 P: After forward checking on A=1, the value 1 is removed from B. Later, B=2 removes the value 2 from C. If only B=2 is undone, what is restored?
 a) The value 2 in C, provided this was the only reason it was removed.
@@ -37,8 +45,12 @@ b) The value 1 in B, even though A remains assigned.
 c) All original values of all variables.
 d) Nothing, because pruning is permanent.
 R: a
-E: Al deshacer B=2 solo se restaura lo que quitó B=2: el 2 de C. El 1 de B lo quitó A=1, que sigue asignada.
+E: La correcta es la a). Al deshacer una asignación solo se restaura lo que esa asignación quitó. B=2 quitó el 2 de C, así que vuelve el 2 a C (si ningún otro motivo lo había quitado).
+b) Incorrecta. El 1 de B lo quitó A=1, y A sigue asignada: sigue quitado.
+c) Incorrecta. Solo se restaura lo que quitó B=2, no todo.
+d) Incorrecta. Las podas de forward checking se deshacen al volver atrás; si no, se perderían soluciones.
 Fuente: Modelo D, pregunta 3.
+Verificación: deducida por IA
 ---
 P: In a two-player game tree with a fixed depth limit, when is a heuristic evaluation function used?
 a) To replace each MIN operator with an average.
@@ -46,8 +58,12 @@ b) Only after selecting the root move.
 c) At every terminal node, even when its exact utility is known.
 d) At a non-terminal node that has reached the depth limit.
 R: d
-E: La evaluación heurística se usa al llegar al límite de profundidad en un nodo no terminal. En los terminales se usa la utilidad exacta.
+E: La correcta es la d). En un árbol de juego con límite de profundidad, si se llega a un nodo no terminal que ya está en el límite, no se sigue buscando y se estima su valor con la función de evaluación heurística.
+a) Incorrecta. La heurística no cambia los operadores MIN por medias; esas son las de expectiminimax en nodos de azar.
+b) Incorrecta. Se usa durante la búsqueda para valorar los nodos del límite, no después de elegir la jugada.
+c) Incorrecta. En los nodos terminales se conoce la utilidad exacta (ganar, perder, empatar) y no se estima.
 Fuente: Modelo D, pregunta 4.
+Verificación: deducida por IA
 ---
 P: With γ=0.5 and future rewards of 4, 2 and 8 before termination, what is the return from the step immediately before the first reward?
 a) 14.
@@ -55,8 +71,12 @@ b) 4.
 c) 9.
 d) 7.
 R: d
-E: G = 4 + 0.5·2 + 0.25·8 = 4 + 1 + 2 = 7.
+E: La correcta es la d). El retorno suma las recompensas multiplicadas por γ elevado a los pasos de espera: 4 + 0,5·2 + 0,5²·8 = 4 + 1 + 2 = 7.
+a) Incorrecta. 14 suma las recompensas sin descontar (4 + 2 + 8).
+b) Incorrecta. 4 es solo la primera recompensa: faltan las otras dos con su descuento.
+c) Incorrecta. 9 sale de usar 0,5 en vez de 0,5² para la tercera (4 + 1 + 4): el descuento se acumula.
 Fuente: Modelo D, pregunta 5.
+Verificación: deducida por IA
 ---
 P: An independent mutation applies to three bits, with p=0.2 per bit. What is the probability that none changes?
 a) 0.512.
@@ -64,8 +84,12 @@ b) 0.800.
 c) 0.008.
 d) 0.600.
 R: a
-E: Ninguno cambia: 0.8·0.8·0.8 = 0.512.
+E: La correcta es la a). Cada bit se queda como está con probabilidad 1 − 0,2 = 0,8, y son independientes. Para que ninguno cambie se multiplican: 0,8 · 0,8 · 0,8 = 0,512.
+b) Incorrecta. 0,8 es la probabilidad de que no cambie un solo bit, no los tres.
+c) Incorrecta. 0,008 = 0,2³ es la probabilidad de que cambien los tres.
+d) Incorrecta. 0,6 resta 3·0,2 de 1, pero las probabilidades de eventos independientes se multiplican, no se suman.
 Fuente: Modelo D, pregunta 6.
+Verificación: deducida por IA
 % ======================================================================
 % Problem formulation
 % ======================================================================
@@ -77,8 +101,12 @@ b) The van has crossed the bridge and minimised the distance travelled.
 c) The van is at the warehouse and all three shipments have been delivered.
 d) The van has visited all three stops, even if the shipments have not been delivered.
 R: c
-E: La meta pide las dos cosas: furgoneta en el almacén y los tres envíos entregados.
+E: La correcta es la c). La meta debe pedir las dos cosas que dice «entregar todo en el almacén»: la furgoneta está en el almacén y los tres envíos están entregados.
+a) Incorrecta. Estar en el almacén con envíos sin entregar no cumple «entregar todo».
+b) Incorrecta. Cruzar el puente y minimizar la distancia no es una condición de meta: minimizar es el criterio de coste.
+d) Incorrecta. Visitar las paradas no es entregar: los envíos pueden seguir sin entregar.
 Fuente: Modelo D, pregunta 7.
+Verificación: deducida por IA
 ---
 P: Three courses A, B and C share two rooms. A must use a different room from B, and C is assigned room 2. Which model captures exactly those conditions?
 a) D(A)={1}, D(B)={1,2}, D(C)={2}.
@@ -86,8 +114,12 @@ b) D(A)=D(B)={1,2}, D(C)={2} and A≠B.
 c) D(A)=D(B)=D(C)={1,2} and A=B.
 d) D(A)=D(B)=D(C)={1,2}, A≠B and B≠C.
 R: b
-E: C fija en la sala 2 (su dominio es {2}), A y B libres con A≠B. No hay ninguna otra restricción.
+E: La correcta es la b). Los dominios son las salas posibles: A y B pueden estar en 1 o 2, y C es solo 2. La única restricción pedida es A≠B.
+a) Incorrecta. Fija A en la sala 1 y deja sin restricción de distinto a A y B: no es lo que pide el enunciado.
+c) Incorrecta. Pide que A y B estén en la misma sala (A=B), lo contrario de lo que se quiere, y no fija C.
+d) Incorrecta. Añade B≠C, que no se pide, y no deja a C fija en la sala 2.
 Fuente: Modelo D, pregunta 8.
+Verificación: deducida por IA
 ---
 P: A robot on an icy cell tries to move forward. It reaches one of two cells, and its remaining energy affects which actions will be legal at the next decision. Which state and transition are appropriate?
 a) A cell-only state, with energy recorded only at the end.
@@ -95,8 +127,12 @@ b) A state (cell, energy), with probabilities over the two possible destination 
 c) A state consisting of initial energy, replacing destination cells with their average.
 d) A state consisting of the last reward, with a deterministic transition.
 R: b
-E: La energía afecta al futuro, así que va en el estado. El hielo es azar: probabilidades sobre los dos estados posibles.
+E: La correcta es la b). La energía influye en lo que se podrá hacer después, así que debe ir en el estado: (casilla, energía). El hielo añade azar: la acción lleva a uno de dos estados posibles, con su probabilidad.
+a) Incorrecta. Si la energía solo se anota al final, el estado no dice qué acciones son legales en cada momento.
+c) Incorrecta. Promediar las casillas de destino mezcla dos resultados distintos y pierde información; y la energía inicial no es la que queda.
+d) Incorrecta. El resultado del hielo no es determinista, y la última recompensa no dice dónde está ni cuánta energía queda.
 Fuente: Modelo D, pregunta 9.
+Verificación: deducida por IA
 % ======================================================================
 % Problem solving
 % ======================================================================
@@ -109,8 +145,12 @@ b) S→B→A→C→G, cost 6.
 c) S→B→A→G, cost 9.
 d) S→B→G, cost 10.
 R: b
-E: UCS saca B (2), A (3), C (4) y G (6): S→B→A→C→G, coste 2+1+1+2 = 6.
+E: La correcta es la b). UCS ordena por el coste g: saca S (0), inserta A (7) y B (2). Saca B (2), que mejora A a 3 y mete G con 10. Saca A (3) y mete C (4) y mejora G a 9. Saca C (4) y mejora G a 6. Saca G con 6: S→B→A→C→G = 2 + 1 + 1 + 2.
+a) Incorrecta. S→A→G cuesta 13, el camino más caro de los cuatro.
+c) Incorrecta. S→B→A→G cuesta 2 + 1 + 6 = 9: pasando por C se llega más barato.
+d) Incorrecta. S→B→G cuesta 2 + 8 = 10.
 Fuente: Modelo D, pregunta 10.
+Verificación: deducida por IA
 ---
 P: The diagram represents X<Y and Y<Z. After running AC-3 to a fixed point, what are the remaining domains?
 ![X < Y < Z; X: {2, 3, 4}; Y: {2, 3, 4, 5}; Z: {4, 5}](img/modelo_d_11.png)
@@ -119,8 +159,12 @@ b) X={2,3,4}, Y={2,3,4,5}, Z={4,5}.
 c) X=∅, Y=∅, Z=∅.
 d) X={2,3}, Y={2,3,4,5}, Z={4,5}.
 R: a
-E: Y<Z (máx. 5) quita el 5 de Y, y X<Y (mín. 2) quita el 2: Y={3,4}. X<4: {2,3}. Z>3: {4,5}.
+E: La correcta es la a). AC-3 quita valores sin pareja. Y debe ser menor que el mayor de Z (5): Y={2,3,4}. X debe ser menor que el mayor de Y (4): X={2,3}. Y debe ser mayor que el menor de X (2): Y={3,4}. Z debe ser mayor que el menor de Y (3): Z={4,5}.
+b) Incorrecta. Son los dominios de partida: AC-3 sí quita valores.
+c) Incorrecta. Hay solución (por ejemplo X=2, Y=3, Z=4): no quedan vacíos.
+d) Incorrecta. Se queda a medias: falta podar a Y, quitando el 2 y el 5.
 Fuente: Modelo D, pregunta 11.
+Verificación: deducida por IA
 ---
 P: Apply alpha–beta pruning from left to right and cut off a branch when β≤α. Which branch does MAX choose, what is its value and how many leaves are pruned?
 ![MAX; +-- MIN A: 6 8 7; +-- MIN B: 5 9; +-- MIN C: 9 7 8](img/modelo_d_12.png)
@@ -129,8 +173,12 @@ b) A, value 7, 1 leaf pruned.
 c) C, value 7, 1 leaf pruned.
 d) C, value 7, 0 leaves pruned.
 R: c
-E: MIN A = 6, α=6. MIN B ve 5 ≤ 6 y poda el 9 (1 hoja). MIN C = min(9,7,8) = 7. MAX elige C con 7.
+E: La correcta es la c). Alfa-beta de izquierda a derecha, cortando si β ≤ α. MIN A = min(6, 8, 7) = 6, así que α = 6. En MIN B la primera hoja es 5: β = 5 ≤ 6, se corta y se poda el 9 (1 hoja). MIN C = min(9, 7, 8) = 7. MAX elige C con 7.
+a) Incorrecta. 9 es una hoja de MIN C pero MIN elige el mínimo (7), no el máximo.
+b) Incorrecta. A vale 6, no 7: la rama de valor 7 es C.
+d) Incorrecta. Sí hay una poda: en B se corta la hoja 9.
 Fuente: Modelo D, pregunta 12.
+Verificación: deducida por IA
 ---
 P: An agent at S can stop for a reward of 4, or advance to T for a reward of 1. From T, the only action ends the episode with a reward of 12 or −2, each with probability 0.5. With V₀=0 and γ=0.75, what is V₂(S) and which action achieves it? Use synchronous updates.
 ![From Action To Prob. Reward; S stop Terminal 1 4; S advance T 1 1; T act Terminal 0.5 12; T act Terminal 0.5 -2](img/modelo_d_13.png)
@@ -139,8 +187,12 @@ b) 4.75, advance.
 c) 6, stop.
 d) 4.75, stop.
 R: b
-E: V₁(T) = 0.5·12 + 0.5·(−2) = 5. V₂(S) = max(parar 4, avanzar 1 + 0.75·5 = 4.75) = 4.75, avanzar.
+E: La correcta es la b). V₁(T) = 0,5·12 + 0,5·(−2) = 5. Para V₂(S) se usa el V₁ de la ronda anterior: parar da 4; avanzar da 1 + 0,75·5 = 4,75. El máximo es 4,75, avanzando.
+a) Incorrecta. 5 es V₁(T), no V₂(S): falta calcular el valor de S.
+c) Incorrecta. Parar da 4, y el máximo 4,75 no es 6.
+d) Incorrecta. El valor 4,75 es correcto, pero se consigue avanzando: parar da solo 4.
 Fuente: Modelo D, pregunta 13.
+Verificación: deducida por IA
 ---
 P: In single-point crossover, take the first 3 bits from 101100 and the remaining bits from 010011. Then flip only bit 2, counting from 1. What is the final offspring?
 a) 101100.
@@ -148,8 +200,12 @@ b) 010100.
 c) 101011.
 d) 111011.
 R: d
-E: 101 + 011 = 101011. Se invierte el bit 2 (empezando en 1): 111011.
+E: La correcta es la d). Cruce de un punto: los 3 primeros bits del primer padre (101) y el resto del segundo (011): 101011. Después se invierte el bit 2 contando desde 1: 101011 pasa a 111011.
+a) Incorrecta. Es el primer padre sin cruzar.
+b) Incorrecta. Sale de cruzar con los padres al revés (3 primeros bits del segundo y el resto del primero).
+c) Incorrecta. Es el hijo tras el cruce, pero falta invertir el bit 2.
 Fuente: Modelo D, pregunta 14.
+Verificación: deducida por IA
 % ======================================================================
 % Loopover laboratory
 % ======================================================================
@@ -162,8 +218,12 @@ b) [03, 00, 05, 02].
 c) [03, 00, 15, 02].
 d) [00, 05, 02, 03].
 R: c
-E: Fila 0 a la derecha: [03, 00, 05, 02]. Columna 2 hacia abajo: era 05, 06, 10, 15 y pasa a 15, 05, 06, 10. En la fila 0 cambia el 05 por el 15.
+E: La correcta es la c). Primero la fila 0 a la derecha: [00, 05, 02, 03] pasa a [03, 00, 05, 02]. Después la columna 2 hacia abajo en el tablero ya girado: sus fichas eran 05, 06, 10, 15 y pasan a 15, 05, 06, 10. En la fila 0 la ficha de la columna 2 pasa de 05 a 15: [03, 00, 15, 02].
+a) Incorrecta. Mezcla fichas de otras filas: no es el contenido de la fila 0.
+b) Incorrecta. Es el resultado de girar solo la fila: falta girar la columna 2.
+d) Incorrecta. Es la fila 0 sin girar.
 Fuente: Modelo D, pregunta 15.
+Verificación: deducida por IA
 ---
 P: The Loopover action code uses bits 0–1 for the row, bits 2–3 for the column and bit 4 set to 1 for the + sign. Which decimal value encodes 01−?
 a) 1.
@@ -171,8 +231,12 @@ b) 5.
 c) 4.
 d) 20.
 R: c
-E: código = fila + 4·columna + 16 si es +. 01− → 0 + 4·1 + 0 = 4.
+E: La correcta es la c). Código = fila + 4·columna + 16 si el signo es +. En 01− la fila es 0, la columna es 1 y el signo es −: 0 + 4·1 + 0 = 4.
+a) Incorrecta. 1 sería la fila 1 y la columna 0 (10−): están cambiadas.
+b) Incorrecta. 5 sería la fila 1 y la columna 1 (11−).
+d) Incorrecta. 20 = 4 + 16 es el código de 01+: el signo − no suma 16.
 Fuente: Modelo D, pregunta 16.
+Verificación: deducida por IA
 ---
 P: Two Loopover pattern databases (PDBs) give 5 and 8. Each database charges the full cost of each action. Which combination guarantees a lower bound without additive cost partitioning?
 a) Twice the maximum, 16.
@@ -180,8 +244,12 @@ b) The sum, 13.
 c) The maximum, 8.
 d) The product, 40.
 R: c
-E: Cada PDB ya es una cota inferior; el máximo también lo es. Sumarlas puede contar dos veces la misma acción.
+E: La correcta es la c). Cada PDB (base de datos de patrones) es una cota por debajo del coste real, y las dos cobran el coste completo de cada acción. Con eso el máximo (8) también es una cota válida. Sumarlas contaría dos veces la misma acción.
+a) Incorrecta. El doble del máximo (16) puede superar el coste real: no es una cota válida.
+b) Incorrecta. La suma (13) cuenta dos veces las mismas acciones, a no ser que los costes estén repartidos entre las bases.
+d) Incorrecta. El producto (40) no es una cota: crece mucho más que cualquier coste.
 Fuente: Modelo D, pregunta 17.
+Verificación: deducida por IA
 ---
 P: Two Loopover states contain the same 64-bit board and are stored in a HashSet. What does the Java contract require?
 a) If equals returns true, their hashCode values must match.
@@ -189,8 +257,12 @@ b) If their hashCode values match, equals must always return true.
 c) hashCode must depend on the depth in the frontier.
 d) equals must take the path costs of the nodes into account.
 R: a
-E: Contrato de Java: si equals es true, los hashCode son iguales. Al revés no: dos objetos distintos pueden tener el mismo hash.
+E: La correcta es la a). El contrato de Java dice: si dos objetos son iguales según equals, sus hashCode deben coincidir. Así un HashSet encuentra el mismo tablero en el mismo hueco. Al revés no hace falta.
+b) Incorrecta. Dos objetos distintos pueden tener el mismo hashCode (una colisión); entonces equals decide.
+c) Incorrecta. El hashCode debe depender del contenido del tablero, no de dónde está en la frontera.
+d) Incorrecta. equals compara el tablero, no los costes del camino: el mismo tablero con distinto g sigue siendo el mismo estado.
 Fuente: Modelo D, pregunta 18.
+Verificación: deducida por IA
 % ======================================================================
 % Individual project
 % ======================================================================
@@ -202,8 +274,12 @@ b) 18 percentage points.
 c) 1 percentage point.
 d) 10 percentage points.
 R: a
-E: 18/20 = 90 % y 17/20 = 85 %: 5 puntos porcentuales.
+E: La correcta es la a). Se restan los porcentajes: 18/20 = 90 % y 17/20 = 85 %. La diferencia es 5 puntos porcentuales (un punto porcentual es un punto de diferencia entre dos porcentajes).
+b) Incorrecta. 18 es el número de instancias resueltas, no un porcentaje.
+c) Incorrecta. 1 es la diferencia de instancias (18 − 17), no de porcentaje: 1 de 20 son 5 puntos.
+d) Incorrecta. 10 no sale de los datos: la diferencia entre 90 % y 85 % es 5.
 Fuente: Modelo D, pregunta 19.
+Verificación: deducida por IA
 ---
 P: The experiment will be repeated with stochastic search. What decision improves reproducibility and comparability?
 a) Repeat only the instances that were solved.
@@ -211,5 +287,9 @@ b) Report only the best run for each method.
 c) Change the limits until both methods achieve the same solve rate.
 d) Record random seeds, run several trials per instance and keep the evaluation conditions fixed.
 R: d
-E: Con azar hay que guardar las semillas, repetir varias veces y mantener las condiciones fijas.
+E: La correcta es la d). Con búsqueda aleatoria hay que guardar las semillas aleatorias (para poder repetir), hacer varias ejecuciones por instancia y mantener fijas las condiciones de evaluación. Así el resultado se puede reproducir y comparar.
+a) Incorrecta. Repetir solo las instancias resueltas esconde los fallos y sesga la comparación.
+b) Incorrecta. Contar solo la mejor ejecución exagera el resultado; hay que ver también la variación.
+c) Incorrecta. Cambiar los límites hasta igualar las tasas es manipular el experimento, no mejorarlo.
 Fuente: Modelo D, pregunta 20.
+Verificación: deducida por IA

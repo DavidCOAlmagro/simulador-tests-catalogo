@@ -13,8 +13,12 @@ b) 7
 c) 4.8
 d) 2
 R: b
-E: 4 + 0,5·2 + 0,25·8 = 4 + 1 + 2 = 7.
+E: La correcta es la b). El retorno suma las recompensas multiplicadas por γ elevado a los pasos de espera: 4 + 0,5·2 + 0,5²·8 = 4 + 1 + 2 = 7.
+a) Incorrecta. 14 suma las recompensas sin descontar (4 + 2 + 8).
+c) Incorrecta. 4,8 no sale de aplicar el descuento 4 + 0,5·2 + 0,25·8.
+d) Incorrecta. 2 es solo la segunda recompensa.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: In SARSA, which value of the next state is used?
 a) The maximum Q of the next state
@@ -22,8 +26,12 @@ b) Always zero
 c) The immediate reward
 d) That of the action actually taken
 R: d
-E: SARSA usa la acción elegida; Q-learning usa el máximo.
+E: La correcta es la d). SARSA actualiza usando la Q de la acción que de verdad se toma en el estado siguiente (Estado, Acción, Recompensa, Estado, Acción).
+a) Incorrecta. Usar el máximo Q del estado siguiente es lo que hace Q-learning.
+b) Incorrecta. Cero solo se usa cuando el estado siguiente es terminal.
+c) Incorrecta. La recompensa inmediata es r, que se suma aparte del valor futuro.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: With α = 0, the Q update:
 a) Does not change anything
@@ -31,8 +39,12 @@ b) Replaces the value with the target
 c) Doubles it
 d) Depends on ε
 R: a
-E: Con α = 0 no se aprende nada.
+E: La correcta es la a). Q ← Q + α·(objetivo − Q). Con α = 0 no se suma nada: Q no cambia.
+b) Incorrecta. Q pasa a valer el objetivo cuando α = 1.
+c) Incorrecta. No se duplica: se queda igual.
+d) Incorrecta. ε controla la exploración, no la actualización de Q.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: In an MDP, which one is NOT part of the environment?
 a) The transition probabilities
@@ -40,8 +52,12 @@ b) The policy
 c) The rewards
 d) The terminal states
 R: b
-E: La política es lo que se evalúa o mejora (p. 6).
+E: La correcta es la b). La política es lo que el agente decide y se evalúa o mejora; no es parte del entorno. El entorno lo forman las transiciones, las recompensas y los estados terminales.
+a) Incorrecta. Las probabilidades de transición sí son del entorno.
+c) Incorrecta. Las recompensas las da el entorno.
+d) Incorrecta. Los estados terminales los define el entorno.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: With 4 actions and ε = 0.2, the probability of the best action is:
 a) 0.80
@@ -49,8 +65,12 @@ b) 0.20
 c) 0.85
 d) 0.05
 R: c
-E: 0,8 + 0,2/4 = 0,85.
+E: La correcta es la c). Con probabilidad 0,8 elige la mejor; con 0,2 elige al azar entre las 4 acciones, y la mejor también puede salir: 0,2/4 = 0,05. Total 0,8 + 0,05 = 0,85.
+a) Incorrecta. 0,80 olvida que al explorar también puede salir la mejor.
+b) Incorrecta. 0,20 es ε, la probabilidad de explorar.
+d) Incorrecta. 0,05 es la probabilidad de cada una de las otras acciones.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: Q = 0.5, r = −0.04, α = 0.2, γ = 0.9 and the maximum Q in s’ is 4. Q-learning leaves Q at:
 a) 3.56
@@ -58,8 +78,12 @@ b) 0.572
 c) 0.752
 d) 1.112
 R: d
-E: 0,5 + 0,2·(3,56 − 0,5) = 1,112.
+E: La correcta es la d). Q-learning usa el máximo: objetivo = −0,04 + 0,9·4 = 3,56. Error = 3,56 − 0,5 = 3,06. Q nueva = 0,5 + 0,2·3,06 = 1,112.
+a) Incorrecta. 3,56 es el objetivo, no la Q nueva: falta aplicar α.
+b) Incorrecta. 0,572 es el valor que da SARSA con otra acción.
+c) Incorrecta. 0,752 sale de usar un valor de estado distinto (como en TD(0)).
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: Same data, but SARSA chooses in s’ an action with Q = 1. The result is:
 a) 0.572
@@ -67,8 +91,12 @@ b) 1.112
 c) 0.86
 d) 0.5
 R: a
-E: Objetivo 0,86; 0,5 + 0,2·0,36 = 0,572.
+E: La correcta es la a). SARSA usa la acción tomada (Q = 1): objetivo = −0,04 + 0,9·1 = 0,86. Error = 0,86 − 0,5 = 0,36. Q nueva = 0,5 + 0,2·0,36 = 0,572.
+b) Incorrecta. 1,112 es el valor de Q-learning (usa el máximo 4).
+c) Incorrecta. 0,86 es el objetivo, no la Q nueva.
+d) Incorrecta. 0,5 sería si α fuera 0.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: "Off-policy" means that:
 a) Learning happens offline
@@ -76,8 +104,12 @@ b) The target may use an action different from the one executed
 c) There is no exploration
 d) The model is required
 R: b
-E: Off-policy no es offline (p. 41).
+E: La correcta es la b). Off-policy significa que el objetivo puede usar una acción distinta de la que se ejecuta, como hace Q-learning con el máximo.
+a) Incorrecta. Off-policy no es «offline»: se puede aprender mientras se interactúa.
+c) Incorrecta. Q-learning sí explora; lo que difiere es cómo calcula el objetivo.
+d) Incorrecta. No hace falta conocer el modelo: Q-learning aprende sin él.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: If the episode really ends (terminated), the Q-learning target is:
 a) r + γ·max Q(s’)
@@ -85,8 +117,12 @@ b) γ·max Q(s’)
 c) r
 d) 0
 R: c
-E: No hay futuro que sumar.
+E: La correcta es la c). Si el episodio termina de verdad no hay futuro que sumar: el objetivo es solo r.
+a) Incorrecta. Sumar γ·max Q(s′) sería contar un futuro que no existe.
+b) Incorrecta. Falta la recompensa r, y no hay futuro.
+d) Incorrecta. El objetivo no es 0: la recompensa r del último paso sí cuenta.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: Which method needs to know P(s’ | s, a)?
 a) Q-learning
@@ -94,53 +130,75 @@ b) SARSA
 c) TD(0) with samples
 d) Value iteration
 R: d
-E: Es planificación con modelo conocido.
+E: La correcta es la d). La iteración de valores planifica con el modelo conocido: necesita las probabilidades P(s′ | s, a) y las recompensas.
+a) Incorrecta. Q-learning aprende de muestras, sin conocer P.
+b) Incorrecta. SARSA también aprende de muestras, sin conocer P.
+c) Incorrecta. TD(0) con muestras usa transiciones observadas, no el modelo.
 Fuente: artifact de estudio.
+Verificación: deducida por IA
 ---
 P: Rewards [−1,−1,5] with γ=0.9 give return…
 a) 3
 b) 2.15
 c) 3.5
 R: b
-E: −1−0.9+0.9²×5=2.15.
+E: La correcta es la b). Retorno = −1 + 0,9·(−1) + 0,9²·5 = −1 − 0,9 + 4,05 = 2,15.
+a) Incorrecta. 3 suma las recompensas sin descontar (−1 − 1 + 5).
+c) Incorrecta. 3,5 no sale al aplicar el descuento a cada recompensa.
 Fuente: web del curso, tema 6.
+Verificación: comprobada
 ---
 P: Q-learning uses which continuation?
 a) the maximum current next-state Q value
 b) only the action actually selected next
 c) no estimate of future rewards
 R: a
-E: Its greedy target can differ from the exploratory behaviour action.
+E: La correcta es la a). Q-learning usa como continuación el máximo Q del estado siguiente.
+b) Incorrecta. Usar solo la acción elegida es lo que hace SARSA.
+c) Incorrecta. Q-learning sí usa una estimación del futuro; sin ella solo vería la recompensa inmediata.
 Fuente: web del curso, tema 6.
+Verificación: comprobada
 ---
 P: SARSA uses which continuation?
 a) always max Q
 b) the value of the selected next action
 c) the average of all values regardless of policy
 R: b
-E: SARSA includes the next action drawn from its behaviour policy.
+E: La correcta es la b). SARSA usa el valor de la acción que de verdad se elige en el estado siguiente.
+a) Incorrecta. Usar siempre el máximo es Q-learning.
+c) Incorrecta. La media de todos los valores no es lo que usa SARSA: usa la acción elegida.
 Fuente: web del curso, tema 6.
+Verificación: comprobada
 ---
 P: At a true task terminal, the TD target is…
 a) r+γV(reset state)
 b) r
 c) γV(s′)
 R: b
-E: No task reward follows the terminal state under the stated reward-on-entry convention.
+E: La correcta es la b). En un estado terminal no hay futuro: el objetivo TD es solo r.
+a) Incorrecta. No se suma el valor de reiniciar, porque el episodio terminó.
+c) Incorrecta. γ·V(s′) cuenta un futuro que no existe, y falta r.
 Fuente: web del curso, tema 6.
+Verificación: comprobada
 ---
 P: An external time cap should normally…
 a) erase all continuation value
 b) retain bootstrapping from the final nonterminal observation
 c) change the reward into success
 R: b
-E: Collection stops, but the underlying MDP may still continue.
+E: La correcta es la b). Un corte externo por tiempo no es un final real de la tarea: sigue habiendo futuro, así que se mantiene el valor estimado de la última observación (bootstrapping).
+a) Incorrecta. Borrar todo el valor futuro sería tratarlo como un final real.
+c) Incorrecta. Un corte de tiempo no convierte la recompensa en éxito.
 Fuente: web del curso, tema 6.
+Verificación: comprobada
 ---
 P: With four actions, one chosen greedy action and ε=0.2, its probability is…
 a) 0.8
 b) 0.85
 c) 0.95
 R: b
-E: The random branch can also pick it: 1−ε+ε/4=0.85.
+E: La correcta es la b). Con probabilidad 1 − ε = 0,8 elige la mejor, y con 0,2 elige al azar entre las 4 acciones (la mejor incluida): 0,2/4 = 0,05. Total 0,85.
+a) Incorrecta. 0,8 olvida que al explorar también puede tocar la mejor.
+c) Incorrecta. 0,95 no sale de la fórmula.
 Fuente: web del curso, tema 6.
+Verificación: comprobada
