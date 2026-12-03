@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from catalogo import build_catalog
+from catalogo import build_catalog, catalog_root, install_private, private_url
 from scripts import cifrar_privado
 
 BANCO = """@titulo: Banco secreto
@@ -46,6 +46,31 @@ class CifradoTests(unittest.TestCase):
         blob = cifrar_privado.encrypt_catalog(catalog, "clave123", iterations=1000)
         with self.assertRaises(ValueError):
             cifrar_privado.decrypt_catalog(blob, "otra-clave")
+
+    def test_instalar_en_la_app(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = self.catalogo(Path(tmp) / "fuente")
+            blob = cifrar_privado.encrypt_catalog(catalog, "clave123", iterations=1000)
+            data = json.dumps(blob).encode("utf-8")
+            cache = Path(tmp) / ".privado"
+            with self.assertRaisesRegex(ValueError, "Contraseña incorrecta"):
+                install_private(data, "otra-clave", cache)
+            self.assertIsNone(catalog_root(cache))
+            self.assertTrue(install_private(data, "clave123", cache))
+            self.assertFalse(install_private(data, "clave123", cache))
+            bank = catalog_root(cache) / "3.º" / "Secreta" / "secreto.txt"
+            self.assertEqual(bank.read_text(encoding="utf-8"), BANCO)
+
+    def test_formato_no_valido(self):
+        for data in (b"no es json", b"[]", json.dumps({"version": 1, "kdf": "PBKDF2-SHA256",
+                                                       "iterations": 10**9, "salt": "", "iv": "",
+                                                       "data": ""}).encode()):
+            with self.assertRaises(ValueError):
+                install_private(data, "clave123", Path(tempfile.gettempdir()) / "no-se-usa")
+
+    def test_direccion_junto_al_catalogo(self):
+        self.assertEqual(private_url("https://x.github.io/repo/catalogo.json?v=2"),
+                         "https://x.github.io/repo/privado.enc.json")
 
 
 if __name__ == "__main__":

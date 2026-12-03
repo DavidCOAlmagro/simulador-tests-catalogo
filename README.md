@@ -38,4 +38,4 @@ Un banco que no debe leerse en abierto se sube **cifrado** en `privado.enc.json`
 
     python scripts/cifrar_privado.py <carpeta_preguntas> "3.º/Sistemas Inteligentes" privado.enc.json
 
-La web lo pide en «Actualizar preguntas» → «Bancos privados» y lo descifra en el navegador con la contraseña. Un archivo cifrado en un repositorio público se puede intentar descifrar por fuerza bruta: usa una contraseña que no sea trivial.
+La web lo pide en «Actualizar preguntas» → «Bancos privados» y lo descifra en el navegador con la contraseña. La app de escritorio tiene el mismo apartado: usa el `privado.enc.json` que hay junto a la app, el publicado junto al catálogo o el archivo que elijas, y guarda los bancos descifrados en `.privado/` (la contraseña no se guarda). Para descifrar necesita el paquete `cryptography` (`python -m pip install cryptography`). Un archivo cifrado en un repositorio público se puede intentar descifrar por fuerza bruta: usa una contraseña que no sea trivial.
