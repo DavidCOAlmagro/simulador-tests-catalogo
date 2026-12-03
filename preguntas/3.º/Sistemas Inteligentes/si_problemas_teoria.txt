@@ -1,0 +1,244 @@
+% Preguntas de Sistemas Inteligentes. Procedencia: artifact de estudio (03/12/2026). Explicaciones y respuestas deducidas por IA, pendientes de revisión.
+
+@titulo: Sistemas Inteligentes - Problemas · cerradura, minimax y genético
+@penalizacion: 0
+@preguntas: 17
+
+---
+T: Problemas · cerradura, minimax y genético
+P: Cerradura de 4 ruedas con dígitos 0–9. Nº de estados:
+a) 40
+b) 4¹⁰
+c) 10⁴
+d) 9⁴
+R: c
+E: La correcta es la c). Cada rueda, 10 valores.
+a) Incorrecta. «40» no es la respuesta: la solución es «10⁴». Mira arriba por qué.
+b) Incorrecta. «4¹⁰» no es la respuesta: la solución es «10⁴». Mira arriba por qué.
+d) Incorrecta. «9⁴» no es la respuesta: la solución es «10⁴». Mira arriba por qué.
+Fuente: AIMA 4.ª ed., caps. 3, 4, 6 y 19 y reglas del profesor para las trazas.
+Verificación: deducida por IA
+---
+T: Problemas · cerradura, minimax y genético
+P: Esa cerradura, si cada acción gira una rueda ±1. b =
+a) 40
+b) 10
+c) 4
+d) 8
+R: d
+E: La correcta es la d). 2 sentidos × 4 ruedas.
+a) Incorrecta. «40» no es la respuesta: la solución es «8». Mira arriba por qué.
+b) Incorrecta. «10» no es la respuesta: la solución es «8». Mira arriba por qué.
+c) Incorrecta. «4» no es la respuesta: la solución es «8». Mira arriba por qué.
+Fuente: AIMA 4.ª ed., caps. 3, 4, 6 y 19 y reglas del profesor para las trazas.
+Verificación: deducida por IA
+---
+T: Problemas · cerradura, minimax y genético
+P: Ruedas en círculo de 0–9: distancia de 1 a 8 en una rueda:
+a) 7
+b) 3
+c) 9
+d) 2
+R: b
+E: La correcta es la b). mín(7, 10 − 7) = 3.
+a) Incorrecta. «7» no es la respuesta: la solución es «3». Mira arriba por qué.
+c) Incorrecta. «9» no es la respuesta: la solución es «3». Mira arriba por qué.
+d) Incorrecta. «2» no es la respuesta: la solución es «3». Mira arriba por qué.
+Fuente: AIMA 4.ª ed., caps. 3, 4, 6 y 19 y reglas del profesor para las trazas.
+Verificación: deducida por IA
+---
+T: Problemas · cerradura, minimax y genético
+P: Árbol completo con b = 3 hasta d = 2 (con raíz):
+a) 27
+b) 12
+c) 9
+d) 13
+R: d
+E: La correcta es la d). 1 + 3 + 9.
+a) Incorrecta. «27» no es la respuesta: la solución es «13». Mira arriba por qué.
+b) Incorrecta. «12» no es la respuesta: la solución es «13». Mira arriba por qué.
+c) Incorrecta. «9» no es la respuesta: la solución es «13». Mira arriba por qué.
+Fuente: AIMA 4.ª ed., caps. 3, 4, 6 y 19 y reglas del profesor para las trazas.
+Verificación: deducida por IA
+---
+T: Problemas · cerradura, minimax y genético
+P: Memoria de la búsqueda en profundidad:
+a) O(b^d)
+b) O(1)
+c) O(b^m)
+d) O(b·m)
+R: d
+E: La correcta es la d). Solo guarda un camino y los hermanos.
+a) Incorrecta. «O(b^d)» no es la respuesta: la solución es «O(b·m)». Mira arriba por qué.
+b) Incorrecta. «O(1)» no es la respuesta: la solución es «O(b·m)». Mira arriba por qué.
+c) Incorrecta. «O(b^m)» no es la respuesta: la solución es «O(b·m)». Mira arriba por qué.
+Fuente: AIMA 4.ª ed., caps. 3, 4, 6 y 19 y reglas del profesor para las trazas.
+Verificación: deducida por IA
+---
+T: Problemas · cerradura, minimax y genético
+P: Alfa-beta frente a minimax…
+a) Siempre poda la mitad
+b) Solo vale con raíz MIN
+c) Da el mismo valor con menos nodos
+d) Puede dar otro valor
+R: c
+E: La correcta es la c). Solo ahorra trabajo.
+a) Incorrecta. «Siempre poda la mitad» no es la respuesta: la solución es «Da el mismo valor con menos nodos». Mira arriba por qué.
+b) Incorrecta. «Solo vale con raíz MIN» no es la respuesta: la solución es «Da el mismo valor con menos nodos». Mira arriba por qué.
+d) Incorrecta. «Puede dar otro valor» no es la respuesta: la solución es «Da el mismo valor con menos nodos». Mira arriba por qué.
+Fuente: AIMA 4.ª ed., caps. 3, 4, 6 y 19 y reglas del profesor para las trazas.
+Verificación: deducida por IA
+---
+T: Problemas · cerradura, minimax y genético
+P: Regla de corte del profesor:
+a) β < α
+b) α = β nunca corta
+c) β ≤ α
+d) α < 0
+R: c
+E: La correcta es la c). Con igualdad también se corta.
+a) Incorrecta. «β < α» no es la respuesta: la solución es «β ≤ α». Mira arriba por qué.
+b) Incorrecta. «α = β nunca corta» no es la respuesta: la solución es «β ≤ α». Mira arriba por qué.
+d) Incorrecta. «α < 0» no es la respuesta: la solución es «β ≤ α». Mira arriba por qué.
+Fuente: AIMA 4.ª ed., caps. 3, 4, 6 y 19 y reglas del profesor para las trazas.
+Verificación: deducida por IA
+---
+T: Problemas · cerradura, minimax y genético
+P: MAX con hijos MIN (5, 9) y (4, 7). Hojas podadas:
+a) 3
+b) 2
+c) 0
+d) 1
+R: d
+E: La correcta es la d). Primer MIN = 5 (α = 5); en el segundo, 4 → β = 4 ≤ 5, se poda el 7.
+a) Incorrecta. «3» no es la respuesta: la solución es «1». Mira arriba por qué.
+b) Incorrecta. «2» no es la respuesta: la solución es «1». Mira arriba por qué.
+c) Incorrecta. «0» no es la respuesta: la solución es «1». Mira arriba por qué.
+Fuente: AIMA 4.ª ed., caps. 3, 4, 6 y 19 y reglas del profesor para las trazas.
+Verificación: deducida por IA
+---
+T: Problemas · cerradura, minimax y genético
+P: Mundo de la aspiradora de AIMA con 2 casillas. Nº de estados:
+a) 6
+b) 16
+c) 8
+d) 4
+R: c
+E: La correcta es la c). 2 posiciones del robot × 2 × 2 (sucia o limpia cada casilla).
+a) Incorrecta. «6» no es la respuesta: la solución es «8». Mira arriba por qué.
+b) Incorrecta. «16» no es la respuesta: la solución es «8». Mira arriba por qué.
+d) Incorrecta. «4» no es la respuesta: la solución es «8». Mira arriba por qué.
+Fuente: AIMA 4.ª ed., caps. 3, 4, 6 y 19 y reglas del profesor para las trazas.
+Verificación: deducida por IA
+---
+T: Problemas · cerradura, minimax y genético
+P: Espacio de estados frente a árbol de búsqueda:
+a) Son lo mismo
+b) El árbol tiene menos nodos que estados
+c) El grafo tiene cada estado una vez; en el árbol un estado puede salir en varios nodos
+d) El grafo solo tiene los estados meta
+R: c
+E: La correcta es la c). Cada nodo del árbol es un camino; varios caminos pueden llegar al mismo estado.
+a) Incorrecta. «Son lo mismo» no es la respuesta: la solución es «El grafo tiene cada estado una vez; en el árbol un estado puede salir en varios nodos». Mira arriba por qué.
+b) Incorrecta. «El árbol tiene menos nodos que estados» no es la respuesta: la solución es «El grafo tiene cada estado una vez; en el árbol un estado puede salir en varios nodos». Mira arriba por qué.
+d) Incorrecta. «El grafo solo tiene los estados meta» no es la respuesta: la solución es «El grafo tiene cada estado una vez; en el árbol un estado puede salir en varios nodos». Mira arriba por qué.
+Fuente: AIMA 4.ª ed., caps. 3, 4, 6 y 19 y reglas del profesor para las trazas.
+Verificación: deducida por IA
+---
+T: Problemas · cerradura, minimax y genético
+P: Fig. 6.2 de AIMA: hojas de B = (3, 12, 8), C = (2, 4, 6), D = (14, 5, 2), raíz MAX. ¿Decisión minimax?
+a) Empate
+b) a₁
+c) a₂
+d) a₃
+R: b
+E: La correcta es la b). B = 3, C = 2, D = 2: A = 3, por a₁.
+a) Incorrecta. «Empate» no es la respuesta: la solución es «a₁». Mira arriba por qué.
+c) Incorrecta. «a₂» no es la respuesta: la solución es «a₁». Mira arriba por qué.
+d) Incorrecta. «a₃» no es la respuesta: la solución es «a₁». Mira arriba por qué.
+Fuente: AIMA 4.ª ed., caps. 3, 4, 6 y 19 y reglas del profesor para las trazas.
+Verificación: deducida por IA
+---
+T: Problemas · cerradura, minimax y genético
+P: Ese mismo árbol con alfa-beta: ¿qué hojas se podan?
+a) d₂ y d₃
+b) b₂ y b₃
+c) Ninguna
+d) c₂ y c₃
+R: d
+E: La correcta es la d). Tras c₁ = 2, C vale como mucho 2 y MAX ya tiene 3 en B (fig. 6.5 d). D no se poda: 14 y 5 no bastan.
+a) Incorrecta. «d₂ y d₃» no es la respuesta: la solución es «c₂ y c₃». Mira arriba por qué.
+b) Incorrecta. «b₂ y b₃» no es la respuesta: la solución es «c₂ y c₃». Mira arriba por qué.
+c) Incorrecta. «Ninguna» no es la respuesta: la solución es «c₂ y c₃». Mira arriba por qué.
+Fuente: AIMA 4.ª ed., caps. 3, 4, 6 y 19 y reglas del profesor para las trazas.
+Verificación: deducida por IA
+---
+T: Problemas · cerradura, minimax y genético
+P: En la fig. 6.5, tras ver c₁ = 2, el intervalo de C es…
+a) [2, +∞]
+b) [3, +∞]
+c) [−∞, 2]
+d) [2, 2]
+R: c
+E: La correcta es la c). C es MIN: valdrá como mucho 2.
+a) Incorrecta. «[2, +∞]» no es la respuesta: la solución es «[−∞, 2]». Mira arriba por qué.
+b) Incorrecta. «[3, +∞]» no es la respuesta: la solución es «[−∞, 2]». Mira arriba por qué.
+d) Incorrecta. «[2, 2]» no es la respuesta: la solución es «[−∞, 2]». Mira arriba por qué.
+Fuente: AIMA 4.ª ed., caps. 3, 4, 6 y 19 y reglas del profesor para las trazas.
+Verificación: deducida por IA
+---
+T: Problemas · cerradura, minimax y genético
+P: Con el mejor orden, alfa-beta examina unos…
+a) O(m)
+b) O(b^m)
+c) O(b^(3m/4))
+d) O(b^(m/2))
+R: d
+E: La correcta es la d). Dobla la profundidad alcanzable.
+a) Incorrecta. «O(m)» no es la respuesta: la solución es «O(b^(m/2))». Mira arriba por qué.
+b) Incorrecta. «O(b^m)» no es la respuesta: la solución es «O(b^(m/2))». Mira arriba por qué.
+c) Incorrecta. «O(b^(3m/4))» no es la respuesta: la solución es «O(b^(m/2))». Mira arriba por qué.
+Fuente: AIMA 4.ª ed., caps. 3, 4, 6 y 19 y reglas del profesor para las trazas.
+Verificación: deducida por IA
+---
+T: Problemas · cerradura, minimax y genético
+P: f = 10, 30, 20, 40 en el orden dado, r = 0,39 sin ordenar. Sale el de aptitud:
+a) 40
+b) 10
+c) 30
+d) 20
+R: c
+E: La correcta es la c). q = 0,1; 0,4 → el segundo.
+a) Incorrecta. «40» no es la respuesta: la solución es «30». Mira arriba por qué.
+b) Incorrecta. «10» no es la respuesta: la solución es «30». Mira arriba por qué.
+d) Incorrecta. «20» no es la respuesta: la solución es «30». Mira arriba por qué.
+Fuente: AIMA 4.ª ed., caps. 3, 4, 6 y 19 y reglas del profesor para las trazas.
+Verificación: deducida por IA
+---
+T: Problemas · cerradura, minimax y genético
+P: El mismo caso ordenando de mayor a menor:
+a) 20
+b) 30
+c) 40
+d) 10
+R: c
+E: La correcta es la c). q = 0,4 (el de 40) ya es ≥ 0,39.
+a) Incorrecta. «20» no es la respuesta: la solución es «40». Mira arriba por qué.
+b) Incorrecta. «30» no es la respuesta: la solución es «40». Mira arriba por qué.
+d) Incorrecta. «10» no es la respuesta: la solución es «40». Mira arriba por qué.
+Fuente: AIMA 4.ª ed., caps. 3, 4, 6 y 19 y reglas del profesor para las trazas.
+Verificación: deducida por IA
+---
+T: Problemas · cerradura, minimax y genético
+P: Para minimizar un coste c(x), la aptitud es…
+a) −c(x)
+b) c(x)²
+c) 1/(1 + c(x))
+d) c(x)
+R: c
+E: La correcta es la c). Método de GA_ES.
+a) Incorrecta. «−c(x)» no es la respuesta: la solución es «1/(1 + c(x))». Mira arriba por qué.
+b) Incorrecta. «c(x)²» no es la respuesta: la solución es «1/(1 + c(x))». Mira arriba por qué.
+d) Incorrecta. «c(x)» no es la respuesta: la solución es «1/(1 + c(x))». Mira arriba por qué.
+Fuente: AIMA 4.ª ed., caps. 3, 4, 6 y 19 y reglas del profesor para las trazas.
+Verificación: deducida por IA

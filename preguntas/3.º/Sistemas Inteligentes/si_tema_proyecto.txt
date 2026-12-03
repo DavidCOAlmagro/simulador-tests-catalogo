@@ -1,0 +1,48 @@
+% Preguntas de Sistemas Inteligentes. Procedencia: artifact de estudio (03/12/2026). Explicaciones y respuestas deducidas por IA, pendientes de revisión.
+
+@titulo: Sistemas Inteligentes - Interpretar experimentos (proyecto)
+@penalizacion: 0
+@preguntas: 3
+
+---
+T: Interpretar experimentos (proyecto)
+P: Un algoritmo resuelve 14 de 20 instancias. ¿Cuál es su tasa de resueltos?
+a) 14 %
+b) 70 %
+c) 20 %
+d) 140 %
+R: b
+E: La correcta es la b). 14 / 20 = 0,70.
+a) Incorrecta. «14 %» no es la respuesta: la solución es «70 %». Mira arriba por qué.
+c) Incorrecta. «20 %» no es la respuesta: la solución es «70 %». Mira arriba por qué.
+d) Incorrecta. «140 %» no es la respuesta: la solución es «70 %». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Interpretar experimentos (proyecto)»).
+Verificación: deducida por IA
+---
+T: Interpretar experimentos (proyecto)
+P: Un método pasa de resolver el 70 % a resolver el 80 %. La diferencia es:
+a) 10 puntos porcentuales
+b) 10 %
+c) 80 puntos
+d) 2 puntos
+R: a
+E: La correcta es la a). La diferencia entre porcentajes se da en puntos porcentuales.
+b) Incorrecta. «10 %» no es la respuesta: la solución es «10 puntos porcentuales». Mira arriba por qué.
+c) Incorrecta. «80 puntos» no es la respuesta: la solución es «10 puntos porcentuales». Mira arriba por qué.
+d) Incorrecta. «2 puntos» no es la respuesta: la solución es «10 puntos porcentuales». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Interpretar experimentos (proyecto)»).
+Verificación: deducida por IA
+---
+T: Interpretar experimentos (proyecto)
+P: Qué conclusión está mejor justificada:
+a) A expande menos nodos, así que tarda menos
+b) A es siempre más rápido
+c) En las instancias que ambos resuelven, A tiene menor mediana de tiempo en esta muestra
+d) Los timeouts no cuentan
+R: c
+E: La correcta es la c). La conclusión debe limitarse a la muestra y a las instancias comparadas.
+a) Incorrecta. «A expande menos nodos, así que tarda menos» no es la respuesta: la solución es «En las instancias que ambos resuelven, A tiene menor mediana de tiempo en esta muestra». Mira arriba por qué.
+b) Incorrecta. «A es siempre más rápido» no es la respuesta: la solución es «En las instancias que ambos resuelven, A tiene menor mediana de tiempo en esta muestra». Mira arriba por qué.
+d) Incorrecta. «Los timeouts no cuentan» no es la respuesta: la solución es «En las instancias que ambos resuelven, A tiene menor mediana de tiempo en esta muestra». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Interpretar experimentos (proyecto)»).
+Verificación: deducida por IA

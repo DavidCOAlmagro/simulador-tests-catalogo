@@ -1,0 +1,48 @@
+% Preguntas de Sistemas Inteligentes. Procedencia: artifact de estudio (03/12/2026). Explicaciones y respuestas deducidas por IA, pendientes de revisión.
+
+@titulo: Sistemas Inteligentes - Búsqueda no informada
+@penalizacion: 0
+@preguntas: 3
+
+---
+T: Búsqueda no informada
+P: Un algoritmo es completo si:
+a) Siempre encuentra la solución de menor coste
+b) Encuentra una solución si existe
+c) Usa menos memoria que DFS
+d) Ordena la frontera por h
+R: b
+E: La correcta es la b). Completo es encontrar solución si existe. Óptimo es lo de menor coste.
+a) Incorrecta. «Siempre encuentra la solución de menor coste» no es la respuesta: la solución es «Encuentra una solución si existe». Mira arriba por qué.
+c) Incorrecta. «Usa menos memoria que DFS» no es la respuesta: la solución es «Encuentra una solución si existe». Mira arriba por qué.
+d) Incorrecta. «Ordena la frontera por h» no es la respuesta: la solución es «Encuentra una solución si existe». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda no informada»).
+Verificación: deducida por IA
+---
+T: Búsqueda no informada
+P: ¿Qué frontera usa UCS?
+a) Cola FIFO
+b) Pila LIFO
+c) Cola con prioridad por g
+d) Cola con prioridad por h
+R: c
+E: La correcta es la c). UCS saca siempre el nodo con menor coste acumulado g.
+a) Incorrecta. «Cola FIFO» no es la respuesta: la solución es «Cola con prioridad por g». Mira arriba por qué.
+b) Incorrecta. «Pila LIFO» no es la respuesta: la solución es «Cola con prioridad por g». Mira arriba por qué.
+d) Incorrecta. «Cola con prioridad por h» no es la respuesta: la solución es «Cola con prioridad por g». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda no informada»).
+Verificación: deducida por IA
+---
+T: Búsqueda no informada
+P: ¿Qué algoritmo tiene la memoria de DFS y la completitud de BFS?
+a) IDS
+b) DLS
+c) DFS
+d) Voraz
+R: a
+E: La correcta es la a). IDS repite DLS con un límite que crece.
+b) Incorrecta. «DLS» no es la respuesta: la solución es «IDS». Mira arriba por qué.
+c) Incorrecta. «DFS» no es la respuesta: la solución es «IDS». Mira arriba por qué.
+d) Incorrecta. «Voraz» no es la respuesta: la solución es «IDS». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda no informada»).
+Verificación: deducida por IA

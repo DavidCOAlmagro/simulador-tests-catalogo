@@ -1,0 +1,48 @@
+% Preguntas de Sistemas Inteligentes. Procedencia: artifact de estudio (03/12/2026). Explicaciones y respuestas deducidas por IA, pendientes de revisión.
+
+@titulo: Sistemas Inteligentes - Búsqueda informada
+@penalizacion: 0
+@preguntas: 3
+
+---
+T: Búsqueda informada
+P: La búsqueda voraz (greedy best-first) ordena la frontera por:
+a) g
+b) h
+c) g + h
+d) La profundidad
+R: b
+E: La correcta es la b). Voraz mira solo la estimación h.
+a) Incorrecta. «g» no es la respuesta: la solución es «h». Mira arriba por qué.
+c) Incorrecta. «g + h» no es la respuesta: la solución es «h». Mira arriba por qué.
+d) Incorrecta. «La profundidad» no es la respuesta: la solución es «h». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda informada»).
+Verificación: deducida por IA
+---
+T: Búsqueda informada
+P: Una heurística admisible:
+a) Siempre supera a g
+b) Es igual a g + h
+c) Siempre es menor que 0
+d) Nunca sobrestima el coste real que falta
+R: d
+E: La correcta es la d). Admisible = no sobrestima el coste real restante.
+a) Incorrecta. «Siempre supera a g» no es la respuesta: la solución es «Nunca sobrestima el coste real que falta». Mira arriba por qué.
+b) Incorrecta. «Es igual a g + h» no es la respuesta: la solución es «Nunca sobrestima el coste real que falta». Mira arriba por qué.
+c) Incorrecta. «Siempre es menor que 0» no es la respuesta: la solución es «Nunca sobrestima el coste real que falta». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda informada»).
+Verificación: deducida por IA
+---
+T: Búsqueda informada
+P: Si h2 ≥ h1 y ambas son admisibles, A* con h2:
+a) Expande más nodos
+b) Expande menos nodos o los mismos
+c) No es óptimo
+d) Da un coste distinto
+R: b
+E: La correcta es la b). Mayor h admisible = más informada = menos expansiones.
+a) Incorrecta. «Expande más nodos» no es la respuesta: la solución es «Expande menos nodos o los mismos». Mira arriba por qué.
+c) Incorrecta. «No es óptimo» no es la respuesta: la solución es «Expande menos nodos o los mismos». Mira arriba por qué.
+d) Incorrecta. «Da un coste distinto» no es la respuesta: la solución es «Expande menos nodos o los mismos». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda informada»).
+Verificación: deducida por IA

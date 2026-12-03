@@ -1,0 +1,160 @@
+% Preguntas de Sistemas Inteligentes. Procedencia: artifact de estudio (03/12/2026). Explicaciones y respuestas deducidas por IA, pendientes de revisión.
+
+@titulo: Sistemas Inteligentes - Práctica Loopover
+@penalizacion: 0
+@preguntas: 11
+
+---
+T: Práctica Loopover
+P: Código de la acción 21+ (fila 2, columna 1, signo +):
+a) 22
+b) 6
+c) 25
+d) 18
+R: a
+E: La correcta es la a). 2 + 4·1 + 16 = 22.
+b) Incorrecta. «6» no es la respuesta: la solución es «22». Mira arriba por qué.
+c) Incorrecta. «25» no es la respuesta: la solución es «22». Mira arriba por qué.
+d) Incorrecta. «18» no es la respuesta: la solución es «22». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Práctica Loopover»).
+Verificación: deducida por IA
+---
+T: Práctica Loopover
+P: Con Σdf = 10 y Σdc = 6, la heurística Manhattan admisible es:
+a) 5
+b) 16
+c) 2
+d) 3
+R: d
+E: La correcta es la d). max(ceil(10/4), ceil(6/4)) = max(3, 2) = 3.
+a) Incorrecta. «5» no es la respuesta: la solución es «3». Mira arriba por qué.
+b) Incorrecta. «16» no es la respuesta: la solución es «3». Mira arriba por qué.
+c) Incorrecta. «2» no es la respuesta: la solución es «3». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Práctica Loopover»).
+Verificación: deducida por IA
+---
+T: Práctica Loopover
+P: Dos PDB dan 3 y 6, cobrando ambas el coste completo. La cota combinada válida es:
+a) 9
+b) 3
+c) 6
+d) 12
+R: c
+E: La correcta es la c). Con el máximo, la cota es 6. Sumar podría contar dos veces una misma acción.
+a) Incorrecta. «9» no es la respuesta: la solución es «6». Mira arriba por qué.
+b) Incorrecta. «3» no es la respuesta: la solución es «6». Mira arriba por qué.
+d) Incorrecta. «12» no es la respuesta: la solución es «6». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Práctica Loopover»).
+Verificación: deducida por IA
+---
+T: Práctica Loopover
+P: En la práctica, ¿quién rompe los empates en la frontera?
+a) El mayor h
+b) El menor identificador de nodo
+c) El azar
+d) El mayor g
+R: b
+E: La correcta es la b). Diapositivas 10 y 16.
+a) Incorrecta. «El mayor h» no es la respuesta: la solución es «El menor identificador de nodo». Mira arriba por qué.
+c) Incorrecta. «El azar» no es la respuesta: la solución es «El menor identificador de nodo». Mira arriba por qué.
+d) Incorrecta. «El mayor g» no es la respuesta: la solución es «El menor identificador de nodo». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Práctica Loopover»).
+Verificación: deducida por IA
+---
+T: Práctica Loopover
+P: ¿Cuántos hijos genera cada nodo de Loopover?
+a) 8
+b) 16
+c) 32
+d) 64
+R: c
+E: La correcta es la c). 4 filas × 4 columnas × 2 signos.
+a) Incorrecta. «8» no es la respuesta: la solución es «32». Mira arriba por qué.
+b) Incorrecta. «16» no es la respuesta: la solución es «32». Mira arriba por qué.
+d) Incorrecta. «64» no es la respuesta: la solución es «32». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Práctica Loopover»).
+Verificación: deducida por IA
+---
+T: Práctica Loopover
+P: VORAZ puntúa cada nodo con:
+a) g
+b) g + h
+c) −profundidad
+d) h
+R: d
+E: La correcta es la d). Solo la heurística.
+a) Incorrecta. «g» no es la respuesta: la solución es «h». Mira arriba por qué.
+b) Incorrecta. «g + h» no es la respuesta: la solución es «h». Mira arriba por qué.
+c) Incorrecta. «−profundidad» no es la respuesta: la solución es «h». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Práctica Loopover»).
+Verificación: deducida por IA
+---
+T: Práctica Loopover
+P: ¿Cuál de estas heurísticas es admisible?
+a) Manhattan admisible
+b) Manhattan toroidal
+c) PERMUTACIONES
+d) Las tres
+R: a
+E: La correcta es la a). Las otras dos tienen contraejemplos.
+b) Incorrecta. «Manhattan toroidal» no es la respuesta: la solución es «Manhattan admisible». Mira arriba por qué.
+c) Incorrecta. «PERMUTACIONES» no es la respuesta: la solución es «Manhattan admisible». Mira arriba por qué.
+d) Incorrecta. «Las tres» no es la respuesta: la solución es «Manhattan admisible». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Práctica Loopover»).
+Verificación: deducida por IA
+---
+T: Práctica Loopover
+P: Con Σdf = 5 y Σdc = 4, la Manhattan admisible vale:
+a) 1
+b) 2
+c) 3
+d) 9
+R: b
+E: La correcta es la b). max(ceil(5/4), ceil(4/4)) = max(2, 1) = 2.
+a) Incorrecta. «1» no es la respuesta: la solución es «2». Mira arriba por qué.
+c) Incorrecta. «3» no es la respuesta: la solución es «2». Mira arriba por qué.
+d) Incorrecta. «9» no es la respuesta: la solución es «2». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Práctica Loopover»).
+Verificación: deducida por IA
+---
+T: Práctica Loopover
+P: La opción -c del programa indica:
+a) La profundidad máxima
+b) La heurística
+c) La capacidad máxima de nodos del árbol (SMA*)
+d) El estado inicial
+R: c
+E: La correcta es la c). Obligatoria con A_ESTRELLA_ACOTADA.
+a) Incorrecta. «La profundidad máxima» no es la respuesta: la solución es «La capacidad máxima de nodos del árbol (SMA*)». Mira arriba por qué.
+b) Incorrecta. «La heurística» no es la respuesta: la solución es «La capacidad máxima de nodos del árbol (SMA*)». Mira arriba por qué.
+d) Incorrecta. «El estado inicial» no es la respuesta: la solución es «La capacidad máxima de nodos del árbol (SMA*)». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Práctica Loopover»).
+Verificación: deducida por IA
+---
+T: Práctica Loopover
+P: La opción -s recibe:
+a) 16 dígitos
+b) Una lista de acciones
+c) Un número de semilla
+d) 32 dígitos: 16 fichas de 2 dígitos
+R: d
+E: La correcta es la d). Diapositiva 52.
+a) Incorrecta. «16 dígitos» no es la respuesta: la solución es «32 dígitos: 16 fichas de 2 dígitos». Mira arriba por qué.
+b) Incorrecta. «Una lista de acciones» no es la respuesta: la solución es «32 dígitos: 16 fichas de 2 dígitos». Mira arriba por qué.
+c) Incorrecta. «Un número de semilla» no es la respuesta: la solución es «32 dígitos: 16 fichas de 2 dígitos». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Práctica Loopover»).
+Verificación: deducida por IA
+---
+T: Práctica Loopover
+P: ¿Qué devuelve el término de orden de una fila con 3 fichas suyas si como mucho 1 queda alineada?
+a) 2
+b) 1
+c) 3
+d) 0
+R: a
+E: La correcta es la a). Penalización = 3 − 1 = 2.
+b) Incorrecta. «1» no es la respuesta: la solución es «2». Mira arriba por qué.
+c) Incorrecta. «3» no es la respuesta: la solución es «2». Mira arriba por qué.
+d) Incorrecta. «0» no es la respuesta: la solución es «2». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Práctica Loopover»).
+Verificación: deducida por IA

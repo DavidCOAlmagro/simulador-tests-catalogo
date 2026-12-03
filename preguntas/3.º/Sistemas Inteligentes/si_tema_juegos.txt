@@ -1,0 +1,62 @@
+% Preguntas de Sistemas Inteligentes. Procedencia: artifact de estudio (03/12/2026). Explicaciones y respuestas deducidas por IA, pendientes de revisión.
+
+@titulo: Sistemas Inteligentes - Búsqueda con adversario
+@penalizacion: 0
+@preguntas: 4
+
+---
+T: Búsqueda con adversario
+P: En alfa-beta, ¿cuándo se corta la búsqueda de un nodo?
+a) Cuando α ≥ 0
+b) Cuando β ≤ α
+c) Cuando α es mayor que 10
+d) Cuando el nodo es una hoja
+R: b
+E: La correcta es la b). Se poda cuando β ≤ α.
+a) Incorrecta. «Cuando α ≥ 0» no es la respuesta: la solución es «Cuando β ≤ α». Mira arriba por qué.
+c) Incorrecta. «Cuando α es mayor que 10» no es la respuesta: la solución es «Cuando β ≤ α». Mira arriba por qué.
+d) Incorrecta. «Cuando el nodo es una hoja» no es la respuesta: la solución es «Cuando β ≤ α». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda con adversario»).
+Verificación: deducida por IA
+---
+T: Búsqueda con adversario
+P: Un nodo de azar tiene hijos 8 (probabilidad 0,25) y 2 (probabilidad 0,75). ¿Cuál es el valor esperado?
+a) 5
+b) 2
+c) 3,5
+d) 8
+R: c
+E: La correcta es la c). 0,25·8 + 0,75·2 = 2 + 1,5 = 3,5.
+a) Incorrecta. «5» no es la respuesta: la solución es «3,5». Mira arriba por qué.
+b) Incorrecta. «2» no es la respuesta: la solución es «3,5». Mira arriba por qué.
+d) Incorrecta. «8» no es la respuesta: la solución es «3,5». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda con adversario»).
+Verificación: deducida por IA
+---
+T: Búsqueda con adversario
+P: Comparado con minimax en la raíz, alfa-beta:
+a) Da otro valor distinto
+b) Siempre mira más hojas
+c) No sirve con nodos MIN
+d) Da el mismo valor y puede mirar menos hojas
+R: d
+E: La correcta es la d). Solo cambia el número de hojas que se miran.
+a) Incorrecta. «Da otro valor distinto» no es la respuesta: la solución es «Da el mismo valor y puede mirar menos hojas». Mira arriba por qué.
+b) Incorrecta. «Siempre mira más hojas» no es la respuesta: la solución es «Da el mismo valor y puede mirar menos hojas». Mira arriba por qué.
+c) Incorrecta. «No sirve con nodos MIN» no es la respuesta: la solución es «Da el mismo valor y puede mirar menos hojas». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda con adversario»).
+Verificación: deducida por IA
+---
+T: Búsqueda con adversario
+P: [Examen 2019] Nodo MIN con α = 3, β = 1000, v = 1000 e hijos que valen 2, 4 y 6 (escritos en cualquier orden). ¿Qué es cierto?
+a) Se exploran seguro en el orden 2, 4, 6
+b) No se sabe el orden, pero el mejor para podar sería 2, 4, 6
+c) Se exploran seguro en el orden 6, 4, 2
+d) El orden no cambia la eficiencia
+R: b
+E: La correcta es la b). En MIN conviene ver primero el menor: con 2 ≤ α se podan los otros dos.
+a) Incorrecta. «Se exploran seguro en el orden 2, 4, 6» no es la respuesta: la solución es «No se sabe el orden, pero el mejor para podar sería 2, 4, 6». Mira arriba por qué.
+c) Incorrecta. «Se exploran seguro en el orden 6, 4, 2» no es la respuesta: la solución es «No se sabe el orden, pero el mejor para podar sería 2, 4, 6». Mira arriba por qué.
+d) Incorrecta. «El orden no cambia la eficiencia» no es la respuesta: la solución es «No se sabe el orden, pero el mejor para podar sería 2, 4, 6». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda con adversario»).
+Verificación: deducida por IA

@@ -1,0 +1,90 @@
+% Preguntas de Sistemas Inteligentes. Procedencia: artifact de estudio (03/12/2026). Explicaciones y respuestas deducidas por IA, pendientes de revisión.
+
+@titulo: Sistemas Inteligentes - Satisfacción de restricciones (PSR)
+@penalizacion: 0
+@preguntas: 6
+
+---
+T: Satisfacción de restricciones (PSR)
+P: Una asignación completa es la que:
+a) No viola restricciones
+b) Da valor a todas las variables
+c) Tiene todos los dominios vacíos
+d) Usa la heurística MRV
+R: b
+E: La correcta es la b). Completa = todas las variables tienen valor. Consistente = no viola restricciones.
+a) Incorrecta. «No viola restricciones» no es la respuesta: la solución es «Da valor a todas las variables». Mira arriba por qué.
+c) Incorrecta. «Tiene todos los dominios vacíos» no es la respuesta: la solución es «Da valor a todas las variables». Mira arriba por qué.
+d) Incorrecta. «Usa la heurística MRV» no es la respuesta: la solución es «Da valor a todas las variables». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Satisfacción de restricciones (PSR)»).
+Verificación: deducida por IA
+---
+T: Satisfacción de restricciones (PSR)
+P: En paso adelante, al asignar X = v:
+a) Se borra X del PSR
+b) Se revisan todos los arcos del problema
+c) Se quitan valores incompatibles de los vecinos sin asignar
+d) Se elige el valor más grande
+R: c
+E: La correcta es la c). Se podan los vecinos sin asignar; si un dominio se vacía, la rama falla.
+a) Incorrecta. «Se borra X del PSR» no es la respuesta: la solución es «Se quitan valores incompatibles de los vecinos sin asignar». Mira arriba por qué.
+b) Incorrecta. «Se revisan todos los arcos del problema» no es la respuesta: la solución es «Se quitan valores incompatibles de los vecinos sin asignar». Mira arriba por qué.
+d) Incorrecta. «Se elige el valor más grande» no es la respuesta: la solución es «Se quitan valores incompatibles de los vecinos sin asignar». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Satisfacción de restricciones (PSR)»).
+Verificación: deducida por IA
+---
+T: Satisfacción de restricciones (PSR)
+P: La heurística que elige la variable con menos valores en su dominio es:
+a) Grado
+b) LCV
+c) AC-3
+d) MRV
+R: d
+E: La correcta es la d). MRV = minimum remaining values.
+a) Incorrecta. «Grado» no es la respuesta: la solución es «MRV». Mira arriba por qué.
+b) Incorrecta. «LCV» no es la respuesta: la solución es «MRV». Mira arriba por qué.
+c) Incorrecta. «AC-3» no es la respuesta: la solución es «MRV». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Satisfacción de restricciones (PSR)»).
+Verificación: deducida por IA
+---
+T: Satisfacción de restricciones (PSR)
+P: [Examen 2019] ¿Qué es una solución de un PSR?
+a) El camino hasta asignar un nodo
+b) Una asignación parcial que se puede completar
+c) Una asignación completa que cumple las restricciones
+d) Un dominio no vacío
+R: c
+E: La correcta es la c). Completa y consistente. El examen antiguo escribía solo «asignación completa».
+a) Incorrecta. «El camino hasta asignar un nodo» no es la respuesta: la solución es «Una asignación completa que cumple las restricciones». Mira arriba por qué.
+b) Incorrecta. «Una asignación parcial que se puede completar» no es la respuesta: la solución es «Una asignación completa que cumple las restricciones». Mira arriba por qué.
+d) Incorrecta. «Un dominio no vacío» no es la respuesta: la solución es «Una asignación completa que cumple las restricciones». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Satisfacción de restricciones (PSR)»).
+Verificación: deducida por IA
+---
+T: Satisfacción de restricciones (PSR)
+P: [Examen 2019] La heurística MRV (mínimos valores restantes) elige la variable…
+a) Con menos valores legales
+b) Con más valores legales
+c) Con menos restricciones
+d) Con más restricciones
+R: a
+E: La correcta es la a). La de más restricciones es la heurística de grado.
+b) Incorrecta. «Con más valores legales» no es la respuesta: la solución es «Con menos valores legales». Mira arriba por qué.
+c) Incorrecta. «Con menos restricciones» no es la respuesta: la solución es «Con menos valores legales». Mira arriba por qué.
+d) Incorrecta. «Con más restricciones» no es la respuesta: la solución es «Con menos valores legales». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Satisfacción de restricciones (PSR)»).
+Verificación: deducida por IA
+---
+T: Satisfacción de restricciones (PSR)
+P: [Examen 2019] ¿Qué tienen de particular los PSR frente a otras búsquedas?
+a) El número de variables es múltiplo de la profundidad
+b) Las restricciones binarias son siempre simétricas
+c) Toda variable tiene restricciones unarias
+d) El orden en que se asignan las variables se puede cambiar
+R: d
+E: La correcta es la d). Son conmutativos: otro orden de asignación llega a las mismas soluciones.
+a) Incorrecta. «El número de variables es múltiplo de la profundidad» no es la respuesta: la solución es «El orden en que se asignan las variables se puede cambiar». Mira arriba por qué.
+b) Incorrecta. «Las restricciones binarias son siempre simétricas» no es la respuesta: la solución es «El orden en que se asignan las variables se puede cambiar». Mira arriba por qué.
+c) Incorrecta. «Toda variable tiene restricciones unarias» no es la respuesta: la solución es «El orden en que se asignan las variables se puede cambiar». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Satisfacción de restricciones (PSR)»).
+Verificación: deducida por IA

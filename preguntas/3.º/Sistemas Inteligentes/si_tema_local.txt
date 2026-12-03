@@ -1,0 +1,202 @@
+% Preguntas de Sistemas Inteligentes. Procedencia: artifact de estudio (03/12/2026). Explicaciones y respuestas deducidas por IA, pendientes de revisión.
+
+@titulo: Sistemas Inteligentes - Búsqueda local y algoritmos genéticos
+@penalizacion: 0
+@preguntas: 14
+
+---
+T: Búsqueda local y algoritmos genéticos
+P: Hill climbing estricto se para cuando:
+a) Encuentra un vecino peor
+b) Ningún vecino es mejor
+c) La temperatura llega a 0
+d) Se acaba la población
+R: b
+E: La correcta es la b). Se para cuando ningún vecino mejora el valor actual.
+a) Incorrecta. «Encuentra un vecino peor» no es la respuesta: la solución es «Ningún vecino es mejor». Mira arriba por qué.
+c) Incorrecta. «La temperatura llega a 0» no es la respuesta: la solución es «Ningún vecino es mejor». Mira arriba por qué.
+d) Incorrecta. «Se acaba la población» no es la respuesta: la solución es «Ningún vecino es mejor». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda local y algoritmos genéticos»).
+Verificación: deducida por IA
+---
+T: Búsqueda local y algoritmos genéticos
+P: En un torneo con k = 2 gana:
+a) El individuo menos apto
+b) Siempre el primero que sale
+c) El más apto de los dos
+d) El de cromosoma más corto
+R: c
+E: La correcta es la c). Gana el más apto de los dos sorteados.
+a) Incorrecta. «El individuo menos apto» no es la respuesta: la solución es «El más apto de los dos». Mira arriba por qué.
+b) Incorrecta. «Siempre el primero que sale» no es la respuesta: la solución es «El más apto de los dos». Mira arriba por qué.
+d) Incorrecta. «El de cromosoma más corto» no es la respuesta: la solución es «El más apto de los dos». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda local y algoritmos genéticos»).
+Verificación: deducida por IA
+---
+T: Búsqueda local y algoritmos genéticos
+P: En la ruleta, una vez ordenados los individuos, lo siguiente es:
+a) Restar la aptitud
+b) Acumular las probabilidades qᵢ
+c) Duplicar F
+d) Borrar el individuo peor
+R: b
+E: La correcta es la b). Después de ordenar se acumulan las qᵢ.
+a) Incorrecta. «Restar la aptitud» no es la respuesta: la solución es «Acumular las probabilidades qᵢ». Mira arriba por qué.
+c) Incorrecta. «Duplicar F» no es la respuesta: la solución es «Acumular las probabilidades qᵢ». Mira arriba por qué.
+d) Incorrecta. «Borrar el individuo peor» no es la respuesta: la solución es «Acumular las probabilidades qᵢ». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda local y algoritmos genéticos»).
+Verificación: deducida por IA
+---
+T: Búsqueda local y algoritmos genéticos
+P: Si cada escalada con reinicios acierta con probabilidad p = 0,2, ¿cuántas escaladas hacen falta de media?
+a) 2
+b) 5
+c) 10
+d) 0,2
+R: b
+E: La correcta es la b). 1 / p = 1 / 0,2 = 5.
+a) Incorrecta. «2» no es la respuesta: la solución es «5». Mira arriba por qué.
+c) Incorrecta. «10» no es la respuesta: la solución es «5». Mira arriba por qué.
+d) Incorrecta. «0,2» no es la respuesta: la solución es «5». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda local y algoritmos genéticos»).
+Verificación: deducida por IA
+---
+T: Búsqueda local y algoritmos genéticos
+P: ¿En qué se diferencia el haz local de k estados de k reinicios en paralelo?
+a) No se diferencian
+b) En el haz los k estados comparten información
+c) El haz usa temperatura
+d) Los reinicios usan cruce
+R: b
+E: La correcta es la b). En el haz se eligen los k mejores sucesores de todos los estados.
+a) Incorrecta. «No se diferencian» no es la respuesta: la solución es «En el haz los k estados comparten información». Mira arriba por qué.
+c) Incorrecta. «El haz usa temperatura» no es la respuesta: la solución es «En el haz los k estados comparten información». Mira arriba por qué.
+d) Incorrecta. «Los reinicios usan cruce» no es la respuesta: la solución es «En el haz los k estados comparten información». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda local y algoritmos genéticos»).
+Verificación: deducida por IA
+---
+T: Búsqueda local y algoritmos genéticos
+P: Una meseta que sí tiene salida hacia arriba se llama:
+a) Hombro
+b) Cresta
+c) Máximo global
+d) Población
+R: a
+E: La correcta es la a). En un hombro se puede seguir subiendo; en una meseta plana de máximo local, no.
+b) Incorrecta. «Cresta» no es la respuesta: la solución es «Hombro». Mira arriba por qué.
+c) Incorrecta. «Máximo global» no es la respuesta: la solución es «Hombro». Mira arriba por qué.
+d) Incorrecta. «Población» no es la respuesta: la solución es «Hombro». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda local y algoritmos genéticos»).
+Verificación: deducida por IA
+---
+T: Búsqueda local y algoritmos genéticos
+P: Con T muy alta, el enfriamiento simulado:
+a) Acepta casi todos los movimientos
+b) Solo acepta mejoras
+c) Se para
+d) Es igual que un torneo
+R: a
+E: La correcta es la a). e^(Δ/T) se acerca a 1 cuando T es grande.
+b) Incorrecta. «Solo acepta mejoras» no es la respuesta: la solución es «Acepta casi todos los movimientos». Mira arriba por qué.
+c) Incorrecta. «Se para» no es la respuesta: la solución es «Acepta casi todos los movimientos». Mira arriba por qué.
+d) Incorrecta. «Es igual que un torneo» no es la respuesta: la solución es «Acepta casi todos los movimientos». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda local y algoritmos genéticos»).
+Verificación: deducida por IA
+---
+T: Búsqueda local y algoritmos genéticos
+P: Con pasos laterales limitados, la escalada en 8 reinas pasa de resolver el 14 % de los casos a:
+a) 20 %
+b) 50 %
+c) 94 %
+d) 100 %
+R: c
+E: La correcta es la c). Según el libro, con un límite de unos 100 pasos laterales.
+a) Incorrecta. «20 %» no es la respuesta: la solución es «94 %». Mira arriba por qué.
+b) Incorrecta. «50 %» no es la respuesta: la solución es «94 %». Mira arriba por qué.
+d) Incorrecta. «100 %» no es la respuesta: la solución es «94 %». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda local y algoritmos genéticos»).
+Verificación: deducida por IA
+---
+T: Búsqueda local y algoritmos genéticos
+P: El elitismo en un algoritmo genético:
+a) Mantiene a los mejores padres en la siguiente generación
+b) Elimina a todos los padres
+c) Cambia la mutación
+d) Duplica la población
+R: a
+E: La correcta es la a). Así la aptitud máxima nunca baja.
+b) Incorrecta. «Elimina a todos los padres» no es la respuesta: la solución es «Mantiene a los mejores padres en la siguiente generación». Mira arriba por qué.
+c) Incorrecta. «Cambia la mutación» no es la respuesta: la solución es «Mantiene a los mejores padres en la siguiente generación». Mira arriba por qué.
+d) Incorrecta. «Duplica la población» no es la respuesta: la solución es «Mantiene a los mejores padres en la siguiente generación». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda local y algoritmos genéticos»).
+Verificación: deducida por IA
+---
+T: Búsqueda local y algoritmos genéticos
+P: Maximizando, un vecino empeora en Δ = −2 con T = 2. La probabilidad de aceptarlo es:
+a) e^(−1) ≈ 0,37
+b) e^(−4) ≈ 0,02
+c) 1
+d) 0
+R: a
+E: La correcta es la a). e^(Δ/T) = e^(−2/2) = e^(−1).
+b) Incorrecta. «e^(−4) ≈ 0,02» no es la respuesta: la solución es «e^(−1) ≈ 0,37». Mira arriba por qué.
+c) Incorrecta. «1» no es la respuesta: la solución es «e^(−1) ≈ 0,37». Mira arriba por qué.
+d) Incorrecta. «0» no es la respuesta: la solución es «e^(−1) ≈ 0,37». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda local y algoritmos genéticos»).
+Verificación: deducida por IA
+---
+T: Búsqueda local y algoritmos genéticos
+P: [Examen 2019] Enfriamiento simulado que minimiza. Δe = valor candidata − valor actual y sale Δe < 0. ¿Cuándo se acepta la candidata, con U al azar en [0, 1]?
+a) Si U < e^(Δe/T)
+b) Si U < e^(−Δe/T)
+c) Nunca
+d) Siempre
+R: d
+E: La correcta es la d). Al minimizar, Δe < 0 significa que la candidata es mejor: se acepta sin sorteo.
+a) Incorrecta. «Si U < e^(Δe/T)» no es la respuesta: la solución es «Siempre». Mira arriba por qué.
+b) Incorrecta. «Si U < e^(−Δe/T)» no es la respuesta: la solución es «Siempre». Mira arriba por qué.
+c) Incorrecta. «Nunca» no es la respuesta: la solución es «Siempre». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda local y algoritmos genéticos»).
+Verificación: deducida por IA
+---
+T: Búsqueda local y algoritmos genéticos
+P: [Examen 2019] Aptitudes [10, 30, 20, 40], ruleta con r = 0,39 acumulando en el orden dado, sin ordenar. ¿Qué individuo sale?
+a) El de 30
+b) El de 40
+c) El de 20
+d) El de 10
+R: a
+E: La correcta es la a). q = 0,10 / 0,40 / 0,60 / 1: 0,39 cae en el de 30, como en la solución de 2019. Ordenando de mayor a menor (método de GA_ES) saldría el de 40.
+b) Incorrecta. «El de 40» no es la respuesta: la solución es «El de 30». Mira arriba por qué.
+c) Incorrecta. «El de 20» no es la respuesta: la solución es «El de 30». Mira arriba por qué.
+d) Incorrecta. «El de 10» no es la respuesta: la solución es «El de 30». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda local y algoritmos genéticos»).
+Verificación: deducida por IA
+---
+T: Búsqueda local y algoritmos genéticos
+P: [Examen 2019] ¿Cuándo se aplica la mutación en un algoritmo genético?
+a) Antes del cruce, después de seleccionar
+b) Durante la selección
+c) A cada hijo generado, antes de meterlo en la población
+d) Juntando los dos hijos
+R: c
+E: La correcta es la c). Orden: selección, cruce, mutación y reemplazo.
+a) Incorrecta. «Antes del cruce, después de seleccionar» no es la respuesta: la solución es «A cada hijo generado, antes de meterlo en la población». Mira arriba por qué.
+b) Incorrecta. «Durante la selección» no es la respuesta: la solución es «A cada hijo generado, antes de meterlo en la población». Mira arriba por qué.
+d) Incorrecta. «Juntando los dos hijos» no es la respuesta: la solución es «A cada hijo generado, antes de meterlo en la población». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda local y algoritmos genéticos»).
+Verificación: deducida por IA
+---
+T: Búsqueda local y algoritmos genéticos
+P: [Examen 2019] En el enfriamiento simulado, la probabilidad de cambiar a una solución peor…
+a) Baja con el tiempo y cuanto peor es la candidata
+b) Sube según avanza el algoritmo
+c) Sube cuanto peor es la candidata
+d) Depende solo de la precisión de T
+R: a
+E: La correcta es la a). P = e^(−empeoramiento / T): T baja con el tiempo y más empeoramiento da menos probabilidad.
+b) Incorrecta. «Sube según avanza el algoritmo» no es la respuesta: la solución es «Baja con el tiempo y cuanto peor es la candidata». Mira arriba por qué.
+c) Incorrecta. «Sube cuanto peor es la candidata» no es la respuesta: la solución es «Baja con el tiempo y cuanto peor es la candidata». Mira arriba por qué.
+d) Incorrecta. «Depende solo de la precisión de T» no es la respuesta: la solución es «Baja con el tiempo y cuanto peor es la candidata». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda local y algoritmos genéticos»).
+Verificación: deducida por IA

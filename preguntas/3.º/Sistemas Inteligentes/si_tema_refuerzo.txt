@@ -1,0 +1,272 @@
+% Preguntas de Sistemas Inteligentes. Procedencia: artifact de estudio (03/12/2026). Explicaciones y respuestas deducidas por IA, pendientes de revisión.
+
+@titulo: Sistemas Inteligentes - Aprendizaje por refuerzo
+@penalizacion: 0
+@preguntas: 19
+
+---
+T: Aprendizaje por refuerzo
+P: Con γ = 0,5 y recompensas 4, 2 y 8 (en ese orden), el retorno es:
+a) 14
+b) 7
+c) 4,8
+d) 2
+R: b
+E: La correcta es la b). 4 + 0,5·2 + 0,25·8 = 4 + 1 + 2 = 7.
+a) Incorrecta. «14» no es la respuesta: la solución es «7». Mira arriba por qué.
+c) Incorrecta. «4,8» no es la respuesta: la solución es «7». Mira arriba por qué.
+d) Incorrecta. «2» no es la respuesta: la solución es «7». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
+Verificación: deducida por IA
+---
+T: Aprendizaje por refuerzo
+P: En SARSA, el valor del siguiente estado que se usa es:
+a) El máximo Q del siguiente estado
+b) Siempre cero
+c) La recompensa inmediata
+d) El de la acción que realmente se toma
+R: d
+E: La correcta es la d). SARSA usa la acción elegida; Q-learning usa el máximo.
+a) Incorrecta. «El máximo Q del siguiente estado» no es la respuesta: la solución es «El de la acción que realmente se toma». Mira arriba por qué.
+b) Incorrecta. «Siempre cero» no es la respuesta: la solución es «El de la acción que realmente se toma». Mira arriba por qué.
+c) Incorrecta. «La recompensa inmediata» no es la respuesta: la solución es «El de la acción que realmente se toma». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
+Verificación: deducida por IA
+---
+T: Aprendizaje por refuerzo
+P: Con α = 0, la actualización de Q:
+a) No cambia
+b) Se sustituye por el objetivo
+c) Se duplica
+d) Depende de ε
+R: a
+E: La correcta es la a). Con α = 0 no se aprende nada.
+b) Incorrecta. «Se sustituye por el objetivo» no es la respuesta: la solución es «No cambia». Mira arriba por qué.
+c) Incorrecta. «Se duplica» no es la respuesta: la solución es «No cambia». Mira arriba por qué.
+d) Incorrecta. «Depende de ε» no es la respuesta: la solución es «No cambia». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
+Verificación: deducida por IA
+---
+T: Aprendizaje por refuerzo
+P: En un MDP, ¿qué NO forma parte del entorno?
+a) Las probabilidades de transición
+b) La política
+c) Las recompensas
+d) Los estados terminales
+R: b
+E: La correcta es la b). La política es lo que se evalúa o mejora (p. 6).
+a) Incorrecta. «Las probabilidades de transición» no es la respuesta: la solución es «La política». Mira arriba por qué.
+c) Incorrecta. «Las recompensas» no es la respuesta: la solución es «La política». Mira arriba por qué.
+d) Incorrecta. «Los estados terminales» no es la respuesta: la solución es «La política». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
+Verificación: deducida por IA
+---
+T: Aprendizaje por refuerzo
+P: Con 4 acciones y ε = 0,2, la probabilidad de la mejor acción es:
+a) 0,80
+b) 0,20
+c) 0,85
+d) 0,05
+R: c
+E: La correcta es la c). 0,8 + 0,2/4 = 0,85.
+a) Incorrecta. «0,80» no es la respuesta: la solución es «0,85». Mira arriba por qué.
+b) Incorrecta. «0,20» no es la respuesta: la solución es «0,85». Mira arriba por qué.
+d) Incorrecta. «0,05» no es la respuesta: la solución es «0,85». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
+Verificación: deducida por IA
+---
+T: Aprendizaje por refuerzo
+P: Q = 0,5, r = −0,04, α = 0,2, γ = 0,9 y el máximo de Q en s’ es 4. Q-learning deja Q en:
+a) 3,56
+b) 0,572
+c) 0,752
+d) 1,112
+R: d
+E: La correcta es la d). 0,5 + 0,2·(3,56 − 0,5) = 1,112.
+a) Incorrecta. «3,56» no es la respuesta: la solución es «1,112». Mira arriba por qué.
+b) Incorrecta. «0,572» no es la respuesta: la solución es «1,112». Mira arriba por qué.
+c) Incorrecta. «0,752» no es la respuesta: la solución es «1,112». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
+Verificación: deducida por IA
+---
+T: Aprendizaje por refuerzo
+P: Mismos datos, pero SARSA elige en s’ una acción con Q = 1. Queda:
+a) 0,572
+b) 1,112
+c) 0,86
+d) 0,5
+R: a
+E: La correcta es la a). Objetivo 0,86; 0,5 + 0,2·0,36 = 0,572.
+b) Incorrecta. «1,112» no es la respuesta: la solución es «0,572». Mira arriba por qué.
+c) Incorrecta. «0,86» no es la respuesta: la solución es «0,572». Mira arriba por qué.
+d) Incorrecta. «0,5» no es la respuesta: la solución es «0,572». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
+Verificación: deducida por IA
+---
+T: Aprendizaje por refuerzo
+P: «Off-policy» significa que:
+a) Se aprende sin conexión
+b) El objetivo puede usar una acción distinta de la que se ejecuta
+c) No se explora
+d) Hace falta el modelo
+R: b
+E: La correcta es la b). Off-policy no es offline (p. 41).
+a) Incorrecta. «Se aprende sin conexión» no es la respuesta: la solución es «El objetivo puede usar una acción distinta de la que se ejecuta». Mira arriba por qué.
+c) Incorrecta. «No se explora» no es la respuesta: la solución es «El objetivo puede usar una acción distinta de la que se ejecuta». Mira arriba por qué.
+d) Incorrecta. «Hace falta el modelo» no es la respuesta: la solución es «El objetivo puede usar una acción distinta de la que se ejecuta». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
+Verificación: deducida por IA
+---
+T: Aprendizaje por refuerzo
+P: Si el episodio termina de verdad (terminated), el objetivo de Q-learning es:
+a) r + γ·max Q(s’)
+b) γ·max Q(s’)
+c) r
+d) 0
+R: c
+E: La correcta es la c). No hay futuro que sumar.
+a) Incorrecta. «r + γ·max Q(s’)» no es la respuesta: la solución es «r». Mira arriba por qué.
+b) Incorrecta. «γ·max Q(s’)» no es la respuesta: la solución es «r». Mira arriba por qué.
+d) Incorrecta. «0» no es la respuesta: la solución es «r». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
+Verificación: deducida por IA
+---
+T: Aprendizaje por refuerzo
+P: ¿Qué método necesita conocer P(s’ | s, a)?
+a) Q-learning
+b) SARSA
+c) TD(0) con muestras
+d) Iteración de valores
+R: d
+E: La correcta es la d). Es planificación con modelo conocido.
+a) Incorrecta. «Q-learning» no es la respuesta: la solución es «Iteración de valores». Mira arriba por qué.
+b) Incorrecta. «SARSA» no es la respuesta: la solución es «Iteración de valores». Mira arriba por qué.
+c) Incorrecta. «TD(0) con muestras» no es la respuesta: la solución es «Iteración de valores». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
+Verificación: deducida por IA
+---
+T: Aprendizaje por refuerzo
+P: ¿Cuál de estos métodos NO necesita aprender un modelo de transición?
+a) ADP
+b) TD
+c) Iteración de valores
+d) Resolver el MDP con programación dinámica
+R: b
+E: La correcta es la b). TD usa las transiciones observadas; ADP y la programación dinámica necesitan P.
+a) Incorrecta. «ADP» no es la respuesta: la solución es «TD». Mira arriba por qué.
+c) Incorrecta. «Iteración de valores» no es la respuesta: la solución es «TD». Mira arriba por qué.
+d) Incorrecta. «Resolver el MDP con programación dinámica» no es la respuesta: la solución es «TD». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
+Verificación: deducida por IA
+---
+T: Aprendizaje por refuerzo
+P: ¿Qué defecto tiene la utilidad directa?
+a) Necesita el modelo
+b) Ignora que los valores de estados vecinos están relacionados (Bellman)
+c) No converge nunca
+d) Solo vale con γ = 0
+R: b
+E: La correcta es la b). Trata cada visita como un ejemplo suelto y aprende más lento.
+a) Incorrecta. «Necesita el modelo» no es la respuesta: la solución es «Ignora que los valores de estados vecinos están relacionados (Bellman)». Mira arriba por qué.
+c) Incorrecta. «No converge nunca» no es la respuesta: la solución es «Ignora que los valores de estados vecinos están relacionados (Bellman)». Mira arriba por qué.
+d) Incorrecta. «Solo vale con γ = 0» no es la respuesta: la solución es «Ignora que los valores de estados vecinos están relacionados (Bellman)». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
+Verificación: deducida por IA
+---
+T: Aprendizaje por refuerzo
+P: U(s) = 0,88, r = −0,04, γ = 1, U(s’) = 0,96 y α = 0,5. Con TD, U(s) queda en:
+a) 0,92
+b) 0,90
+c) 0,88
+d) 0,96
+R: b
+E: La correcta es la b). Objetivo 0,92; 0,88 + 0,5·0,04 = 0,90.
+a) Incorrecta. «0,92» no es la respuesta: la solución es «0,90». Mira arriba por qué.
+c) Incorrecta. «0,88» no es la respuesta: la solución es «0,90». Mira arriba por qué.
+d) Incorrecta. «0,96» no es la respuesta: la solución es «0,90». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
+Verificación: deducida por IA
+---
+T: Aprendizaje por refuerzo
+P: Una política GLIE:
+a) Nunca explora
+b) Prueba cada acción infinitas veces y acaba siendo voraz
+c) Usa siempre ε = 0,5
+d) Necesita conocer P
+R: b
+E: La correcta es la b). Con ε fijo se explora siempre y no se llega a ser voraz.
+a) Incorrecta. «Nunca explora» no es la respuesta: la solución es «Prueba cada acción infinitas veces y acaba siendo voraz». Mira arriba por qué.
+c) Incorrecta. «Usa siempre ε = 0,5» no es la respuesta: la solución es «Prueba cada acción infinitas veces y acaba siendo voraz». Mira arriba por qué.
+d) Incorrecta. «Necesita conocer P» no es la respuesta: la solución es «Prueba cada acción infinitas veces y acaba siendo voraz». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
+Verificación: deducida por IA
+---
+T: Aprendizaje por refuerzo
+P: f(u, n) = R⁺ si n < Nₑ y u si no, con R⁺ = 2 y Nₑ = 5. Para u = 1 y n = 3, f vale:
+a) 1
+b) 2
+c) 3
+d) 0
+R: b
+E: La correcta es la b). n < Nₑ, así que f = R⁺ = 2.
+a) Incorrecta. «1» no es la respuesta: la solución es «2». Mira arriba por qué.
+c) Incorrecta. «3» no es la respuesta: la solución es «2». Mira arriba por qué.
+d) Incorrecta. «0» no es la respuesta: la solución es «2». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
+Verificación: deducida por IA
+---
+T: Aprendizaje por refuerzo
+P: ¿Para qué sirve la repetición de experiencia (experience replay)?
+a) Para explorar más
+b) Para no olvidar zonas del espacio que ya no se visitan
+c) Para aprender el modelo P
+d) Para bajar α
+R: b
+E: La correcta es la b). Evita el olvido catastrófico.
+a) Incorrecta. «Para explorar más» no es la respuesta: la solución es «Para no olvidar zonas del espacio que ya no se visitan». Mira arriba por qué.
+c) Incorrecta. «Para aprender el modelo P» no es la respuesta: la solución es «Para no olvidar zonas del espacio que ya no se visitan». Mira arriba por qué.
+d) Incorrecta. «Para bajar α» no es la respuesta: la solución es «Para no olvidar zonas del espacio que ya no se visitan». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
+Verificación: deducida por IA
+---
+T: Aprendizaje por refuerzo
+P: El reward shaping R’ = R + γΦ(s’) − Φ(s) con cualquier Φ:
+a) Cambia la política óptima
+b) No cambia la política óptima
+c) Solo vale con γ = 1
+d) Hace las recompensas escasas
+R: b
+E: La correcta es la b). La política óptima se mantiene.
+a) Incorrecta. «Cambia la política óptima» no es la respuesta: la solución es «No cambia la política óptima». Mira arriba por qué.
+c) Incorrecta. «Solo vale con γ = 1» no es la respuesta: la solución es «No cambia la política óptima». Mira arriba por qué.
+d) Incorrecta. «Hace las recompensas escasas» no es la respuesta: la solución es «No cambia la política óptima». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
+Verificación: deducida por IA
+---
+T: Aprendizaje por refuerzo
+P: En softmax, si β se acerca a 0, la política:
+a) Es voraz
+b) Es casi uniforme
+c) No cambia
+d) Elige siempre la peor
+R: b
+E: La correcta es la b). Todas las acciones tienen probabilidad parecida.
+a) Incorrecta. «Es voraz» no es la respuesta: la solución es «Es casi uniforme». Mira arriba por qué.
+c) Incorrecta. «No cambia» no es la respuesta: la solución es «Es casi uniforme». Mira arriba por qué.
+d) Incorrecta. «Elige siempre la peor» no es la respuesta: la solución es «Es casi uniforme». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
+Verificación: deducida por IA
+---
+T: Aprendizaje por refuerzo
+P: El RL inverso intenta aprender:
+a) La política del experto, copiándola
+b) La función de recompensa que optimiza el experto
+c) El modelo P
+d) Los hiperparámetros
+R: b
+E: La correcta es la b). Copiar la política es imitación; IRL deduce la recompensa.
+a) Incorrecta. «La política del experto, copiándola» no es la respuesta: la solución es «La función de recompensa que optimiza el experto». Mira arriba por qué.
+c) Incorrecta. «El modelo P» no es la respuesta: la solución es «La función de recompensa que optimiza el experto». Mira arriba por qué.
+d) Incorrecta. «Los hiperparámetros» no es la respuesta: la solución es «La función de recompensa que optimiza el experto». Mira arriba por qué.
+Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
+Verificación: deducida por IA

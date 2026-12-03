@@ -1,0 +1,1334 @@
+% Preguntas de Sistemas Inteligentes. Procedencia: artifact de estudio (03/12/2026). Explicaciones y respuestas deducidas por IA, pendientes de revisión.
+
+@titulo: Sistemas Inteligentes - Trabajo · PDDL por objetivos
+@penalizacion: 0
+@preguntas: 89
+
+---
+T: Trabajo · PDDL por objetivos
+P: En un problema de planificación P = (Σ, s_i, g) con Σ = (S, A, γ), ¿qué es γ(s, a)?
+a) El estado al que se llega al aplicar la acción a en el estado s
+b) La probabilidad de que la acción a funcione
+c) El coste de la acción a
+d) El factor de descuento
+R: a
+E: La correcta es la a). IDEA: en este trabajo la letra γ NO es el descuento de los MDP. Aquí γ es la FUNCIÓN DE TRANSICIÓN: γ(s, a) = «el estado que resulta de hacer a en s». Σ = (S, A, γ) es el «sistema»: estados, acciones y cómo se pasa de uno a otro.
+El resto de la tupla: s_i es el estado inicial y g la meta.
+POR QUÉ NO LAS OTRAS: el descuento de los capítulos 16 y 23 sí se llama γ, pero aquí no hay recompensas. El coste y la probabilidad no aparecen: la planificación clásica es DETERMINISTA (cada acción tiene un solo resultado), así que no hace falta una probabilidad.
+b) Incorrecta. «La probabilidad de que la acción a funcione» no es la respuesta: la solución es «El estado al que se llega al aplicar la acción a en el estado s». Mira arriba por qué.
+c) Incorrecta. «El coste de la acción a» no es la respuesta: la solución es «El estado al que se llega al aplicar la acción a en el estado s». Mira arriba por qué.
+d) Incorrecta. «El factor de descuento» no es la respuesta: la solución es «El estado al que se llega al aplicar la acción a en el estado s». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Un planificador te devuelve un plan de 12 acciones que lleva a la meta, pero existe uno de 7. ¿Qué afirmación es correcta?
+a) El plan de 12 es óptimo porque llega a la meta
+b) No puede existir un plan de 7 si el planificador dio uno de 12
+c) El plan de 12 es válido pero no óptimo
+d) El plan de 12 no es válido
+R: c
+E: La correcta es la c). IDEA: VÁLIDO = cada acción se puede aplicar en su momento y el estado final cumple la meta. ÓPTIMO = además tiene el menor coste posible (aquí, el menor número de acciones).
+Todo plan óptimo es válido, pero un plan válido no tiene por qué ser óptimo. El de 12 llega a la meta (es válido), pero hay otro más corto (no es óptimo).
+POR QUÉ NO LAS OTRAS: «no es válido» confunde validez con calidad. «Es óptimo porque llega» olvida que óptimo quiere decir «el mejor». Y los planificadores satisficientes (FF, LAMA) se conforman con un plan válido: que no den el más corto es normal.
+a) Incorrecta. «El plan de 12 es óptimo porque llega a la meta» no es la respuesta: la solución es «El plan de 12 es válido pero no óptimo». Mira arriba por qué.
+b) Incorrecta. «No puede existir un plan de 7 si el planificador dio uno de 12» no es la respuesta: la solución es «El plan de 12 es válido pero no óptimo». Mira arriba por qué.
+d) Incorrecta. «El plan de 12 no es válido» no es la respuesta: la solución es «El plan de 12 es válido pero no óptimo». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Si las acciones pueden tener varios resultados posibles con probabilidades, ¿qué suposición de la planificación clásica se rompe y qué modelo se usa?
+a) El determinismo; se usan procesos de decisión de Markov (MDP)
+b) Que el mundo es finito; se usa minimax
+c) La observabilidad total; se usan algoritmos genéticos
+d) Que el mundo es estático; se usa STRIPS
+R: a
+E: La correcta es la a). IDEA: planificación clásica = mundo finito, estático, DETERMINISTA, totalmente observable, metas restringidas, secuencial, tiempo implícito y offline. Si una acción puede dar varios resultados con probabilidades, se rompe el DETERMINISMO.
+Cuando hay incertidumbre de ese tipo, el modelo adecuado es el MDP (los capítulos 16 y 23): ya no basta con un plan, hace falta una política. Es exactamente la diferencia entre el 4×3 (estocástico) y Loopover (determinista).
+Las demás parejas no encajan: los algoritmos genéticos son de optimización; minimax, de juegos con adversario; y STRIPS es justo el lenguaje de la planificación clásica.
+b) Incorrecta. «Que el mundo es finito; se usa minimax» no es la respuesta: la solución es «El determinismo; se usan procesos de decisión de Markov (MDP)». Mira arriba por qué.
+c) Incorrecta. «La observabilidad total; se usan algoritmos genéticos» no es la respuesta: la solución es «El determinismo; se usan procesos de decisión de Markov (MDP)». Mira arriba por qué.
+d) Incorrecta. «Que el mundo es estático; se usa STRIPS» no es la respuesta: la solución es «El determinismo; se usan procesos de decisión de Markov (MDP)». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Un archivo .pddl de dominio, ¿se «ejecuta» y da el plan por sí solo?
+a) Sí: PDDL es el planificador
+b) Sí, pero solo si es un dominio STRIPS
+c) No: hace falta convertirlo antes a Python
+d) No: PDDL es un lenguaje para describir el problema; el plan lo calcula un planificador que lee los ficheros
+R: d
+E: La correcta es la d). IDEA: PDDL = Planning Domain Definition Language. Es un LENGUAJE (como describir un problema en un papel). El PLANIFICADOR (FF, Fast Downward, LAMA…) es el programa que lee el dominio y el problema y busca el plan.
+VENTAJA: el mismo par de ficheros sirve para varios planificadores, y el mismo dominio sirve para 3 o 10 discos cambiando solo el fichero de problema.
+POR QUÉ NO LAS OTRAS: no es un planificador (ni siquiera el fragmento STRIPS lo es) y no hace falta convertirlo a ningún otro lenguaje.
+a) Incorrecta. «Sí: PDDL es el planificador» no es la respuesta: la solución es «No: PDDL es un lenguaje para describir el problema; el plan lo calcula un planificador que lee los ficheros». Mira arriba por qué.
+b) Incorrecta. «Sí, pero solo si es un dominio STRIPS» no es la respuesta: la solución es «No: PDDL es un lenguaje para describir el problema; el plan lo calcula un planificador que lee los ficheros». Mira arriba por qué.
+c) Incorrecta. «No: hace falta convertirlo antes a Python» no es la respuesta: la solución es «No: PDDL es un lenguaje para describir el problema; el plan lo calcula un planificador que lee los ficheros». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Hanói con n discos y 3 pilares: ¿cuántos estados tiene el espacio de estados?
+a) 3ⁿ (cada disco puede estar en uno de los 3 pilares, y el orden en cada pilar ya está fijado por el tamaño)
+b) 2ⁿ − 1
+c) n³
+d) 3·n
+R: a
+E: La correcta es la a). IDEA: cada disco está en uno de los 3 pilares. Como en cada pilar los discos solo pueden estar ordenados por tamaño (el grande abajo), el orden dentro del pilar queda determinado. Así, el estado se define diciendo en qué pilar está cada disco: 3 · 3 · … · 3 = 3ⁿ.
+EJEMPLOS: 3 discos → 27 estados; 10 discos → 59 049.
+OJO: 2ⁿ − 1 NO es el número de estados, es el número de movimientos del plan ÓPTIMO (7 para 3 discos). Son cosas distintas: el plan crece como 2ⁿ y el espacio de estados como 3ⁿ.
+b) Incorrecta. «2ⁿ − 1» no es la respuesta: la solución es «3ⁿ (cada disco puede estar en uno de los 3 pilares, y el orden en cada pilar ya está fijado por el tamaño)». Mira arriba por qué.
+c) Incorrecta. «n³» no es la respuesta: la solución es «3ⁿ (cada disco puede estar en uno de los 3 pilares, y el orden en cada pilar ya está fijado por el tamaño)». Mira arriba por qué.
+d) Incorrecta. «3·n» no es la respuesta: la solución es «3ⁿ (cada disco puede estar en uno de los 3 pilares, y el orden en cada pilar ya está fijado por el tamaño)». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Estado s = {on(d1,d2), on(d2,A), clear(d1), clear(B), clear(C)}. Aplicas move(d1,d2,B), que borra on(d1,d2) y clear(B) y añade on(d1,B) y clear(d2). ¿Estado siguiente?
+a) {on(d1,B), on(d2,A), clear(d1), clear(d2), clear(B), clear(C)}
+b) {on(d2,A), clear(d1), clear(C)}
+c) {on(d1,d2), on(d1,B), on(d2,A), clear(d1), clear(d2), clear(C)}
+d) {on(d1,B), on(d2,A), clear(d1), clear(d2), clear(C)}
+R: d
+E: La correcta es la d). IDEA: la fórmula es s’ = (s \ del) ∪ add: primero se QUITA lo que borra la acción y después se AÑADE lo que añade.
+PASO A PASO:
+ 1) s = {on(d1,d2), on(d2,A), clear(d1), clear(B), clear(C)}
+ 2) quitar del = {on(d1,d2), clear(B)} → {on(d2,A), clear(d1), clear(C)}
+ 3) añadir add = {on(d1,B), clear(d2)} → {on(d2,A), clear(d1), clear(C), on(d1,B), clear(d2)}.
+ERRORES TÍPICOS: dejar clear(B) (olvidar un borrado: ahora parecería que B está libre y que d1 está encima: incoherente); dejar on(d1,d2) (d1 en dos sitios a la vez); aplicar solo los borrados y olvidar los añadidos.
+a) Incorrecta. «{on(d1,B), on(d2,A), clear(d1), clear(d2), clear(B), clear(C)}» no es la respuesta: la solución es «{on(d1,B), on(d2,A), clear(d1), clear(d2), clear(C)}». Mira arriba por qué.
+b) Incorrecta. «{on(d2,A), clear(d1), clear(C)}» no es la respuesta: la solución es «{on(d1,B), on(d2,A), clear(d1), clear(d2), clear(C)}». Mira arriba por qué.
+c) Incorrecta. «{on(d1,d2), on(d1,B), on(d2,A), clear(d1), clear(d2), clear(C)}» no es la respuesta: la solución es «{on(d1,B), on(d2,A), clear(d1), clear(d2), clear(C)}». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: s = {on(d1,d2), on(d2,d3), on(d3,A), clear(d1), clear(B), clear(C)}. ¿Es aplicable move(d2,d3,B)? (pre: on(d2,d3), clear(d2), clear(B), smaller(d2,B))
+a) No: falta clear(d2), porque d1 está encima de d2
+b) No: falta clear(B)
+c) No: falta on(d2,d3)
+d) Sí: todas sus precondiciones están en s
+R: a
+E: La correcta es la a). IDEA: una acción es aplicable en s si TODAS sus precondiciones están en s: pre(a) ⊆ s. Hay que ir una a una:
+ • on(d2,d3) → está ✓
+ • clear(d2) → NO está ✗ (d1 está encima de d2: en s hay on(d1,d2) y clear(d1), pero no clear(d2))
+ • clear(B) → está ✓
+ • smaller(d2,B) → se supone cierto (B es un pilar).
+Con que falle una, no es aplicable. Primero habría que mover d1.
+ERRORES: contestar «sí» mirando solo on(d2,d3) y clear(B), que sí están. Pero lo que falla es lo que «tapa» al disco.
+b) Incorrecta. «No: falta clear(B)» no es la respuesta: la solución es «No: falta clear(d2), porque d1 está encima de d2». Mira arriba por qué.
+c) Incorrecta. «No: falta on(d2,d3)» no es la respuesta: la solución es «No: falta clear(d2), porque d1 está encima de d2». Mira arriba por qué.
+d) Incorrecta. «Sí: todas sus precondiciones están en s» no es la respuesta: la solución es «No: falta clear(d2), porque d1 está encima de d2». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Qué dice la suposición de STRIPS (o de persistencia) al aplicar una acción?
+a) Las acciones tienen siempre un único resultado
+b) Todo átomo que no está en el estado es falso
+c) Todo lo que no aparece en las listas de la acción (add y del) se queda como estaba
+d) Las acciones se aplican de una en una
+R: c
+E: La correcta es la c). IDEA: es la respuesta de STRIPS al PROBLEMA DEL MARCO (frame problem): ¿cómo expresar todo lo que NO cambia? En vez de escribirlo todo, se acuerda que lo que la acción no menciona sigue igual.
+NO LA CONFUNDAS con el MUNDO CERRADO: «lo que no está en el estado es falso». Mundo cerrado dice cómo se LEE un estado; persistencia dice cómo se ACTUALIZA.
+Las otras dos frases son otras suposiciones (determinismo y secuencialidad) de la planificación clásica.
+a) Incorrecta. «Las acciones tienen siempre un único resultado» no es la respuesta: la solución es «Todo lo que no aparece en las listas de la acción (add y del) se queda como estaba». Mira arriba por qué.
+b) Incorrecta. «Todo átomo que no está en el estado es falso» no es la respuesta: la solución es «Todo lo que no aparece en las listas de la acción (add y del) se queda como estaba». Mira arriba por qué.
+d) Incorrecta. «Las acciones se aplican de una en una» no es la respuesta: la solución es «Todo lo que no aparece en las listas de la acción (add y del) se queda como estaba». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Qué dice la suposición de mundo cerrado (closed-world)?
+a) Ninguna acción puede borrar átomos
+b) El número de objetos es finito
+c) Los átomos que no se mencionan en una acción no cambian
+d) Un átomo que no aparece en el estado es falso
+R: d
+E: La correcta es la d). IDEA: un estado es una lista de hechos ciertos. Mundo cerrado = «si no está en la lista, es falso». Por eso para decir que algo es cierto hay que ponerlo, y para decir falso, quitarlo (no hace falta un «no cierto» explícito).
+EJEMPLO: si en s no aparece clear(d2), entonces d2 NO está libre.
+COMPARA: la 1.ª opción es la suposición de persistencia (cómo se actualiza). La 2.ª es «mundo finito». La 3.ª es falsa: borrar es justo lo que hace la lista del.
+a) Incorrecta. «Ninguna acción puede borrar átomos» no es la respuesta: la solución es «Un átomo que no aparece en el estado es falso». Mira arriba por qué.
+b) Incorrecta. «El número de objetos es finito» no es la respuesta: la solución es «Un átomo que no aparece en el estado es falso». Mira arriba por qué.
+c) Incorrecta. «Los átomos que no se mencionan en una acción no cambian» no es la respuesta: la solución es «Un átomo que no aparece en el estado es falso». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Por qué en STRIPS hay un predicado clear(x) en Hanói («nada encima de x»)?
+a) Porque sin él no se pueden declarar tipos
+b) Porque STRIPS solo permite precondiciones positivas: «nada encima» se guarda como un hecho cierto, no como negación
+c) Porque lo exige PDDL 3
+d) Para que el planificador sepa cuál es el pilar
+R: b
+E: La correcta es la b). IDEA: en STRIPS no se puede escribir «no hay nada encima de x» (eso sería una precondición NEGATIVA). La solución es el truco de guardar la información en positivo: clear(x) = «x está libre». La acción lo borra cuando algo se coloca encima (clear(to)) y lo añade cuando se retira (clear(from)).
+SI HUBIERA ADL (o :negative-preconditions) se podría decir not(on(?y, x)) sin clear.
+Las otras razones son inventadas: no tiene que ver con PDDL 3 ni con los tipos.
+a) Incorrecta. «Porque sin él no se pueden declarar tipos» no es la respuesta: la solución es «Porque STRIPS solo permite precondiciones positivas: «nada encima» se guarda como un hecho cierto, no como negación». Mira arriba por qué.
+c) Incorrecta. «Porque lo exige PDDL 3» no es la respuesta: la solución es «Porque STRIPS solo permite precondiciones positivas: «nada encima» se guarda como un hecho cierto, no como negación». Mira arriba por qué.
+d) Incorrecta. «Para que el planificador sepa cuál es el pilar» no es la respuesta: la solución es «Porque STRIPS solo permite precondiciones positivas: «nada encima» se guarda como un hecho cierto, no como negación». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿En qué fichero se declaran los objetos concretos (d1, d2, A, B…) y el estado inicial?
+a) En el fichero del problema (:objects y :init)
+b) En un tercer fichero de configuración
+c) Los objetos en el dominio y el :init en el problema
+d) En el dominio (:objects y :init)
+R: a
+E: La correcta es la a). IDEA: PDDL separa el problema en DOS ficheros:
+ • DOMINIO: lo común a todos los problemas de ese tipo → requirements, tipos, constantes, predicados y acciones.
+ • PROBLEMA: el caso concreto → objetos (:objects), estado inicial (:init) y meta (:goal).
+ASÍ el mismo dominio de Hanói vale para 3 discos y para 10: solo cambia el problema.
+EXCEPCIÓN: las constantes (objetos que existen en TODOS los problemas) pueden ir en el dominio con :constants. Pero los objetos «normales» van en el problema.
+b) Incorrecta. «En un tercer fichero de configuración» no es la respuesta: la solución es «En el fichero del problema (:objects y :init)». Mira arriba por qué.
+c) Incorrecta. «Los objetos en el dominio y el :init en el problema» no es la respuesta: la solución es «En el fichero del problema (:objects y :init)». Mira arriba por qué.
+d) Incorrecta. «En el dominio (:objects y :init)» no es la respuesta: la solución es «En el fichero del problema (:objects y :init)». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Para usar (not (clear ?x)) en una PRECONDICIÓN hace falta declarar…
+a) :strips
+b) :negative-preconditions
+c) :fluents
+d) :typing
+R: b
+E: La correcta es la b). IDEA: en el fragmento básico (:strips) las precondiciones son solo átomos positivos. Si quieres usar not en una precondición hay que pedir expresamente :negative-preconditions (o :adl, que lo incluye).
+OJO: not en un EFECTO no necesita ningún requirement especial: (not (on ?d ?from)) en :effect significa «borra este hecho».
+OTROS REQUIREMENTS: :typing (tipos con guion), :equality (=), :disjunctive-preconditions (or), :conditional-effects (when), :fluents (números), :durative-actions (duración), :preferences (PDDL 3).
+DECLARAR DE MENOS: el planificador rechaza el dominio. DECLARAR DE MÁS (algo que no soporta) también.
+a) Incorrecta. «:strips» no es la respuesta: la solución es «:negative-preconditions». Mira arriba por qué.
+c) Incorrecta. «:fluents» no es la respuesta: la solución es «:negative-preconditions». Mira arriba por qué.
+d) Incorrecta. «:typing» no es la respuesta: la solución es «:negative-preconditions». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: En un fichero de PROBLEMA aparece (:init (on ?d A)). ¿Qué pasa?
+a) Es un error: las variables (?d) solo pueden usarse en el dominio, no en :init ni en :goal
+b) El planificador lo sustituye por todos los discos
+c) Es correcto si se declara :typing
+d) Es correcto: significa que cualquier disco está en A
+R: a
+E: La correcta es la a). IDEA: una VARIABLE (empieza por ?) es un hueco que se rellena al aplicar una acción: solo tiene sentido dentro de las acciones del dominio. En :init y :goal tienen que ir ÁTOMOS con objetos concretos (on d1 A).
+SI QUIERES decir «todos los discos están en A» tienes que escribir un átomo por cada disco (on d1 A), (on d2 A)…
+NI :typing NI el planificador arreglan esto: es un error de sintaxis.
+b) Incorrecta. «El planificador lo sustituye por todos los discos» no es la respuesta: la solución es «Es un error: las variables (?d) solo pueden usarse en el dominio, no en :init ni en :goal». Mira arriba por qué.
+c) Incorrecta. «Es correcto si se declara :typing» no es la respuesta: la solución es «Es un error: las variables (?d) solo pueden usarse en el dominio, no en :init ni en :goal». Mira arriba por qué.
+d) Incorrecta. «Es correcto: significa que cualquier disco está en A» no es la respuesta: la solución es «Es un error: las variables (?d) solo pueden usarse en el dominio, no en :init ni en :goal». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Quieres que el planificador devuelva el plan más barato, no el más corto. ¿Qué necesitas?
+a) Cambiar el nombre del dominio
+b) Fluents para el coste (con increase) y una métrica: (:metric minimize (total-cost))
+c) Solo (:goal …) con las acciones más baratas primero
+d) Declarar :strips
+R: b
+E: La correcta es la b). IDEA: sin métrica, el criterio suele ser el número de acciones (el plan más corto). Para optimizar un coste hay que: (1) declarar :fluents y una función (total-cost) en :functions, (2) que cada acción haga (increase (total-cost) c), (3) pedir en el problema (:metric minimize (total-cost)).
+IMPORTANTE: un plan más corto no es siempre el más barato.
+Las otras opciones no cambian el criterio: el orden de las acciones no influye en cuál es el óptimo, :strips no tiene números, y el nombre del dominio solo sirve para enlazar el problema con él.
+a) Incorrecta. «Cambiar el nombre del dominio» no es la respuesta: la solución es «Fluents para el coste (con increase) y una métrica: (:metric minimize (total-cost))». Mira arriba por qué.
+c) Incorrecta. «Solo (:goal …) con las acciones más baratas primero» no es la respuesta: la solución es «Fluents para el coste (con increase) y una métrica: (:metric minimize (total-cost))». Mira arriba por qué.
+d) Incorrecta. «Declarar :strips» no es la respuesta: la solución es «Fluents para el coste (con increase) y una métrica: (:metric minimize (total-cost))». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Lees un dominio ajeno. ¿Qué comprobación caza más errores al revisar si el problema tiene solución?
+a) Que cada hecho de la meta está ya en :init o lo añade alguna acción del dominio
+b) Contar cuántos predicados hay
+c) Mirar que el dominio tenga muchos requirements
+d) Comprobar que los nombres empiezan por mayúscula
+R: a
+E: La correcta es la a). IDEA: el método para leer un dominio ajeno es: (1) mirar :requirements; (2) leer los predicados y su aridad; (3) mirar :init; (4) leer cada acción como una regla (si se cumple la precondición, se borra esto y se añade aquello); (5) comprobar la meta.
+EL PASO 5 es el que más errores caza: si algún hecho de la meta no está en :init y ninguna acción lo añade, NO HAY PLAN posible (da igual lo bueno que sea el planificador).
+Las otras comprobaciones no dicen nada sobre si hay solución.
+b) Incorrecta. «Contar cuántos predicados hay» no es la respuesta: la solución es «Que cada hecho de la meta está ya en :init o lo añade alguna acción del dominio». Mira arriba por qué.
+c) Incorrecta. «Mirar que el dominio tenga muchos requirements» no es la respuesta: la solución es «Que cada hecho de la meta está ya en :init o lo añade alguna acción del dominio». Mira arriba por qué.
+d) Incorrecta. «Comprobar que los nombres empiezan por mayúscula» no es la respuesta: la solución es «Que cada hecho de la meta está ya en :init o lo añade alguna acción del dominio». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Qué versión de PDDL añadió las acciones con duración, los fluents numéricos y las métricas?
+a) ADL (1989)
+b) PDDL 1.2 (1998)
+c) PDDL 2.1 (2003)
+d) PDDL 3 (2006)
+R: c
+E: La correcta es la c). LÍNEA DEL TIEMPO (apréndela, cae seguro):
+ • 1971 STRIPS (Fikes y Nilsson, robot Shakey): precondiciones positivas, add y del.
+ • 1989 ADL (Pednault): negación, disyunción, cuantificadores, igualdad, tipos, efectos condicionales.
+ • 1998 PDDL 1.2: lenguaje común para la competición internacional (IPC).
+ • 2003 PDDL 2.1: duración, fluents numéricos y métricas.
+ • 2006 PDDL 3: preferencias y restricciones de trayectoria.
+Por eso la respuesta es PDDL 2.1. PDDL 1.2 es el primero (sin tiempo ni números); PDDL 3 trae preferencias; ADL no es una versión de PDDL, es anterior.
+a) Incorrecta. «ADL (1989)» no es la respuesta: la solución es «PDDL 2.1 (2003)». Mira arriba por qué.
+b) Incorrecta. «PDDL 1.2 (1998)» no es la respuesta: la solución es «PDDL 2.1 (2003)». Mira arriba por qué.
+d) Incorrecta. «PDDL 3 (2006)» no es la respuesta: la solución es «PDDL 2.1 (2003)». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Qué relación hay entre STRIPS y PDDL?
+a) No tienen relación
+b) PDDL contiene a STRIPS: todo lo que se escribe en STRIPS se puede escribir en PDDL, pero no al revés
+c) PDDL sustituye a STRIPS: ya no se puede usar
+d) STRIPS contiene a PDDL
+R: b
+E: La correcta es la b). IDEA: un dominio PDDL que solo declara :strips es un dominio STRIPS con otra sintaxis. PDDL añade cosas (tipos, ADL, tiempo, fluents…) por encima. Es como una cebolla: STRIPS dentro de ADL, dentro de PDDL.
+POR ESO casi cualquier planificador lee un dominio :strips.
+ERRORES: pensar que PDDL «reemplaza» a STRIPS (lo contiene); o al revés (STRIPS no puede expresar efectos condicionales ni números).
+a) Incorrecta. «No tienen relación» no es la respuesta: la solución es «PDDL contiene a STRIPS: todo lo que se escribe en STRIPS se puede escribir en PDDL, pero no al revés». Mira arriba por qué.
+c) Incorrecta. «PDDL sustituye a STRIPS: ya no se puede usar» no es la respuesta: la solución es «PDDL contiene a STRIPS: todo lo que se escribe en STRIPS se puede escribir en PDDL, pero no al revés». Mira arriba por qué.
+d) Incorrecta. «STRIPS contiene a PDDL» no es la respuesta: la solución es «PDDL contiene a STRIPS: todo lo que se escribe en STRIPS se puede escribir en PDDL, pero no al revés». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Cuál de estas construcciones NO se puede expresar en STRIPS puro?
+a) Un efecto que añade un átomo
+b) Una precondición que sea una conjunción de átomos positivos
+c) Un efecto que borra un átomo
+d) Un efecto condicional: «si hay una grúa, además baja la carga» (when …)
+R: d
+E: La correcta es la d). IDEA: STRIPS puro = precondiciones positivas (conjunción de átomos) + listas add y del. Nada más.
+NO PUEDE: negación en precondiciones, disyunción, cuantificadores (forall, exists), igualdad, tipos, efectos condicionales (when), números, duración o preferencias. Todo eso viene con ADL o con las versiones de PDDL.
+Las tres últimas opciones son justamente lo que SÍ puede STRIPS (conjunción positiva, borrar, añadir).
+a) Incorrecta. «Un efecto que añade un átomo» no es la respuesta: la solución es «Un efecto condicional: «si hay una grúa, además baja la carga» (when …)». Mira arriba por qué.
+b) Incorrecta. «Una precondición que sea una conjunción de átomos positivos» no es la respuesta: la solución es «Un efecto condicional: «si hay una grúa, además baja la carga» (when …)». Mira arriba por qué.
+c) Incorrecta. «Un efecto que borra un átomo» no es la respuesta: la solución es «Un efecto condicional: «si hay una grúa, además baja la carga» (when …)». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Ganas expresividad pasando de STRIPS a efectos condicionales y fluents numéricos. ¿Qué pagas?
+a) Que el plan siempre es más largo
+b) Nada: es gratis
+c) No todos los planificadores lo soportan y a menudo se pierde la garantía de optimalidad
+d) Que el dominio ya no se puede escribir en PDDL
+R: c
+E: La correcta es la c). IDEA: más expresividad = más difícil de resolver. Con efectos condicionales o números, muchos planificadores no sirven (o hay que usar otro más complejo), y es más difícil garantizar que el plan sea óptimo.
+POR ESO conviene modelar con el FRAGMENTO MÁS PEQUEÑO que baste.
+Las otras opciones son falsas: nada es gratis; que el plan sea más largo no tiene que ver; y por supuesto todo eso se escribe en PDDL.
+a) Incorrecta. «Que el plan siempre es más largo» no es la respuesta: la solución es «No todos los planificadores lo soportan y a menudo se pierde la garantía de optimalidad». Mira arriba por qué.
+b) Incorrecta. «Nada: es gratis» no es la respuesta: la solución es «No todos los planificadores lo soportan y a menudo se pierde la garantía de optimalidad». Mira arriba por qué.
+d) Incorrecta. «Que el dominio ya no se puede escribir en PDDL» no es la respuesta: la solución es «No todos los planificadores lo soportan y a menudo se pierde la garantía de optimalidad». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Qué trae PDDL 3 (2006)?
+a) Acciones durativas
+b) El primer lenguaje común para la competición
+c) Preferencias y restricciones sobre la trayectoria del plan
+d) Efectos condicionales
+R: c
+E: La correcta es la c). RECUERDA: PDDL 1.2 (1998): lenguaje común. PDDL 2.1 (2003): duración, fluents y métricas. PDDL 3 (2006): preferencias (preference) y restricciones de trayectoria (cosas que deben cumplirse durante el plan, no solo al final).
+Las acciones durativas son de PDDL 2.1. Los efectos condicionales vienen de ADL (1989). Y el lenguaje común para la competición es PDDL 1.2.
+a) Incorrecta. «Acciones durativas» no es la respuesta: la solución es «Preferencias y restricciones sobre la trayectoria del plan». Mira arriba por qué.
+b) Incorrecta. «El primer lenguaje común para la competición» no es la respuesta: la solución es «Preferencias y restricciones sobre la trayectoria del plan». Mira arriba por qué.
+d) Incorrecta. «Efectos condicionales» no es la respuesta: la solución es «Preferencias y restricciones sobre la trayectoria del plan». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Cuántas acciones tiene el plan ÓPTIMO de Hanói con 3 discos?
+a) 27
+b) 7 (2³ − 1)
+c) 3
+d) 8
+R: b
+E: La correcta es la b). IDEA: el plan óptimo de Hanói con n discos tiene 2ⁿ − 1 movimientos. Con 3 discos: 2³ − 1 = 8 − 1 = 7.
+POR QUÉ: para mover n discos hay que mover n − 1 al pilar auxiliar, mover el grande y volver a mover los n − 1 encima: T(n) = 2·T(n−1) + 1.
+ERRORES: 3 es la longitud del plan de un dominio al que se le han olvidado los borrados (no es válido). 8 es 2³ (se olvida el −1). 27 es 3³, el número de ESTADOS (no de acciones del plan).
+a) Incorrecta. «27» no es la respuesta: la solución es «7 (2³ − 1)». Mira arriba por qué.
+c) Incorrecta. «3» no es la respuesta: la solución es «7 (2³ − 1)». Mira arriba por qué.
+d) Incorrecta. «8» no es la respuesta: la solución es «7 (2³ − 1)». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Un plan se aplica paso a paso y en el paso 4 la acción no es aplicable porque falta una precondición. ¿Qué tipo de fallo es?
+a) Acciones redundantes
+b) Tipos incompatibles
+c) Meta no alcanzada
+d) Precondición no cumplida: el plan se para ahí
+R: d
+E: La correcta es la d). LOS TRES FALLOS CLÁSICOS DE UN PLAN:
+ • PRECONDICIÓN NO CUMPLIDA: una acción no es aplicable en su momento (por ejemplo mover un disco con otro encima). El plan se para ahí. Se arregla moviendo antes lo que estorba.
+ • META NO ALCANZADA: todas las acciones se aplican pero el estado final no cumple la meta (por ejemplo, el último disco acaba en B en vez de C).
+ • ACCIONES REDUNDANTES: el plan llega a la meta pero da vueltas (válido, no óptimo).
+Si falta una precondición en un paso, es el primer caso.
+a) Incorrecta. «Acciones redundantes» no es la respuesta: la solución es «Precondición no cumplida: el plan se para ahí». Mira arriba por qué.
+b) Incorrecta. «Tipos incompatibles» no es la respuesta: la solución es «Precondición no cumplida: el plan se para ahí». Mira arriba por qué.
+c) Incorrecta. «Meta no alcanzada» no es la respuesta: la solución es «Precondición no cumplida: el plan se para ahí». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Al dominio de Hanói le faltan los dos (not …) de los efectos de move. El planificador acepta el dominio y devuelve un plan de 3 acciones. ¿Qué ha pasado?
+a) El planificador se ha equivocado al calcular
+b) El dominio es válido y el plan es correcto
+c) Ese plan es incorrecto en el dominio real: sin los borrados, los hechos viejos siguen ciertos y el planificador «ve» atajos que no existen
+d) Ha encontrado un plan mejor que el de 7
+R: c
+E: La correcta es la c). IDEA: es el error más peligroso, porque el planificador NO avisa. Sin los borrados, cuando mueves d1 de d2 a C, on(d1,d2) y clear(C) siguen siendo ciertos. Así, el estado queda incoherente (d1 en dos sitios; C libre aunque tenga un disco) y se pueden hacer movimientos imposibles en el dominio real.
+CON ESO hasta el plan de 3 acciones «llega a la meta». Pero no es correcto en el Hanói de verdad (el óptimo real tiene 7).
+CÓMO DETECTARLO: comprobar el plan A MANO contra el dominio correcto. Validarlo con el mismo dominio mal escrito no sirve, porque para ese dominio el plan es correcto.
+CURIOSIDAD: un dominio sin borrados es el problema RELAJADO que usan las heurísticas (objetivo 6): ahí baja el plan de 7 a 3 y sí es útil, pero solo como estimación.
+a) Incorrecta. «El planificador se ha equivocado al calcular» no es la respuesta: la solución es «Ese plan es incorrecto en el dominio real: sin los borrados, los hechos viejos siguen ciertos y el planificador «ve» atajos que no existen». Mira arriba por qué.
+b) Incorrecta. «El dominio es válido y el plan es correcto» no es la respuesta: la solución es «Ese plan es incorrecto en el dominio real: sin los borrados, los hechos viejos siguen ciertos y el planificador «ve» atajos que no existen». Mira arriba por qué.
+d) Incorrecta. «Ha encontrado un plan mejor que el de 7» no es la respuesta: la solución es «Ese plan es incorrecto en el dominio real: sin los borrados, los hechos viejos siguen ciertos y el planificador «ve» atajos que no existen». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Un plan llega a la meta, pero mueve d1 de d2 a C y luego otra vez a d2 sin motivo. ¿Cómo es ese plan?
+a) Óptimo
+b) No válido
+c) Válido pero no óptimo (tiene acciones redundantes)
+d) Inaplicable
+R: c
+E: La correcta es la c). IDEA: validez = se puede ejecutar y llega a la meta. Aquí se cumple (las acciones son aplicables y el resultado final es el correcto). Pero sobran acciones: ir a C y volver al mismo sitio no cambia nada. Con menos acciones se llega igual → no es óptimo.
+CÓMO ARREGLARLO: buscar ciclos (el estado vuelve a ser el mismo) y quitar los pasos que lo producen.
+ERRORES: «no válido» confunde válido con óptimo; «inaplicable» sería que alguna acción no se pudiera ejecutar, y aquí todas se pueden.
+a) Incorrecta. «Óptimo» no es la respuesta: la solución es «Válido pero no óptimo (tiene acciones redundantes)». Mira arriba por qué.
+b) Incorrecta. «No válido» no es la respuesta: la solución es «Válido pero no óptimo (tiene acciones redundantes)». Mira arriba por qué.
+d) Incorrecta. «Inaplicable» no es la respuesta: la solución es «Válido pero no óptimo (tiene acciones redundantes)». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Para comprobar un plan a mano, ¿qué procedimiento es el correcto?
+a) Aplicar todas las acciones a la vez sobre el estado inicial
+b) Mirar solo el estado final y la meta
+c) Recorrerlo de izquierda a derecha: comprobar pre(a₁) ⊆ s₀, calcular s₁ = (s₀ \ del) ∪ add, seguir con a₂… y al final mirar si s_n cumple la meta
+d) Comprobar solo que el plan es más corto que el de otro planificador
+R: c
+E: La correcta es la c). IDEA: el plan es una SECUENCIA: el estado en el que se aplica cada acción depende de las anteriores. Hay que ir paso a paso con el estado en la mano.
+CADA PASO: (1) ¿se cumplen TODAS las precondiciones de la acción en el estado actual? Si no, el plan falla aquí. (2) Si sí, calcular el estado siguiente: (s \ del) ∪ add.
+AL FINAL: ¿el estado final cumple la meta?
+POR QUÉ NO LAS OTRAS: mirar solo el final no detecta pasos inaplicables; aplicarlas «a la vez» ignora el orden; y comparar longitudes no valida nada (un plan corto puede no llegar a la meta).
+a) Incorrecta. «Aplicar todas las acciones a la vez sobre el estado inicial» no es la respuesta: la solución es «Recorrerlo de izquierda a derecha: comprobar pre(a₁) ⊆ s₀, calcular s₁ = (s₀ \ del) ∪ add, seguir con a₂… y al final mirar si s_n cumple la meta». Mira arriba por qué.
+b) Incorrecta. «Mirar solo el estado final y la meta» no es la respuesta: la solución es «Recorrerlo de izquierda a derecha: comprobar pre(a₁) ⊆ s₀, calcular s₁ = (s₀ \ del) ∪ add, seguir con a₂… y al final mirar si s_n cumple la meta». Mira arriba por qué.
+d) Incorrecta. «Comprobar solo que el plan es más corto que el de otro planificador» no es la respuesta: la solución es «Recorrerlo de izquierda a derecha: comprobar pre(a₁) ⊆ s₀, calcular s₁ = (s₀ \ del) ∪ add, seguir con a₂… y al final mirar si s_n cumple la meta». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Decidir si existe un plan en STRIPS proposicional es…
+a) PSPACE-completo (Bylander, 1994)
+b) Polinómico
+c) NP-completo
+d) Indecidible
+R: a
+E: La correcta es la a). IDEA: es PSPACE-completo. Está en PSPACE porque para comprobarlo basta guardar el estado actual y un contador de pasos, sin recordar todo el camino. Es difícil porque los planes pueden ser EXPONENCIALMENTE largos (Hanói: 2ⁿ − 1).
+CASOS RELACIONADOS: sin borrados y con precondiciones positivas es POLINÓMICO (nunca hay que deshacer). Buscando el plan más corto sin borrados: NP-difícil. Con símbolos de función (cosas como números) puede ser INDECIDIBLE (Erol et al., 1995).
+POR ESO el STRIPS general (con borrados) no es NP: los planes pueden ser demasiado largos para «adivinarlos y comprobarlos».
+b) Incorrecta. «Polinómico» no es la respuesta: la solución es «PSPACE-completo (Bylander, 1994)». Mira arriba por qué.
+c) Incorrecta. «NP-completo» no es la respuesta: la solución es «PSPACE-completo (Bylander, 1994)». Mira arriba por qué.
+d) Incorrecta. «Indecidible» no es la respuesta: la solución es «PSPACE-completo (Bylander, 1994)». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Si el dominio no tiene borrados y las precondiciones son positivas, decidir si hay plan es…
+a) Indecidible
+b) Polinómico: nunca hay que deshacer nada, solo se van acumulando hechos
+c) NP-completo siempre
+d) PSPACE-completo
+R: b
+E: La correcta es la b). IDEA: sin borrados, los hechos solo se AÑADEN. El conjunto de hechos ciertos solo crece y nunca hay que «deshacer» para volver a tener algo. Basta ir aplicando todo lo aplicable hasta que no salgan hechos nuevos y ver si la meta está dentro: tiempo polinómico.
+OJO: encontrar el plan MÁS CORTO en ese caso sí es NP-difícil. Existir es fácil; optimizar, difícil.
+POR ESO se usa como heurística: se RELAJA el problema ignorando los borrados y se cuenta cuánto cuesta el plan relajado.
+a) Incorrecta. «Indecidible» no es la respuesta: la solución es «Polinómico: nunca hay que deshacer nada, solo se van acumulando hechos». Mira arriba por qué.
+c) Incorrecta. «NP-completo siempre» no es la respuesta: la solución es «Polinómico: nunca hay que deshacer nada, solo se van acumulando hechos». Mira arriba por qué.
+d) Incorrecta. «PSPACE-completo» no es la respuesta: la solución es «Polinómico: nunca hay que deshacer nada, solo se van acumulando hechos». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Qué relajación se usa para las heurísticas de los planificadores y por qué es admisible la idea?
+a) Ignorar los borrados: el plan relajado nunca cuesta más que el real (en Hanói-3, 3 frente a 7)
+b) Ignorar las precondiciones positivas y quedarse con las negativas
+c) Quitar las acciones más caras
+d) Ignorar la meta: así el coste es 0
+R: a
+E: La correcta es la a). IDEA: relajar = hacer el problema más fácil. Sin borrados, todo lo que se consigue se mantiene, así que el plan relajado es siempre igual o más corto que el real. Si h = longitud óptima del plan relajado, h ≤ h* (admisible).
+EJEMPLO: Hanói-3: plan real 7 acciones; plan relajado 3 acciones. 3 ≤ 7.
+OJO: «ignorar los borrados» NO es lo mismo que «un planificador sin borrados es óptimo»: es solo una ESTIMACIÓN (y calcular el plan relajado ÓPTIMO ya es NP-difícil, por eso h_add y FF aproximan sin ser admisibles).
+b) Incorrecta. «Ignorar las precondiciones positivas y quedarse con las negativas» no es la respuesta: la solución es «Ignorar los borrados: el plan relajado nunca cuesta más que el real (en Hanói-3, 3 frente a 7)». Mira arriba por qué.
+c) Incorrecta. «Quitar las acciones más caras» no es la respuesta: la solución es «Ignorar los borrados: el plan relajado nunca cuesta más que el real (en Hanói-3, 3 frente a 7)». Mira arriba por qué.
+d) Incorrecta. «Ignorar la meta: así el coste es 0» no es la respuesta: la solución es «Ignorar los borrados: el plan relajado nunca cuesta más que el real (en Hanói-3, 3 frente a 7)». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Qué heurística de planificación es admisible: h_add o h_max?
+a) h_add: porque suma todos los costes
+b) Ninguna de las dos
+c) Las dos, siempre
+d) h_max: toma el hecho más caro y nunca se pasa; h_add suma y puede contar dos veces la misma acción
+R: d
+E: La correcta es la d). IDEA: las dos estiman cuánto cuesta lograr cada hecho de la meta en el problema relajado.
+ • h_max: se queda con el hecho MÁS CARO. Nunca sobreestima (hace falta al menos eso) → ADMISIBLE, aunque suele quedarse corta.
+ • h_add: SUMA los costes de cada hecho. Si una acción consigue dos hechos a la vez, la cuenta dos veces: puede pasarse → NO admisible (pero a menudo informa mucho mejor).
+Para A* con plan ÓPTIMO hace falta una admisible (h_max); para planes buenos y rápidos, h_add y FF.
+a) Incorrecta. «h_add: porque suma todos los costes» no es la respuesta: la solución es «h_max: toma el hecho más caro y nunca se pasa; h_add suma y puede contar dos veces la misma acción». Mira arriba por qué.
+b) Incorrecta. «Ninguna de las dos» no es la respuesta: la solución es «h_max: toma el hecho más caro y nunca se pasa; h_add suma y puede contar dos veces la misma acción». Mira arriba por qué.
+c) Incorrecta. «Las dos, siempre» no es la respuesta: la solución es «h_max: toma el hecho más caro y nunca se pasa; h_add suma y puede contar dos veces la misma acción». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Cuál de estas parejas planificador–característica es correcta?
+a) LAMA: landmarks y búsqueda anytime (da un plan pronto y lo va mejorando)
+b) FF: planificación temporal con acciones simultáneas
+c) POPF: traduce a SAS+ y siempre devuelve el óptimo
+d) Fast Downward: planes parcialmente ordenados con preferencias
+R: a
+E: La correcta es la a). RESUMEN DE PLANIFICADORES:
+ • FF (2001): estimación del plan relajado + escalada hacia delante (no óptimo).
+ • Fast Downward (2006): traduce PDDL a SAS+ (variables multivaluadas), precalcula y busca con la heurística que le des; configurable a óptimo (A*).
+ • LAMA (2010): construido sobre Fast Downward; landmarks + FF con costes; ANYTIME.
+ • POPF (2010): planes parcialmente ordenados con acciones temporales (varias a la vez).
+ • OPTIC (2012): POPF + preferencias y costes continuos.
+POR QUÉ NO LAS OTRAS: FF no es temporal; POPF no traduce a SAS+ ni garantiza el óptimo; y los planes parcialmente ordenados con preferencias son de POPF/OPTIC, no de Fast Downward.
+b) Incorrecta. «FF: planificación temporal con acciones simultáneas» no es la respuesta: la solución es «LAMA: landmarks y búsqueda anytime (da un plan pronto y lo va mejorando)». Mira arriba por qué.
+c) Incorrecta. «POPF: traduce a SAS+ y siempre devuelve el óptimo» no es la respuesta: la solución es «LAMA: landmarks y búsqueda anytime (da un plan pronto y lo va mejorando)». Mira arriba por qué.
+d) Incorrecta. «Fast Downward: planes parcialmente ordenados con preferencias» no es la respuesta: la solución es «LAMA: landmarks y búsqueda anytime (da un plan pronto y lo va mejorando)». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: En P = (Σ, s_i, g) con Σ = (S, A, γ), γ es…
+a) El factor de descuento
+b) La meta
+c) La función que da el estado siguiente dado un estado y una acción
+d) El coste del plan
+R: c
+E: La correcta es la c). γ: S × A → S, el modelo de transición. No confundir con el γ de los MDP.
+a) Incorrecta. «El factor de descuento» no es la respuesta: la solución es «La función que da el estado siguiente dado un estado y una acción». Mira arriba por qué.
+b) Incorrecta. «La meta» no es la respuesta: la solución es «La función que da el estado siguiente dado un estado y una acción». Mira arriba por qué.
+d) Incorrecta. «El coste del plan» no es la respuesta: la solución es «La función que da el estado siguiente dado un estado y una acción». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: En planificación clásica, la meta es…
+a) Una secuencia de acciones
+b) Un estado completo
+c) Una descripción parcial de lo que debe cumplirse al final
+d) Una heurística
+R: c
+E: La correcta es la c). Basta con lo que se pide; el resto da igual.
+a) Incorrecta. «Una secuencia de acciones» no es la respuesta: la solución es «Una descripción parcial de lo que debe cumplirse al final». Mira arriba por qué.
+b) Incorrecta. «Un estado completo» no es la respuesta: la solución es «Una descripción parcial de lo que debe cumplirse al final». Mira arriba por qué.
+d) Incorrecta. «Una heurística» no es la respuesta: la solución es «Una descripción parcial de lo que debe cumplirse al final». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Un plan es válido si…
+a) Cada acción es aplicable en su estado y el estado final cumple la meta
+b) Lo devuelve un planificador
+c) No repite estados
+d) Tiene el menor número de acciones
+R: a
+E: La correcta es la a). Se comprueba recorriéndolo con el estado en la mano.
+b) Incorrecta. «Lo devuelve un planificador» no es la respuesta: la solución es «Cada acción es aplicable en su estado y el estado final cumple la meta». Mira arriba por qué.
+c) Incorrecta. «No repite estados» no es la respuesta: la solución es «Cada acción es aplicable en su estado y el estado final cumple la meta». Mira arriba por qué.
+d) Incorrecta. «Tiene el menor número de acciones» no es la respuesta: la solución es «Cada acción es aplicable en su estado y el estado final cumple la meta». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Cuál es verdadera?
+a) Un plan óptimo puede no llegar a la meta
+b) Todo plan óptimo es válido
+c) Todo plan válido es óptimo
+d) Válido y óptimo son lo mismo
+R: b
+E: La correcta es la b). Óptimo = válido + coste mínimo.
+a) Incorrecta. «Un plan óptimo puede no llegar a la meta» no es la respuesta: la solución es «Todo plan óptimo es válido». Mira arriba por qué.
+c) Incorrecta. «Todo plan válido es óptimo» no es la respuesta: la solución es «Todo plan óptimo es válido». Mira arriba por qué.
+d) Incorrecta. «Válido y óptimo son lo mismo» no es la respuesta: la solución es «Todo plan óptimo es válido». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: PDDL es…
+a) Un algoritmo de búsqueda
+b) Un planificador
+c) Una heurística
+d) Un lenguaje para describir problemas de planificación
+R: d
+E: La correcta es la d). El planificador es el programa que lee los .pddl.
+a) Incorrecta. «Un algoritmo de búsqueda» no es la respuesta: la solución es «Un lenguaje para describir problemas de planificación». Mira arriba por qué.
+b) Incorrecta. «Un planificador» no es la respuesta: la solución es «Un lenguaje para describir problemas de planificación». Mira arriba por qué.
+c) Incorrecta. «Una heurística» no es la respuesta: la solución es «Un lenguaje para describir problemas de planificación». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Cuál NO es una suposición de la planificación clásica?
+a) Mundo finito
+b) Totalmente observable
+c) Estático
+d) Acciones estocásticas
+R: d
+E: La correcta es la d). Es determinista: cada acción tiene un solo resultado.
+a) Incorrecta. «Mundo finito» no es la respuesta: la solución es «Acciones estocásticas». Mira arriba por qué.
+b) Incorrecta. «Totalmente observable» no es la respuesta: la solución es «Acciones estocásticas». Mira arriba por qué.
+c) Incorrecta. «Estático» no es la respuesta: la solución es «Acciones estocásticas». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Si las acciones pueden tener varios resultados, en vez de planificación clásica se usan…
+a) Minimax
+b) PSR
+c) Procesos de decisión de Markov (MDP)
+d) Algoritmos genéticos
+R: c
+E: La correcta es la c). Se rompe el determinismo.
+a) Incorrecta. «Minimax» no es la respuesta: la solución es «Procesos de decisión de Markov (MDP)». Mira arriba por qué.
+b) Incorrecta. «PSR» no es la respuesta: la solución es «Procesos de decisión de Markov (MDP)». Mira arriba por qué.
+d) Incorrecta. «Algoritmos genéticos» no es la respuesta: la solución es «Procesos de decisión de Markov (MDP)». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: El problema del marco (frame problem) trata de…
+a) Cómo elegir la heurística
+b) Cómo representar lo que no cambia al aplicar una acción
+c) Cómo ordenar las acciones
+d) Cuánto cuesta encontrar un plan
+R: b
+E: La correcta es la b). Es de representación, no de complejidad.
+a) Incorrecta. «Cómo elegir la heurística» no es la respuesta: la solución es «Cómo representar lo que no cambia al aplicar una acción». Mira arriba por qué.
+c) Incorrecta. «Cómo ordenar las acciones» no es la respuesta: la solución es «Cómo representar lo que no cambia al aplicar una acción». Mira arriba por qué.
+d) Incorrecta. «Cuánto cuesta encontrar un plan» no es la respuesta: la solución es «Cómo representar lo que no cambia al aplicar una acción». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Que el mundo sea «estático» significa que…
+a) Solo cambia por las acciones del agente, sin eventos externos
+b) No hay acciones
+c) El estado no cambia nunca
+d) El tiempo no existe
+R: a
+E: La correcta es la a). Por eso Σ = (S, A, γ) no tiene eventos.
+b) Incorrecta. «No hay acciones» no es la respuesta: la solución es «Solo cambia por las acciones del agente, sin eventos externos». Mira arriba por qué.
+c) Incorrecta. «El estado no cambia nunca» no es la respuesta: la solución es «Solo cambia por las acciones del agente, sin eventos externos». Mira arriba por qué.
+d) Incorrecta. «El tiempo no existe» no es la respuesta: la solución es «Solo cambia por las acciones del agente, sin eventos externos». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Planificar es buscar en el espacio de estados, que en general es…
+a) Un árbol binario
+b) Un grafo dirigido
+c) Una lista
+d) Un grafo no dirigido siempre
+R: b
+E: La correcta es la b). Nodos = estados, aristas = acciones.
+a) Incorrecta. «Un árbol binario» no es la respuesta: la solución es «Un grafo dirigido». Mira arriba por qué.
+c) Incorrecta. «Una lista» no es la respuesta: la solución es «Un grafo dirigido». Mira arriba por qué.
+d) Incorrecta. «Un grafo no dirigido siempre» no es la respuesta: la solución es «Un grafo dirigido». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Una acción STRIPS se describe con…
+a) Precondiciones, lista de añadir y lista de borrar
+b) Un árbol de juego
+c) Estados y recompensas
+d) Variables, dominios y restricciones
+R: a
+E: La correcta es la a). a = (pre, add, del), con átomos sin variables.
+b) Incorrecta. «Un árbol de juego» no es la respuesta: la solución es «Precondiciones, lista de añadir y lista de borrar». Mira arriba por qué.
+c) Incorrecta. «Estados y recompensas» no es la respuesta: la solución es «Precondiciones, lista de añadir y lista de borrar». Mira arriba por qué.
+d) Incorrecta. «Variables, dominios y restricciones» no es la respuesta: la solución es «Precondiciones, lista de añadir y lista de borrar». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Una acción a es aplicable en s si…
+a) add(a) ⊆ s
+b) pre(a) ⊆ s
+c) s ⊆ pre(a)
+d) del(a) ∩ s = ∅
+R: b
+E: La correcta es la b). Todas las precondiciones están en el estado.
+a) Incorrecta. «add(a) ⊆ s» no es la respuesta: la solución es «pre(a) ⊆ s». Mira arriba por qué.
+c) Incorrecta. «s ⊆ pre(a)» no es la respuesta: la solución es «pre(a) ⊆ s». Mira arriba por qué.
+d) Incorrecta. «del(a) ∩ s = ∅» no es la respuesta: la solución es «pre(a) ⊆ s». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: El estado sucesor en STRIPS es…
+a) (s \ del) ∪ add
+b) s ∪ add ∪ del
+c) s \ (add ∪ del)
+d) (s ∪ add) \ del
+R: a
+E: La correcta es la a). Primero se borra y después se añade.
+b) Incorrecta. «s ∪ add ∪ del» no es la respuesta: la solución es «(s \ del) ∪ add». Mira arriba por qué.
+c) Incorrecta. «s \ (add ∪ del)» no es la respuesta: la solución es «(s \ del) ∪ add». Mira arriba por qué.
+d) Incorrecta. «(s ∪ add) \ del» no es la respuesta: la solución es «(s \ del) ∪ add». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Si un átomo está a la vez en add(a) y en del(a), tras aplicar a…
+a) Es indefinido
+b) El plan falla
+c) Es falso
+d) Es cierto
+R: d
+E: La correcta es la d). Se borra y después se añade; suele indicar que la acción está mal escrita.
+a) Incorrecta. «Es indefinido» no es la respuesta: la solución es «Es cierto». Mira arriba por qué.
+b) Incorrecta. «El plan falla» no es la respuesta: la solución es «Es cierto». Mira arriba por qué.
+c) Incorrecta. «Es falso» no es la respuesta: la solución es «Es cierto». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: s = {on(d1,d2), on(d2,A), clear(d1), clear(B), clear(C)}. Tras move(d1,d2,B), ¿qué átomo es cierto?
+a) clear(d2)
+b) clear(B)
+c) on(d2,B)
+d) on(d1,d2)
+R: a
+E: La correcta es la a). Se borran on(d1,d2) y clear(B); se añaden on(d1,B) y clear(d2).
+b) Incorrecta. «clear(B)» no es la respuesta: la solución es «clear(d2)». Mira arriba por qué.
+c) Incorrecta. «on(d2,B)» no es la respuesta: la solución es «clear(d2)». Mira arriba por qué.
+d) Incorrecta. «on(d1,d2)» no es la respuesta: la solución es «clear(d2)». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: La suposición de mundo cerrado dice que…
+a) No hay eventos externos
+b) Lo que no aparece en las listas no cambia
+c) El mundo es finito
+d) Un átomo que no está en el estado es falso
+R: d
+E: La correcta es la d). Dice cómo se lee el estado.
+a) Incorrecta. «No hay eventos externos» no es la respuesta: la solución es «Un átomo que no está en el estado es falso». Mira arriba por qué.
+b) Incorrecta. «Lo que no aparece en las listas no cambia» no es la respuesta: la solución es «Un átomo que no está en el estado es falso». Mira arriba por qué.
+c) Incorrecta. «El mundo es finito» no es la respuesta: la solución es «Un átomo que no está en el estado es falso». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: La suposición de STRIPS (persistencia) dice que…
+a) Las precondiciones son positivas
+b) Un átomo ausente es falso
+c) Lo que no aparece en las listas de la acción no cambia
+d) Las acciones son deterministas
+R: c
+E: La correcta es la c). Dice cómo se actualiza el estado y resuelve el problema del marco.
+a) Incorrecta. «Las precondiciones son positivas» no es la respuesta: la solución es «Lo que no aparece en las listas de la acción no cambia». Mira arriba por qué.
+b) Incorrecta. «Un átomo ausente es falso» no es la respuesta: la solución es «Lo que no aparece en las listas de la acción no cambia». Mira arriba por qué.
+d) Incorrecta. «Las acciones son deterministas» no es la respuesta: la solución es «Lo que no aparece en las listas de la acción no cambia». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Por qué existe el predicado clear en Hanói con STRIPS?
+a) Para tener tipos
+b) Por estética
+c) Porque lo exige PDDL 3
+d) Porque STRIPS solo admite precondiciones positivas
+R: d
+E: La correcta es la d). «Nada encima» se guarda en positivo.
+a) Incorrecta. «Para tener tipos» no es la respuesta: la solución es «Porque STRIPS solo admite precondiciones positivas». Mira arriba por qué.
+b) Incorrecta. «Por estética» no es la respuesta: la solución es «Porque STRIPS solo admite precondiciones positivas». Mira arriba por qué.
+c) Incorrecta. «Porque lo exige PDDL 3» no es la respuesta: la solución es «Porque STRIPS solo admite precondiciones positivas». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Qué NO se puede escribir en STRIPS?
+a) «Mueve todos los discos que estén en A»
+b) Añadir un hecho
+c) Borrar un hecho
+d) Una precondición positiva
+R: a
+E: La correcta es la a). No hay cuantificadores ni efectos condicionales.
+b) Incorrecta. «Añadir un hecho» no es la respuesta: la solución es ««Mueve todos los discos que estén en A»». Mira arriba por qué.
+c) Incorrecta. «Borrar un hecho» no es la respuesta: la solución es ««Mueve todos los discos que estén en A»». Mira arriba por qué.
+d) Incorrecta. «Una precondición positiva» no es la respuesta: la solución es ««Mueve todos los discos que estén en A»». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Dónde se declaran las acciones?
+a) En el problema
+b) En el dominio
+c) En :goal
+d) En :init
+R: b
+E: La correcta es la b). Dominio: predicados y acciones. Problema: objetos, init y goal.
+a) Incorrecta. «En el problema» no es la respuesta: la solución es «En el dominio». Mira arriba por qué.
+c) Incorrecta. «En :goal» no es la respuesta: la solución es «En el dominio». Mira arriba por qué.
+d) Incorrecta. «En :init» no es la respuesta: la solución es «En el dominio». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Dónde se declaran los objetos concretos (d1, A…)?
+a) En :requirements
+b) En :objects del problema
+c) En :effect
+d) En :predicates
+R: b
+E: La correcta es la b). Los objetos comunes a todos los problemas pueden ir en :constants del dominio.
+a) Incorrecta. «En :requirements» no es la respuesta: la solución es «En :objects del problema». Mira arriba por qué.
+c) Incorrecta. «En :effect» no es la respuesta: la solución es «En :objects del problema». Mira arriba por qué.
+d) Incorrecta. «En :predicates» no es la respuesta: la solución es «En :objects del problema». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Las variables (?x) pueden aparecer en…
+a) Cualquier sitio
+b) :init
+c) :goal
+d) Las acciones del dominio
+R: d
+E: La correcta es la d). Nunca en el estado inicial ni en la meta.
+a) Incorrecta. «Cualquier sitio» no es la respuesta: la solución es «Las acciones del dominio». Mira arriba por qué.
+b) Incorrecta. «:init» no es la respuesta: la solución es «Las acciones del dominio». Mira arriba por qué.
+c) Incorrecta. «:goal» no es la respuesta: la solución es «Las acciones del dominio». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: En el :effect de una acción PDDL, un literal con not…
+a) Es una precondición
+b) Da error
+c) Se añade
+d) Se borra del estado
+R: d
+E: La correcta es la d). Sin not se añade; con not se borra.
+a) Incorrecta. «Es una precondición» no es la respuesta: la solución es «Se borra del estado». Mira arriba por qué.
+b) Incorrecta. «Da error» no es la respuesta: la solución es «Se borra del estado». Mira arriba por qué.
+c) Incorrecta. «Se añade» no es la respuesta: la solución es «Se borra del estado». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Para usar (not …) en una precondición hace falta…
+a) :negative-preconditions
+b) :typing
+c) :strips
+d) :fluents
+R: a
+E: La correcta es la a). No está en el fragmento básico.
+b) Incorrecta. «:typing» no es la respuesta: la solución es «:negative-preconditions». Mira arriba por qué.
+c) Incorrecta. «:strips» no es la respuesta: la solución es «:negative-preconditions». Mira arriba por qué.
+d) Incorrecta. «:fluents» no es la respuesta: la solución es «:negative-preconditions». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Para usar (= ?x ?y) hace falta…
+a) :equality
+b) :adl siempre
+c) :typing
+d) Nada
+R: a
+E: La correcta es la a). La igualdad no está en :strips.
+b) Incorrecta. «:adl siempre» no es la respuesta: la solución es «:equality». Mira arriba por qué.
+c) Incorrecta. «:typing» no es la respuesta: la solución es «:equality». Mira arriba por qué.
+d) Incorrecta. «Nada» no es la respuesta: la solución es «:equality». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Declarar un requirement que el planificador no soporta, aunque no se use…
+a) Lo ignora siempre
+b) Hace el plan óptimo
+c) Hace que rechace el fichero
+d) No pasa nada
+R: c
+E: La correcta es la c). Por eso se empieza con :strips y se añade solo lo necesario.
+a) Incorrecta. «Lo ignora siempre» no es la respuesta: la solución es «Hace que rechace el fichero». Mira arriba por qué.
+b) Incorrecta. «Hace el plan óptimo» no es la respuesta: la solución es «Hace que rechace el fichero». Mira arriba por qué.
+d) Incorrecta. «No pasa nada» no es la respuesta: la solución es «Hace que rechace el fichero». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Los fluents son…
+a) Funciones numéricas que forman parte del estado
+b) Planificadores
+c) Tipos de objetos
+d) Precondiciones negativas
+R: a
+E: La correcta es la a). Se cambian con increase y decrease.
+b) Incorrecta. «Planificadores» no es la respuesta: la solución es «Funciones numéricas que forman parte del estado». Mira arriba por qué.
+c) Incorrecta. «Tipos de objetos» no es la respuesta: la solución es «Funciones numéricas que forman parte del estado». Mira arriba por qué.
+d) Incorrecta. «Precondiciones negativas» no es la respuesta: la solución es «Funciones numéricas que forman parte del estado». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Con (:metric minimize (total-cost)) el planificador busca…
+a) El plan más barato
+b) El plan más largo
+c) Cualquier plan
+d) El plan más corto
+R: a
+E: La correcta es la a). Sin métrica, el criterio suele ser el número de acciones.
+b) Incorrecta. «El plan más largo» no es la respuesta: la solución es «El plan más barato». Mira arriba por qué.
+c) Incorrecta. «Cualquier plan» no es la respuesta: la solución es «El plan más barato». Mira arriba por qué.
+d) Incorrecta. «El plan más corto» no es la respuesta: la solución es «El plan más barato». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Si el problema pone (:domain hanoi) y el dominio se llama (domain torres)…
+a) Se usa el del problema
+b) Funciona igual
+c) Solo da un aviso
+d) El planificador no los enlaza
+R: d
+E: La correcta es la d). El nombre tiene que coincidir exactamente.
+a) Incorrecta. «Se usa el del problema» no es la respuesta: la solución es «El planificador no los enlaza». Mira arriba por qué.
+b) Incorrecta. «Funciona igual» no es la respuesta: la solución es «El planificador no los enlaza». Mira arriba por qué.
+c) Incorrecta. «Solo da un aviso» no es la respuesta: la solución es «El planificador no los enlaza». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Quieres el efecto «si lleva un paquete, el paquete también llega». ¿Qué construcción lo expresa?
+a) (:metric minimize (total-cost))
+b) (and (carrying) (delivered))
+c) (:goal (carrying))
+d) (when (carrying) (delivered))
+R: d
+E: La correcta es la d). Efecto condicional: necesita :conditional-effects.
+a) Incorrecta. «(:metric minimize (total-cost))» no es la respuesta: la solución es «(when (carrying) (delivered))». Mira arriba por qué.
+b) Incorrecta. «(and (carrying) (delivered))» no es la respuesta: la solución es «(when (carrying) (delivered))». Mira arriba por qué.
+c) Incorrecta. «(:goal (carrying))» no es la respuesta: la solución es «(when (carrying) (delivered))». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Con n hechos booleanos, ¿cuántos estados puede haber como máximo?
+a) 2n
+b) 2ⁿ
+c) n + 1
+d) n²
+R: b
+E: La correcta es la b). Cada hecho puede ser cierto o falso.
+a) Incorrecta. «2n» no es la respuesta: la solución es «2ⁿ». Mira arriba por qué.
+c) Incorrecta. «n + 1» no es la respuesta: la solución es «2ⁿ». Mira arriba por qué.
+d) Incorrecta. «n²» no es la respuesta: la solución es «2ⁿ». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Al leer un dominio ajeno, el paso que más errores caza es…
+a) Contar los predicados
+b) Mirar los requirements
+c) Mirar los tipos
+d) Comprobar que cada hecho de la meta está en :init o lo añade alguna acción
+R: d
+E: La correcta es la d). Si ningún efecto añade un hecho meta, no hay plan posible.
+a) Incorrecta. «Contar los predicados» no es la respuesta: la solución es «Comprobar que cada hecho de la meta está en :init o lo añade alguna acción». Mira arriba por qué.
+b) Incorrecta. «Mirar los requirements» no es la respuesta: la solución es «Comprobar que cada hecho de la meta está en :init o lo añade alguna acción». Mira arriba por qué.
+c) Incorrecta. «Mirar los tipos» no es la respuesta: la solución es «Comprobar que cada hecho de la meta está en :init o lo añade alguna acción». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Cuál es el orden cronológico correcto?
+a) PDDL, ADL, STRIPS
+b) STRIPS, PDDL, ADL
+c) STRIPS, ADL, PDDL
+d) ADL, STRIPS, PDDL
+R: c
+E: La correcta es la c). 1971, 1989, 1998.
+a) Incorrecta. «PDDL, ADL, STRIPS» no es la respuesta: la solución es «STRIPS, ADL, PDDL». Mira arriba por qué.
+b) Incorrecta. «STRIPS, PDDL, ADL» no es la respuesta: la solución es «STRIPS, ADL, PDDL». Mira arriba por qué.
+d) Incorrecta. «ADL, STRIPS, PDDL» no es la respuesta: la solución es «STRIPS, ADL, PDDL». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Relación entre STRIPS y PDDL:
+a) PDDL contiene a STRIPS
+b) STRIPS contiene a PDDL
+c) PDDL sustituye a STRIPS
+d) Son independientes
+R: a
+E: La correcta es la a). Todo lo de STRIPS se escribe en PDDL, no al revés.
+b) Incorrecta. «STRIPS contiene a PDDL» no es la respuesta: la solución es «PDDL contiene a STRIPS». Mira arriba por qué.
+c) Incorrecta. «PDDL sustituye a STRIPS» no es la respuesta: la solución es «PDDL contiene a STRIPS». Mira arriba por qué.
+d) Incorrecta. «Son independientes» no es la respuesta: la solución es «PDDL contiene a STRIPS». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Un dominio PDDL que solo declara :strips…
+a) Solo lo lee Fast Downward
+b) No es válido
+c) Necesita :typing
+d) Es un dominio STRIPS con otra sintaxis
+R: d
+E: La correcta es la d). Por eso casi cualquier planificador lo lee.
+a) Incorrecta. «Solo lo lee Fast Downward» no es la respuesta: la solución es «Es un dominio STRIPS con otra sintaxis». Mira arriba por qué.
+b) Incorrecta. «No es válido» no es la respuesta: la solución es «Es un dominio STRIPS con otra sintaxis». Mira arriba por qué.
+c) Incorrecta. «Necesita :typing» no es la respuesta: la solución es «Es un dominio STRIPS con otra sintaxis». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ADL añade a STRIPS…
+a) Acciones durativas
+b) Negación, disyunción, cuantificadores, tipos y efectos condicionales
+c) Fluents numéricos
+d) Preferencias
+R: b
+E: La correcta es la b). Pednault, 1989.
+a) Incorrecta. «Acciones durativas» no es la respuesta: la solución es «Negación, disyunción, cuantificadores, tipos y efectos condicionales». Mira arriba por qué.
+c) Incorrecta. «Fluents numéricos» no es la respuesta: la solución es «Negación, disyunción, cuantificadores, tipos y efectos condicionales». Mira arriba por qué.
+d) Incorrecta. «Preferencias» no es la respuesta: la solución es «Negación, disyunción, cuantificadores, tipos y efectos condicionales». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Las acciones durativas, los fluents numéricos y las métricas llegan con…
+a) PDDL 1.2
+b) PDDL 2.1
+c) ADL
+d) PDDL 3
+R: b
+E: La correcta es la b). Fox y Long, 2003.
+a) Incorrecta. «PDDL 1.2» no es la respuesta: la solución es «PDDL 2.1». Mira arriba por qué.
+c) Incorrecta. «ADL» no es la respuesta: la solución es «PDDL 2.1». Mira arriba por qué.
+d) Incorrecta. «PDDL 3» no es la respuesta: la solución es «PDDL 2.1». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Las preferencias y las restricciones de trayectoria llegan con…
+a) STRIPS
+b) PDDL 2.1
+c) PDDL 1.2
+d) PDDL 3
+R: d
+E: La correcta es la d). Competición de 2006.
+a) Incorrecta. «STRIPS» no es la respuesta: la solución es «PDDL 3». Mira arriba por qué.
+b) Incorrecta. «PDDL 2.1» no es la respuesta: la solución es «PDDL 3». Mira arriba por qué.
+c) Incorrecta. «PDDL 1.2» no es la respuesta: la solución es «PDDL 3». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Ganar expresividad (efectos condicionales, fluents)…
+a) Hace que no todos los planificadores sirvan y a menudo se pierde la optimalidad
+b) Hace los planes más cortos
+c) Elimina el problema del marco
+d) No cuesta nada
+R: a
+E: La correcta es la a). Por eso se modela con el fragmento más pequeño que baste.
+b) Incorrecta. «Hace los planes más cortos» no es la respuesta: la solución es «Hace que no todos los planificadores sirvan y a menudo se pierde la optimalidad». Mira arriba por qué.
+c) Incorrecta. «Elimina el problema del marco» no es la respuesta: la solución es «Hace que no todos los planificadores sirvan y a menudo se pierde la optimalidad». Mira arriba por qué.
+d) Incorrecta. «No cuesta nada» no es la respuesta: la solución es «Hace que no todos los planificadores sirvan y a menudo se pierde la optimalidad». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Un plan puede fallar de tres formas. ¿Cuál NO es una?
+a) Ser válido pero con pasos de sobra
+b) Tener demasiados predicados
+c) Una acción no aplicable
+d) No alcanzar la meta
+R: b
+E: La correcta es la b). Las tres se detectan recorriendo el plan con el estado.
+a) Incorrecta. «Ser válido pero con pasos de sobra» no es la respuesta: la solución es «Tener demasiados predicados». Mira arriba por qué.
+c) Incorrecta. «Una acción no aplicable» no es la respuesta: la solución es «Tener demasiados predicados». Mira arriba por qué.
+d) Incorrecta. «No alcanzar la meta» no es la respuesta: la solución es «Tener demasiados predicados». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Hanói-3 empieza con d1 sobre d2. ¿Es aplicable move(d2,d3,B)?
+a) No: falta clear(d2)
+b) No: falta clear(B)
+c) No: falta smaller(d2,B)
+d) Sí
+R: a
+E: La correcta es la a). d1 está encima de d2.
+b) Incorrecta. «No: falta clear(B)» no es la respuesta: la solución es «No: falta clear(d2)». Mira arriba por qué.
+c) Incorrecta. «No: falta smaller(d2,B)» no es la respuesta: la solución es «No: falta clear(d2)». Mira arriba por qué.
+d) Incorrecta. «Sí» no es la respuesta: la solución es «No: falta clear(d2)». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Plan óptimo de Hanói con 3 discos:
+a) 8 acciones
+b) 27 acciones
+c) 7 acciones
+d) 3 acciones
+R: c
+E: La correcta es la c). 2³ − 1 = 7.
+a) Incorrecta. «8 acciones» no es la respuesta: la solución es «7 acciones». Mira arriba por qué.
+b) Incorrecta. «27 acciones» no es la respuesta: la solución es «7 acciones». Mira arriba por qué.
+d) Incorrecta. «3 acciones» no es la respuesta: la solución es «7 acciones». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Si al dominio le falta un (not …) en el efecto…
+a) El planificador lo acepta y puede dar un plan que parece correcto
+b) El planificador da error de sintaxis
+c) El plan siempre es óptimo
+d) No hay plan nunca
+R: a
+E: La correcta es la a). El hecho viejo sigue cierto y el estado queda incoherente.
+b) Incorrecta. «El planificador da error de sintaxis» no es la respuesta: la solución es «El planificador lo acepta y puede dar un plan que parece correcto». Mira arriba por qué.
+c) Incorrecta. «El plan siempre es óptimo» no es la respuesta: la solución es «El planificador lo acepta y puede dar un plan que parece correcto». Mira arriba por qué.
+d) Incorrecta. «No hay plan nunca» no es la respuesta: la solución es «El planificador lo acepta y puede dar un plan que parece correcto». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Cómo se detecta un borrado olvidado?
+a) Comprobando el plan a mano contra el dominio correcto
+b) Añadiendo :typing
+c) Validando el plan con el mismo dominio
+d) Cambiando de planificador
+R: a
+E: La correcta es la a). Con el dominio mal escrito, el plan es correcto para él.
+b) Incorrecta. «Añadiendo :typing» no es la respuesta: la solución es «Comprobando el plan a mano contra el dominio correcto». Mira arriba por qué.
+c) Incorrecta. «Validando el plan con el mismo dominio» no es la respuesta: la solución es «Comprobando el plan a mano contra el dominio correcto». Mira arriba por qué.
+d) Incorrecta. «Cambiando de planificador» no es la respuesta: la solución es «Comprobando el plan a mano contra el dominio correcto». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Un plan llega a la meta pero mueve un disco y lo devuelve a su sitio. Es…
+a) Válido pero no óptimo
+b) Inaplicable
+c) No válido
+d) Óptimo
+R: a
+E: La correcta es la a). Acciones redundantes: buscar ciclos y quitarlos.
+b) Incorrecta. «Inaplicable» no es la respuesta: la solución es «Válido pero no óptimo». Mira arriba por qué.
+c) Incorrecta. «No válido» no es la respuesta: la solución es «Válido pero no óptimo». Mira arriba por qué.
+d) Incorrecta. «Óptimo» no es la respuesta: la solución es «Válido pero no óptimo». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Decidir si existe un plan en STRIPS proposicional es…
+a) Indecidible
+b) NP-completo
+c) PSPACE-completo
+d) Polinómico
+R: c
+E: La correcta es la c). Bylander, 1994.
+a) Incorrecta. «Indecidible» no es la respuesta: la solución es «PSPACE-completo». Mira arriba por qué.
+b) Incorrecta. «NP-completo» no es la respuesta: la solución es «PSPACE-completo». Mira arriba por qué.
+d) Incorrecta. «Polinómico» no es la respuesta: la solución es «PSPACE-completo». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Por qué es tan difícil aunque el estado ocupe poco?
+a) Porque no hay heurísticas
+b) Porque PDDL es lento
+c) Porque hay muchos predicados
+d) Porque los planes pueden ser exponencialmente largos
+R: d
+E: La correcta es la d). Hanói: 2ⁿ − 1 acciones con un solo operador.
+a) Incorrecta. «Porque no hay heurísticas» no es la respuesta: la solución es «Porque los planes pueden ser exponencialmente largos». Mira arriba por qué.
+b) Incorrecta. «Porque PDDL es lento» no es la respuesta: la solución es «Porque los planes pueden ser exponencialmente largos». Mira arriba por qué.
+c) Incorrecta. «Porque hay muchos predicados» no es la respuesta: la solución es «Porque los planes pueden ser exponencialmente largos». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Sin borrados y con solo precondiciones positivas, decidir si hay plan es…
+a) Indecidible
+b) Polinómico
+c) PSPACE-completo
+d) NP-completo
+R: b
+E: La correcta es la b). Nunca hay que deshacer nada.
+a) Incorrecta. «Indecidible» no es la respuesta: la solución es «Polinómico». Mira arriba por qué.
+c) Incorrecta. «PSPACE-completo» no es la respuesta: la solución es «Polinómico». Mira arriba por qué.
+d) Incorrecta. «NP-completo» no es la respuesta: la solución es «Polinómico». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Sin borrados, encontrar el plan MÁS CORTO es…
+a) Indecidible
+b) Trivial
+c) NP-difícil
+d) Polinómico
+R: c
+E: La correcta es la c). Existencia: fácil; óptimo: difícil.
+a) Incorrecta. «Indecidible» no es la respuesta: la solución es «NP-difícil». Mira arriba por qué.
+b) Incorrecta. «Trivial» no es la respuesta: la solución es «NP-difícil». Mira arriba por qué.
+d) Incorrecta. «Polinómico» no es la respuesta: la solución es «NP-difícil». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Con símbolos de función, decidir si hay plan…
+a) Es polinómico
+b) Es NP
+c) Puede ser indecidible
+d) Es siempre posible
+R: c
+E: La correcta es la c). Erol et al., 1995.
+a) Incorrecta. «Es polinómico» no es la respuesta: la solución es «Puede ser indecidible». Mira arriba por qué.
+b) Incorrecta. «Es NP» no es la respuesta: la solución es «Puede ser indecidible». Mira arriba por qué.
+d) Incorrecta. «Es siempre posible» no es la respuesta: la solución es «Puede ser indecidible». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: La relajación más usada para heurísticas consiste en…
+a) Ignorar la meta
+b) Ignorar las precondiciones
+c) Quitar acciones
+d) Ignorar los borrados
+R: d
+E: La correcta es la d). En Hanói el plan relajado tiene 3 acciones en vez de 7.
+a) Incorrecta. «Ignorar la meta» no es la respuesta: la solución es «Ignorar los borrados». Mira arriba por qué.
+b) Incorrecta. «Ignorar las precondiciones» no es la respuesta: la solución es «Ignorar los borrados». Mira arriba por qué.
+c) Incorrecta. «Quitar acciones» no es la respuesta: la solución es «Ignorar los borrados». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: ¿Qué heurística es admisible?
+a) La de FF
+b) Ninguna
+c) h_max
+d) h_add
+R: c
+E: La correcta es la c). h_max nunca se pasa; h_add puede contar dos veces.
+a) Incorrecta. «La de FF» no es la respuesta: la solución es «h_max». Mira arriba por qué.
+b) Incorrecta. «Ninguna» no es la respuesta: la solución es «h_max». Mira arriba por qué.
+d) Incorrecta. «h_add» no es la respuesta: la solución es «h_max». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Un landmark es…
+a) Un tipo de planificador
+b) Un hecho que tiene que ser cierto en algún momento de todo plan
+c) Un estado meta
+d) Una acción obligatoria al principio
+R: b
+E: La correcta es la b). Si falta alguno, queda al menos un paso.
+a) Incorrecta. «Un tipo de planificador» no es la respuesta: la solución es «Un hecho que tiene que ser cierto en algún momento de todo plan». Mira arriba por qué.
+c) Incorrecta. «Un estado meta» no es la respuesta: la solución es «Un hecho que tiene que ser cierto en algún momento de todo plan». Mira arriba por qué.
+d) Incorrecta. «Una acción obligatoria al principio» no es la respuesta: la solución es «Un hecho que tiene que ser cierto en algún momento de todo plan». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Un planificador satisfactorio (satisficing)…
+a) Garantiza el óptimo
+b) No encuentra planes
+c) Solo hace planificación temporal
+d) Se conforma con un plan válido
+R: d
+E: La correcta es la d). FF y LAMA lo son.
+a) Incorrecta. «Garantiza el óptimo» no es la respuesta: la solución es «Se conforma con un plan válido». Mira arriba por qué.
+b) Incorrecta. «No encuentra planes» no es la respuesta: la solución es «Se conforma con un plan válido». Mira arriba por qué.
+c) Incorrecta. «Solo hace planificación temporal» no es la respuesta: la solución es «Se conforma con un plan válido». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: FF busca…
+a) Con planes parcialmente ordenados
+b) Con preferencias
+c) Hacia atrás con A*
+d) Hacia delante con escalada y el plan relajado como estimación
+R: d
+E: La correcta es la d). Si se atasca, cambia a una búsqueda más completa; no garantiza el óptimo.
+a) Incorrecta. «Con planes parcialmente ordenados» no es la respuesta: la solución es «Hacia delante con escalada y el plan relajado como estimación». Mira arriba por qué.
+b) Incorrecta. «Con preferencias» no es la respuesta: la solución es «Hacia delante con escalada y el plan relajado como estimación». Mira arriba por qué.
+c) Incorrecta. «Hacia atrás con A*» no es la respuesta: la solución es «Hacia delante con escalada y el plan relajado como estimación». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Fast Downward traduce el PDDL a…
+a) ADL
+b) Lógica de primer orden
+c) SAS+ (variables multivaluadas)
+d) STRIPS
+R: c
+E: La correcta es la c). Después precalcula estructuras y busca; puede configurarse óptimo.
+a) Incorrecta. «ADL» no es la respuesta: la solución es «SAS+ (variables multivaluadas)». Mira arriba por qué.
+b) Incorrecta. «Lógica de primer orden» no es la respuesta: la solución es «SAS+ (variables multivaluadas)». Mira arriba por qué.
+d) Incorrecta. «STRIPS» no es la respuesta: la solución es «SAS+ (variables multivaluadas)». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: LAMA se caracteriza por…
+a) No usar heurísticas
+b) Landmarks y búsqueda anytime
+c) Planes temporales
+d) Ser siempre óptimo
+R: b
+E: La correcta es la b). Está construido sobre Fast Downward.
+a) Incorrecta. «No usar heurísticas» no es la respuesta: la solución es «Landmarks y búsqueda anytime». Mira arriba por qué.
+c) Incorrecta. «Planes temporales» no es la respuesta: la solución es «Landmarks y búsqueda anytime». Mira arriba por qué.
+d) Incorrecta. «Ser siempre óptimo» no es la respuesta: la solución es «Landmarks y búsqueda anytime». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: Para problemas donde varias acciones ocurren a la vez se usa…
+a) POPF
+b) LAMA
+c) FF
+d) STRIPS
+R: a
+E: La correcta es la a). Planes parcialmente ordenados con acciones temporales. OPTIC añade preferencias y costes continuos.
+b) Incorrecta. «LAMA» no es la respuesta: la solución es «POPF». Mira arriba por qué.
+c) Incorrecta. «FF» no es la respuesta: la solución es «POPF». Mira arriba por qué.
+d) Incorrecta. «STRIPS» no es la respuesta: la solución es «POPF». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
+---
+T: Trabajo · PDDL por objetivos
+P: A* en el contexto de los planificadores es…
+a) Un requirement
+b) Una versión de PDDL
+c) El algoritmo de búsqueda que usa Fast Downward para el plan óptimo
+d) Un planificador
+R: c
+E: La correcta es la c). No es un planificador por sí mismo.
+a) Incorrecta. «Un requirement» no es la respuesta: la solución es «El algoritmo de búsqueda que usa Fast Downward para el plan óptimo». Mira arriba por qué.
+b) Incorrecta. «Una versión de PDDL» no es la respuesta: la solución es «El algoritmo de búsqueda que usa Fast Downward para el plan óptimo». Mira arriba por qué.
+d) Incorrecta. «Un planificador» no es la respuesta: la solución es «El algoritmo de búsqueda que usa Fast Downward para el plan óptimo». Mira arriba por qué.
+Fuente: Trabajo de planificación clásica y PDDL de la asignatura (principal.pdf), con los 6 objetivos.
+Verificación: deducida por IA
