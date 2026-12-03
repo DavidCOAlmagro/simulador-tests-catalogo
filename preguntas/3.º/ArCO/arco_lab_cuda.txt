@@ -4,9 +4,9 @@
 % Los resultados y tiempos citados salen de ejecutar los cuadernos en Kaggle (2 x Tesla T4, 4 núcleos de CPU).
 
 @titulo: ARCO Lab - CUDA
-@tiempo: 30
+@tiempo: 60
 @penalizacion: 0
-@preguntas: 28
+@preguntas: 56
 
 % ======================================================================
 % LAB 8 - Conceptos básicos de CUDA
@@ -193,17 +193,17 @@ Fuente: Lab 8, cuaderno Lab8_CUDA_Basic_Concepts (macro CHECK) y Lab 9 (error «
 Verificación: comprobada
 ---
 T: Lab 8 - Cuándo compensa la GPU
-P: En la suma de vectores del Lab 8, ¿qué resultado se obtuvo al comparar con la CPU en Kaggle?
+P: En el benchmark SAXPY del Lab 8, ¿qué resultado se obtuvo al comparar la GPU con la CPU en Kaggle?
 a) Midiendo solo el kernel, la GPU gana desde unos 1.000.000 de elementos; contando las copias, no gana en ningún tamaño probado.
 b) La GPU gana siempre, con cualquier tamaño y contando las copias.
 c) La CPU gana siempre, incluso midiendo solo el kernel.
 d) La GPU gana con tamaños pequeños, pero pierde con tamaños grandes.
 R: a
-E: La correcta es la a). Sumar vectores es una operación muy barata (una suma por elemento). Solo el kernel gana a la CPU desde N = 1.000.000 (unas 4 veces más rápido); con 100.000 todavía pierde. Si se cuentan las copias por el bus entre CPU y GPU, el speedup máximo fue de unos 0,4, es decir, la GPU nunca ganó.
+E: La correcta es la a). SAXPY multiplica cada elemento de un vector por un escalar y le suma el elemento correspondiente de otro vector. Midiendo solo el kernel, la GPU fue unas 4 veces más rápida que la CPU con N = 1.000.000. Con 100.000 elementos todavía era más lenta. Si se cuentan las copias por el bus entre CPU y GPU, el speedup máximo fue de unos 0,4, es decir, la GPU nunca ganó.
 b) Incorrecta. Con copias la GPU no ganó en ningún tamaño: el tiempo de copiar supera al del cálculo.
 c) Incorrecta. Midiendo solo el kernel, con tamaños grandes la GPU sí fue más rápida.
-d) Incorrecta. Es al revés: la GPU necesita tamaños grandes para compensar y con tamaños pequeños pierde.
-Fuente: Ejecución propia en Kaggle (2 x Tesla T4) del cuaderno Lab8_CUDA_Basic_Concepts; Lab 8, diapositiva 9 (¿Cuándo compensa la GPU?). Valores aproximados.
+d) Incorrecta. Midiendo solo el kernel, la GPU mejoró frente a la CPU al aumentar el tamaño en las pruebas del cuaderno.
+Fuente: Lab8_CUDA_completado, sección 5, resultados de SAXPY en Kaggle y respuesta a Q5.1. Valores aproximados.
 Verificación: comprobada
 % ======================================================================
 % LAB 9 - Kernels 2D, imágenes y rendimiento
@@ -400,4 +400,398 @@ b) Incorrecta. No es comparable: el mismo kernel da cifras muy distintas según 
 c) Incorrecta. La forma del bloque influye, pero no basta: sigue sin saberse con qué se compara ni qué se midió.
 d) Incorrecta. Un speedup necesita los dos tiempos (CPU y GPU); con solo uno no se puede calcular.
 Fuente: Lab 9, diapositiva 7 y cuaderno, resumen de la sección 3 («un speedup sin decir contra qué se compara y qué se midió no significa nada»).
+Verificación: comprobada
+
+% Preguntas de práctica adicionales para los Labs 8 y 9
+---
+T: Lab 8 - Host, device y kernel
+P: ¿Para qué se usa nvcc en el laboratorio?
+a) Para activar el acelerador GPU de Kaggle.
+b) Para compilar el archivo .cu y obtener el ejecutable.
+c) Para ejecutar un binario CUDA ya compilado.
+d) Para medir cuánto dura un kernel.
+R: b
+E: La correcta es la b). nvcc es el compilador de CUDA y prepara el código de CPU y de GPU que contiene el archivo.
+a) Incorrecta. El acelerador se elige en los ajustes del cuaderno.
+c) Incorrecta. En el cuaderno se ejecuta el binario con una orden como ./hello.
+d) Incorrecta. La medida se hace en el programa con un reloj y la sincronización adecuada.
+Fuente: Lab8_CUDA_Basic_Concepts, sección 0 (entorno y compilación).
+Verificación: comprobada
+---
+T: Lab 8 - Hilos, bloques y malla
+P: Si un kernel imprime desde los bloques 0 y 1, ¿qué orden se puede dar por garantizado?
+a) Siempre imprime primero todo el bloque 0.
+b) Siempre imprime primero todo el bloque 1.
+c) Los dos bloques imprimen por turnos, un hilo de cada uno.
+d) No hay un orden garantizado entre las impresiones de los bloques.
+R: d
+E: La correcta es la d). Los bloques pueden avanzar en un orden que depende de cómo los programe la GPU.
+a) Incorrecta. El número del bloque identifica el trabajo asignado y no indica cuándo se ejecutará.
+b) Incorrecta. El bloque de índice más alto tampoco tiene prioridad por su número.
+c) Incorrecta. CUDA no impone que las salidas se alternen.
+Fuente: Lab8_CUDA_basic_concepts.pdf, diapositiva 5 (hilos, bloques y malla).
+Verificación: comprobada
+---
+T: Lab 8 - Hilos, bloques y malla
+P: Con kernel<<<12, 64>>>(...), ¿qué par de valores tienen gridDim.x y blockDim.x, en ese orden?
+a) 64 y 12.
+b) 11 y 63.
+c) 12 y 64.
+d) 768 y 64.
+R: c
+E: La correcta es la c). gridDim.x cuenta los bloques de la malla y blockDim.x cuenta los hilos de cada bloque. La configuración fija 12 bloques de 64 hilos.
+a) Incorrecta. Ese par tiene las dos dimensiones intercambiadas.
+b) Incorrecta. Son los índices máximos de bloque e hilo, respectivamente.
+d) Incorrecta. 768 es el total de hilos en la malla, obtenido al multiplicar 12 por 64.
+Fuente: Lab8_CUDA_basic_concepts.pdf, diapositiva 5 (variables integradas).
+Verificación: comprobada
+---
+T: Lab 8 - Índice global
+P: Un kernel usa solo threadIdx.x para escribir en el vector de salida. Lanza 3 bloques de 32 hilos. ¿Qué índices puede escribir?
+a) Del 0 al 31, con varios hilos intentando escribir cada posición.
+b) Del 0 al 95, cada índice una vez.
+c) Solo 0, 32 y 64.
+d) Del 1 al 32, cada índice tres veces.
+R: a
+E: La correcta es la a). threadIdx.x es el número del hilo dentro del bloque y vuelve a empezar en cero en cada bloque.
+b) Incorrecta. Eso se consigue añadiendo el desplazamiento blockIdx.x * blockDim.x.
+c) Incorrecta. Esos serían los inicios de los bloques si se calculase el desplazamiento sin sumar el índice local.
+d) Incorrecta. Los índices empiezan en cero y el último es 31.
+Fuente: Lab8_CUDA_basic_concepts.pdf, diapositiva 6 (índice global).
+Verificación: comprobada
+---
+T: Lab 8 - Índice global
+P: Se procesan 257 elementos en bloques de 128 hilos. ¿Qué hilo debe procesar el elemento i = 256 con índices desde cero?
+a) Bloque 1, hilo 128.
+b) Bloque 1, hilo 0.
+c) Bloque 2, hilo 0.
+d) Bloque 2, hilo 1.
+R: c
+E: La correcta es la c). Los primeros dos bloques cubren los índices 0 a 255. El primer hilo del tercer bloque calcula 2 * 128 + 0 = 256.
+a) Incorrecta. Los hilos del bloque llegan hasta el índice local 127.
+b) Incorrecta. Ese hilo tiene índice global 128.
+d) Incorrecta. Ese hilo calcula 257 y la guarda i < 257 lo descarta.
+Fuente: Lab8_CUDA_basic_concepts.pdf, diapositiva 6 (índice global y guardas).
+Verificación: comprobada
+---
+T: Lab 8 - Número de bloques
+P: Si N = 1 000 000 y T = 256, ¿cuántos elementos quedan sin sumar usando N / T con división entera?
+a) Ninguno.
+b) 64.
+c) 192.
+d) 256.
+R: b
+E: La correcta es la b). Se lanzan 3906 bloques, que suman 999 936 hilos. La diferencia hasta 1 000 000 es 64.
+a) Incorrecta. La división entera descarta la parte fraccionaria y en este caso hay resto.
+c) Incorrecta. Es el número de hilos que sobrarían al lanzar 3907 bloques.
+d) Incorrecta. Es el tamaño de un bloque completo. Del último bloque solo harían falta 64 hilos.
+Fuente: Lab8_CUDA_Basic_Concepts, sección 3, pregunta Q3.2.
+Verificación: comprobada
+---
+T: Lab 8 - Número de bloques
+P: Para N = 1024 y T = 256, ¿qué ocurre si se calcula el número de bloques con N / T + 1?
+a) Se lanzan 4 bloques y no sobra ningún hilo.
+b) Se lanzan 4 bloques y sobran 256 hilos.
+c) Se lanzan 5 bloques y faltan 256 elementos por procesar.
+d) Se lanzan 5 bloques y todos los hilos del último sobran.
+R: d
+E: La correcta es la d). Como 1024 es múltiplo de 256, cuatro bloques cubren el vector. El quinto empieza en i = 1024 y la guarda descarta sus 256 hilos.
+a) Incorrecta. El cociente es 4 pero la suma añade otro bloque.
+b) Incorrecta. Cuatro bloques cubren los 1024 elementos exactamente.
+c) Incorrecta. Cinco bloques proporcionan 1280 hilos, más de los necesarios.
+Fuente: Lab8_CUDA_basic_concepts.pdf, diapositiva 6 (división con techo).
+Verificación: comprobada
+---
+T: Lab 8 - API de memoria
+P: Ya se ha reservado d_v con cudaMalloc. ¿Qué llamada inicializa d_v copiando bytes desde el vector h_v de la CPU?
+a) cudaMemcpy(d_v, h_v, bytes, cudaMemcpyHostToDevice)
+b) cudaMemcpy(h_v, d_v, bytes, cudaMemcpyHostToDevice)
+c) cudaMemcpy(d_v, h_v, bytes, cudaMemcpyDeviceToHost)
+d) cudaFree(d_v)
+R: a
+E: La correcta es la a). El primer argumento es el destino. Aquí la copia va del host (CPU) al device (GPU).
+b) Incorrecta. Los punteros están invertidos para la dirección indicada.
+c) Incorrecta. Los punteros están en el orden deseado, pero la dirección indica una copia de GPU a CPU.
+d) Incorrecta. Esa llamada libera la reserva de GPU y deja d_v sin memoria asignada.
+Fuente: Lab8_CUDA_Basic_Concepts, sección 2 (memoria de CPU y GPU).
+Verificación: comprobada
+---
+T: Lab 8 - API de memoria
+P: Para duplicar un vector, cada hilo hace d_v[i] = 2 * d_v[i] sobre su propio elemento. ¿Hace falta otro vector en la GPU para guardar el resultado?
+a) Sí, porque cudaMemcpy exige que haya dos vectores en la GPU.
+b) No, cada hilo lee y escribe su propia posición, sin consultar las de otros hilos.
+c) Sí, porque un kernel solo puede leer su entrada.
+d) No, porque todos los hilos actualizan el vector siguiendo el orden de los índices.
+R: b
+E: La correcta es la b). La transformación se puede hacer sobre el vector original. Cada posición tiene un único hilo responsable.
+a) Incorrecta. Para copiar el resultado basta el vector en GPU y su destino en CPU.
+c) Incorrecta. Un kernel puede escribir en memoria de GPU mediante un puntero modificable.
+d) Incorrecta. El orden entre hilos no se garantiza. La razón es que las posiciones se procesan de forma independiente.
+Fuente: Lab8_CUDA_Basic_Concepts, sección 2, ejercicio de duplicar un vector.
+Verificación: comprobada
+---
+T: Lab 8 - Lanzamientos y errores
+P: ¿Qué campo devuelve el límite de hilos por bloque al consultar las propiedades de la GPU mediante cudaGetDeviceProperties?
+a) threadIdx.x.
+b) blockDim.x.
+c) maxThreadsPerBlock.
+d) gridDim.x.
+R: c
+E: La correcta es la c). Este campo de cudaDeviceProp indica cuántos hilos como máximo admite un bloque en el dispositivo consultado.
+a) Incorrecta. Es el índice de un hilo dentro de su bloque.
+b) Incorrecta. Es el tamaño que se ha elegido para el eje x del bloque en un lanzamiento.
+d) Incorrecta. Cuenta los bloques del lanzamiento en el eje x.
+Fuente: Lab8_CUDA_Basic_Concepts, sección 4 (consulta de propiedades).
+Verificación: comprobada
+---
+T: Lab 8 - Lanzamientos y errores
+P: Se quiere distinguir un error de configuración al lanzar un kernel de un fallo posterior durante su ejecución. ¿Qué se comprueba?
+a) Solo el tiempo transcurrido tras el lanzamiento.
+b) Solo cudaMalloc antes del lanzamiento.
+c) Solo cudaGetLastError inmediatamente después de lanzar.
+d) cudaGetLastError después del lanzamiento y el resultado de cudaDeviceSynchronize al esperar su finalización.
+R: d
+E: La correcta es la d). La primera comprobación detecta errores de lanzamiento y la sincronización permite observar fallos durante la ejecución.
+a) Incorrecta. Una medida de tiempo no informa de qué error ocurrió.
+b) Incorrecta. La reserva de memoria puede salir bien aunque la configuración o la ejecución sean incorrectas.
+c) Incorrecta. Esa consulta puede detectar un error de lanzamiento. El kernel es asíncrono y todavía podría fallar después.
+Fuente: Lab8_CUDA_Basic_Concepts, sección 4 (comprobación de errores).
+Verificación: comprobada
+---
+T: Lab 8 - Cuándo compensa la GPU
+P: En el benchmark SAXPY del Lab 8, ¿qué cálculo hace cada hilo con su elemento?
+a) Multiplica x[i] por el escalar a y suma el y[i] que ya había.
+b) Suma x[i] e y[i] y después multiplica la suma por a.
+c) Multiplica x[i] por y[i] y suma a.
+d) Suma x[i] con x[i + 1] y guarda la media en y[i].
+R: a
+E: La correcta es la a). SAXPY aplica y[i] = a * x[i] + y[i]. El valor a se comparte como factor y cada hilo usa su propio índice.
+b) Incorrecta. Eso también multiplica por a el término y[i], que SAXPY deja con coeficiente 1.
+c) Incorrecta. Aquí a actuaría como término independiente y en SAXPY multiplica a x[i].
+d) Incorrecta. Ese cálculo usaría un vecino. SAXPY opera con x e y en la misma posición.
+Fuente: Lab8_CUDA_Basic_Concepts, sección 5 (medida de SAXPY).
+Verificación: comprobada
+---
+T: Lab 8 - Cuándo compensa la GPU
+P: Una etapa recibe sus datos en la GPU y entrega su resultado a otro kernel en la misma GPU. ¿Qué tiempo del benchmark aproxima el coste de ejecutar esa etapa aislada?
+a) El tiempo total que incluye una copia de entrada y otra de salida.
+b) El tiempo del kernel.
+c) El tiempo de la CPU secuencial.
+d) La diferencia gpu_total_ms - gpu_kernel_ms.
+R: b
+E: La correcta es la b). Los datos ya están en la memoria del dispositivo y el paso siguiente los consume allí. La medida del kernel aproxima el coste de esta etapa.
+a) Incorrecta. Esa medida corresponde a una tarea que empieza y termina con los datos en CPU.
+c) Incorrecta. Ese número mide una alternativa que ejecuta la etapa en el host.
+d) Incorrecta. Esa diferencia estima el coste adicional de las transferencias y su medición, que no forman parte de esta etapa.
+Fuente: Lab8_CUDA_Basic_Concepts, sección 5, pregunta Q5.4 (qué tiempo comparar).
+Verificación: comprobada
+---
+T: Lab 8 - Cuándo compensa la GPU
+P: La comprobación de SAXPY acepta un elemento si fabs(y[i] - z[i]) < 0,0001. Si la diferencia absoluta es 0,00005, ¿qué pasa?
+a) Falla porque los resultados son distintos.
+b) Falla porque la diferencia supera la tolerancia.
+c) Pasa porque la diferencia es menor que la tolerancia.
+d) Depende de cuál de los resultados sea mayor.
+R: c
+E: La correcta es la c). fabs calcula el valor absoluto para que importe el tamaño de la diferencia. En este caso cumple la desigualdad estricta.
+a) Incorrecta. La comparación permite diferencias pequeñas entre los valores float.
+b) Incorrecta. 0,00005 es menor que 0,0001.
+d) Incorrecta. El valor absoluto elimina el signo y la tolerancia se aplica igual en ambos casos.
+Fuente: Lab8_CUDA_completado, sección 5 (comprobación numérica de SAXPY).
+Verificación: comprobada
+---
+T: Lab 9 - Bloques y mallas 2D
+P: La imagen mide 641 × 479 y el bloque tiene 32 columnas por 8 filas. ¿Cuántos bloques debe tener la malla en x e y?
+a) 20 × 59.
+b) 60 × 21.
+c) 20 × 60.
+d) 21 × 60.
+R: d
+E: La correcta es la d). 20 bloques en x cubren 640 columnas y 59 en y cubren 472 filas. Hace falta un bloque adicional en cada eje.
+a) Incorrecta. Eso trunca ambos cocientes y deja píxeles sin cubrir en los dos ejes.
+b) Incorrecta. Son las cantidades correctas con los ejes invertidos.
+c) Incorrecta. Redondea hacia arriba en y pero se queda corto en x.
+Fuente: Lab9_CUDA_2D_Kernels_Images_and_Performance, sección 1 (bloques y mallas 2D).
+Verificación: comprobada
+---
+T: Lab 9 - Bloques y mallas 2D
+P: Con bloques de 16 × 8, un hilo está en el bloque (2, 3) y su posición local es (5, 6). ¿Qué píxel (x, y) le corresponde?
+a) (37, 30).
+b) (7, 9).
+c) (37, 54).
+d) (21, 54).
+R: a
+E: La correcta es la a). El bloque empieza en (2 * 16, 3 * 8) = (32, 24). Al sumar la posición local se llega a (37, 30).
+b) Incorrecta. Suma los índices locales y de bloque sin convertir primero el bloque en un desplazamiento en píxeles.
+c) Incorrecta. En y usa 16, que es el ancho del bloque. El alto es 8.
+d) Incorrecta. Usa el alto como ancho y el ancho como alto al desplazar cada coordenada.
+Fuente: Lab9_CUDA_2D_Kernels_Images_and_Performance, sección 1 (coordenadas globales).
+Verificación: comprobada
+---
+T: Lab 9 - Guardas y bordes
+P: Una imagen mide 641 × 479 y se lanza la malla mínima con bloques de 32 × 8. ¿Cuántos hilos salta la guarda en toda la malla?
+a) 32.
+b) 15 521.
+c) 31.
+d) 15 552.
+R: b
+E: La correcta es la b). La malla de 21 × 60 bloques cubre 672 × 480 posiciones, es decir, 322 560 hilos. Solo 641 × 479 = 307 039 corresponden a píxeles válidos.
+a) Incorrecta. 31 columnas sobran a la derecha y una fila abajo. Cada una contiene varios hilos.
+c) Incorrecta. Es el número de columnas extra de la malla, no el número de hilos fuera de la imagen.
+d) Incorrecta. Cuenta 31 columnas de 480 hilos más una fila de 672 hilos. Así cuenta dos veces los 31 hilos de la esquina que pertenecen a ambos bordes.
+Fuente: Lab9_CUDA_2D_Kernels_Images_and_Performance, sección 1 (guardas y redondeo por eje).
+Verificación: comprobada
+---
+T: Lab 9 - Datos 2D en memoria lineal
+P: En una imagen RGB de ancho 10, con tres bytes consecutivos por píxel, ¿en qué posición empieza el píxel (2, 3) contando desde cero?
+a) 32.
+b) 99.
+c) 96.
+d) 98.
+R: c
+E: La correcta es la c). El píxel tiene índice 32 y su primer canal está en el byte 3 * 32 = 96.
+a) Incorrecta. Es el índice del píxel, que se obtiene con 3 * 10 + 2. Cada píxel ocupa tres bytes.
+b) Incorrecta. Es el byte inicial del píxel siguiente, con índice 33.
+d) Incorrecta. Es el tercer canal del mismo píxel. El primero está dos bytes antes.
+Fuente: Lab9_CUDA_2D_Kernels_Images_and_Performance, sección 1 (RGB intercalado).
+Verificación: comprobada
+---
+T: Lab 9 - Datos 2D en memoria lineal
+P: La imagen de entrada es RGB de 512 × 384 y la salida es gris de un byte por píxel. ¿Qué tamaños se reservan en la GPU para entrada y salida?
+a) 196 608 y 196 608 bytes.
+b) 589 824 y 589 824 bytes.
+c) 196 608 y 589 824 bytes.
+d) 589 824 y 196 608 bytes.
+R: d
+E: La correcta es la d). Hay 196 608 píxeles. La entrada ocupa tres bytes por píxel y la salida uno.
+a) Incorrecta. La salida sí ocupa un byte por píxel. La entrada guarda tres canales.
+b) Incorrecta. La salida gris tiene un solo canal y ocupa una tercera parte de la entrada.
+c) Incorrecta. Los tamaños están invertidos entre entrada RGB y salida gris.
+Fuente: Lab9_CUDA_2D_Kernels_Images_and_Performance, sección 1 (memoria lineal y reservas de gray.cu).
+Verificación: comprobada
+---
+T: Lab 9 - Operaciones punto a punto y stencil
+P: El kernel usa (77*r + 150*g + 29*b) / 256 con división entera. ¿Qué tono de gris obtiene para RGB = (0, 255, 0)?
+a) 149.
+b) 150.
+c) 85.
+d) 255.
+R: a
+E: La correcta es la a). Solo queda 150 * 255 = 38 250. Al dividir por 256, el cociente entero es 149 y se descarta la parte fraccionaria.
+b) Incorrecta. 150 es el peso del verde. El producto por 255 se divide por 256 y queda justo por debajo de 150.
+c) Incorrecta. Es lo que se obtendría con una media simple de los tres canales.
+d) Incorrecta. Sería copiar todo el canal verde al gris. La fórmula da al verde un peso de 150 dividido por 256.
+Fuente: Lab9_CUDA_completado, sección 1 (kernel de escala de grises).
+Verificación: comprobada
+---
+T: Lab 9 - Operaciones punto a punto y stencil
+P: ¿Cuántas lecturas del buffer de entrada hace el bucle de un hilo para calcular un píxel interior con radio R = 3 en el desenfoque?
+a) 9.
+b) 49.
+c) 36.
+d) 7.
+R: b
+E: La correcta es la b). La ventana tiene 3 posiciones a cada lado y la central en cada eje. Son 7 × 7 muestras y el bucle lee una por cada una.
+a) Incorrecta. Es el número de muestras de una ventana de 3 × 3, que corresponde a radio 1.
+c) Incorrecta. Sale de contar 6 posiciones por eje y olvidar la del centro.
+d) Incorrecta. Es la longitud de un lado de la ventana. El bucle también recorre las 7 filas.
+Fuente: Lab9_CUDA_2D_Kernels_Images_and_Performance, sección 2 (box blur).
+Verificación: comprobada
+---
+T: Lab 9 - Bordes y vecinos
+P: En una imagen de al menos 2 × 2, ¿cuántas veces aparece el píxel (0, 0) en la ventana de radio 1 centrada en esa esquina al recortar coordenadas con clamp_val?
+a) Una.
+b) Dos.
+c) Cuatro.
+d) Nueve.
+R: c
+E: La correcta es la c). En ambos ejes las posiciones -1 y 0 se leen en la coordenada 0. Las cuatro combinaciones apuntan al mismo píxel.
+a) Incorrecta. Solo saldría una vez si se descartasen todas las muestras de fuera de la imagen.
+b) Incorrecta. Cada eje aporta dos posiciones que se convierten en 0. Hay que combinar las dos de x con las dos de y.
+d) Incorrecta. Son todas las muestras de la ventana. Las posiciones con coordenada 1 siguen leyendo píxeles distintos.
+Fuente: Lab9_CUDA_completado, sección 2 (desenfoque con clamp_val).
+Verificación: comprobada
+---
+T: Lab 9 - Operaciones punto a punto y stencil
+P: Si se lanza el kernel de desenfoque con R = 0, ¿qué imagen produce?
+a) Una imagen en negro.
+b) Una imagen de un píxel.
+c) Una imagen cuyos bordes se copian y cuyo interior se desenfoca.
+d) Una copia de la imagen de entrada.
+R: d
+E: La correcta es la d). Con radio cero la ventana es de 1 × 1. Cada hilo suma su propio píxel y divide por uno.
+a) Incorrecta. El acumulador empieza en cero, pero añade el valor del píxel central.
+b) Incorrecta. El radio afecta a la ventana que lee cada hilo. La salida conserva sus dimensiones.
+c) Incorrecta. El interior también usa una ventana de un solo píxel.
+Fuente: Lab9_CUDA_completado, sección 2 (bucle de desenfoque).
+Verificación: comprobada
+---
+T: Lab 9 - Medir el rendimiento
+P: Un benchmark obtiene un tiempo bajo y el CSV indica ok = 0. ¿Qué interpretación tiene?
+a) La salida de OpenMP o la de GPU difiere de la referencia secuencial.
+b) La GPU tardó 0 ms.
+c) Ha fallado la versión OpenMP, aunque la GPU coincide con la secuencial.
+d) Las copias de memoria están fuera de la medida.
+R: a
+E: La correcta es la a). El benchmark compara el resultado de cada versión con la referencia secuencial. Basta con que una de las dos comparaciones falle para que ok sea 0.
+b) Incorrecta. La duración se recoge en columnas de tiempo. ok indica el resultado de la comprobación.
+c) Incorrecta. El valor de ok indica que alguna comparación falló. Para saber cuál hay que inspeccionar las dos salidas por separado.
+d) Incorrecta. Eso se distingue consultando gpu_kernel_ms y gpu_total_ms.
+Fuente: Lab9_CUDA_completado, sección 3 (referencia secuencial y columna ok).
+Verificación: comprobada
+---
+T: Lab 9 - Línea base con OpenMP
+P: Para R = 1 y 8192 × 8192, OpenMP tardó aproximadamente 954 ms y la GPU con copias 41,2 ms. ¿Qué speedup total obtuvo la GPU respecto a OpenMP?
+a) 3,3 veces.
+b) 23,2 veces.
+c) 76 veces.
+d) 0,043 veces.
+R: b
+E: La correcta es la b). Se toma el tiempo de la versión de referencia, 954 ms, y se divide por el tiempo total de GPU, 41,2 ms.
+a) Incorrecta. Es aproximadamente el speedup de OpenMP respecto a la CPU secuencial en esa fila.
+c) Incorrecta. Es aproximadamente el speedup total frente a la CPU secuencial, que tardó unos 3131 ms.
+d) Incorrecta. Sale de dividir 41,2 por 954, invirtiendo el orden de la comparación.
+Fuente: resultados_lab9_kaggle.md, benchmark R = 1, fila 8192.
+Verificación: comprobada
+---
+T: Lab 9 - Interpretar el speedup
+P: Al pasar de R = 1 a R = 5 en 8192 × 8192, el tiempo total de GPU pasa de 41,2 a 72,8 ms y el speedup frente a CPU secuencial sube de 76 a 207 veces. ¿Cómo encajan esos datos?
+a) La GPU bajó su tiempo al aumentar el radio.
+b) El speedup subió porque dejaron de medirse las copias.
+c) La CPU secuencial se ralentizó proporcionalmente más que la GPU.
+d) Un speedup más alto implica que el nuevo programa tardó menos milisegundos.
+R: c
+E: La correcta es la c). La CPU pasó de unos 3131 a 15 100 ms, casi 4,8 veces más. El tiempo total de GPU creció unas 1,8 veces y por eso el cociente CPU/GPU subió.
+a) Incorrecta. 72,8 ms es mayor que 41,2 ms.
+b) Incorrecta. En las dos filas se compara el tiempo total de GPU, que incluye las copias.
+d) Incorrecta. El speedup depende del tiempo de la versión de referencia para cada tamaño y radio.
+Fuente: resultados_lab9_kaggle.md, benchmarks R = 1 y R = 5, filas 8192.
+Verificación: comprobada
+---
+T: Lab 9 - Medir el rendimiento
+P: Para R = 1 y 8192 × 8192 se midieron 12,307 ms de kernel y 41,228 ms de tiempo total de GPU. ¿Cuánto añade aproximadamente medir el recorrido completo?
+a) 12,3 ms.
+b) 41,2 ms.
+c) 53,5 ms.
+d) 28,9 ms.
+R: d
+E: La correcta es la d). La estimación es 41,228 − 12,307 = 28,921 ms. Es el sobrecoste observado al contar también las transferencias y la medición del recorrido completo.
+a) Incorrecta. Es el tiempo del kernel que ya está incluido en el tiempo total.
+b) Incorrecta. Es el total, que incluye tanto el kernel como las copias.
+c) Incorrecta. Suma el tiempo del kernel otra vez al total.
+Fuente: resultados_lab9_kaggle.md, benchmark R = 1, fila 8192.
+Verificación: comprobada
+---
+T: Lab 9 - Forma del bloque
+P: En Kaggle, 16 × 16 tardó 1,75 ms y 32 × 16 tardó 1,74 ms. ¿Qué conclusión permiten esas dos medidas?
+a) Sus tiempos fueron muy parecidos en esa prueba. Para compararlos con más precisión conviene repetir la medida.
+b) 32 × 16 tarda la mitad porque tiene el doble de hilos por bloque.
+c) 16 × 16 es más rápido porque usa menos hilos por bloque.
+d) Los dos bloques son inválidos porque superan 1024 hilos.
+R: a
+E: La correcta es la a). La diferencia observada es de 0,01 ms, aproximadamente un 0,6 %. Dos medidas tan cercanas no establecen una ventaja general.
+b) Incorrecta. El número de hilos sí se duplica, pero los tiempos son 1,74 y 1,75 ms.
+c) Incorrecta. En los datos, 16 × 16 tuvo un tiempo ligeramente mayor.
+d) Incorrecta. 16 × 16 tiene 256 hilos y 32 × 16 tiene 512, dentro del límite del laboratorio.
+Fuente: resultados_lab9_kaggle.md, apartado Forma de bloque.
 Verificación: comprobada
