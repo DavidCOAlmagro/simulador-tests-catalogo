@@ -31,3 +31,11 @@ R: puede tener varias letras separadas por comas. Usa --- entre preguntas, tres 
 - Para aportar un banco completo sin usar Git, abre una issue con la plantilla «Aportar un banco de preguntas» (.github/ISSUE_TEMPLATE/aportar-banco.yml): admite el formato del simulador o Aiken y abre una PR borrador validada para revisión. Solo funciona para las personas de [.github/aportadores.txt](.github/aportadores.txt); para añadir a alguien, abre una PR que ponga su usuario en esa lista.
 
 El formato y su lector provienen del simulador iniciado por Rodrigo Muñoz Martín y ampliado por David Calzado Olmo. Se conserva la licencia MIT del código.
+
+## Bancos privados (cifrados)
+
+Un banco que no debe leerse en abierto se sube **cifrado** en `privado.enc.json` (PBKDF2 + AES-256-GCM) y no va en `preguntas/`. Para generarlo, en local y con los `.txt` en claro fuera de este repositorio:
+
+    python scripts/cifrar_privado.py <carpeta_preguntas> "3.º/Sistemas Inteligentes" privado.enc.json
+
+La web lo pide en «Actualizar preguntas» → «Bancos privados» y lo descifra en el navegador con la contraseña. Un archivo cifrado en un repositorio público se puede intentar descifrar por fuerza bruta: usa una contraseña que no sea trivial.
