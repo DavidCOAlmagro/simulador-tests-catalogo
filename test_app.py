@@ -29,7 +29,8 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-from catalogo import IMAGE_EXTENSIONS, catalog_root, download_catalog, safe_path
+from catalogo import (IMAGE_EXTENSIONS, PRIVATE_NAME, catalog_root, download_catalog, install_private, private_url,
+                      read_url, safe_path)
 
 APP_DIR = Path(__file__).resolve().parent
 USER_DIR = Path(os.environ.get("LOCALAPPDATA", Path.home() / ".local" / "share")) / "TestAutoescuela"
@@ -37,6 +38,8 @@ DATA_DIR = Path(os.environ.get("TESTAUTOESCUELA_HOME", USER_DIR if getattr(sys, 
 QUESTIONS_DIR = DATA_DIR / "preguntas"
 FAILS_DIR = DATA_DIR / "fallos"
 CATALOG_CACHE = DATA_DIR / ".catalogo"
+# Bancos privados ya descifrados con la contraseña (nunca se guarda la contraseña).
+PRIVATE_CACHE = DATA_DIR / ".privado"
 PHOTO_DIR = Path(os.environ.get("TESTAUTOESCUELA_FOTOS", USER_DIR / "fotos"))
 # Cada banco vive en preguntas/<curso>/<asignatura>/<banco>.txt y cada asignatura tiene sus
 # propios fallos en fallos/<asignatura>/. Las estructuras antiguas (preguntas/<asignatura>/
@@ -48,7 +51,7 @@ FORBIDDEN_IN_NAMES = '<>:"/\\|?*'
 
 
 def question_roots():
-    return [root for root in dict.fromkeys((catalog_root(CATALOG_CACHE), QUESTIONS_DIR, APP_DIR / "preguntas"))
+    return [root for root in dict.fromkeys((catalog_root(CATALOG_CACHE), catalog_root(PRIVATE_CACHE), QUESTIONS_DIR, APP_DIR / "preguntas"))
             if root is not None and root.is_dir()]
 
 
@@ -132,9 +135,9 @@ def subject_files(course: str, subject: str) -> list[Path]:
 
 def bank_identity(path: str | Path) -> str:
     file = Path(path)
-    cache = CATALOG_CACHE.resolve()
-    if file.is_relative_to(cache):
-        return "catalogo:" + Path(*file.relative_to(cache).parts[1:]).as_posix()
+    for prefix, cache in (("catalogo", CATALOG_CACHE.resolve()), ("privado", PRIVATE_CACHE.resolve())):
+        if file.is_relative_to(cache):
+            return prefix + ":" + Path(*file.relative_to(cache).parts[1:]).as_posix()
     for prefix, root in (("local", QUESTIONS_DIR.resolve()), ("incluido", (APP_DIR / "preguntas").resolve())):
         if file.is_relative_to(root):
             return prefix + ":" + file.relative_to(root).as_posix()
@@ -147,7 +150,7 @@ def bank_identities(path: str | Path):
     yield identity
     prefix, _, relative = identity.partition(":")
     parts = relative.split("/")
-    if prefix in {"local", "incluido", "catalogo"} and len(parts) == 3:
+    if prefix in {"local", "incluido", "catalogo", "privado"} and len(parts) == 3:
         yield f"{prefix}:{parts[1]}/{parts[2]}"
 
 
@@ -1363,6 +1366,7 @@ def run_gui(files: list[str], zoom: float, mainloop: bool = True):
             self.status.pack(anchor="w", pady=px((10, 4)))
             self.download = Btn(panel, app, "Buscar actualizaciones", self.fetch, kind="primary", bg=P["surface"])
             self.download.pack(anchor="w", pady=px((8, 0)))
+            self.private_panel(body)
             tk.Label(body, text=f"Añadir preguntas a {app.course} · {app.subject}", bg=P["bg"], fg=P["text"],
                      font=F["h2"]).pack(anchor="w", pady=px((10, 6)))
             Btn(body, app, "Añadir test (.txt)", self.import_local).pack(anchor="w")
@@ -1371,8 +1375,110 @@ def run_gui(files: list[str], zoom: float, mainloop: bool = True):
             self.close()
             self.app.screen.add_files()
 
+        def private_panel(self, body):
+            P, F, app = self.app.P, self.app.F, self.app
+            self.private_file = None
+            panel = tk.Frame(body, bg=P["surface"], padx=px(22), pady=px(20))
+            panel.pack(fill="x", pady=px((0, 16)))
+            tk.Label(panel, text="Bancos privados", bg=P["surface"], fg=P["text"], font=F["h2"]).pack(anchor="w")
+            tk.Label(panel, text="Contraseña", bg=P["surface"], fg=P["muted"], font=F["small"]).pack(
+                anchor="w", pady=px((12, 4)))
+            self.password = tk.StringVar()
+            entry = tk.Entry(panel, textvariable=self.password, show="•", font=F["body"], bg=P["surface2"],
+                             fg=P["text"], insertbackground=P["text"], relief="flat", highlightthickness=1,
+                             highlightbackground=P["border_strong"], highlightcolor=P["accent"])
+            entry.pack(fill="x", ipady=px(7))
+            entry.bind("<Return>", lambda *_: (self.decrypt(), "break")[1])
+            entry.bind("<KP_Enter>", lambda *_: (self.decrypt(), "break")[1])
+            self.private_status = tk.Label(panel, text=self.private_source_text(), bg=P["surface"], fg=P["muted"],
+                                           font=F["body"], justify="left", wraplength=px(760))
+            self.private_status.pack(anchor="w", pady=px((10, 4)))
+            row = tk.Frame(panel, bg=P["surface"])
+            row.pack(anchor="w", pady=px((8, 0)))
+            self.unlock = Btn(row, app, "Descifrar", self.decrypt, kind="primary", bg=P["surface"])
+            self.unlock.pack(side="left")
+            Btn(row, app, "Elegir archivo…", self.choose_private, kind="ghost", bg=P["surface"]).pack(
+                side="left", padx=px((8, 0)))
+            self.forget = Btn(row, app, "Quitar de este dispositivo", self.forget_private, kind="danger",
+                              bg=P["surface"])
+            if catalog_root(PRIVATE_CACHE):
+                self.forget.pack(side="left", padx=px((8, 0)))
+
+        def private_source(self):
+            """Archivo elegido, el privado.enc.json junto a la app o el publicado junto al catálogo."""
+            if self.private_file:
+                return self.private_file
+            local = APP_DIR / PRIVATE_NAME
+            if local.is_file():
+                return local
+            url = self.url.get().strip()
+            return private_url(url) if url else None
+
+        def private_source_text(self):
+            prefix = ("Bancos privados descifrados en este dispositivo. "
+                      if catalog_root(PRIVATE_CACHE) else "")
+            source = self.private_source()
+            if source is None:
+                return prefix + "Escribe la dirección del catálogo o elige el archivo privado.enc.json."
+            return prefix + f"Se descifrará {source}."
+
+        def choose_private(self):
+            path = filedialog.askopenfilename(
+                parent=self, title="Elige el archivo de bancos privados", initialdir=str(APP_DIR),
+                filetypes=[("Bancos privados", "*.enc.json"), ("JSON", "*.json"), ("Todos", "*")])
+            if path:
+                self.private_file = Path(path)
+                self.private_status.configure(text=self.private_source_text(), fg=self.app.P["muted"])
+
+        def forget_private(self):
+            shutil.rmtree(PRIVATE_CACHE, ignore_errors=True)
+            self.changed = True
+            self.forget.pack_forget()
+            self.private_status.configure(text="Bancos privados quitados de este dispositivo.",
+                                          fg=self.app.P["muted"])
+
+        def decrypt(self):
+            if not self.unlock.enabled:
+                return
+            password, source = self.password.get(), self.private_source()
+            if not password or source is None:
+                self.private_status.configure(text="Escribe la contraseña." if not password
+                                              else self.private_source_text(), fg=self.app.P["ko"])
+                return
+            self.unlock.set_enabled(False)
+            self.private_status.configure(text="Descifrando…", fg=self.app.P["muted"])
+            results = queue.Queue()
+
+            def worker():
+                try:
+                    data = source.read_bytes() if isinstance(source, Path) else read_url(source, "archivo privado")
+                    results.put((install_private(data, password, PRIVATE_CACHE), None))
+                except (OSError, ValueError) as error:
+                    results.put((False, str(error)))
+
+            def poll():
+                try:
+                    changed, error = results.get_nowait()
+                except queue.Empty:
+                    self.after(80, poll)
+                    return
+                self.unlock.set_enabled(True)
+                if error is not None:
+                    self.private_status.configure(text="No se pudieron descifrar.\n" + error, fg=self.app.P["ko"])
+                    return
+                self.password.set("")
+                self.changed |= changed
+                if not self.forget.winfo_ismapped():
+                    self.forget.pack(side="left", padx=px((8, 0)))
+                self.private_status.configure(
+                    text="Bancos privados descifrados." if changed else "Tus bancos privados están al día.",
+                    fg=self.app.P["ok"])
+
+            threading.Thread(target=worker, daemon=True).start()
+            self.after(80, poll)
+
         def close(self):
-            if not self.download.enabled:
+            if not self.download.enabled or not self.unlock.enabled:
                 return
             self.destroy()
             self.app.screen = self.start
@@ -1684,6 +1790,8 @@ def run_gui(files: list[str], zoom: float, mainloop: bool = True):
             sub = plural(len(bank.questions), "pregunta", "preguntas")
             if bank.path.is_relative_to(CATALOG_CACHE.resolve()):
                 sub += " · Catálogo"
+            elif bank.path.is_relative_to(PRIVATE_CACHE.resolve()):
+                sub += " · Privado"
             if n_fails:
                 sub += f"  ·  {n_fails} por repasar"
             sublbl = tk.Label(txt, text=sub, font=F["small"], bg=P["surface"], fg=P["faint"], anchor="w")

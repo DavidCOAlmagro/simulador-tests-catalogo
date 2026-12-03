@@ -12,6 +12,8 @@ from urllib.request import urlopen
 
 
 MAX_BYTES = 30 * 1024 * 1024
+PRIVATE_NAME = "privado.enc.json"
+MAX_ITERATIONS = 10_000_000
 IMAGE_EXTENSIONS = {".png", ".gif"}
 RESERVED = re.compile(r"^(CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])$", re.IGNORECASE)
 
@@ -151,25 +153,78 @@ def valid_url(url):
     )))
 
 
-def download_catalog(url, cache):
+def read_url(url, what="catálogo"):
     if not valid_url(url):
-        raise ValueError("Introduce una dirección HTTPS del catálogo.")
+        raise ValueError(f"Introduce una dirección HTTPS del {what}.")
     try:
         with urlopen(url, timeout=15) as response:
             if not valid_url(response.url):
-                raise ValueError("La dirección final del catálogo no es válida.")
+                raise ValueError(f"La dirección final del {what} no es válida.")
             data = response.read(MAX_BYTES + 1)
     except HTTPError as error:
-        raise ValueError(f"El servidor del catálogo respondió con código {error.code}.") from error
+        raise ValueError(f"El servidor del {what} respondió con código {error.code}.") from error
     except (URLError, TimeoutError) as error:
-        raise ValueError("No se pudo conectar con el catálogo. Comprueba la red o la dirección.") from error
+        raise ValueError(f"No se pudo conectar con el {what}. Comprueba la red o la dirección.") from error
     if len(data) > MAX_BYTES:
-        raise ValueError("El catálogo supera el tamaño admitido.")
+        raise ValueError(f"El {what} supera el tamaño admitido.")
+    return data
+
+
+def download_catalog(url, cache):
+    data = read_url(url)
     try:
         catalog = json.loads(data)
     except (UnicodeError, ValueError) as error:
         raise ValueError("El servidor no devolvió un catálogo JSON válido.") from error
     return install_catalog(catalog, cache)
+
+
+def private_url(catalog_url):
+    """Dirección de los bancos privados: el privado.enc.json junto al catalogo.json."""
+    address = urlsplit(catalog_url)
+    folder = address.path.rsplit("/", 1)[0]
+    return address._replace(path=f"{folder}/{PRIVATE_NAME}", query="", fragment="").geturl()
+
+
+def derive_key(password, salt, iterations):
+    return hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, iterations, dklen=32)
+
+
+def decrypt_catalog(blob, password):
+    """Descifra un catálogo cifrado con scripts/cifrar_privado.py (PBKDF2-SHA256 + AES-256-GCM)."""
+    try:
+        from cryptography.exceptions import InvalidTag
+        from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    except ImportError as error:
+        raise ValueError("Para descifrar hace falta el paquete cryptography: "
+                         "python -m pip install cryptography") from error
+    try:
+        iterations = blob["iterations"]
+        if (blob.get("version") != 1 or blob.get("kdf") != "PBKDF2-SHA256"
+                or not isinstance(iterations, int) or not 0 < iterations <= MAX_ITERATIONS):
+            raise ValueError
+        salt, iv, data = (base64.b64decode(blob[key], validate=True) for key in ("salt", "iv", "data"))
+    except (AttributeError, KeyError, TypeError, ValueError) as error:
+        raise ValueError("El archivo de bancos privados no tiene un formato válido.") from error
+    try:
+        plain = AESGCM(derive_key(password, salt, iterations)).decrypt(iv, data, None)
+    except (InvalidTag, ValueError) as error:
+        raise ValueError("Contraseña incorrecta.") from error
+    try:
+        return json.loads(plain.decode("utf-8"))
+    except (UnicodeError, ValueError) as error:
+        raise ValueError("El contenido descifrado no es un catálogo válido.") from error
+
+
+def install_private(data, password, cache):
+    """Descifra los bytes de un privado.enc.json y deja sus bancos en cache."""
+    if len(data) > MAX_BYTES:
+        raise ValueError("El archivo de bancos privados supera el tamaño admitido.")
+    try:
+        blob = json.loads(data)
+    except (UnicodeError, ValueError) as error:
+        raise ValueError("El archivo de bancos privados no es un JSON válido.") from error
+    return install_catalog(decrypt_catalog(blob, password), cache)
 
 
 def main():
