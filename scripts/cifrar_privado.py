@@ -18,13 +18,18 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from catalogo import build_catalog, decrypt_catalog, derive_key  # noqa: F401 (decrypt_catalog se reexporta)
+from catalogo import build_catalog
 
 ITERATIONS = 600_000
 
 
 def b64(data):
     return base64.b64encode(data).decode("ascii")
+
+
+def derive_key(password, salt, iterations):
+    import hashlib
+    return hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, iterations, dklen=32)
 
 
 def encrypt_catalog(catalog, password, iterations=ITERATIONS):
@@ -36,6 +41,18 @@ def encrypt_catalog(catalog, password, iterations=ITERATIONS):
     data = AESGCM(derive_key(password, salt, iterations)).encrypt(iv, plain, None)
     return {"version": 1, "kdf": "PBKDF2-SHA256", "iterations": iterations,
             "salt": b64(salt), "iv": b64(iv), "data": b64(data)}
+
+
+def decrypt_catalog(blob, password):
+    from cryptography.exceptions import InvalidTag
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+    key = derive_key(password, base64.b64decode(blob["salt"]), blob["iterations"])
+    try:
+        plain = AESGCM(key).decrypt(base64.b64decode(blob["iv"]), base64.b64decode(blob["data"]), None)
+    except InvalidTag as error:
+        raise ValueError("Contraseña incorrecta.") from error
+    return json.loads(plain.decode("utf-8"))
 
 
 def main():
