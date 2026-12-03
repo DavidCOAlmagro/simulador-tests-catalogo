@@ -1,0 +1,646 @@
+% Preguntas de práctica de Sistemas Inteligentes (03/12/2026). Añadido por IA. Cálculos comprobados con Python.
+
+@titulo: Sistemas Inteligentes - Algoritmos genéticos
+@penalizacion: 0
+@preguntas: 40
+
+---
+T: Algoritmos genéticos · Cruce
+P: En dos cromosomas de seis bits, ¿cuántos cortes internos distintos admite el cruce de un punto?
+a) 6
+b) 5
+c) 7
+d) 4
+R: b
+E: La correcta es la b). IDEA: Los cortes válidos son k = 1 hasta k = L − 1.
+EJEMPLO: Para L = 6 se puede cortar después de los bits 1, 2, 3, 4 y 5.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Contar el corte tras el último bit dejaría la cola vacía.
+c) Incorrecta. Incluye ambos extremos. Un corte antes del primero o después del último no es interno.
+d) Incorrecta. Dejaría fuera un corte válido, por ejemplo el que va tras el quinto bit.
+Fuente: apuntes-algoritmos-geneticos.md, §6; GA_EN.pdf, p. 3, §7.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Decodificación
+P: ¿Qué entero representa el cromosoma 10110?
+a) 13
+b) 22
+c) 20
+d) 23
+R: b
+E: La correcta es la b). IDEA: Los pesos, desde la izquierda, son 16, 8, 4, 2 y 1.
+EJEMPLO: 10110 aporta 16 + 4 + 2 = 22.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Con los pesos al revés se obtiene el valor de 01101.
+c) Incorrecta. Omitiste el penúltimo bit, que aporta 2.
+d) Incorrecta. Sumaste una unidad aunque el último bit es 0.
+Fuente: apuntes-algoritmos-geneticos.md, §2; GA_EN.pdf, p. 1, §2.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Teoría
+P: ¿En qué caso se invierte un bit según la regla de mutación de clase?
+a) Cuando rₘ ≤ pₘ
+b) Cuando rₘ ≥ pₘ
+c) Cuando rₘ < pₘ
+d) Solo cuando rₘ = pₘ
+R: c
+E: La correcta es la c). IDEA: El umbral de mutación usa una desigualdad estricta.
+EJEMPLO: Si el sorteo es exactamente igual al umbral, ese bit se conserva.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Esa condición invertiría también el bit en el caso de igualdad.
+b) Incorrecta. Un valor superior al umbral deja el bit como está.
+d) Incorrecta. La igualdad conserva el bit. Se invierte con cualquier sorteo inferior al umbral.
+Fuente: GA_EN.pdf, p. 4, §8; apuntes-algoritmos-geneticos.md, §7.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Aptitud
+P: Si f(x) = x·(16 − x), ¿qué aptitud tiene 1011?
+a) 121
+b) 11
+c) 55
+d) 5
+R: c
+E: La correcta es la c). IDEA: La aptitud es el producto de los dos factores.
+EJEMPLO: 1011 vale 11. Entonces f(11) = 11·5 = 55.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Es el cuadrado de 11. El segundo factor de esta función vale 5.
+b) Incorrecta. Es el entero decodificado, antes de multiplicar.
+d) Incorrecta. Es 16 − x. Aún hay que multiplicarlo por x.
+Fuente: apuntes-algoritmos-geneticos.md, §4; GA_EN.pdf, p. 2, §4.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Ruleta
+P: Los costes son A = 0, B = 1 y C = 3. Con F(x) = 1/(1 + c(x)), ¿qué probabilidad individual tiene B?
+a) 1/2
+b) 1/4
+c) 6/7
+d) 2/7
+R: d
+E: La correcta es la d). IDEA: Transforma cada coste y normaliza las aptitudes.
+EJEMPLO: Las aptitudes son 1, 1/2 y 1/4. Para B, (1/2)/(7/4) = 2/7.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Es la aptitud de B. Todavía hay que dividirla entre la aptitud total.
+b) Incorrecta. Es la aptitud de C. También resultaría si normalizaras el coste de B por la suma de costes, en vez de usar las aptitudes.
+c) Incorrecta. Es el acumulado que incluye a A y B, no la probabilidad de B solo.
+Fuente: apuntes-algoritmos-geneticos.md, §4; GA_EN.pdf, p. 2, §4. apuntes-algoritmos-geneticos.md, §5; GA_EN.pdf, pp. 2–3, §§5–6; examen.md, apartado «Genéticos».
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Cruce
+P: P1 = 10101 y P2 = 01110. Si el corte es después del bit 2, ¿cuáles son H1 y H2, en ese orden?
+a) 01101 y 10110
+b) 10101 y 01110
+c) 10010 y 01101
+d) 10110 y 01101
+R: d
+E: La correcta es la d). IDEA: Conserva el prefijo propio y toma el sufijo del otro padre.
+EJEMPLO: P1 se parte en 10 y 101. P2 se parte en 01 y 110. El intercambio da 10110 y 01101.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Son los dos hijos presentados en orden inverso.
+b) Incorrecta. Son copias de los padres. Aquí sí se pide intercambiar sufijos.
+c) Incorrecta. H2 está bien, pero la cola de P2 es 110 y debe conservarse completa en H1.
+Fuente: apuntes-algoritmos-geneticos.md, §6; GA_EN.pdf, p. 3, §7.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Teoría
+P: En el cruce de un punto con corte k, ¿cómo se forma H1?
+a) Con el prefijo de P2 y el sufijo de P1
+b) Con solo el prefijo de P1
+c) Con el prefijo y el sufijo de P1
+d) Con el prefijo de P1 hasta el bit k y el sufijo de P2 desde el bit siguiente
+R: d
+E: La correcta es la d). IDEA: Se corta después del bit k en ambos padres y se intercambian las colas.
+EJEMPLO: Si dibujas una raya tras el bit k, H1 combina la izquierda de P1 con la derecha de P2.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Esa es la regla de H2.
+b) Incorrecta. Falta el sufijo y el hijo quedaría más corto.
+c) Incorrecta. Eso deja una copia de P1. La regla de cruce toma el sufijo de P2.
+Fuente: GA_EN.pdf, p. 3, §7; apuntes-algoritmos-geneticos.md, §6.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Teoría
+P: ¿Qué hace el reemplazo estacionario si se indica que los hijos sustituyen a los peores?
+a) Añade los hijos a todos los individuos anteriores
+b) Genera N hijos antes de retirar a toda la población anterior
+c) Retira tantos individuos de menor aptitud como hijos incorpora
+d) Retira a los padres aunque haya otros peores
+R: c
+E: La correcta es la c). IDEA: Entran pocos hijos y salen otros tantos individuos de la población que se actualiza.
+EJEMPLO: Si entra una pareja de hijos, se retira la pareja de menor aptitud de la población anterior.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. La población crecería y el tamaño N debe conservarse.
+b) Incorrecta. Ese es el reemplazo generacional completo.
+d) Incorrecta. Sustituir a los padres es otra política. La pregunta fija la sustitución de los peores.
+Fuente: GA_EN.pdf, p. 4, §9; apuntes-algoritmos-geneticos.md, §8.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Mutación
+P: En un hijo de 4 bits, cada bit se decide de forma independiente con pₘ = 1/4. ¿Qué probabilidad hay de que ningún bit cambie?
+a) 27/256
+b) 1/256
+c) 81/256
+d) 175/256
+R: c
+E: La correcta es la c). IDEA: Cada bit queda intacto con probabilidad 1 − pₘ. Multiplica las cuatro probabilidades.
+EJEMPLO: El cálculo es (3/4)⁴ = 81/256.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Es la probabilidad de que cambie un bit concreto y se conserven los otros tres.
+b) Incorrecta. Es la probabilidad de que cambien los cuatro bits.
+d) Incorrecta. Es la probabilidad complementaria: cambia al menos un bit.
+Fuente: apuntes-algoritmos-geneticos.md, §7; GA_EN.pdf, p. 4, §8.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Cruce
+P: P1 = 1010 y P2 = 0101, con k = 1, p꜀ = 0,60 y r꜀ = 0,60. Si se cruza solo con r꜀ < p꜀, ¿qué hijos salen antes de mutar?
+a) 1010 y 0101
+b) 1101 y 0010
+c) 0101 y 1010
+d) 1001 y 0110
+R: a
+E: La correcta es la a). IDEA: Con comparación estricta, la igualdad no activa el cruce.
+EJEMPLO: Como 0,60 = 0,60, cada hijo recibe una copia de su padre correspondiente.
+POR QUÉ NO LAS OTRAS:
+b) Incorrecta. Es el resultado de intercambiar las colas. El sorteo igual al umbral no activa el cruce.
+c) Incorrecta. Invierte el orden. H1 copia a P1 y H2 copia a P2.
+d) Incorrecta. Es el resultado de cruzar con k = 2. Tampoco se llega a usar el corte en esta pareja.
+Fuente: apuntes-algoritmos-geneticos.md, §6; GA_EN.pdf, p. 3, §7.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Teoría
+P: Según el método de las trazas de clase, ¿cómo se construye y se usa la tabla de la ruleta cuando el enunciado no fija otro orden?
+a) Se ordena de mayor a menor pᵢ y se elige el primero con qᵢ ≥ r
+b) Se ordena de menor a mayor pᵢ y se elige el primero con qᵢ ≥ r
+c) Se ordena de mayor a menor pᵢ y se elige el primero con qᵢ > r
+d) Se elige el primero con pᵢ ≥ r directamente
+R: a
+E: La correcta es la a). IDEA: Primero se ordena y después se acumula. El extremo derecho de cada intervalo está incluido.
+EJEMPLO: Si r coincide con un extremo de la tabla, se usa la primera fila que alcanza ese valor.
+POR QUÉ NO LAS OTRAS:
+b) Incorrecta. Con otro orden cambian los intervalos y puede cambiar quién sale con el mismo r.
+c) Incorrecta. La desigualdad estricta mandaría un giro en el extremo a otra fila.
+d) Incorrecta. pᵢ es el ancho de un intervalo. Para fijar su extremo hay que acumular.
+Fuente: GA_EN.pdf, pp. 2–3, §§5–6; examen.md, apartado «Genéticos».
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Ruleta
+P: Con aptitudes 15, 9 y 6 para A, B y C, ¿cuántas veces se espera que salga B en 10 giros independientes?
+a) 9
+b) 3/10
+c) 8
+d) 3
+R: d
+E: La correcta es la d). IDEA: La esperanza de copias es el número de giros por la probabilidad individual.
+EJEMPLO: p de B = 9/30 = 3/10. En diez giros se esperan 10·3/10 = 3 copias.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Es la aptitud de B. Hay que normalizarla para obtener la probabilidad por giro.
+b) Incorrecta. Es la probabilidad en un giro. La esperanza pedida suma diez giros.
+c) Incorrecta. Sale si multiplicas por el acumulado de A y B, que incluye también a A.
+Fuente: apuntes-algoritmos-geneticos.md, §5; GA_EN.pdf, pp. 2–3, §§5–6; examen.md, apartado «Genéticos».
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Teoría
+P: En codificación binaria, ¿qué es un cromosoma?
+a) Un vector de bits que representa una solución candidata
+b) El valor decodificado de la solución
+c) La aptitud calculada
+d) Un solo bit del individuo
+R: a
+E: La correcta es la a). IDEA: Es la representación de la solución.
+EJEMPLO: En una cadena como 1010, la cadena completa es el cromosoma.
+POR QUÉ NO LAS OTRAS:
+b) Incorrecta. Ese valor es el fenotipo. El cromosoma es la cadena que lo codifica.
+c) Incorrecta. La aptitud mide la calidad de la solución representada.
+d) Incorrecta. Un bit corresponde a un gen del cromosoma en esta codificación.
+Fuente: GA_EN.pdf, p. 1, §2; apuntes-algoritmos-geneticos.md, §§1–2.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Ruleta
+P: El enunciado fija el orden A, B, C, D para las aptitudes 10, 30, 20, 40. ¿A quién elige r = 0,39?
+a) D
+b) A
+c) B
+d) C
+R: c
+E: La correcta es la c). IDEA: Un orden fijo cambia la posición de los intervalos; respeta el orden pedido.
+EJEMPLO: En el orden A, B, C, D los acumulados son 0,10, 0,40, 0,60 y 1. El giro cae en B.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Saldría al ordenar de mayor a menor. Aquí el enunciado fija otro orden.
+b) Incorrecta. Su intervalo termina en 0,10.
+d) Incorrecta. Su intervalo empieza una vez superado 0,40.
+Fuente: apuntes-algoritmos-geneticos.md, §5; GA_EN.pdf, pp. 2–3, §§5–6; examen.md, apartado «Genéticos».
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Mutación
+P: En un hijo de 3 bits se usa pₘ = 1/5 con sorteos independientes. ¿Qué probabilidad hay de que cambie solo el bit 2?
+a) 16/125
+b) 1/5
+c) 48/125
+d) 64/125
+R: a
+E: La correcta es la a). IDEA: Para un bit concreto, multiplica la probabilidad de su cambio por la de conservar los otros.
+EJEMPLO: El patrón conservar, cambiar, conservar tiene probabilidad (4/5)·(1/5)·(4/5) = 16/125.
+POR QUÉ NO LAS OTRAS:
+b) Incorrecta. Cuenta el cambio del bit 2 sin exigir que se conserven los otros dos.
+c) Incorrecta. Cuenta que cambie exactamente un bit en cualquiera de las tres posiciones.
+d) Incorrecta. Es la probabilidad de conservar los tres bits.
+Fuente: apuntes-algoritmos-geneticos.md, §7; GA_EN.pdf, p. 4, §8.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Cruce
+P: P1 = 1001 y P2 = 0110. ¿Qué H1 sale con k = 3?
+a) 0111
+b) 1000
+c) 1010
+d) 1001
+R: b
+E: La correcta es la b). IDEA: Con k = 3 en un cromosoma de cuatro bits solo se intercambia el último bit.
+EJEMPLO: H1 recibe el prefijo 100 y el último bit 0 de P2. Sale 1000.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Es H2, que toma el prefijo de P2 y el último bit de P1.
+c) Incorrecta. Ese H1 saldría cortando después del segundo bit.
+d) Incorrecta. Es P1, con su propio sufijo.
+Fuente: apuntes-algoritmos-geneticos.md, §6; GA_EN.pdf, p. 3, §7.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Teoría
+P: ¿Qué se llama fenotipo en el ejemplo de codificación binaria de clase?
+a) La secuencia de ceros y unos
+b) El valor de la solución que se obtiene al decodificar el cromosoma
+c) La puntuación de la solución
+d) La posición del bit que se va a invertir
+R: b
+E: La correcta es la b). IDEA: El genotipo es la cadena de bits. El fenotipo es la solución que representa.
+EJEMPLO: Si la función objetivo recibe x como entrada, el fenotipo es ese x.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Esa secuencia es el genotipo.
+c) Incorrecta. La puntuación se obtiene al evaluar la aptitud sobre la solución.
+d) Incorrecta. Eso identifica un gen durante la mutación.
+Fuente: GA_EN.pdf, p. 1, fig. 1.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Teoría
+P: Para minimizar un coste no negativo c(x), ¿por qué se usa la aptitud F(x) = 1/(1 + c(x))?
+a) Porque el menor coste recibe mayor aptitud y los valores son positivos
+b) Porque la aptitud aumenta con el coste
+c) Porque asigna cero de aptitud al coste cero
+d) Porque convierte todos los costes en la misma aptitud
+R: a
+E: La correcta es la a). IDEA: Al reducir el coste también baja el denominador, por lo que su recíproco aumenta.
+EJEMPLO: Al comparar dos costes distintos, la ruleta asigna mayor probabilidad al candidato de menor coste.
+POR QUÉ NO LAS OTRAS:
+b) Incorrecta. El recíproco disminuye al aumentar el denominador.
+c) Incorrecta. Con coste cero queda el recíproco de uno.
+d) Incorrecta. Costes distintos dan denominadores distintos y recíprocos distintos.
+Fuente: GA_EN.pdf, p. 2, §4; apuntes-algoritmos-geneticos.md, §4; examen.md, apartado «Genéticos».
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Aptitud
+P: Si c(x) = |x − 5| y F(x) = 1/(1 + c(x)), ¿qué aptitud tiene 0011?
+a) 1/2
+b) 1/3
+c) 2
+d) -1
+R: b
+E: La correcta es la b). IDEA: Decodifica, calcula el coste absoluto y transfórmalo.
+EJEMPLO: 0011 vale 3. El coste es |3 − 5| = 2 y la aptitud es 1/(1 + 2) = 1/3.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Es 1/c. Falta sumar 1 al coste del denominador.
+c) Incorrecta. Es el coste absoluto. Aún falta transformarlo en aptitud.
+d) Incorrecta. Sale de usar 3 − 5 sin aplicar el valor absoluto antes de transformar.
+Fuente: apuntes-algoritmos-geneticos.md, §4; GA_EN.pdf, p. 2, §4.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Ruleta
+P: Las aptitudes son A = 2, B = 6 y C = 8. ¿Qué probabilidad individual tiene B?
+a) 1/2
+b) 7/8
+c) 3/8
+d) 1/8
+R: c
+E: La correcta es la c). IDEA: La probabilidad individual usa la aptitud de B y el total.
+EJEMPLO: F = 2 + 6 + 8 = 16. Para B, 6/16 = 3/8.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Es 8/16, la probabilidad individual de C.
+b) Incorrecta. Es 14/16, el acumulado tras C y B.
+d) Incorrecta. Es 2/16, la probabilidad individual de A.
+Fuente: apuntes-algoritmos-geneticos.md, §5; GA_EN.pdf, pp. 2–3, §§5–6; examen.md, apartado «Genéticos».
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Ruleta
+P: Con aptitudes A = 4, B = 1 y C = 5, ¿qué padres salen con r₁ = 0,62 y r₂ = 0,71 en la ruleta ordenada?
+a) A y A
+b) C y A
+c) A y B
+d) B y B
+R: a
+E: La correcta es la a). IDEA: Un intervalo se puede usar más de una vez porque los giros se hacen con reemplazo.
+EJEMPLO: Los dos giros cumplen 0,50 < r ≤ 0,90, el intervalo de A.
+POR QUÉ NO LAS OTRAS:
+b) Incorrecta. C llega hasta 0,50 y el primer giro vale 0,62.
+c) Incorrecta. B empieza después de 0,90, por encima de ambos giros.
+d) Incorrecta. Ninguno de los dos giros supera 0,90, que es el extremo previo a B.
+Fuente: apuntes-algoritmos-geneticos.md, §5; GA_EN.pdf, pp. 2–3, §§5–6; examen.md, apartado «Genéticos».
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Teoría
+P: ¿Qué puede hacer la mutación bit-flip si todos los individuos tienen un cero en la misma posición?
+a) Introducir un uno en esa posición de un hijo
+b) Intercambiar esa posición con otra del mismo hijo
+c) Cambiarla solo cuando un padre ya tiene un uno allí
+d) Conservar el cero por ser común a toda la población
+R: a
+E: La correcta es la a). IDEA: La mutación puede invertir ese bit. El cruce solo toma, en esa posición, el bit de uno de los padres.
+EJEMPLO: Si se activa la mutación en la posición compartida, cambia de cero a uno en el hijo.
+POR QUÉ NO LAS OTRAS:
+b) Incorrecta. Bit-flip invierte un valor en su posición, sin intercambiar posiciones.
+c) Incorrecta. La inversión depende del sorteo de mutación, no de que exista ese valor en los padres.
+d) Incorrecta. Que todos tengan el mismo bit no impide invertirlo.
+Fuente: GA_EN.pdf, p. 4, §§8–9; apuntes-algoritmos-geneticos.md, §7.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Aptitud
+P: Si f(x) = x², ¿qué aptitud tiene 0111?
+a) 7
+b) 49
+c) 14
+d) 64
+R: b
+E: La correcta es la b). IDEA: Primero decodifica y después aplica la función.
+EJEMPLO: 0111 vale 4 + 2 + 1 = 7 y su cuadrado es 49.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Es el valor x antes de elevarlo al cuadrado.
+c) Incorrecta. Es 2·x. La función pide x·x.
+d) Incorrecta. Es 8². El valor 8 se codifica como 1000.
+Fuente: apuntes-algoritmos-geneticos.md, §4; GA_EN.pdf, p. 2, §4.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Teoría
+P: ¿Qué codificación representa directamente una secuencia ordenada de elementos sin repetir?
+a) Codificación por permutación
+b) Binaria, como vector de bits
+c) Real, como vector de números reales
+d) Aptitud proporcional
+R: a
+E: La correcta es la a). IDEA: La permutación registra el orden en que aparece cada elemento.
+EJEMPLO: En un problema de rutas, una permutación puede representar el orden de visita de los nodos.
+POR QUÉ NO LAS OTRAS:
+b) Incorrecta. El vector de bits contiene ceros y unos y puede repetir ambos valores.
+c) Incorrecta. La codificación real almacena valores numéricos. Por sí sola no exige recorrer los elementos una única vez.
+d) Incorrecta. Es una regla para elegir padres a partir de sus aptitudes, no una codificación.
+Fuente: GA_EN.pdf, p. 1, §2; apuntes-algoritmos-geneticos.md, §2.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Aptitud
+P: Una población tiene aptitudes 2, 6, 8 y 12. ¿Cuál es la aptitud media?
+a) 28
+b) 6
+c) 7
+d) 14
+R: c
+E: La correcta es la c). IDEA: Divide F entre el tamaño N de la población.
+EJEMPLO: F = 28 y N = 4, luego la media es 28/4 = 7.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Es la suma antes de dividir por el número de individuos.
+b) Incorrecta. Es la segunda de las cuatro aptitudes. La media se calcula con las cuatro.
+d) Incorrecta. Es el total dividido por dos. Aquí hay cuatro individuos.
+Fuente: apuntes-algoritmos-geneticos.md, §5; GA_EN.pdf, pp. 2–3, §§5–6; examen.md, apartado «Genéticos».
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Teoría
+P: ¿A qué se aplican p꜀ y pₘ en el esquema de clase?
+a) Las dos se aplican una vez por pareja
+b) p꜀ a cada pareja de padres y pₘ a cada bit de los hijos
+c) Las dos se aplican una vez por bit
+d) p꜀ se aplica por bit y pₘ por pareja
+R: b
+E: La correcta es la b). IDEA: El sorteo de cruce decide qué se hace con la pareja. Cada bit del hijo tiene su sorteo de mutación.
+EJEMPLO: Si la pareja se copia, los bits de ambas copias aún pasan por su sorteo de mutación.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. En la mutación bit-flip cada bit se decide por separado.
+c) Incorrecta. El cruce de un punto se decide para toda la pareja.
+d) Incorrecta. Las unidades están intercambiadas: pareja para cruce, bit del hijo para mutación.
+Fuente: GA_EN.pdf, p. 5, §10; apuntes-algoritmos-geneticos.md, §§6–7.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Aptitud
+P: Con f(x) = x² y población 0001, 0010, 0011 y 0100, ¿cuál es la aptitud total F?
+a) 30
+b) 10
+c) 16
+d) 100
+R: a
+E: La correcta es la a). IDEA: El total F se calcula sumando las aptitudes individuales.
+EJEMPLO: F = 1² + 2² + 3² + 4² = 1 + 4 + 9 + 16 = 30.
+POR QUÉ NO LAS OTRAS:
+b) Incorrecta. Es la suma 1 + 2 + 3 + 4 de los valores x antes de evaluarlos.
+c) Incorrecta. Es únicamente la aptitud del cuarto individuo.
+d) Incorrecta. Es el cuadrado de la suma de x. Se eleva cada x por separado y luego se suma.
+Fuente: apuntes-algoritmos-geneticos.md, §5; GA_EN.pdf, pp. 2–3, §§5–6; examen.md, apartado «Genéticos».
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Teoría
+P: Con la población inicial ya creada, ¿en qué orden se aplican las etapas del ciclo?
+a) Selección → evaluación → cruce → mutación → reemplazo
+b) Evaluación → selección → mutación → cruce → reemplazo
+c) Evaluación → selección → cruce → mutación → reemplazo
+d) Evaluación → cruce → selección → mutación → reemplazo
+R: c
+E: La correcta es la c). IDEA: Para seleccionar hacen falta aptitudes. Los hijos del cruce pasan por la mutación antes de incorporarse.
+EJEMPLO: Con ruleta, primero se evalúan los cromosomas y luego se construye la tabla para sortear los padres.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. La selección por ruleta necesita las aptitudes calculadas antes de elegir padres.
+b) Incorrecta. La mutación se aplica a los hijos producidos al cruzar o copiar los padres.
+d) Incorrecta. La selección determina qué padres se usan para cruzar.
+Fuente: GA_EN.pdf, p. 1, §3 y p. 5, §10.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Teoría
+P: Si la ruleta ya ha elegido un individuo como primer padre, ¿qué pasa en el segundo giro?
+a) Se borra su intervalo antes del segundo giro
+b) Se elige forzosamente al siguiente en la tabla
+c) Solo puede repetir si es el más apto
+d) El mismo individuo puede volver a salir
+R: d
+E: La correcta es la d). IDEA: Cada giro es independiente y se hace con reemplazo.
+EJEMPLO: Si los dos giros caen en el mismo intervalo, los dos padres tienen el mismo identificador.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. El primer sorteo no retira a nadie de la ruleta.
+b) Incorrecta. El siguiente padre se obtiene con un nuevo giro sobre los mismos intervalos.
+c) Incorrecta. Cualquier individuo con un intervalo de probabilidad positiva puede salir en ambos giros.
+Fuente: GA_EN.pdf, p. 2, §5; apuntes-algoritmos-geneticos.md, §5.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Teoría
+P: ¿Para qué se copia intacto el mejor individuo cuando hay elitismo?
+a) Para obligar al mejor a salir en todos los giros
+b) Para conservar su solución en la población siguiente
+c) Para que todos los hijos superen al mejor
+d) Para que la población crezca generación tras generación
+R: b
+E: La correcta es la b). IDEA: La copia directa garantiza que el mejor individuo sobreviva a esa actualización.
+EJEMPLO: En el pseudocódigo, la copia del mejor entra en Q antes de llenar el resto con hijos.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. La copia de élite pertenece al reemplazo. La ruleta conserva sus sorteos.
+c) Incorrecta. Conservar una copia no impone ninguna mejora a cada hijo.
+d) Incorrecta. El mejor copiado ocupa una plaza en la población siguiente de tamaño N.
+Fuente: GA_EN.pdf, pp. 4–5, §§9–10; apuntes-algoritmos-geneticos.md, §8.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Ruleta
+P: Las aptitudes son A = 3, B = 5 y C = 2. ¿A quién elige r = 0,50 en la ruleta ordenada?
+a) A
+b) C
+c) A y B
+d) B
+R: d
+E: La correcta es la d). IDEA: La igualdad r = q elige la primera fila que alcanza el valor.
+EJEMPLO: El orden B, A, C da acumulados 0,50, 0,80 y 1. El primer extremo que alcanza 0,50 es el de B.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Su intervalo empieza justo después de 0,50.
+b) Incorrecta. Su intervalo empieza después de 0,80.
+c) Incorrecta. El límite de 0,50 está incluido únicamente en el intervalo de B.
+Fuente: apuntes-algoritmos-geneticos.md, §5; GA_EN.pdf, pp. 2–3, §§5–6; examen.md, apartado «Genéticos».
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Teoría
+P: Si todas las aptitudes de la población son cero, ¿qué ocurre con la selección proporcional?
+a) La fórmula da probabilidades iguales
+b) La fórmula da probabilidad cero a todos
+c) Se selecciona automáticamente el primer cromosoma
+d) La ruleta no está definida
+R: d
+E: La correcta es la d). IDEA: La suma F de aptitudes vale cero. Cada pᵢ tendría denominador cero.
+EJEMPLO: Para seguir hay que cambiar la transformación de aptitud o el método de selección.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. El cociente 0/0 no asigna una probabilidad a nadie.
+b) Incorrecta. Dividir por el total cero no produce probabilidades válidas.
+c) Incorrecta. Un orden fijo no resuelve la división por cero.
+Fuente: GA_EN.pdf, p. 2, §5; apuntes-algoritmos-geneticos.md, §4.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Teoría
+P: Si dos individuos tienen aptitudes positivas distintas, ¿cómo compara sus probabilidades de selección la ruleta?
+a) Tienen la misma probabilidad
+b) El de menor aptitud tiene mayor probabilidad
+c) El de mayor aptitud tiene mayor probabilidad en cada giro
+d) Siempre se elige al más apto
+R: c
+E: La correcta es la c). IDEA: Cada probabilidad se obtiene dividiendo la aptitud individual por el mismo total positivo.
+EJEMPLO: El individuo menos apto de los dos sigue teniendo una porción de la ruleta si su aptitud es positiva.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Dividir dos aptitudes distintas por el mismo total produce probabilidades distintas.
+b) Incorrecta. Con un total positivo, el orden de las aptitudes se conserva al dividir.
+d) Incorrecta. El menos apto tiene una probabilidad positiva y puede salir.
+Fuente: GA_EN.pdf, p. 2, §5.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Ruleta
+P: Con aptitudes A = 5, B = 10, C = 15 y D = 20, ¿cuál es q de C en la ruleta ordenada de mayor a menor?
+a) 3/10
+b) 7/10
+c) 3/5
+d) 9/10
+R: b
+E: La correcta es la b). IDEA: C es segundo tras D. Su extremo derecho suma las dos primeras probabilidades.
+EJEMPLO: F = 50. El acumulado de C es (20 + 15)/50 = 7/10.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Es 15/50, la probabilidad individual de C.
+c) Incorrecta. Es 30/50, lo que acumularías al pasar por A, B y C en el orden de entrada.
+d) Incorrecta. Es 45/50, el acumulado hasta B en el orden descendente.
+Fuente: apuntes-algoritmos-geneticos.md, §5; GA_EN.pdf, pp. 2–3, §§5–6; examen.md, apartado «Genéticos».
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Mutación
+P: P1 = 1101 y P2 = 0010 se cruzan tras el bit 2. Luego solo muta el bit 2 de H1, contado desde la izquierda. ¿Qué H1 queda?
+a) 1110
+b) 1100
+c) 0110
+d) 1010
+R: d
+E: La correcta es la d). IDEA: Primero construye H1 y luego invierte el bit indicado.
+EJEMPLO: H1 toma 11 de P1 y 10 de P2, quedando 1110. Al invertir el bit 2 pasa a 1010.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Es H1 justo después del cruce, antes de invertir el bit 2.
+b) Incorrecta. Sale al invertir el bit 3 de H1 en vez del 2.
+c) Incorrecta. Es el resultado de invertir el bit 1 de H1 en vez del 2.
+Fuente: apuntes-algoritmos-geneticos.md, §7; GA_EN.pdf, p. 4, §8.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Aptitud
+P: Si c(x) = 3 y F(x) = 1/(1 + c(x)), ¿cuál es la aptitud?
+a) 1/4
+b) 1/3
+c) 4
+d) 3
+R: a
+E: La correcta es la a). IDEA: Suma uno al coste antes de invertir.
+EJEMPLO: El denominador es 1 + 3 = 4 y la aptitud es 1/4.
+POR QUÉ NO LAS OTRAS:
+b) Incorrecta. Ese denominador omite el 1 que se añade al coste.
+c) Incorrecta. Es el denominador. La aptitud es su recíproco.
+d) Incorrecta. Es el coste dado, antes de convertirlo en aptitud.
+Fuente: apuntes-algoritmos-geneticos.md, §4; GA_EN.pdf, p. 2, §4.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Decodificación
+P: ¿Cuál es el mayor entero representable con 6 bits sin signo?
+a) 64
+b) 62
+c) 63
+d) 32
+R: c
+E: La correcta es la c). IDEA: El máximo con L bits es 2ᴸ − 1.
+EJEMPLO: 111111 vale 32 + 16 + 8 + 4 + 2 + 1 = 63.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. 64 es 2⁶ y requiere 7 bits como 1000000.
+b) Incorrecta. Es 111110. Todavía se puede encender el bit de peso 1.
+d) Incorrecta. Es 100000. Los otros cinco bits pueden aportar más.
+Fuente: apuntes-algoritmos-geneticos.md, §2; GA_EN.pdf, p. 1, §2.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Decodificación
+P: ¿Qué entero representa 00101?
+a) 4
+b) 6
+c) 20
+d) 5
+R: d
+E: La correcta es la d). IDEA: Los ceros iniciales aportan cero.
+EJEMPLO: 00101 = 4 + 1 = 5.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. El bit final vale 1 y también se suma.
+b) Incorrecta. La posición de peso 2 contiene un cero.
+c) Incorrecta. Leer 10100 asignaría los pesos al revés.
+Fuente: apuntes-algoritmos-geneticos.md, §2; GA_EN.pdf, p. 1, §2.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Mutación
+P: El hijo 10010 tiene pₘ = 0,10 y sorteos de izquierda a derecha [0,07 / 0,55 / 0,10 / 0,86 / 0,02]. ¿Cómo queda?
+a) 00111
+b) 00010
+c) 10011
+d) 00011
+R: d
+E: La correcta es la d). IDEA: Invierte todos los bits que tengan rₘ estrictamente menor que pₘ.
+EJEMPLO: Cambian el bit 1 de 1 a 0 y el bit 5 de 0 a 1. El hijo queda 00011.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Invierte también el bit 3, cuyo sorteo igual a pₘ deja el bit intacto.
+b) Incorrecta. Invierte el bit 1, pero olvida el bit 5, cuyo sorteo es 0,02.
+c) Incorrecta. Invierte el bit 5, pero deja intacto el bit 1 pese a que 0,07 < 0,10.
+Fuente: apuntes-algoritmos-geneticos.md, §7; GA_EN.pdf, p. 4, §8.
+Verificación: deducida por IA
+---
+T: Algoritmos genéticos · Decodificación
+P: En el dominio real [2, 9] con 3 bits, ¿a qué x corresponde 101?
+a) 5
+b) 7
+c) 6
+d) 9
+R: b
+E: La correcta es la b). IDEA: Usa x = a + (b − a)·decimal/(2ᴸ − 1).
+EJEMPLO: 101 vale 5 y x = 2 + 7·5/7 = 7.
+POR QUÉ NO LAS OTRAS:
+a) Incorrecta. Es el entero intermedio, antes de trasladarlo al dominio real.
+c) Incorrecta. El cromosoma que corresponde a 6 es 100, cuyo entero es 4.
+d) Incorrecta. El extremo superior requiere 111, cuyo entero es 7.
+Fuente: apuntes-algoritmos-geneticos.md, §2; GA_EN.pdf, p. 1, §2.
+Verificación: deducida por IA
