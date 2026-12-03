@@ -15,10 +15,10 @@ R: c
 E: La correcta es la c). IDEA: V(s) (el libro la llama U(s)) es «cuánto vale estar en el estado s»: la suma esperada de recompensas descontadas que se cobrará a partir de ahí. TD aprende esa tabla jugando: cada vez que pasa de s a s’, corrige un poco V(s).
 QUÉ NO APRENDE: no aprende directamente qué acción hacer (eso lo da Q-learning) ni el modelo P (por eso se dice «sin modelo», model-free).
 RECUERDA: V(s) = U(s) (profesor y libro dicen lo mismo con letras distintas). Y en el aprendizaje PASIVO se aprende U^π(s): lo que vale cada estado cuando se sigue una política fija π.
-a) Incorrecta. «El modelo de transición P(s’|s,a)» no es la respuesta: la solución es «El valor V(s) (la utilidad U) de cada estado, ajustándolo con cada transición observada». Mira arriba por qué.
-b) Incorrecta. «Una heurística admisible» no es la respuesta: la solución es «El valor V(s) (la utilidad U) de cada estado, ajustándolo con cada transición observada». Mira arriba por qué.
-d) Incorrecta. «La mejor acción en cada estado, directamente» no es la respuesta: la solución es «El valor V(s) (la utilidad U) de cada estado, ajustándolo con cada transición observada». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+a) Incorrecta. Aprender P consiste en estimar adónde conduce cada acción. Aquí se actualiza un valor por estado.
+b) Incorrecta. Una heurística admisible estima el coste que falta sin pasarse. V representa recompensas acumuladas.
+d) Incorrecta. V dice el valor del estado sin distinguir qué acción se toma.
+Fuente: AIMA, 4.ª ed., § 23.2.3, diferencias temporales.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -33,10 +33,10 @@ E: La correcta es la a). IDEA: la regla corrige el valor viejo U(s) un poquito (
   U(s) nuevo = U(s) viejo + α · error
 Lo que dice esta transición: cobro R ahora y luego estoy en s’, que vale U(s’) (descontado por γ).
 POR QUÉ NO LAS OTRAS: la 1.ª no resta U(s): estaría sumando de más y U crecería sin parar. La 2.ª equivale a α = 1 (borra lo aprendido y se fía solo de la última muestra). La 4.ª tiene la resta al revés y sin γ.
-b) Incorrecta. «U(s) ← U(s) + α [ U(s’) − R ]» no es la respuesta: la solución es «U(s) ← U(s) + α [ R + γ·U(s’) − U(s) ]». Mira arriba por qué.
-c) Incorrecta. «U(s) ← R + γ·U(s’)» no es la respuesta: la solución es «U(s) ← U(s) + α [ R + γ·U(s’) − U(s) ]». Mira arriba por qué.
-d) Incorrecta. «U(s) ← U(s) + α [ R + γ·max U(s’) ]» no es la respuesta: la solución es «U(s) ← U(s) + α [ R + γ·U(s’) − U(s) ]». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+b) Incorrecta. Falta comparar el objetivo con U(s) y descontar el futuro. Además el premio se suma al valor del destino.
+c) Incorrecta. Copia el objetivo sin mezclarlo con el valor anterior. Eso solo ocurre con α = 1.
+d) Incorrecta. No resta la estimación anterior dentro del error. TD usa el destino observado sin tomar un máximo.
+Fuente: AIMA, 4.ª ed., § 23.2.3, diferencias temporales.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -53,10 +53,10 @@ E: La correcta es la b). ES EL EJEMPLO DEL LIBRO (23.2.3). Paso a paso:
  4) Corrijo un poco: 0,88 + 0,1 · 0,04 = 0,884.
 ERRORES TÍPICOS: «0,92» es usar α = 1 (saltar directamente al objetivo). «0,88» es no hacer nada. «0,888» es olvidarse de la recompensa −0,04 (usar 0,96 − 0,88).
 MORALEJA: con α pequeño el valor se mueve poquito cada vez; por eso hacen falta muchas partidas.
-a) Incorrecta. «0,92» no es la respuesta: la solución es «0,884». Mira arriba por qué.
-c) Incorrecta. «0,880» no es la respuesta: la solución es «0,884». Mira arriba por qué.
-d) Incorrecta. «0,888» no es la respuesta: la solución es «0,884». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+a) Incorrecta. 0,92 es el objetivo. La tasa 0,1 solo recorre una décima parte de la distancia hasta él.
+c) Incorrecta. 0,880 es el valor anterior. El error positivo añade 0,004.
+d) Incorrecta. 0,888 añade 0,008, el doble de la corrección que da la tasa 0,1.
+Fuente: AIMA, 4.ª ed., § 23.2.3, diferencias temporales.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -72,10 +72,10 @@ E: La correcta es la b). Paso a paso:
  3) Nuevo U(s) = 2 + α · error = 2 + 0,5 · 2,6 = 3,3.
 ERRORES TÍPICOS: «3,50» es olvidar el γ (usar 1 + 4 en vez de 1 + 3,6). «4,60» es el objetivo sin multiplicar por α (como α = 1). «2,80» es olvidar la recompensa R.
 CONSEJO DE EXAMEN: escribe siempre los 3 pasos (objetivo, error, nuevo valor). Así se pillan los errores.
-a) Incorrecta. «3,50» no es la respuesta: la solución es «3,30». Mira arriba por qué.
-c) Incorrecta. «2,80» no es la respuesta: la solución es «3,30». Mira arriba por qué.
-d) Incorrecta. «4,60» no es la respuesta: la solución es «3,30». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+a) Incorrecta. 3,50 es la media de 2 y 5. Ese 5 omite el descuento sobre el futuro.
+c) Incorrecta. El objetivo es 4,6. Su punto medio con 2 es 3,30.
+d) Incorrecta. 4,60 es el objetivo entero. Se copiaría con α = 1.
+Fuente: AIMA, 4.ª ed., § 23.2.3, diferencias temporales.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -90,10 +90,10 @@ E: La correcta es la a). IDEA: α es la TASA DE APRENDIZAJE: cuánto de lo nuevo
 • α = 1 → nuevo = viejo + error = el objetivo. Se queda SOLO con la última información y olvida lo anterior.
 • α entre 0 y 1 → una mezcla. Un α que va decreciendo con las visitas hace que U converja al valor correcto.
 Lo dicen así las diapositivas del profesor: α = 0 no aprende nada; α = 1 considera solo la información más reciente.
-b) Incorrecta. «Solo aprende de las recompensas negativas» no es la respuesta: la solución es «No aprende nada: U(s) no cambia». Mira arriba por qué.
-c) Incorrecta. «Aprende al instante: U(s) pasa a valer el último objetivo» no es la respuesta: la solución es «No aprende nada: U(s) no cambia». Mira arriba por qué.
-d) Incorrecta. «Aprende el modelo de transición» no es la respuesta: la solución es «No aprende nada: U(s) no cambia». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+b) Incorrecta. Multiplicar por cero anula el error con cualquier signo del premio.
+c) Incorrecta. Para copiar el objetivo de la última transición hace falta α = 1.
+d) Incorrecta. La tasa controla cambios de utilidad. Estimar P requiere datos de destinos por estado y acción.
+Fuente: AIMA, 4.ª ed., § 23.2.3, diferencias temporales.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -105,10 +105,10 @@ d) La media de todas las muestras anteriores
 R: c
 E: La correcta es la c). Con α = 1: U(s) ← U(s) + 1·[R + γU(s’) − U(s)] = R + γU(s’). Se borra por completo lo que se sabía y se queda solo la última muestra.
 Por eso no se suele usar α = 1 en entornos estocásticos: una transición rara (la que ocurre el 10 % de las veces) cambiaría todo el valor de golpe. Mejor un α pequeño o decreciente: así los resultados raros pesan poco y el valor se queda en el promedio correcto.
-a) Incorrecta. «Cero» no es la respuesta: la solución es «R + γ·U(s’), es decir, solo cuenta la última información». Mira arriba por qué.
-b) Incorrecta. «U(s) sin cambios» no es la respuesta: la solución es «R + γ·U(s’), es decir, solo cuenta la última información». Mira arriba por qué.
-d) Incorrecta. «La media de todas las muestras anteriores» no es la respuesta: la solución es «R + γ·U(s’), es decir, solo cuenta la última información». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+a) Incorrecta. El objetivo puede tener distintos valores. La regla no lo fuerza a cero.
+b) Incorrecta. Solo se mantendría igual si el objetivo coincidiera con el valor anterior.
+d) Incorrecta. La regla copia el objetivo de esta transición, sin calcular una media de todos los objetivos anteriores.
+Fuente: AIMA, 4.ª ed., § 23.2.3, diferencias temporales.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -120,10 +120,10 @@ d) No cambia
 R: c
 E: La correcta es la c). IDEA: el error TD es «realidad menos expectativa». Si es positivo, lo observado (R + γU(s’)) es mayor que lo que yo estimaba (U(s)); entonces corrijo hacia arriba. Si es negativo, hacia abajo. Si es 0, mi estimación ya encaja con la transición y no se toca.
 EJEMPLO: U(1,3) = 0,88 y el objetivo es 0,92: error = +0,04, sube a 0,884 (con α = 0,1).
-a) Incorrecta. «Se pone a cero» no es la respuesta: la solución es «Sube: la transición sugiere que s valía más de lo que creíamos». Mira arriba por qué.
-b) Incorrecta. «Baja» no es la respuesta: la solución es «Sube: la transición sugiere que s valía más de lo que creíamos». Mira arriba por qué.
-d) Incorrecta. «No cambia» no es la respuesta: la solución es «Sube: la transición sugiere que s valía más de lo que creíamos». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+a) Incorrecta. La fórmula conserva la estimación anterior y le añade una corrección positiva.
+b) Incorrecta. Bajaría si la transición diera un objetivo menor que el estimado.
+d) Incorrecta. Con α positiva se mantiene igual únicamente si el error vale cero.
+Fuente: AIMA, 4.ª ed., § 23.2.3, diferencias temporales.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -136,10 +136,10 @@ R: a
 E: La correcta es la a). IDEA: la ecuación de Bellman usa una media sobre TODOS los estados siguientes posibles (necesita P). TD en cambio usa solo el estado siguiente que de verdad ha ocurrido (s’). Esa muestra «hace de media»: las transiciones frecuentes aparecen muchas veces y las raras pocas, así que, promediando partidas, U(s) converge al valor correcto (aunque siga oscilando un poco).
 POR ESO es «model-free» (sin modelo): no estima ni usa P.
 COMPARACIÓN: ADP sí aprende el modelo (cuenta transiciones) y luego resuelve Bellman: aprende más rápido por ensayo pero cada actualización es más cara.
-b) Incorrecta. «Porque conoce de antemano la función de recompensa y la política óptima» no es la respuesta: la solución es «El entorno da la transición observada (s, R, s’) y con ella se ajusta U(s)». Mira arriba por qué.
-c) Incorrecta. «Porque primero resuelve un sistema lineal con el modelo» no es la respuesta: la solución es «El entorno da la transición observada (s, R, s’) y con ella se ajusta U(s)». Mira arriba por qué.
-d) Incorrecta. «Porque calcula la media sobre todos los estados siguientes posibles usando P» no es la respuesta: la solución es «El entorno da la transición observada (s, R, s’) y con ella se ajusta U(s)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+b) Incorrecta. Los premios se observan al actuar. En aprendizaje pasivo basta saber qué regla se evalúa, aunque sea mala.
+c) Incorrecta. Resolver ecuaciones con un modelo es el enfoque de la programación dinámica adaptativa.
+d) Incorrecta. Promediar todos los resultados con P requiere el modelo. TD usa el resultado que acaba de observar.
+Fuente: AIMA, 4.ª ed., § 23.2.3, diferencias temporales.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -152,10 +152,10 @@ R: a
 E: La correcta es la a). IDEA: U(s) dice cuánto vale cada ESTADO, pero para elegir una ACCIÓN hay que saber a qué estados lleva: π(s) = argmax_a Σ P(s’|s,a)[R + γU(s’)] (ecuación 16.4). Eso necesita P.
 Por eso el libro (23.3.3) dice que un agente TD activo tiene que aprender también un modelo para elegir acciones con U.
 La solución elegante es Q-learning: aprende Q(s,a) directamente (el valor de cada acción en cada estado) y elige argmax_a Q(s,a) sin modelo.
-b) Incorrecta. «Solo la tasa de aprendizaje α» no es la respuesta: la solución es «Un modelo de transición P(s’|s,a): hay que saber a qué estados llevaría cada acción». Mira arriba por qué.
-c) Incorrecta. «Nada más: con U(s) basta para saber la acción» no es la respuesta: la solución es «Un modelo de transición P(s’|s,a): hay que saber a qué estados llevaría cada acción». Mira arriba por qué.
-d) Incorrecta. «Un árbol minimax» no es la respuesta: la solución es «Un modelo de transición P(s’|s,a): hay que saber a qué estados llevaría cada acción». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+b) Incorrecta. α mide cuánto corregir una estimación. No predice qué destinos tendría cada acción.
+c) Incorrecta. Dos acciones que parten del mismo estado pueden llevar a destinos distintos y tener diferentes premios.
+d) Incorrecta. Minimax presupone un adversario. Aquí se consideran resultados aleatorios ponderados por sus probabilidades.
+Fuente: AIMA, 4.ª ed., § 16.1.2, ecuaciones 16.4 y 16.5.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -168,10 +168,10 @@ R: d
 E: La correcta es la d). IDEA: pasivo = la política YA está decidida y el agente solo la ejecuta y observa para aprender cuánto vale (U^π). Activo = el agente además decide qué hacer y aprende la política óptima (hay que explorar).
 En el pasivo no hace falta conocer P ni R: se aprenden con la experiencia. Y funciona en entornos estocásticos (para eso están las medias que hace TD con muchas partidas).
 ESTO CONECTA con las cadenas de Markov: fijar la política convierte el MDP en una cadena; TD pasivo estima cuánto vale cada estado de esa cadena.
-a) Incorrecta. «Busca la política óptima probando acciones distintas» no es la respuesta: la solución es «Evalúa una política fija π: aprende U^π(s), lo que vale cada estado si sigo esa política». Mira arriba por qué.
-b) Incorrecta. «Necesita conocer P y R de antemano» no es la respuesta: la solución es «Evalúa una política fija π: aprende U^π(s), lo que vale cada estado si sigo esa política». Mira arriba por qué.
-c) Incorrecta. «Solo funciona en entornos deterministas» no es la respuesta: la solución es «Evalúa una política fija π: aprende U^π(s), lo que vale cada estado si sigo esa política». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+a) Incorrecta. Probar acciones para mejorar la regla corresponde al aprendizaje activo.
+b) Incorrecta. TD observa el premio y el destino en cada paso. No requiere sus tablas por adelantado.
+c) Incorrecta. También aprende de transiciones aleatorias, repitiendo observaciones.
+Fuente: AIMA, 4.ª ed., § 23.2, aprendizaje por refuerzo pasivo.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -183,10 +183,10 @@ d) Porque calcula la derivada de la recompensa
 R: b
 E: La correcta es la b). IDEA: el término del error contiene U(s’) − U(s) (más R): la diferencia de valor entre dos instantes consecutivos t y t+1. De ahí «diferencia temporal».
 IDEA PRÁCTICA: se aprende sobre la marcha, en cada paso, sin esperar al final de la partida. Por eso se llama a veces «bootstrapping»: se actualiza una estimación usando otra estimación (U(s’)).
-a) Incorrecta. «Porque compara dos partidas distintas» no es la respuesta: la solución es «Porque la corrección usa la diferencia entre las estimaciones de estados sucesivos en el tiempo (U(s’) frente a U(s))». Mira arriba por qué.
-c) Incorrecta. «Porque resta el tiempo que tarda cada acción» no es la respuesta: la solución es «Porque la corrección usa la diferencia entre las estimaciones de estados sucesivos en el tiempo (U(s’) frente a U(s))». Mira arriba por qué.
-d) Incorrecta. «Porque calcula la derivada de la recompensa» no es la respuesta: la solución es «Porque la corrección usa la diferencia entre las estimaciones de estados sucesivos en el tiempo (U(s’) frente a U(s))». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+a) Incorrecta. Compara estimaciones de dos instantes seguidos de una transición, que pueden ser de la misma partida.
+c) Incorrecta. El descuento entra en el cálculo, pero no se mide el tiempo que tarda cada acción.
+d) Incorrecta. Calcula un error entre valores estimados, no la variación de la recompensa por unidad de tiempo.
+Fuente: AIMA, 4.ª ed., § 23.2.3, diferencias temporales.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -198,10 +198,10 @@ d) Es más lenta porque espera a que termine la partida
 R: a
 E: La correcta es la a). IDEA: la estimación directa trata cada estado como si fuera independiente y espera a ver cuánto se cobró hasta el final. Ignora que el valor de un estado y el de su vecino están RELACIONADOS (Bellman). TD sí usa esa relación: cada paso ya corrige el valor de s mirando el de s’.
 CONSECUENCIA: TD converge mucho más rápido que la estimación directa. ADP aún más rápido por partida (porque resuelve las ecuaciones completas), pero TD es más barato por paso.
-b) Incorrecta. «Necesita el modelo completo» no es la respuesta: la solución es «Aprovecha las ecuaciones de Bellman entre estados vecinos y aprende antes, sin esperar a que acabe la partida». Mira arriba por qué.
-c) Incorrecta. «No usa recompensas» no es la respuesta: la solución es «Aprovecha las ecuaciones de Bellman entre estados vecinos y aprende antes, sin esperar a que acabe la partida». Mira arriba por qué.
-d) Incorrecta. «Es más lenta porque espera a que termine la partida» no es la respuesta: la solución es «Aprovecha las ecuaciones de Bellman entre estados vecinos y aprende antes, sin esperar a que acabe la partida». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+b) Incorrecta. TD usa el salto observado. No necesita saber las probabilidades de todos los destinos.
+c) Incorrecta. El premio observado es parte del objetivo de la corrección.
+d) Incorrecta. La estimación directa espera los cobros hasta el final. TD actualiza tras cada paso.
+Fuente: AIMA, 4.ª ed., § 23.2.3, diferencias temporales.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -214,10 +214,10 @@ R: b
 E: La correcta es la b). IDEA: es la regla TD aplicada a Q(s,a). El objetivo es «recompensa que he cobrado + valor descontado de lo MEJOR que puedo hacer desde s’»: R + γ·max_a’ Q(s’,a’). Se corrige Q(s,a) un poquito (α) hacia ese objetivo.
 LA CLAVE es el MAX: Q-learning mira la mejor acción en s’, haga lo que haga realmente el agente después.
 POR QUÉ NO LAS OTRAS: la 1.ª es SARSA (usa la acción a’ que realmente se hace, no el max). La 3.ª no resta Q(s,a) y crece sin parar. La 4.ª con α = 1 sin decirlo borra lo aprendido (sería válida solo con α = 1, como en el ejemplo de las habitaciones del profesor).
-a) Incorrecta. «Q(s,a) ← Q(s,a) + α [ R + γ·Q(s’,a’) − Q(s,a) ] con a’ la acción que realmente se hace» no es la respuesta: la solución es «Q(s,a) ← Q(s,a) + α [ R + γ·max_a’ Q(s’,a’) − Q(s,a) ]». Mira arriba por qué.
-c) Incorrecta. «Q(s,a) ← R + γ·max_a’ Q(s’,a’), sin α» no es la respuesta: la solución es «Q(s,a) ← Q(s,a) + α [ R + γ·max_a’ Q(s’,a’) − Q(s,a) ]». Mira arriba por qué.
-d) Incorrecta. «Q(s,a) ← Q(s,a) + α [ R + γ·U(s’) ]» no es la respuesta: la solución es «Q(s,a) ← Q(s,a) + α [ R + γ·max_a’ Q(s’,a’) − Q(s,a) ]». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+a) Incorrecta. Esta es la regla de SARSA, que usa lo que se eligió en el destino, incluida una acción de exploración.
+c) Incorrecta. Copia el objetivo sin mezclarlo con el valor anterior. Eso solo coincide con la regla general si α = 1.
+d) Incorrecta. Falta restar Q(s,a) dentro del error y usar el mejor valor de acción del estado de destino.
+Fuente: AIMA, 4.ª ed., § 23.3.3, ecuaciones 23.7 y 23.8.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -230,10 +230,10 @@ R: a
 E: La correcta es la a). IDEA: SARSA hace lo mismo que Q-learning pero en vez de mirar la MEJOR acción de s’, mira la acción a’ que el agente realmente va a ejecutar. Por eso necesita la quíntupla (s, a, r, s’, a’): ese es el origen del nombre.
 LA DIFERENCIA ES UNA SOLA COSA: max_a’ Q(s’,a’) (Q-learning) frente a Q(s’,a’) de la acción tomada (SARSA).
 LAS OTRAS: la 1.ª es Q-learning. La 3.ª usa min, que no es ninguna de las dos. La 4.ª es TD de utilidades (aprende U, no Q).
-b) Incorrecta. «Q(s,a) ← Q(s,a) + α [ R + γ·max_a’ Q(s’,a’) − Q(s,a) ]» no es la respuesta: la solución es «Q(s,a) ← Q(s,a) + α [ R + γ·Q(s’,a’) − Q(s,a) ], con a’ la acción que realmente se ejecuta en s’». Mira arriba por qué.
-c) Incorrecta. «Q(s,a) ← Q(s,a) + α [ R + γ·min_a’ Q(s’,a’) − Q(s,a) ]» no es la respuesta: la solución es «Q(s,a) ← Q(s,a) + α [ R + γ·Q(s’,a’) − Q(s,a) ], con a’ la acción que realmente se ejecuta en s’». Mira arriba por qué.
-d) Incorrecta. «U(s) ← U(s) + α [ R + γ·U(s’) − U(s) ]» no es la respuesta: la solución es «Q(s,a) ← Q(s,a) + α [ R + γ·Q(s’,a’) − Q(s,a) ], con a’ la acción que realmente se ejecuta en s’». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+b) Incorrecta. Ese máximo es de Q-learning. SARSA usa el valor de la acción elegida, aunque valga menos.
+c) Incorrecta. SARSA no busca la peor acción. Usa la que su política elige hacer.
+d) Incorrecta. U(s) pertenece a la regla TD de estados. SARSA corrige el valor de un par de estado y acción.
+Fuente: AIMA, 4.ª ed., § 23.3.3, ecuaciones 23.7 y 23.8.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -245,10 +245,10 @@ d) State, Action, Reward, State, Action: la quíntupla (s, a, r, s’, a’) con
 R: d
 E: La correcta es la d). El nombre es exactamente la lista de datos que usa cada actualización: estoy en el estado s, hago la acción a, cobro la recompensa r, llego a s’ y allí hago la acción a’. Con esos cinco datos se actualiza Q(s,a). Se aplica al final de cada quíntupla.
 TRUCO PARA EL EXAMEN: si te preguntan por SARSA, piensa «la acción siguiente a’ es la que realmente se hace».
-a) Incorrecta. «State-Action Reward Selection Algorithm» no es la respuesta: la solución es «State, Action, Reward, State, Action: la quíntupla (s, a, r, s’, a’) con la que actualiza». Mira arriba por qué.
-b) Incorrecta. «Stochastic Action Reward Search Algorithm» no es la respuesta: la solución es «State, Action, Reward, State, Action: la quíntupla (s, a, r, s’, a’) con la que actualiza». Mira arriba por qué.
-c) Incorrecta. «State Average Reward Sampling Approach» no es la respuesta: la solución es «State, Action, Reward, State, Action: la quíntupla (s, a, r, s’, a’) con la que actualiza». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+a) Incorrecta. El nombre no describe una selección de premios. La cuarta letra corresponde al estado al que se llega.
+b) Incorrecta. Stochastic y Search no nombran ninguno de los cinco datos usados al actualizar.
+c) Incorrecta. No se promedia el estado. Las dos S son el estado antes y después de la acción.
+Fuente: AIMA, 4.ª ed., § 23.3.3, ecuaciones 23.7 y 23.8.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -261,10 +261,10 @@ R: d
 E: La correcta es la d). IDEA: «off-policy» = lo que aprende no depende de la política con la que el agente actúa. Q-learning contesta: «¿cuánto valdría esta acción, SUPONIENDO que a partir de ahí actúo de la mejor forma?» (por el max). Da igual que ahora esté explorando al azar.
 SARSA es on-policy: contesta «¿cuánto vale esta acción si sigo con MI política actual (con sus exploraciones)?».
 VENTAJA de Q-learning: aprende bien aunque otro controle las acciones. VENTAJA de SARSA: es mejor si la política real va a ser siempre una parte exploratoria o la controlan otros, porque aprende lo que realmente pasa.
-a) Incorrecta. «No usa ninguna política» no es la respuesta: la solución es «Aprende el valor de actuar óptimamente (max) aunque el agente esté explorando con otra política». Mira arriba por qué.
-b) Incorrecta. «Solo se puede usar fuera de línea (offline)» no es la respuesta: la solución es «Aprende el valor de actuar óptimamente (max) aunque el agente esté explorando con otra política». Mira arriba por qué.
-c) Incorrecta. «Aprende solo cuando el agente sigue la política óptima» no es la respuesta: la solución es «Aprende el valor de actuar óptimamente (max) aunque el agente esté explorando con otra política». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+a) Incorrecta. Se eligen acciones mediante una política de comportamiento. Lo que cambia es la regla que se pretende aprender.
+b) Incorrecta. Off-policy habla de reglas de acción distintas, no de trabajar desconectado.
+c) Incorrecta. También actualiza a partir de acciones de exploración. El máximo aparece al valorar el futuro.
+Fuente: AIMA, 4.ª ed., § 23.3.3, ecuaciones 23.7 y 23.8.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -280,10 +280,10 @@ E: La correcta es la c). ES EL ESTILO DEL EJEMPLO DE LAS HABITACIONES DEL PROFES
  3) Nuevo Q = 0 + α · 80 = 80 (con α = 1).
 IDEA: la recompensa grande (100) «se propaga hacia atrás» a las acciones que llevan hacia ella, multiplicada por γ cada paso: las que están a 1 paso valen 80, a 2 pasos 64, etc.
 ERRORES: 100 es olvidar el γ. 0,8 es olvidar el max (usar γ solo). 180 es sumar en vez de multiplicar por γ.
-a) Incorrecta. «180» no es la respuesta: la solución es «80». Mira arriba por qué.
-b) Incorrecta. «0,8» no es la respuesta: la solución es «80». Mira arriba por qué.
-d) Incorrecta. «100» no es la respuesta: la solución es «80». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+a) Incorrecta. Se multiplica 100 por 0,8. No se suma el 100 entero al valor descontado.
+b) Incorrecta. 0,8 es el descuento. Hay que aplicarlo al 100 de valor futuro.
+d) Incorrecta. 100 sería el objetivo si el futuro contara entero con γ = 1.
+Fuente: AIMA, 4.ª ed., § 23.3.3, ecuaciones 23.7 y 23.8.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -300,10 +300,10 @@ E: La correcta es la b). Paso a paso, Q-learning usa el MAX de s’, no la acci�
  4) Nuevo Q = 1 + 0,5 · 3 = 2,5.
 SI USARAS SARSA (acción realmente hecha = «der», Q = 2): objetivo = 1 + 0,5 · 2 = 2, error = 1, nuevo Q = 1,5. Por eso en la lista de opciones sale 1,50: es el error de aplicar SARSA cuando te piden Q-learning.
 OTROS ERRORES: 4,00 es olvidar el γ (1 + 6 − 1 = 6, error 6, 1 + 0,5·6). 2,00 es olvidar la recompensa R.
-a) Incorrecta. «1,50» no es la respuesta: la solución es «2,50». Mira arriba por qué.
-c) Incorrecta. «2,00» no es la respuesta: la solución es «2,50». Mira arriba por qué.
-d) Incorrecta. «4,00» no es la respuesta: la solución es «2,50». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+a) Incorrecta. 1,50 es lo que sale al usar Q = 2 de la acción exploratoria, como hace SARSA.
+c) Incorrecta. 2,00 sería el objetivo para la acción de exploración. Q-learning usa el máximo y corrige solo la mitad.
+d) Incorrecta. 4,00 es el objetivo entero. Con α = 0,5 solo se avanza a mitad de camino desde 1.
+Fuente: AIMA, 4.ª ed., § 23.3.3, ecuaciones 23.7 y 23.8.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -320,10 +320,10 @@ E: La correcta es la d). Paso a paso, SARSA usa la acción que realmente se ejec
  4) Nuevo Q = 1 + 0,5 · 1 = 1,5.
 SI USARAS Q-LEARNING te saldría 2,5 (por el max = 6). Esa es la diferencia: SARSA es más «prudente» porque aprende lo que de verdad hace, y ahora estaba explorando «der».
 OTROS ERRORES: 2,00 es olvidar el γ (usar 1 + 2 en vez de 1 + 1). 1,00 es olvidar la recompensa R.
-a) Incorrecta. «2,00» no es la respuesta: la solución es «1,50». Mira arriba por qué.
-b) Incorrecta. «2,50» no es la respuesta: la solución es «1,50». Mira arriba por qué.
-c) Incorrecta. «1,00» no es la respuesta: la solución es «1,50». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+a) Incorrecta. 2,00 es el objetivo. Con α = 0,5 se recorre la mitad de la distancia desde 1.
+b) Incorrecta. 2,50 sale al usar Q = 6, el máximo del destino, como haría Q-learning.
+c) Incorrecta. 1,00 deja el valor intacto. Como el objetivo es 2, hay que sumar 0,5.
+Fuente: AIMA, 4.ª ed., § 23.3.3, ecuaciones 23.7 y 23.8.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -336,10 +336,10 @@ R: a
 E: La correcta es la a). IDEA: la única diferencia es qué Q de s’ se usa: el max (Q-learning) o el de la acción a’ ejecutada (SARSA). Si el agente SIEMPRE ejecuta la mejor, a’ = argmax → Q(s’,a’) = max Q(s’,·) y las dos reglas son idénticas.
 El libro lo dice: «si el agente es voraz, los dos algoritmos son idénticos». Solo difieren cuando hay EXPLORACIÓN (acciones no óptimas).
 NOTA: un agente solo voraz no es buena idea porque no explora y se queda en una política mediocre; por eso se explora.
-b) Incorrecta. «Q-learning usa el mínimo y SARSA el máximo» no es la respuesta: la solución es «En nada: la acción que se ejecuta a’ coincide con la que maximiza Q(s’,·)». Mira arriba por qué.
-c) Incorrecta. «Siguen difiriendo siempre» no es la respuesta: la solución es «En nada: la acción que se ejecuta a’ coincide con la que maximiza Q(s’,·)». Mira arriba por qué.
-d) Incorrecta. «SARSA converge y Q-learning no» no es la respuesta: la solución es «En nada: la acción que se ejecuta a’ coincide con la que maximiza Q(s’,·)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+b) Incorrecta. Q-learning usa un máximo. SARSA toma la acción seleccionada, que en este caso también alcanza el máximo.
+c) Incorrecta. Si la acción elegida alcanza el máximo, ambos objetivos coinciden para la misma transición.
+d) Incorrecta. La diferencia entre reglas desaparece aquí. La convergencia al óptimo depende de la exploración.
+Fuente: AIMA, 4.ª ed., § 23.3.3, ecuaciones 23.7 y 23.8.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -352,10 +352,10 @@ R: d
 E: La correcta es la d). IDEA: SARSA aprende «lo que pasa con la política que de verdad sigo», incluidas sus exploraciones. Si explorar en un estado lleva a un desastre, el Q de ese estado baja y SARSA tenderá a evitar esa zona. Q-learning aprende «lo que pasaría si luego jugara óptimo»: ignora que explorando te caes y no baja tanto.
 EJEMPLO CLÁSICO: andar junto a un precipicio. Q-learning aprende el camino pegado al borde (el óptimo, si no se explora); SARSA aprende uno más alejado, porque cuenta que con exploración podría caerse.
 El libro: «si la exploración da una recompensa negativa, SARSA penaliza la acción y Q-learning no».
-a) Incorrecta. «Q-learning la penaliza y SARSA no» no es la respuesta: la solución es «SARSA penaliza esa acción (la ejecutó de verdad) y Q-learning no (mira el max)». Mira arriba por qué.
-b) Incorrecta. «Ninguna cambia» no es la respuesta: la solución es «SARSA penaliza esa acción (la ejecutó de verdad) y Q-learning no (mira el max)». Mira arriba por qué.
-c) Incorrecta. «Las dos la penalizan igual» no es la respuesta: la solución es «SARSA penaliza esa acción (la ejecutó de verdad) y Q-learning no (mira el max)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+a) Incorrecta. SARSA también usa el premio observado y puede trasladar hacia atrás el valor de la acción exploratoria.
+b) Incorrecta. Las reglas actualizan a partir de las experiencias. Que un valor cambie depende de si su objetivo difiere de lo estimado.
+c) Incorrecta. Ambas incluyen el premio inmediato, pero pueden aplicar correcciones distintas por la forma de evaluar la acción futura.
+Fuente: AIMA, 4.ª ed., § 23.3.3, ecuaciones 23.7 y 23.8.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -368,10 +368,10 @@ R: b
 E: La correcta es la b). IDEA: Q(s,a) ya incluye el efecto de la acción (el valor de hacer a en s), así que basta con coger la de mayor valor: π(s) = argmax_a Q(s,a) (ecuación 16.7).
 POR ESO Q-learning es MODELO LIBRE (model-free): ni para aprender ni para elegir acciones necesita P(s’|s,a).
 COMPARA: con U(s) (la opción 2) SÍ necesitas el modelo para saber a qué estado llevaría cada acción (ecuación 16.4).
-a) Incorrecta. «Siempre la primera acción de la lista» no es la respuesta: la solución es «argmax_a Q(s,a), sin necesitar el modelo de transición». Mira arriba por qué.
-c) Incorrecta. «argmax_a Σ P(s’|s,a)·U(s’), con el modelo» no es la respuesta: la solución es «argmax_a Q(s,a), sin necesitar el modelo de transición». Mira arriba por qué.
-d) Incorrecta. «Una acción al azar siempre» no es la respuesta: la solución es «argmax_a Q(s,a), sin necesitar el modelo de transición». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+a) Incorrecta. El orden de la tabla no indica cuál vale más. Se comparan las Q del estado.
+c) Incorrecta. Esa comparación anticipa un paso con un modelo y valores de estado. Q ya da el valor por acción.
+d) Incorrecta. El azar sirve para explorar. Para aprovechar la tabla aprendida se elige una acción de valor máximo.
+Fuente: AIMA, 4.ª ed., § 16.1.2, ecuación 16.7.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -384,10 +384,10 @@ R: d
 E: La correcta es la d). IDEA: Q(s,a) = valor de hacer la acción a en s y luego actuar óptimamente. U(s) = valor de s actuando óptimamente. Actuar óptimamente en s significa elegir la MEJOR acción, así que U(s) = max_a Q(s,a) (ecuación 16.6).
 EJEMPLO: Q(s,·) = {Up: 0,4; Left: 0,7; Right: 0,6} → U(s) = 0,7 y la política elige Left.
 Las otras opciones: min te daría la peor acción; la suma no tiene sentido (no es un valor); «para cualquier a» solo ocurre si todas las acciones valen lo mismo.
-a) Incorrecta. «U(s) = Q(s,a) para cualquier a» no es la respuesta: la solución es «U(s) = max_a Q(s,a)». Mira arriba por qué.
-b) Incorrecta. «U(s) = Σ_a Q(s,a)» no es la respuesta: la solución es «U(s) = max_a Q(s,a)». Mira arriba por qué.
-c) Incorrecta. «U(s) = min_a Q(s,a)» no es la respuesta: la solución es «U(s) = max_a Q(s,a)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+a) Incorrecta. Solo las acciones que alcanzan el máximo valen U(s).
+b) Incorrecta. Se va a ejecutar una acción inicial. No se suman los valores de opciones que no se ejecutan.
+c) Incorrecta. El mínimo elegiría la peor acción inicial. Actuar óptimamente exige la mejor.
+Fuente: AIMA, 4.ª ed., § 16.1.2, ecuación 16.6.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -400,10 +400,10 @@ R: b
 E: La correcta es la b). IDEA: hay un valor Q por cada pareja (estado, acción). Con |S| estados y |A| acciones salen |S|·|A| casillas.
 COMPARA: el modelo P(s’|s,a) de un MDP necesita |S|²·|A| (por cada pareja, una probabilidad por cada estado siguiente). Con el 4×3: 11²·4 = 484.
 POR QUÉ IMPORTA: en Loopover |S| ≈ 10¹³ y |A| = 32: la tabla Q sería enorme. Por eso no se usa Q-learning con tabla en Loopover.
-a) Incorrecta. «|S|² · |A| entradas» no es la respuesta: la solución es «|S| · |A| entradas». Mira arriba por qué.
-c) Incorrecta. «|S| entradas» no es la respuesta: la solución es «|S| · |A| entradas». Mira arriba por qué.
-d) Incorrecta. «|A|²» no es la respuesta: la solución es «|S| · |A| entradas». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+a) Incorrecta. Cuenta un estado de destino adicional por cada par de origen y acción, como en una tabla de transición.
+c) Incorrecta. Una entrada por estado representa una V. Q almacena también la acción.
+d) Incorrecta. Dos índices de acción dejan fuera los estados.
+Fuente: AIMA, 4.ª ed., § 23.3.3, ecuaciones 23.7 y 23.8.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -413,11 +413,11 @@ b) En RL el agente no conoce P ni R
 c) En RL no hay estados
 d) No se diferencian
 R: b
-E: La correcta es la b). El agente está dentro del MDP y tiene que actuar para aprender.
-a) Incorrecta. «En RL no hay recompensas» no es la respuesta: la solución es «En RL el agente no conoce P ni R». Mira arriba por qué.
-c) Incorrecta. «En RL no hay estados» no es la respuesta: la solución es «En RL el agente no conoce P ni R». Mira arriba por qué.
-d) Incorrecta. «No se diferencian» no es la respuesta: la solución es «En RL el agente no conoce P ni R». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la b). Al resolver un MDP con el modelo dado, se conocen las probabilidades P y recompensas R. En el caso de aprendizaje por refuerzo que presenta el capítulo, el agente debe actuar para conocer sus efectos. Puede aprender un modelo o aprender directamente qué acciones interesan.
+a) Incorrecta. Las recompensas son la señal que permite al agente evaluar el resultado.
+c) Incorrecta. El agente puede observar o representar estados y emplearlos para aprender decisiones.
+d) Incorrecta. La diferencia está en la información disponible al empezar: un modelo dado o experiencias por recoger.
+Fuente: AIMA, 4.ª ed., § 23.1, aprendizaje a partir de recompensas.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -427,11 +427,11 @@ b) Casi ningún estado da recompensa informativa
 c) Son aleatorias
 d) Hay recompensa en cada paso
 R: b
-E: La correcta es la b). Por ejemplo, solo al ganar o perder.
-a) Incorrecta. «Son siempre negativas» no es la respuesta: la solución es «Casi ningún estado da recompensa informativa». Mira arriba por qué.
-c) Incorrecta. «Son aleatorias» no es la respuesta: la solución es «Casi ningún estado da recompensa informativa». Mira arriba por qué.
-d) Incorrecta. «Hay recompensa en cada paso» no es la respuesta: la solución es «Casi ningún estado da recompensa informativa». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la b). Una recompensa es dispersa si solo aparecen premios o penalizaciones útiles en unas pocas transiciones. Por ejemplo, si en un juego todo vale cero hasta ganar o perder, la señal final tiene que servir para aprender cuáles de muchas decisiones anteriores ayudaron.
+a) Incorrecta. Puede haber premios o costes. Lo disperso indica con qué frecuencia llegan.
+c) Incorrecta. La señal puede ser poco frecuente y perfectamente predecible, como un punto al cruzar la meta.
+d) Incorrecta. Tener información útil en cada paso es el caso de una señal frecuente.
+Fuente: AIMA, 4.ª ed., § 23.1, aprendizaje a partir de recompensas.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -441,11 +441,11 @@ b) Basado en modelo
 c) Sin modelo de utilidad de acciones
 d) Supervisado
 R: c
-E: La correcta es la c). Aprende Q(s,a) sin modelo.
-a) Incorrecta. «De búsqueda de políticas» no es la respuesta: la solución es «Sin modelo de utilidad de acciones». Mira arriba por qué.
-b) Incorrecta. «Basado en modelo» no es la respuesta: la solución es «Sin modelo de utilidad de acciones». Mira arriba por qué.
-d) Incorrecta. «Supervisado» no es la respuesta: la solución es «Sin modelo de utilidad de acciones». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la c). Q-learning aprende cuánto vale cada par de estado y acción a partir de experiencias. Es un método sin modelo porque no necesita construir tablas de probabilidades de destino ni de recompensas para actualizar sus valores.
+a) Incorrecta. La búsqueda de políticas ajusta la regla de acción directamente. Aquí se estima una tabla de valores y luego se elige con ella.
+b) Incorrecta. Se usa un resultado observado por actualización, sin consultar un modelo de transición.
+d) Incorrecta. El agente no recibe ejemplos etiquetados con la acción correcta. Usa las recompensas de sus acciones.
+Fuente: AIMA, 4.ª ed., § 23.3.3, ecuaciones 23.7 y 23.8.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -455,11 +455,11 @@ b) Q(s)
 c) R(s)
 d) π(s)
 R: a
-E: La correcta es la a). Value function, V(s).
-b) Incorrecta. «Q(s)» no es la respuesta: la solución es «V(s), función de valor». Mira arriba por qué.
-c) Incorrecta. «R(s)» no es la respuesta: la solución es «V(s), función de valor». Mira arriba por qué.
-d) Incorrecta. «π(s)» no es la respuesta: la solución es «V(s), función de valor». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la a). V(s) es la notación habitual para la función de valor, que mide cuánto se espera cobrar desde el estado s en adelante. AIMA escribe U(s) para esa misma idea.
+b) Incorrecta. Q necesita indicar la acción, Q(s,a), pues mide cuánto vale empezar con esa acción concreta.
+c) Incorrecta. R representa un premio inmediato. V reúne premios presentes y futuros.
+d) Incorrecta. π(s) indica qué acción tomar. No asigna un valor al estado.
+Fuente: AIMA, 4.ª ed., § 23.1, aprendizaje a partir de recompensas.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -469,11 +469,11 @@ b) No hay recompensas
 c) La política está fija
 d) Se conoce P(s’|s,a)
 R: c
-E: La correcta es la c). Solo aprende Uπ(s).
-a) Incorrecta. «El agente elige las acciones» no es la respuesta: la solución es «La política está fija». Mira arriba por qué.
-b) Incorrecta. «No hay recompensas» no es la respuesta: la solución es «La política está fija». Mira arriba por qué.
-d) Incorrecta. «Se conoce P(s’|s,a)» no es la respuesta: la solución es «La política está fija». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la c). En aprendizaje pasivo el agente sigue una política fija, es decir, una regla que indica qué hacer en cada estado. Aprende el valor de seguirla a partir de sus experiencias.
+a) Incorrecta. Ejecuta acciones prescritas por la política dada. No cambia la regla para mejorar o explorar.
+b) Incorrecta. Sí observa premios y los usa para estimar la utilidad de la política.
+d) Incorrecta. Se puede evaluar con métodos que observan transiciones sin conocer sus probabilidades.
+Fuente: AIMA, 4.ª ed., § 23.2, aprendizaje por refuerzo pasivo.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -483,11 +483,11 @@ b) La recompensa de ese paso
 c) La recompensa máxima
 d) La recompensa media
 R: a
-E: La correcta es la a). Lo que se cobra desde ahí hasta el final.
-b) Incorrecta. «La recompensa de ese paso» no es la respuesta: la solución es «La recompensa total desde ese estado hasta el final». Mira arriba por qué.
-c) Incorrecta. «La recompensa máxima» no es la respuesta: la solución es «La recompensa total desde ese estado hasta el final». Mira arriba por qué.
-d) Incorrecta. «La recompensa media» no es la respuesta: la solución es «La recompensa total desde ese estado hasta el final». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la a). El reward-to-go es el total de premios que todavía se van a cobrar en una trayectoria desde el estado escogido hasta el final. Si se usa descuento se pondera cada cobro según los pasos que falten para recibirlo.
+b) Incorrecta. Un solo premio inmediato no recoge lo que se cobra en los pasos posteriores.
+c) Incorrecta. Tomar el mayor premio dejaría de contar el resto, incluidos los costes.
+d) Incorrecta. Con muchas partidas se pueden promediar sus totales para estimar la utilidad. Esta pregunta pide el total de una partida.
+Fuente: AIMA, 4.ª ed., § 23.2.1, estimación directa.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -497,11 +497,11 @@ b) 0,96
 c) 0,80
 d) 0,84
 R: d
-E: La correcta es la d). Hay 5 transiciones: 4 de −0,04 y la última da +1. 4·(−0,04) + 1 = 0,84.
-a) Incorrecta. «1» no es la respuesta: la solución es «0,84». Mira arriba por qué.
-b) Incorrecta. «0,96» no es la respuesta: la solución es «0,84». Mira arriba por qué.
-c) Incorrecta. «0,80» no es la respuesta: la solución es «0,84». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la d). Desde (1,1) se hacen cinco movimientos. En los cuatro primeros se resta 0,04 y en el último se cobra 1 al entrar en la meta. Con γ = 1 todos los cobros cuentan enteros y queda 1 − 4·0,04 = 0,84.
+a) Incorrecta. 1 cuenta solo el premio final y olvida el coste de llegar hasta allí.
+b) Incorrecta. 0,96 resta una sola penalización. Antes de entrar en la meta se han hecho cuatro pasos.
+c) Incorrecta. 0,80 resta cinco penalizaciones. El premio de +1 ocupa el último paso y allí no se resta 0,04.
+Fuente: AIMA, 4.ª ed., § 23.2.1, estimación directa.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -511,11 +511,11 @@ b) Usa demasiada memoria
 c) Ignora las ecuaciones de Bellman entre estados
 d) Usa γ = 1
 R: c
-E: La correcta es la c). Busca en un espacio de hipótesis demasiado grande.
-a) Incorrecta. «Necesita el modelo» no es la respuesta: la solución es «Ignora las ecuaciones de Bellman entre estados». Mira arriba por qué.
-b) Incorrecta. «Usa demasiada memoria» no es la respuesta: la solución es «Ignora las ecuaciones de Bellman entre estados». Mira arriba por qué.
-d) Incorrecta. «Usa γ = 1» no es la respuesta: la solución es «Ignora las ecuaciones de Bellman entre estados». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la c). La estimación directa promedia por separado los totales observados desde cada estado. La ecuación de Bellman permite relacionar el valor de un estado con el de sus destinos cercanos. Al ignorar esa relación, hacen falta más experiencias.
+a) Incorrecta. Para promediar premios hasta el final se necesitan trayectorias observadas, no probabilidades de transición.
+b) Incorrecta. Es posible mantener una media acumulada por estado. La lentitud mencionada se refiere a cuántas muestras hacen falta.
+d) Incorrecta. También se puede estimar el total descontado. Cambiar γ no hace que se aproveche la relación entre estados.
+Fuente: AIMA, 4.ª ed., § 23.2.1, estimación directa.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -525,11 +525,11 @@ b) Aprende el modelo y resuelve Bellman
 c) Solo vale para juegos
 d) No usa modelo
 R: b
-E: La correcta es la b). Cuenta transiciones para estimar P y resuelve las ecuaciones.
-a) Incorrecta. «Es Q-learning» no es la respuesta: la solución es «Aprende el modelo y resuelve Bellman». Mira arriba por qué.
-c) Incorrecta. «Solo vale para juegos» no es la respuesta: la solución es «Aprende el modelo y resuelve Bellman». Mira arriba por qué.
-d) Incorrecta. «No usa modelo» no es la respuesta: la solución es «Aprende el modelo y resuelve Bellman». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la b). La programación dinámica adaptativa, o ADP, observa qué destinos y premios se producen. Usa, por ejemplo, la frecuencia de cada destino para estimar su probabilidad y luego resuelve las ecuaciones de Bellman con ese modelo aprendido.
+a) Incorrecta. Q-learning modifica estimaciones de acciones sin construir un modelo de transiciones.
+c) Incorrecta. También se aplica a tareas secuenciales fuera de los juegos.
+d) Incorrecta. El modelo se aprende de las observaciones y se usa para calcular los valores.
+Fuente: AIMA, 4.ª ed., § 23.2.2, programación dinámica adaptativa.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -539,11 +539,11 @@ b) 0,92
 c) 0,90
 d) 0,96
 R: c
-E: La correcta es la c). Error 0,92 − 0,88 = 0,04; 0,88 + 0,5·0,04 = 0,90.
-a) Incorrecta. «0,88» no es la respuesta: la solución es «0,90». Mira arriba por qué.
-b) Incorrecta. «0,92» no es la respuesta: la solución es «0,90». Mira arriba por qué.
-d) Incorrecta. «0,96» no es la respuesta: la solución es «0,90». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la c). El objetivo es −0,04 + 1·0,96 = 0,92. Supera a 0,88 en 0,04. La tasa de aprendizaje 0,5 aplica la mitad del cambio, 0,02. El nuevo valor es 0,90.
+a) Incorrecta. 0,88 es el valor inicial. El objetivo lo supera y la tasa no es cero.
+b) Incorrecta. 0,92 es el objetivo entero. La corrección solo avanza media distancia.
+d) Incorrecta. 0,96 es la estimación del destino. Hay que restar el coste inmediato y aplicar solo la mitad de la corrección.
+Fuente: AIMA, 4.ª ed., § 23.2.3, diferencias temporales.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -553,11 +553,11 @@ b) r + γU(s’) − U(s)
 c) U(s’) − U(s)
 d) α·r
 R: b
-E: La correcta es la b). Lo que dice la transición menos lo que se creía.
-a) Incorrecta. «r − U(s)» no es la respuesta: la solución es «r + γU(s’) − U(s)». Mira arriba por qué.
-c) Incorrecta. «U(s’) − U(s)» no es la respuesta: la solución es «r + γU(s’) − U(s)». Mira arriba por qué.
-d) Incorrecta. «α·r» no es la respuesta: la solución es «r + γU(s’) − U(s)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la b). El objetivo suma el premio r y el valor descontado γU(s’) del destino. Al restar la estimación anterior, U(s), se obtiene cuánto habría que corregir, antes de aplicar la tasa de aprendizaje.
+a) Incorrecta. Ignora el valor futuro del estado al que se llega.
+c) Incorrecta. Compara valores consecutivos, pero omite el premio y el descuento.
+d) Incorrecta. α multiplica el error para obtener el cambio. Multiplicar solo el premio no mide el desacuerdo con U(s).
+Fuente: AIMA, 4.ª ed., § 23.2.3, diferencias temporales.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -567,11 +567,11 @@ b) Necesita conocer R de antemano
 c) No necesita el modelo: el entorno da las transiciones
 d) Solo funciona con γ = 0
 R: c
-E: La correcta es la c). El entorno suministra la conexión entre estados vecinos.
-a) Incorrecta. «Necesita el modelo de transición» no es la respuesta: la solución es «No necesita el modelo: el entorno da las transiciones». Mira arriba por qué.
-b) Incorrecta. «Necesita conocer R de antemano» no es la respuesta: la solución es «No necesita el modelo: el entorno da las transiciones». Mira arriba por qué.
-d) Incorrecta. «Solo funciona con γ = 0» no es la respuesta: la solución es «No necesita el modelo: el entorno da las transiciones». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la c). TD, o aprendizaje por diferencias temporales, ajusta el valor anterior con el premio observado y el valor estimado del destino real. Una lista de todos los destinos con sus probabilidades no interviene en ese ajuste.
+a) Incorrecta. Una transición observada basta para actualizar. La media sobre posibles destinos se aproxima con experiencias repetidas.
+b) Incorrecta. Se usa el premio observado, sin saber antes qué premio daría cada acción.
+d) Incorrecta. γ = 0 deja solo el premio actual. La fórmula también permite ponderar el futuro.
+Fuente: AIMA, 4.ª ed., § 23.2.3, diferencias temporales.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -581,11 +581,11 @@ b) No converge
 c) Necesita resolver sistemas de ecuaciones
 d) Aprende más rápido por ensayo y con menos variación
 R: a
-E: La correcta es la a). ADP es más rápido en ensayos; TD es más barato.
-b) Incorrecta. «No converge» no es la respuesta: la solución es «Es más simple y barato por observación, pero más variable». Mira arriba por qué.
-c) Incorrecta. «Necesita resolver sistemas de ecuaciones» no es la respuesta: la solución es «Es más simple y barato por observación, pero más variable». Mira arriba por qué.
-d) Incorrecta. «Aprende más rápido por ensayo y con menos variación» no es la respuesta: la solución es «Es más simple y barato por observación, pero más variable». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la a). TD corrige un valor siguiendo una sola observación. Hace poco trabajo por paso, pero una transición rara puede causar un cambio grande. ADP estima un modelo y lo usa para recalcular conjuntamente valores relacionados.
+b) Incorrecta. TD puede converger si se visitan suficientemente los estados y se elige una tasa adecuada.
+c) Incorrecta. ADP puede resolver un sistema con el modelo. TD hace un ajuste local.
+d) Incorrecta. El ejemplo de AIMA muestra que ADP necesita menos ensayos para aproximar bien los valores.
+Fuente: AIMA, 4.ª ed., § 23.2.3, diferencias temporales.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -595,11 +595,11 @@ b) Se vuelve Q-learning
 c) U converge al valor correcto
 d) U vale 0
 R: c
-E: La correcta es la c). El libro usa α(n) = 60/(59 + n).
-a) Incorrecta. «U oscila siempre» no es la respuesta: la solución es «U converge al valor correcto». Mira arriba por qué.
-b) Incorrecta. «Se vuelve Q-learning» no es la respuesta: la solución es «U converge al valor correcto». Mira arriba por qué.
-d) Incorrecta. «U vale 0» no es la respuesta: la solución es «U converge al valor correcto». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la c). El estado debe visitarse repetidamente y α ha de bajar a un ritmo que reduzca el peso de una observación aislada sin detener las correcciones. El libro usa 60/(59 + n), con n igual al número de visitas. Que α simplemente decrezca no basta.
+a) Incorrecta. Con una tasa adecuada, las observaciones nuevas dejan de provocar oscilaciones grandes a largo plazo.
+b) Incorrecta. Q-learning aprende valores por pareja de estado y acción. Cambiar α no añade el índice de acción.
+d) Incorrecta. α cambia el tamaño de la corrección, no el valor objetivo.
+Fuente: AIMA, 4.ª ed., § 23.2.3, diferencias temporales.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -609,11 +609,11 @@ b) No usa modelo
 c) Siempre encuentra la política óptima
 d) Puede quedarse en una política subóptima
 R: d
-E: La correcta es la d). Se fía del modelo aprendido y deja de explorar.
-a) Incorrecta. «Explora todo» no es la respuesta: la solución es «Puede quedarse en una política subóptima». Mira arriba por qué.
-b) Incorrecta. «No usa modelo» no es la respuesta: la solución es «Puede quedarse en una política subóptima». Mira arriba por qué.
-c) Incorrecta. «Siempre encuentra la política óptima» no es la respuesta: la solución es «Puede quedarse en una política subóptima». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la d). Un agente voraz elige la acción que ahora mismo parece mejor. Puede que una acción poco probada parezca mala por falta de datos y nunca vuelva a ensayarla. Si en realidad era mejor, la regla queda por debajo de lo que se podría lograr.
+a) Incorrecta. Solo se prueban las alternativas que ya parecen atractivas con las estimaciones vigentes.
+b) Incorrecta. Se puede actuar de forma voraz tanto con Q como con decisiones obtenidas de un modelo aprendido.
+c) Incorrecta. Sin explorar puede quedar una acción mejor que nunca se ha probado lo suficiente.
+Fuente: AIMA, 4.ª ed., § 23.3.1, exploración.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -623,11 +623,11 @@ b) General learning in environments
 c) Gradient learning
 d) Greedy in the limit of infinite exploration
 R: d
-E: La correcta es la d). Prueba cada acción infinitas veces y al final es voraz.
-a) Incorrecta. «Greedy local improvement» no es la respuesta: la solución es «Greedy in the limit of infinite exploration». Mira arriba por qué.
-b) Incorrecta. «General learning in environments» no es la respuesta: la solución es «Greedy in the limit of infinite exploration». Mira arriba por qué.
-c) Incorrecta. «Gradient learning» no es la respuesta: la solución es «Greedy in the limit of infinite exploration». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la d). GLIE significa «voraz en el límite de una exploración infinita». A lo largo de un entrenamiento indefinido se deben probar repetidamente las acciones pertinentes. A la vez la probabilidad de elegir solo por explorar tiende a cero.
+a) Incorrecta. Una mejora local voraz no garantiza que se visiten acciones poco probadas.
+b) Incorrecta. La expansión correcta describe una condición de exploración concreta.
+c) Incorrecta. El aprendizaje por gradiente ajusta parámetros siguiendo una pendiente. No define cómo explorar en el tiempo.
+Fuente: AIMA, 4.ª ed., § 23.3.1, exploración.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -637,11 +637,11 @@ b) 1/t
 c) 0
 d) t
 R: b
-E: La correcta es la b). Con 1/t en el paso t, y si no, la voraz.
-a) Incorrecta. «0,5 siempre» no es la respuesta: la solución es «1/t». Mira arriba por qué.
-c) Incorrecta. «0» no es la respuesta: la solución es «1/t». Mira arriba por qué.
-d) Incorrecta. «t» no es la respuesta: la solución es «1/t». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la b). En el paso t se escoge al azar con probabilidad 1/t y se usa la mejor acción conocida el resto del tiempo. Cada vez se explora menos, pero la suma de esas probabilidades no se agota. Para cubrir todos los estados también hace falta poder alcanzarlos repetidamente.
+a) Incorrecta. Con una probabilidad fija de 0,5 la exploración no tiende a cero.
+c) Incorrecta. Cero elimina la exploración. Puede quedar una alternativa mejor sin probar.
+d) Incorrecta. A partir de t = 2, t sería mayor que 1 y no puede ser una probabilidad.
+Fuente: AIMA, 4.ª ed., § 23.3.1, exploración.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -651,11 +651,11 @@ b) 3
 c) 2
 d) 5
 R: c
-E: La correcta es la c). n < Nₑ → R⁺.
-a) Incorrecta. «0,9» no es la respuesta: la solución es «2». Mira arriba por qué.
-b) Incorrecta. «3» no es la respuesta: la solución es «2». Mira arriba por qué.
-d) Incorrecta. «5» no es la respuesta: la solución es «2». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la c). n cuenta las veces que se ha probado la opción y Nₑ es el umbral. Como 3 es menor que 5, se usa el valor optimista R⁺ de 2 para animar al agente a probarla otra vez.
+a) Incorrecta. 0,9 es u, la estimación normal. Con n por debajo del umbral se usa la rama optimista.
+b) Incorrecta. 3 es el recuento de visitas. Solo sirve para elegir la rama.
+d) Incorrecta. 5 es el umbral, no el valor optimista que devuelve la función.
+Fuente: AIMA, 4.ª ed., § 23.3.1, exploración.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -665,11 +665,11 @@ b) Decreciente en u
 c) Creciente en n
 d) Constante
 R: a
-E: La correcta es la a). Avaricia por u alta y curiosidad por n baja.
-b) Incorrecta. «Decreciente en u» no es la respuesta: la solución es «Creciente en u y decreciente en n». Mira arriba por qué.
-c) Incorrecta. «Creciente en n» no es la respuesta: la solución es «Creciente en u y decreciente en n». Mira arriba por qué.
-d) Incorrecta. «Constante» no es la respuesta: la solución es «Creciente en u y decreciente en n». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la a). La función de exploración tiene en cuenta la utilidad estimada u y cuántas veces n se probó la opción. Interesan las opciones de valor alto y se da una oportunidad extra a las de pocas visitas. Puede haber tramos constantes, como en el ejemplo por umbral.
+b) Incorrecta. Si disminuyera al subir u, castigaría las opciones que ya han demostrado dar buen resultado.
+c) Incorrecta. Subir con n premiaría repetir lo que ya se conoce, en vez de animar a probar lo que falta.
+d) Incorrecta. Una constante no distinguiría ni el valor aprendido ni la falta de visitas entre opciones.
+Fuente: AIMA, 4.ª ed., § 23.3.1, exploración.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -679,11 +679,11 @@ b) Porque U no existe
 c) Para que el valor de explorar se propague hacia atrás
 d) Para converger antes
 R: c
-E: La correcta es la c). Así las acciones que llevan a zonas sin explorar también valen más.
-a) Incorrecta. «Para no usar γ» no es la respuesta: la solución es «Para que el valor de explorar se propague hacia atrás». Mira arriba por qué.
-b) Incorrecta. «Porque U no existe» no es la respuesta: la solución es «Para que el valor de explorar se propague hacia atrás». Mira arriba por qué.
-d) Incorrecta. «Para converger antes» no es la respuesta: la solución es «Para que el valor de explorar se propague hacia atrás». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la c). U⁺ es una estimación optimista que cuenta el valor de explorar. Al usarla para valorar un destino, también sube el atractivo de los pasos anteriores que permiten llegar a una zona poco probada.
+a) Incorrecta. El descuento sigue multiplicando el valor futuro en la ecuación.
+b) Incorrecta. La utilidad ordinaria U se puede estimar sin ese incentivo. U⁺ se introduce para planear con él.
+d) Incorrecta. Se pretende transmitir el incentivo a otros estados. Eso no fija cuántas vueltas tardará el cálculo.
+Fuente: AIMA, 4.ª ed., § 23.3.1, ecuación 23.5.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -693,11 +693,11 @@ b) 3,3
 c) 2,6
 d) 2,5
 R: b
-E: La correcta es la b). 2 + 0,5·(1 + 3,6 − 2) = 3,3.
-a) Incorrecta. «4,6» no es la respuesta: la solución es «3,3». Mira arriba por qué.
-c) Incorrecta. «2,6» no es la respuesta: la solución es «3,3». Mira arriba por qué.
-d) Incorrecta. «2,5» no es la respuesta: la solución es «3,3». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la b). Con descuento, el objetivo vale 1 + 0,9·4 = 4,6. Como la estimación actual es 2 y α = 0,5, se suma la mitad de 4,6 − 2 y queda 3,3.
+a) Incorrecta. 4,6 es el objetivo completo. Solo se copiaría entero con α = 1.
+c) Incorrecta. 2,6 es la distancia entre el objetivo y el valor anterior. Falta tomar su mitad y sumarla a 2.
+d) Incorrecta. 2,5 saldría de sumar a 2 solo la mitad del premio. La corrección incorpora el futuro y resta el valor anterior.
+Fuente: AIMA, 4.ª ed., § 23.3.3, ecuaciones 23.7 y 23.8.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -707,11 +707,11 @@ b) La recompensa media
 c) U(s’)
 d) Q(s’,a’) de la acción que realmente hace
 R: d
-E: La correcta es la d). s, a, r, s’, a’.
-a) Incorrecta. «max Q(s’,a’)» no es la respuesta: la solución es «Q(s’,a’) de la acción que realmente hace». Mira arriba por qué.
-b) Incorrecta. «La recompensa media» no es la respuesta: la solución es «Q(s’,a’) de la acción que realmente hace». Mira arriba por qué.
-c) Incorrecta. «U(s’)» no es la respuesta: la solución es «Q(s’,a’) de la acción que realmente hace». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la d). SARSA guarda el estado y la acción de partida, el premio, el destino y la siguiente acción elegida. Para estimar el futuro usa la Q de esa siguiente acción, incluso si se elige solo para explorar.
+a) Incorrecta. Tomar siempre la acción mejor valorada en el destino es la regla de Q-learning.
+b) Incorrecta. Entra el premio observado, que además no sustituye al valor futuro.
+c) Incorrecta. U(s’) es un valor por estado. SARSA distingue qué acción se elige allí.
+Fuente: AIMA, 4.ª ed., § 23.3.3, ecuaciones 23.7 y 23.8.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -721,11 +721,11 @@ b) Basado en modelo
 c) On-policy
 d) Off-policy
 R: d
-E: La correcta es la d). Aprende lo que valdría actuar de forma óptima.
-a) Incorrecta. «Pasivo» no es la respuesta: la solución es «Off-policy». Mira arriba por qué.
-b) Incorrecta. «Basado en modelo» no es la respuesta: la solución es «Off-policy». Mira arriba por qué.
-c) Incorrecta. «On-policy» no es la respuesta: la solución es «Off-policy». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la d). Q-learning es off-policy: aprende el valor de actuar de la mejor manera estimada en adelante aunque la regla que recoge los datos pruebe otras acciones. El máximo en su fórmula representa esa elección futura.
+a) Incorrecta. Aprende a elegir acciones. El aprendizaje pasivo evalúa una regla dada.
+b) Incorrecta. La ecuación usa la transición que ocurrió y no necesita una tabla de probabilidades.
+c) Incorrecta. On-policy describe SARSA, que valora la regla con la que actúa, incluida la exploración.
+Fuente: AIMA, 4.ª ed., § 23.3.3, ecuaciones 23.7 y 23.8.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -735,11 +735,11 @@ b) No se pueden usar
 c) Siempre difieren
 d) Divergen
 R: a
-E: La correcta es la a). Entonces a’ es justo el argmax.
-b) Incorrecta. «No se pueden usar» no es la respuesta: la solución es «Dan lo mismo». Mira arriba por qué.
-c) Incorrecta. «Siempre difieren» no es la respuesta: la solución es «Dan lo mismo». Mira arriba por qué.
-d) Incorrecta. «Divergen» no es la respuesta: la solución es «Dan lo mismo». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la a). Si el agente elige siempre una acción con Q máxima, el valor de la acción que usa SARSA coincide con el máximo que usa Q-learning. Ante la misma transición y la misma tabla, ambos calculan la misma corrección.
+b) Incorrecta. Ambas fórmulas se pueden aplicar. Sin explorar puede faltar experiencia para descubrir la mejor política.
+c) Incorrecta. Difieren cuando se elige como siguiente acción una de valor inferior al máximo. Eso no sucede aquí.
+d) Incorrecta. La coincidencia no implica divergencia. El resultado depende también de qué acciones y estados se visiten.
+Fuente: AIMA, 4.ª ed., § 23.3.3, ecuaciones 23.7 y 23.8.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -749,11 +749,11 @@ b) Ninguno
 c) Los dos igual
 d) Q-learning la penaliza y SARSA no
 R: a
-E: La correcta es la a). SARSA aprende lo que de verdad pasa con su política.
-b) Incorrecta. «Ninguno» no es la respuesta: la solución es «SARSA la penaliza y Q-learning no». Mira arriba por qué.
-c) Incorrecta. «Los dos igual» no es la respuesta: la solución es «SARSA la penaliza y Q-learning no». Mira arriba por qué.
-d) Incorrecta. «Q-learning la penaliza y SARSA no» no es la respuesta: la solución es «SARSA la penaliza y Q-learning no». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la a). La clave sigue el ejemplo de AIMA sobre la propagación a la acción anterior. SARSA usa el valor de la acción exploratoria elegida en el destino, mientras que Q-learning usa el mejor valor disponible. Si se actualiza la acción exploratoria misma, ambos métodos incluyen el premio inmediato negativo. Hay que precisar qué transición se actualiza.
+b) Incorrecta. Los dos métodos actualizan con transiciones observadas. En el paso anterior SARSA sí incorpora la elección exploratoria que se toma en el destino.
+c) Incorrecta. El premio inmediato entra en ambas fórmulas, pero los valores futuros pueden diferir y dar correcciones distintas.
+d) Incorrecta. SARSA sí aprende de la acción que se ejecuta. Es precisamente ese valor el que puede transmitir al paso anterior.
+Fuente: AIMA, 4.ª ed., § 23.3.3, ecuaciones 23.7 y 23.8.
 Verificación: deducida por IA
 ---
 T: Cap. 23 · Aprendizaje por refuerzo
@@ -763,9 +763,9 @@ b) Igual que ADP
 c) Nunca
 d) Más rápido que ADP
 R: a
-E: La correcta es la a). Los ajustes locales no fuerzan la coherencia entre todos los Q.
-b) Incorrecta. «Igual que ADP» no es la respuesta: la solución es «Más despacio que ADP». Mira arriba por qué.
-c) Incorrecta. «Nunca» no es la respuesta: la solución es «Más despacio que ADP». Mira arriba por qué.
-d) Incorrecta. «Más rápido que ADP» no es la respuesta: la solución es «Más despacio que ADP». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 23 (23.2 TD y 23.3 Q-learning y SARSA) y diapositivas de la asignatura sobre refuerzo.
+E: La correcta es la a). En el mundo de 4×3, AIMA compara cuántas experiencias hacen falta. ADP aprende un modelo con el que ajusta conjuntamente los valores de estados relacionados. Q-learning y SARSA hacen correcciones locales y en este ejemplo necesitan más ensayos para llegar a la política óptima.
+b) Incorrecta. El libro encuentra un progreso más lento por ensayo con las correcciones locales.
+c) Incorrecta. Ambos llegan a aprender una política óptima en el experimento descrito, con exploración.
+d) Incorrecta. Pueden hacer menos trabajo por observación, pero en este tablero requieren más observaciones que ADP.
+Fuente: AIMA, 4.ª ed., § 23.3.3, ecuaciones 23.7 y 23.8.
 Verificación: deducida por IA

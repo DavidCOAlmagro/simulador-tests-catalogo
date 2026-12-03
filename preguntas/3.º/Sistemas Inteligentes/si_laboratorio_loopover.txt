@@ -18,10 +18,10 @@ En cada eje la distancia es TOROIDAL (el tablero da la vuelta): mín(|a − b|, 
  • Columnas: |0 − 3| = 3 → mín(3, 4 − 3) = 1 (da la vuelta por el borde).
 RESULTADO: df = 2 y dc = 1.
 ERRORES TÍPICOS: «2 y 3» es no aplicar la vuelta en las columnas (distancia normal). «3 y 1» y «1 y 2» son confundir filas y columnas o los números.
-a) Incorrecta. «1 y 2» no es la respuesta: la solución es «2 y 1». Mira arriba por qué.
-c) Incorrecta. «3 y 1» no es la respuesta: la solución es «2 y 1». Mira arriba por qué.
-d) Incorrecta. «2 y 3» no es la respuesta: la solución es «2 y 1». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. Las filas 1 y 3 están separadas por dos pasos. Las columnas 0 y 3 son vecinas por el borde.
+c) Incorrecta. 3 es la diferencia entre las columnas, no entre las filas. El salto de columna mínimo es 1.
+d) Incorrecta. La diferencia directa de columna es 3, pero el giro del borde la reduce a 1.
+Fuente: Práctica de Loopover, Heuristicas.java, métodos de distancia y Manhattan.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -36,10 +36,10 @@ E: La correcta es la b). IDEA: la ficha 10 va en la fila 10 ÷ 4 = 2 y la column
  • Columnas: |0 − 2| = 2 → mín(2, 2) = 2.
 RESULTADO: df = 2, dc = 2 (la distancia toroidal MÁXIMA en un eje de un tablero de 4 es 2: nunca más).
 ERRORES: «4 y 4» sería sumar de más (confundir con la distancia en un tablero de 8). «1 y 1» sería aplicar mal la vuelta. «2 y 0» olvida que la columna también difiere.
-a) Incorrecta. «2 y 0» no es la respuesta: la solución es «2 y 2». Mira arriba por qué.
-c) Incorrecta. «1 y 1» no es la respuesta: la solución es «2 y 2». Mira arriba por qué.
-d) Incorrecta. «4 y 4» no es la respuesta: la solución es «2 y 2». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. La columna cambia de 0 a 2. Esa separación cuenta igual que la de filas.
+c) Incorrecta. Un solo giro desde el índice 0 lleva al 1 o al 3, no al 2.
+d) Incorrecta. Cuatro pasos dan la vuelta completa. Se llega al índice 2 en solo dos.
+Fuente: Práctica de Loopover, Heuristicas.java, métodos de distancia y Manhattan.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -54,10 +54,10 @@ E: La correcta es la b). IDEA: se calcula eje a eje con la vuelta.
  • Columnas: va en la 1, está en la 2: |2 − 1| = 1 → mín(1, 3) = 1.
 RESULTADO: df = 1, dc = 1.
 ERRORES TÍPICOS: «3 y 1» no usa la vuelta en las filas. «3 y 3» no usa la vuelta en ningún eje. «2 y 2» no corresponde a ningún cálculo correcto.
-a) Incorrecta. «3 y 1» no es la respuesta: la solución es «1 y 1». Mira arriba por qué.
-c) Incorrecta. «2 y 2» no es la respuesta: la solución es «1 y 1». Mira arriba por qué.
-d) Incorrecta. «3 y 3» no es la respuesta: la solución es «1 y 1». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. La diferencia directa de fila es 3, pero 0 y 3 se tocan al cruzar el borde.
+c) Incorrecta. Ambos ejes separan índices vecinos al permitir la vuelta. Ninguno requiere dos pasos.
+d) Incorrecta. La diferencia ordinaria de columnas es solo 1 y la de filas baja a 1 con el borde.
+Fuente: Práctica de Loopover, Heuristicas.java, métodos de distancia y Manhattan.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -71,10 +71,10 @@ E: La correcta es la d). IDEA: la ficha 01 está en (0,0) y va en (0,1): dc = 1.
 MANHATTAN TOROIDAL (sin dividir) = Σdf + Σdc = 4. Esa NO es admisible: una sola acción puede bajarla mucho más de 1.
 MANHATTAN ADMISIBLE = máx(⌈Σdf / 4⌉, ⌈Σdc / 4⌉) = máx(⌈0/4⌉, ⌈4/4⌉) = máx(0, 1) = 1.
 ERRORES: 4 es el valor sin dividir (la toroidal). 2 sale de dividir entre 2 por error. 0 olvida que Σdc = 4 > 0.
-a) Incorrecta. «4» no es la respuesta: la solución es «1». Mira arriba por qué.
-b) Incorrecta. «2» no es la respuesta: la solución es «1». Mira arriba por qué.
-c) Incorrecta. «0» no es la respuesta: la solución es «1». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. 4 es la suma bruta de distancias. Una acción puede acercar varias fichas a la vez.
+b) Incorrecta. No se divide por 2. En un eje, una acción puede descontar cuatro pasos de ficha.
+c) Incorrecta. Aunque no falte recolocar fichas en vertical, sí hay distancias horizontales pendientes.
+Fuente: Práctica de Loopover, Heuristicas.java, métodos de distancia y Manhattan.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -88,10 +88,10 @@ E: La correcta es la a). FÓRMULA: admisible = máx(⌈Σdf / 4⌉, ⌈Σdc / 4�
 CUENTA: ⌈7 / 4⌉ = ⌈1,75⌉ = 2; ⌈2 / 4⌉ = ⌈0,5⌉ = 1. máx(2, 1) = 2.
 POR QUÉ SE DIVIDE ENTRE 4: una acción gira una fila y una columna. La fila mueve 4 fichas en horizontal (Σdc baja como mucho 4) y la columna 4 fichas en vertical (Σdf baja como mucho 4). Para bajar Σdf = 7 hacen falta al menos ⌈7/4⌉ = 2 acciones.
 ERRORES: «9» es Σdf + Σdc (la toroidal sin dividir). «1» es quedarse con el menor de los dos o redondear hacia abajo (⌊1,75⌋ = 1). «3» sale de sumar los redondeos.
-b) Incorrecta. «9» no es la respuesta: la solución es «2». Mira arriba por qué.
-c) Incorrecta. «3» no es la respuesta: la solución es «2». Mira arriba por qué.
-d) Incorrecta. «1» no es la respuesta: la solución es «2». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+b) Incorrecta. 9 suma los desplazamientos individuales. Todavía no tiene en cuenta que se mueven varias fichas por acción.
+c) Incorrecta. 7/4 se redondea a 2 y 2/4 a 1. Sumar ambos resultados contaría una acción por separado para cada eje.
+d) Incorrecta. Una acción reduce como mucho cuatro unidades verticales. Quedan siete por cubrir.
+Fuente: Práctica de Loopover, Heuristicas.java, métodos de distancia y Manhattan.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -104,10 +104,10 @@ R: d
 E: La correcta es la d). CUENTA: ⌈8 / 4⌉ = 2 y ⌈9 / 4⌉ = ⌈2,25⌉ = 3. máx(2, 3) = 3.
 POR QUÉ EL MÁXIMO Y NO LA SUMA: una misma acción puede mejorar a la vez filas y columnas (gira una fila y una columna). Así que el coste real es al menos lo que exige el eje que más acciones necesita; sumar los dos ejes sobrestimaría.
 ERRORES: «17» es la toroidal (sin dividir): 8 + 9. «2» es quedarse con el eje menor. «5» es ⌈17 / 4⌉: dividir la suma, que tampoco es admisible.
-a) Incorrecta. «2» no es la respuesta: la solución es «3». Mira arriba por qué.
-b) Incorrecta. «5» no es la respuesta: la solución es «3». Mira arriba por qué.
-c) Incorrecta. «17» no es la respuesta: la solución es «3». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. Dos movimientos dejan cubrir a lo sumo ocho unidades horizontales y faltan nueve.
+b) Incorrecta. 5 suma ambas cotas. Un mismo giro compuesto puede avanzar en ambos ejes.
+c) Incorrecta. 17 es la suma bruta de distancias, antes de considerar el avance simultáneo.
+Fuente: Práctica de Loopover, Heuristicas.java, métodos de distancia y Manhattan.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -120,10 +120,10 @@ R: c
 E: La correcta es la c). IDEA: admisible = nunca sobrestima el coste real (h ≤ h*). Cada acción cuesta 1. Pero una acción gira una fila (4 fichas se mueven 1 en horizontal) y una columna (4 fichas 1 en vertical): puede bajar Σdc hasta 4 y Σdf hasta 4, es decir, hasta 8 en total. Entonces una Manhattan de 8 podría corresponder a un tablero a UNA sola acción: h = 8 > h* = 1 → sobrestima.
 LA SOLUCIÓN es dividir entre 4 (por eje): la Manhattan admisible.
 POR QUÉ NO LAS OTRAS: sí tiene en cuenta la vuelta (esa es la parte toroidal), no vale siempre 0 y se puede calcular para cualquier tamaño.
-a) Incorrecta. «Porque siempre vale 0» no es la respuesta: la solución es «Porque una sola acción puede reducirla hasta en 8 (4 fichas en cada eje), así que puede sobrestimar el coste real». Mira arriba por qué.
-b) Incorrecta. «Porque no tiene en cuenta que el tablero da la vuelta» no es la respuesta: la solución es «Porque una sola acción puede reducirla hasta en 8 (4 fichas en cada eje), así que puede sobrestimar el coste real». Mira arriba por qué.
-d) Incorrecta. «Porque solo se puede calcular con tableros de 3×3» no es la respuesta: la solución es «Porque una sola acción puede reducirla hasta en 8 (4 fichas en cada eje), así que puede sobrestimar el coste real». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. Solo se hace cero cuando todas las fichas ocupan su casilla de destino.
+b) Incorrecta. La versión toroidal sí permite cruzar el borde. El problema es sumar fichas que se mueven a la vez.
+d) Incorrecta. La fórmula funciona también en 4×4. Cambia la longitud de cada fila o columna.
+Fuente: Práctica de Loopover, Heuristicas.java, métodos de distancia y Manhattan. Práctica de Loopover, Estado.java, método aplicar.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -136,10 +136,10 @@ R: b
 E: La correcta es la b). IDEA: la heurística admisible es una COTA INFERIOR: dice «como mínimo». Aquí ⌈12 / 4⌉ = 3 y ⌈0 / 4⌉ = 0 → máx = 3. Hacen falta al menos 3 acciones; puede que el tablero necesite más (la heurística no es exacta).
 ERRORES: «exactamente 3» confunde cota inferior con valor real. «Al menos 12» sería la toroidal sin dividir, que no es cota válida. «En 1 acción» contradice la cota.
 A* USA ESTO: si h fuera mayor que el coste real, A* podría descartar el camino óptimo.
-a) Incorrecta. «Que hacen falta al menos 12 acciones» no es la respuesta: la solución es «Que hacen falta AL MENOS 3 acciones (puede que más)». Mira arriba por qué.
-c) Incorrecta. «Que se puede resolver en 1 acción» no es la respuesta: la solución es «Que hacen falta AL MENOS 3 acciones (puede que más)». Mira arriba por qué.
-d) Incorrecta. «Que hacen falta exactamente 3 acciones» no es la respuesta: la solución es «Que hacen falta AL MENOS 3 acciones (puede que más)». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. 12 es la suma de pasos verticales de fichas individuales. Una acción puede resolver cuatro de esos pasos a la vez.
+c) Incorrecta. Una acción solo puede corregir hasta cuatro unidades verticales. Quedaría distancia por corregir.
+d) Incorrecta. La cota no demuestra que exista un plan de tres acciones. Puede no ser posible alcanzar el máximo avance en cada giro.
+Fuente: Práctica de Loopover, Heuristicas.java, métodos de distancia y Manhattan.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -152,10 +152,10 @@ R: c
 E: La correcta es la c). IDEA: en el tablero resuelto cada ficha está en su sitio: df = 0 y dc = 0 para todas. Σdf = 0 y Σdc = 0 → toroidal = 0 y admisible = máx(⌈0/4⌉, ⌈0/4⌉) = 0.
 UNA HEURÍSTICA ADMISIBLE tiene que valer 0 en la meta (h(meta) = 0), porque el coste real desde la meta es 0 y no puede sobrestimar.
 Las otras opciones no cuadran con ninguna fórmula.
-a) Incorrecta. «Las dos valen 1» no es la respuesta: la solución es «Las dos valen 0». Mira arriba por qué.
-b) Incorrecta. «La toroidal vale 0 y la admisible 1» no es la respuesta: la solución es «Las dos valen 0». Mira arriba por qué.
-d) Incorrecta. «La toroidal vale 16 y la admisible 4» no es la respuesta: la solución es «Las dos valen 0». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. Si no falta ningún desplazamiento, tampoco hace falta una acción. Las dos medidas dan cero.
+b) Incorrecta. Dividir y redondear cero hacia arriba da cero. La admisible también vale cero.
+d) Incorrecta. 16 cuenta fichas, no distancias. Cada ficha aporta cero.
+Fuente: Práctica de Loopover, Heuristicas.java, métodos de distancia y Manhattan.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -169,10 +169,10 @@ E: La correcta es la c). IDEA: A* ordena la frontera por f(n) = g(n) + h(n): cos
  CUENTA: f(A) = 2 + 6 = 8; f(B) = 6 + 1 = 7; f(C) = 3 + 3 = 6. El menor es C.
 COMPARA CON OTROS: la búsqueda VORAZ ordena solo por h → elegiría B (h = 1). El COSTE UNIFORME ordena solo por g → elegiría A (g = 2). A* combina las dos y por eso es la única de las tres que garantiza el óptimo con una h admisible.
 A* expande un nodo cada vez (el de menor f), no todos.
-a) Incorrecta. «A, porque tiene la menor g» no es la respuesta: la solución es «C, porque f = g + h = 6 es la menor (A: 8, B: 7)». Mira arriba por qué.
-b) Incorrecta. «B, porque tiene la menor h» no es la respuesta: la solución es «C, porque f = g + h = 6 es la menor (A: 8, B: 7)». Mira arriba por qué.
-d) Incorrecta. «Cualquiera, A* los expande todos a la vez» no es la respuesta: la solución es «C, porque f = g + h = 6 es la menor (A: 8, B: 7)». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. Priorizar solo g corresponde a coste uniforme. A tiene f = 8.
+b) Incorrecta. Priorizar solo h corresponde a la búsqueda voraz. B tiene f = 7.
+d) Incorrecta. A* extrae un nodo por turno. En esta frontera hay un mínimo único.
+Fuente: AIMA, 4.ª ed., §§ 3.5–3.6, búsqueda informada y heurísticas.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -186,10 +186,10 @@ E: La correcta es la b). IDEA: la búsqueda voraz (greedy best-first) ordena la 
 CUENTA: h(A) = 6, h(B) = 1, h(C) = 3 → el menor es B.
 POR ESO la voraz no garantiza el óptimo: B ya costó g = 6, y puede que haya caminos más baratos que parezcan «más lejos» al principio.
 COMPARA: A* elegiría C (f = 6) y el coste uniforme A (g = 2).
-a) Incorrecta. «C, porque tiene la menor f» no es la respuesta: la solución es «B, porque tiene la menor h». Mira arriba por qué.
-c) Incorrecta. «A, porque tiene la menor g» no es la respuesta: la solución es «B, porque tiene la menor h». Mira arriba por qué.
-d) Incorrecta. «A, porque tiene la mayor h» no es la respuesta: la solución es «B, porque tiene la menor h». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. Sumar g y h es el criterio de A*, no el de la búsqueda voraz.
+c) Incorrecta. La menor g es el criterio del coste uniforme. El coste ya pagado se ignora en la búsqueda voraz.
+d) Incorrecta. Una h grande indica que se estima más distancia restante. La búsqueda voraz prefiere la menor.
+Fuente: AIMA, 4.ª ed., §§ 3.5–3.6, búsqueda informada y heurísticas.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -202,10 +202,10 @@ R: d
 E: La correcta es la d). IDEA: admisible = nunca sobrestima el coste real: h(n) ≤ h*(n). Con h* = 4, vale cualquier h ≤ 4 (3, 4, 0…). Una h que pasa de 4 es inadmisible en ese nodo (5, 4,5 y 10).
 POR QUÉ IMPORTA: con h admisible, A* con búsqueda en árbol da la solución ÓPTIMA. Si h sobrestima, A* puede descartar el camino bueno y dar una solución peor.
 CASO EXTREMO: h = 0 es siempre admisible, pero no informa nada (A* se vuelve coste uniforme).
-a) Incorrecta. «h = 4,5» no es la respuesta: la solución es «h = 3 (h ≤ h* = 4)». Mira arriba por qué.
-b) Incorrecta. «h = 5 (porque es mayor que 4)» no es la respuesta: la solución es «h = 3 (h ≤ h* = 4)». Mira arriba por qué.
-c) Incorrecta. «h = 10» no es la respuesta: la solución es «h = 3 (h ≤ h* = 4)». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. 4,5 supera un coste restante de 4, aunque solo sea por medio punto.
+b) Incorrecta. Ser mayor que el coste real es precisamente lo que infringe la admisibilidad.
+c) Incorrecta. 10 también excede el coste real de 4.
+Fuente: AIMA, 4.ª ed., §§ 3.5–3.6, búsqueda informada y heurísticas.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -218,10 +218,10 @@ R: a
 E: La correcta es la a). IDEA: si h es admisible, el valor f = g + h de cualquier nodo del camino óptimo nunca supera el coste óptimo C*. Así que A* siempre expande esos nodos antes que cualquier solución peor, y la primera solución que SACA es la óptima.
 CONDICIONES: espacio finito (o costes positivos) y h admisible. Para búsqueda en grafo hace falta además consistencia (o reabrir nodos).
 POR QUÉ NO LAS OTRAS: A* es completo si hay solución y los costes son positivos; no es la voraz (usa g además de h).
-b) Incorrecta. «Encuentra solución, pero no necesariamente óptima» no es la respuesta: la solución es «Encuentra una solución óptima». Mira arriba por qué.
-c) Incorrecta. «Puede no encontrar solución aunque exista» no es la respuesta: la solución es «Encuentra una solución óptima». Mira arriba por qué.
-d) Incorrecta. «Es idéntica a la búsqueda voraz» no es la respuesta: la solución es «Encuentra una solución óptima». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+b) Incorrecta. Esa limitación puede aparecer con heurísticas que sobrestiman. Con la admisible, un camino óptimo pendiente no queda detrás de una meta más cara.
+c) Incorrecta. Con ramificación finita y costes de paso positivos acotados lejos de cero, A* puede alcanzar una solución si existe.
+d) Incorrecta. A* suma coste pagado y estimación restante. La búsqueda voraz solo usa esta última.
+Fuente: AIMA, 4.ª ed., §§ 3.5–3.6, búsqueda informada y heurísticas.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -234,10 +234,10 @@ R: c
 E: La correcta es la c). IDEA (AIMA): se dice que h₂ DOMINA a h₁ si h₂(n) ≥ h₁(n) para todo n. Entonces h₂ está más cerca del coste real (sin pasarse) y A* con h₂ expande un conjunto de nodos que está dentro del que expandiría con h₁. Mejor heurística (sin pasarse) = menos trabajo.
 EJEMPLO EN LOOPOVER: Manhattan admisible vs h = 0: la primera domina (siempre ≥ 0), y A* con ella expande muchos menos nodos.
 LAS OTRAS son falsas: seguir siendo admisible mantiene la optimalidad.
-a) Incorrecta. «No se puede comparar» no es la respuesta: la solución es «Expande como mucho los mismos nodos que con h₁ (h₂ domina a h₁)». Mira arriba por qué.
-b) Incorrecta. «Deja de ser óptimo» no es la respuesta: la solución es «Expande como mucho los mismos nodos que con h₁ (h₂ domina a h₁)». Mira arriba por qué.
-d) Incorrecta. «Expande más nodos que con h₁» no es la respuesta: la solución es «Expande como mucho los mismos nodos que con h₁ (h₂ domina a h₁)». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. Se pueden comparar punto a punto: la desigualdad dada es precisamente la condición de dominancia.
+b) Incorrecta. h₂ sigue siendo admisible, así que conserva la garantía de optimalidad de A* en las condiciones habituales.
+d) Incorrecta. La cota más ajustada reduce el conjunto de nodos con prioridad estrictamente inferior al coste óptimo.
+Fuente: AIMA, 4.ª ed., §§ 3.5–3.6, búsqueda informada y heurísticas.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -250,10 +250,10 @@ R: b
 E: La correcta es la b). IDEA: si cada una es ≤ h* (cota inferior), el máximo de dos números ≤ h* también es ≤ h*: sigue siendo admisible, y es MEJOR (más informada) que cada una por separado.
 LA SUMA: h₁ + h₂ puede pasarse de h* si las dos «cuentan» las mismas acciones (cuentan dos veces lo mismo). Por ejemplo, en Loopover, Σdf y Σdc se pueden mejorar con la MISMA acción; sumarlas sobrestima (es la Manhattan toroidal, no admisible).
 Por eso las PDB suma (PDB_8_SUMA) del lab no son admisibles: una acción mueve fichas de los dos patrones.
-a) Incorrecta. «Ninguna lo es» no es la respuesta: la solución es «El máximo sigue siendo admisible; la suma puede no serlo». Mira arriba por qué.
-c) Incorrecta. «La suma es admisible y el máximo no» no es la respuesta: la solución es «El máximo sigue siendo admisible; la suma puede no serlo». Mira arriba por qué.
-d) Incorrecta. «Las dos son siempre admisibles» no es la respuesta: la solución es «El máximo sigue siendo admisible; la suma puede no serlo». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. El máximo toma una de las dos cotas inferiores y por ello también queda por debajo del coste real.
+c) Incorrecta. La suma puede contar dos veces el mismo esfuerzo. El máximo solo toma una de las estimaciones.
+d) Incorrecta. Dos cotas de 4 para un coste real de 5 son admisibles por separado. Su suma, 8, ya no lo es.
+Fuente: AIMA, 4.ª ed., §§ 3.5–3.6, búsqueda informada y heurísticas.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -267,10 +267,10 @@ E: La correcta es la a). IDEA (desigualdad triangular): estimar desde n no puede
 CONSECUENCIA: en búsqueda en grafo, A* con h consistente es óptimo (la primera vez que saca un nodo ya tiene su mejor g).
 TODA consistente es admisible (pero no al revés).
 Las otras opciones son falsas: una h constante no tiene por qué ser consistente; una h mayor que el coste real es inadmisible.
-b) Incorrecta. «Una que es mayor que el coste real» no es la respuesta: la solución es «Una que cumple h(n) ≤ c(n,a,n’) + h(n’) para cada arista; toda heurística consistente es admisible». Mira arriba por qué.
-c) Incorrecta. «Una que solo se calcula una vez al principio» no es la respuesta: la solución es «Una que cumple h(n) ≤ c(n,a,n’) + h(n’) para cada arista; toda heurística consistente es admisible». Mira arriba por qué.
-d) Incorrecta. «Una que siempre vale lo mismo en todos los nodos» no es la respuesta: la solución es «Una que cumple h(n) ≤ c(n,a,n’) + h(n’) para cada arista; toda heurística consistente es admisible». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+b) Incorrecta. Superar el coste real incumple la admisibilidad y con ello la consistencia con h(meta) = 0.
+c) Incorrecta. La consistencia se comprueba entre nodos vecinos y no depende de cuándo se calcula.
+d) Incorrecta. Puede dar valores distintos según la posición. Se exige que respeten el coste de cada arista.
+Fuente: AIMA, 4.ª ed., §§ 3.5–3.6, búsqueda informada y heurísticas.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -283,10 +283,10 @@ R: d
 E: La correcta es la d). IDEA: una PDB simplifica el problema quedándose solo con algunas fichas («el patrón») e ignorando las demás. Se calcula UNA vez, por búsqueda hacia atrás desde la meta, el coste exacto de colocar esas fichas desde cada configuración posible. Después sirve como heurística: h(n) = valor de la tabla para el patrón de n.
 ES ADMISIBLE porque resolver solo parte de las fichas nunca cuesta más que resolverlas todas. Se pueden combinar con el MÁXIMO (admisible); con la SUMA, no siempre (una acción mueve fichas de varios patrones).
 LAS OTRAS: «visitados» es la lista de cerrados; las acciones aplicables son los sucesores.
-a) Incorrecta. «Una tabla con el coste exacto de resolver TODO el problema» no es la respuesta: la solución es «Una tabla precalculada con el coste exacto de resolver un subproblema (por ejemplo, solo unas fichas), usada como heurística». Mira arriba por qué.
-b) Incorrecta. «La lista de acciones aplicables en cada estado» no es la respuesta: la solución es «Una tabla precalculada con el coste exacto de resolver un subproblema (por ejemplo, solo unas fichas), usada como heurística». Mira arriba por qué.
-c) Incorrecta. «Un archivo con todos los tableros visitados» no es la respuesta: la solución es «Una tabla precalculada con el coste exacto de resolver un subproblema (por ejemplo, solo unas fichas), usada como heurística». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. Guardar el coste del tablero completo sería resolver el problema entero para cada posición. El patrón conserva solo una parte.
+b) Incorrecta. Una lista de acciones describe la dinámica del tablero. La base guarda distancias a la meta del patrón.
+c) Incorrecta. Un registro de visitas dice qué se exploró, pero no cuánto falta para completar el patrón.
+Fuente: AIMA, 4.ª ed., §§ 3.5–3.6, búsqueda informada y heurísticas.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -301,10 +301,10 @@ CUENTA: U = −1 − 0,9 − 0,81 − 0,729 = −3,439.
  (= −(1 − γ⁴)/(1 − γ) = −(1 − 0,6561)/0,1 = −3,439)
 ERRORES: «−4» es no descontar (valdría para γ = 1: U = −h*). «−3,0951» es descontar ya la primera recompensa (la primera va con γ⁰ = 1). «−0,6561» es quedarse solo con el último término.
 CONEXIÓN: con γ = 1 y r = −1, U(s) = −h*(s): la utilidad es el coste real cambiado de signo. Una heurística admisible es la que cumple h(s) ≤ −U(s).
-a) Incorrecta. «−4» no es la respuesta: la solución es «−3,439». Mira arriba por qué.
-c) Incorrecta. «−3,095» no es la respuesta: la solución es «−3,439». Mira arriba por qué.
-d) Incorrecta. «−0,6561» no es la respuesta: la solución es «−3,439». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. −4 corresponde a contar las cuatro penalizaciones sin descuento.
+c) Incorrecta. La suma correcta incluye −1, −0,9, −0,81 y −0,729. −3,095 no recoge esos cuatro pesos.
+d) Incorrecta. −0,6561 sería un cobro individual de −1 descontado cuatro veces. No es el total de los cuatro cobros.
+Fuente: AIMA, 4.ª ed., §§ 16.1–16.2, decisiones secuenciales.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -318,10 +318,10 @@ E: La correcta es la c). IDEA: Q(s,a) = Σ P(s’|s,a)·[R + γ·U(s’)]. En Lo
  Q(s,a) = R + γ·U(s’) = −1 + 0,9 · (−2,71) = −1 − 2,439 = −3,439.
 COMPRUEBA: es el mismo valor que U de un tablero a 4 acciones (−3,439): ¡coherente!
 ERRORES: «−3,71» olvida el γ. «−2,439» olvida la recompensa de esta acción. «−2,71» ignora R y γ (es U(s’) a secas).
-a) Incorrecta. «−2,439» no es la respuesta: la solución es «−3,439». Mira arriba por qué.
-b) Incorrecta. «−2,71» no es la respuesta: la solución es «−3,439». Mira arriba por qué.
-d) Incorrecta. «−3,71» no es la respuesta: la solución es «−3,439». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. −2,439 es el valor futuro tras multiplicar por 0,9. Falta el coste inmediato de −1.
+b) Incorrecta. −2,71 es el valor dado para el destino. Falta descontarlo y añadir el coste de llegar.
+d) Incorrecta. −3,71 resultaría de sumar el coste al valor del destino sin descontarlo.
+Fuente: AIMA, 4.ª ed., §§ 16.1–16.2, decisiones secuenciales.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -337,10 +337,10 @@ E: La correcta es la a). Paso a paso (regla TD: U ← U + α·[R + γ·U(s’) �
  3) Nuevo U(s) = −3 + 0,5 · (−0,439) = −3,2195 ≈ −3,219 (redondeado a 3 decimales).
 ERRORES: «−3,439» es no aplicar α (α = 1). «−3,355» se olvida el γ. «−3» es no cambiar nada (α = 0).
 NOTA: en Loopover (determinista) el TD converge sin ruido a U = −(1 − γᵈ)/(1 − γ); aquí U(s) debería acabar en −3,439.
-b) Incorrecta. «−3,355» no es la respuesta: la solución es «−3,219». Mira arriba por qué.
-c) Incorrecta. «−3» no es la respuesta: la solución es «−3,219». Mira arriba por qué.
-d) Incorrecta. «−3,439» no es la respuesta: la solución es «−3,219». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+b) Incorrecta. −3,355 es la mitad entre −3 y −3,71. Ese objetivo olvida el descuento del futuro.
+c) Incorrecta. −3 es la estimación inicial. El objetivo es inferior, así que baja.
+d) Incorrecta. −3,439 es el objetivo completo. Con tasa 0,5 solo se toma la mitad de la diferencia.
+Fuente: AIMA, 4.ª ed., §§ 23.2.3 y 23.3.3, diferencias temporales y Q-learning.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -356,10 +356,10 @@ E: La correcta es la a). Paso a paso (Q ← Q + α·[R + γ·max Q(s’,·) − 
  3) Nuevo Q = −6 + 0,5 · 2,3 = −4,85.
 ERRORES: «−5,000» es olvidar el γ (−1 − 3 = −4; −6 + 0,5·2). «−3,700» es no aplicar α. «−4,350» es olvidar la recompensa R.
 POR QUÉ NO SE USA ASÍ EN LOOPOVER REAL: la tabla Q tendría |S|·|A| ≈ 10¹³ · 32 casillas; no cabe en memoria.
-b) Incorrecta. «−3,700» no es la respuesta: la solución es «−4,850». Mira arriba por qué.
-c) Incorrecta. «−4,350» no es la respuesta: la solución es «−4,850». Mira arriba por qué.
-d) Incorrecta. «−5,000» no es la respuesta: la solución es «−4,850». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+b) Incorrecta. −3,700 es el objetivo entero. Se copiaría con α = 1.
+c) Incorrecta. −4,350 no es el punto medio entre −6 y −3,7. El cambio debe ser 1,15.
+d) Incorrecta. −5 es el punto medio con −4. Ese objetivo no aplica el descuento de 0,9.
+Fuente: AIMA, 4.ª ed., §§ 23.2.3 y 23.3.3, diferencias temporales y Q-learning.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -372,10 +372,10 @@ R: b
 E: La correcta es la b). IDEA: una POLÍTICA (qué hacer en cada estado) hace falta cuando el resultado de las acciones es incierto y puedes acabar en estados distintos del previsto (como en el 4×3). En un entorno DETERMINISTA, sabes exactamente a dónde llegas, así que basta una secuencia de acciones: un plan.
 LOOPOVER es un MDP «degenerado»: P(s’|s,a) = 1 para un solo s’. A* encuentra el plan óptimo desde un tablero inicial; una política óptima te daría el plan desde CUALQUIER tablero (pero no cabe: 10¹³ estados).
 ERRORES: Loopover sí cumple Markov (el tablero lo resume todo) y es totalmente observable. Las recompensas son −1 por acción, no positivas.
-a) Incorrecta. «Porque tiene recompensas positivas» no es la respuesta: la solución es «Porque es determinista: cada acción lleva a un único tablero, así que no hay sorpresas que obliguen a decidir según lo que ocurra». Mira arriba por qué.
-c) Incorrecta. «Porque no cumple la propiedad de Markov» no es la respuesta: la solución es «Porque es determinista: cada acción lleva a un único tablero, así que no hay sorpresas que obliguen a decidir según lo que ocurra». Mira arriba por qué.
-d) Incorrecta. «Porque el tablero es parcialmente observable» no es la respuesta: la solución es «Porque es determinista: cada acción lleva a un único tablero, así que no hay sorpresas que obliguen a decidir según lo que ocurra». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. Puede planearse aunque cada acción tenga un coste. Importa que el tablero resultante sea predecible.
+c) Incorrecta. El tablero actual basta para determinar con exactitud qué hará la acción elegida, por lo que cumple la propiedad de Markov.
+d) Incorrecta. La práctica representa todo el tablero. El plan puede calcularse con las posiciones de todas las fichas.
+Fuente: Práctica de Loopover, Estado.java, método aplicar. AIMA, 4.ª ed., §§ 16.1–16.2, decisiones secuenciales.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -388,10 +388,10 @@ R: a
 E: La correcta es la a). IDEA: cada paso elige una acción al azar con probabilidad 1/32 y la aplica. El tablero siguiente depende SOLO del actual y de la acción sorteada: eso es la propiedad de Markov. Y como la política «elegir al azar» es fija y no depende de nada más, lo que queda es una CADENA DE MARKOV de tableros.
 CÁLCULOS ÚTILES: desde el tablero resuelto, cada uno de los 32 vecinos sale con probabilidad 1/32. Tras DOS acciones, la probabilidad de volver al tablero resuelto es 0 (FC− no deshace FC+: el grafo es dirigido y los 1024 tableros a distancia 2 son todos distintos de la meta).
 NO ES un plan ni una política óptima (eso busca la meta; aquí se aleja al azar) ni una PDB.
-b) Incorrecta. «Una base de datos de patrones» no es la respuesta: la solución es «Una cadena de Markov: cada tablero depende solo del anterior (y de la acción elegida al azar)». Mira arriba por qué.
-c) Incorrecta. «Una política óptima» no es la respuesta: la solución es «Una cadena de Markov: cada tablero depende solo del anterior (y de la acción elegida al azar)». Mira arriba por qué.
-d) Incorrecta. «Un plan óptimo» no es la respuesta: la solución es «Una cadena de Markov: cada tablero depende solo del anterior (y de la acción elegida al azar)». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+b) Incorrecta. Una base de patrones guarda distancias para configuraciones simplificadas. Aquí se generan tableros sucesivos.
+c) Incorrecta. Sortear una acción cada vez no persigue un objetivo óptimo. Describe cómo se mueve el tablero.
+d) Incorrecta. La secuencia se elige al azar. No se calcula una ruta hacia una meta.
+Fuente: Práctica de Loopover, Estado.java, método aplicar. AIMA, 4.ª ed., §§ 16.1–16.2, decisiones secuenciales.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -404,10 +404,10 @@ R: a
 E: La correcta es la a). IDEA: para ser Markov, el estado tiene que bastar para predecir el siguiente. Con «3 fichas bien colocadas» no sabes CUÁLES ni cómo están las demás. Aplicas FC+ a dos tableros distintos con 3 bien colocadas y puedes pasar a 5 en uno y a 2 en el otro: no es predecible.
 POR ESO el estado es el TABLERO COMPLETO (la permutación de las 16 fichas). Con él, el siguiente tablero queda determinado.
 OJO: ser determinista no basta: Markov habla de qué información contiene el estado, no de si hay azar. γ no tiene nada que ver.
-b) Incorrecta. «Sí, igual que con el tablero completo» no es la respuesta: la solución es «No: dos tableros con el mismo número de fichas bien colocadas pueden dar resultados distintos al mover». Mira arriba por qué.
-c) Incorrecta. «Sí, pero solo si γ = 1» no es la respuesta: la solución es «No: dos tableros con el mismo número de fichas bien colocadas pueden dar resultados distintos al mover». Mira arriba por qué.
-d) Incorrecta. «Sí, porque el entorno es determinista» no es la respuesta: la solución es «No: dos tableros con el mismo número de fichas bien colocadas pueden dar resultados distintos al mover». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+b) Incorrecta. El tablero completo distingue qué fichas ocupan cada casilla. El recuento mezcla tableros que reaccionan de forma distinta.
+c) Incorrecta. γ pesa los premios futuros. No recupera las posiciones de las fichas que el recuento oculta.
+d) Incorrecta. La acción tiene un resultado único desde un tablero concreto. El recuento no identifica ese tablero.
+Fuente: Práctica de Loopover, Estado.java, método aplicar. AIMA, 4.ª ed., §§ 16.1–16.2, decisiones secuenciales.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -420,10 +420,10 @@ R: d
 E: La correcta es la d). IDEA: una recompensa DISPERSA aparece solo en muy pocos estados. En Loopover hay unos 10¹³ tableros y UNO solo es la meta; un agente que prueba acciones al azar casi nunca la encuentra, así que casi nunca ve una recompensa y no tiene nada de qué aprender (Q-learning se atasca).
 El libro lo dice: Q-learning «no tiene forma de mirar al futuro, y puede tener dificultades cuando las recompensas son dispersas y hay que construir secuencias largas».
 SOLUCIÓN: dar una recompensa «de pista» (reward shaping), por ejemplo con una heurística como potencial.
-a) Incorrecta. «Horizonte finito» no es la respuesta: la solución es «Recompensas dispersas (sparse rewards): explorando al azar casi nunca se llega a la meta, así que casi nunca hay señal para aprender». Mira arriba por qué.
-b) Incorrecta. «Política estacionaria» no es la respuesta: la solución es «Recompensas dispersas (sparse rewards): explorando al azar casi nunca se llega a la meta, así que casi nunca hay señal para aprender». Mira arriba por qué.
-c) Incorrecta. «Recompensas densas» no es la respuesta: la solución es «Recompensas dispersas (sparse rewards): explorando al azar casi nunca se llega a la meta, así que casi nunca hay señal para aprender». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. Tener un horizonte finito sería detener el proceso tras un número máximo de pasos. Solo premiar en la meta no impone ese límite.
+b) Incorrecta. Una política estacionaria elige según el tablero sin depender del turno. Lo que cambia aquí es cuándo se cobra.
+c) Incorrecta. Una recompensa densa aportaría información en muchos pasos. Aquí casi todas las transiciones dan cero.
+Fuente: Práctica de Loopover, Estado.java, método aplicar. AIMA, 4.ª ed., §§ 23.2.3 y 23.3.3, diferencias temporales y Q-learning.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -436,10 +436,10 @@ R: b
 E: La correcta es la b). IDEA (AIMA 16.1.3): sumar a la recompensa un término de la forma γΦ(s’) − Φ(s) no cambia la política óptima, sea cual sea Φ. Es como dar «una pequeña golosina por cada paso en la buena dirección»: el agente aprende mucho más rápido, pero lo que es óptimo sigue siendo lo mismo.
 SI Φ(s) = −h(s) (menos la heurística), cada acción que acerca al tablero a la meta recibe un extra positivo. Ayuda a resolver el problema de las recompensas dispersas.
 ERROR: pensar que cambiar la recompensa siempre cambia la política. Solo ocurre con cambios que no sean de esta forma (o transformaciones afines con m > 0, que tampoco la cambian).
-a) Incorrecta. «Se vuelve estocástica» no es la respuesta: la solución es «No cambia (teorema de shaping): solo se «guía» más al agente sin alterar cuál es la mejor política». Mira arriba por qué.
-c) Incorrecta. «Deja de existir» no es la respuesta: la solución es «No cambia (teorema de shaping): solo se «guía» más al agente sin alterar cuál es la mejor política». Mira arriba por qué.
-d) Incorrecta. «Cambia siempre, porque las recompensas son otras» no es la respuesta: la solución es «No cambia (teorema de shaping): solo se «guía» más al agente sin alterar cuál es la mejor política». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. La fórmula cambia los premios, no introduce azar en los movimientos ni obliga a sortear la acción.
+c) Incorrecta. Los planes siguen existiendo. Desde un tablero inicial su orden por recompensa total se conserva.
+d) Incorrecta. Cambiar premios arbitrariamente sí puede cambiar la mejor política. El término de potencial tiene una forma que conserva el orden.
+Fuente: AIMA, 4.ª ed., § 16.1.3, ecuación 16.9.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -452,10 +452,10 @@ R: c
 E: La correcta es la c). IDEA (16.1.1): una política IMPROPIA es la que no garantiza llegar a un estado terminal. Con recompensas positivas, podría acumular infinito y romper los algoritmos. Pero en Loopover cada paso da −1: dar vueltas para siempre vale −∞, peor que cualquier política que llegue a la meta. Así que la óptima es propia y se puede usar γ = 1.
 POR ESO U(s) = −h*(s) con γ = 1 (la utilidad es el coste real cambiado de signo).
 ERRORES: lo de +∞ solo ocurriría con recompensas POSITIVAS por vivir; Loopover sí tiene recompensas (−1), y la meta (tablero resuelto) es el estado terminal.
-a) Incorrecta. «Porque con γ = 1 las políticas infinitas valen +∞» no es la respuesta: la solución es «Porque esas políticas acumulan −∞ (−1 por paso, sin fin) y por tanto nunca son óptimas; la política óptima sí es propia (llega a la meta)». Mira arriba por qué.
-b) Incorrecta. «Porque Loopover no tiene recompensas» no es la respuesta: la solución es «Porque esas políticas acumulan −∞ (−1 por paso, sin fin) y por tanto nunca son óptimas; la política óptima sí es propia (llega a la meta)». Mira arriba por qué.
-d) Incorrecta. «Porque la meta no es un estado terminal» no es la respuesta: la solución es «Porque esas políticas acumulan −∞ (−1 por paso, sin fin) y por tanto nunca son óptimas; la política óptima sí es propia (llega a la meta)». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. La repetición de −1 sin descuento suma hacia −∞, que es peor que cualquier coste finito.
+b) Incorrecta. El modelo de la pregunta asigna una penalización de −1 a cada acción.
+d) Incorrecta. El tablero resuelto sí se trata como terminal. Al llegar, dejan de cobrarse penalizaciones.
+Fuente: AIMA, 4.ª ed., §§ 16.1–16.2, decisiones secuenciales.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -472,10 +472,10 @@ E: La correcta es la d). IDEA: U_k(s) = −mín(d, k) (d = distancia a la meta).
  • U₃: los que están a ≥ 3 pasos valen −3. Un tablero a distancia 5 vale −3 todavía (todavía no «sabe» que la meta está a 5).
 SE LLEGARÁ a −5 cuando k ≥ 5.
 ERRORES: «−5» es el valor FINAL (tras 5 o más vueltas). «0» sería U₀. «−1» sería U₁.
-a) Incorrecta. «−5» no es la respuesta: la solución es «−3». Mira arriba por qué.
-b) Incorrecta. «−1» no es la respuesta: la solución es «−3». Mira arriba por qué.
-c) Incorrecta. «0» no es la respuesta: la solución es «−3». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+a) Incorrecta. −5 es el valor final. Con tres vueltas aún se cuenta solo el coste de tres acciones.
+b) Incorrecta. −1 sería el valor tras la primera actualización si la meta no está a un paso.
+c) Incorrecta. Cero es la estimación inicial. Cada vuelta añade un coste mientras todavía no se pueda llegar a la meta.
+Fuente: AIMA, 4.ª ed., §§ 16.1–16.2, decisiones secuenciales.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -485,11 +485,11 @@ b) 64
 c) 32
 d) 16
 R: c
-E: La correcta es la c). 4 filas × 4 columnas × 2 sentidos.
-a) Incorrecta. «24» no es la respuesta: la solución es «32». Mira arriba por qué.
-b) Incorrecta. «64» no es la respuesta: la solución es «32». Mira arriba por qué.
-d) Incorrecta. «16» no es la respuesta: la solución es «32». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la c). Cada acción indica una de 4 filas, una de 4 columnas y un sentido común para los dos giros. Multiplicar 4·4·2 da 32 acciones. En un tablero con fichas distintas producen 32 sucesores distintos.
+a) Incorrecta. 24 no recoge las 16 parejas fila–columna con sus dos sentidos.
+b) Incorrecta. 64 saldría al elegir los dos sentidos por separado. La práctica usa un signo compartido.
+d) Incorrecta. 16 cuenta las parejas de fila y columna, pero no distingue sus dos sentidos.
+Fuente: Práctica de Loopover, Estado.java, método aplicar.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -499,11 +499,11 @@ b) Primero la fila a la derecha y luego la columna hacia abajo
 c) Primero la columna y luego la fila
 d) Fila a la izquierda y columna arriba
 R: b
-E: La correcta es la b). + = derecha y abajo, en ese orden.
-a) Incorrecta. «Solo la fila» no es la respuesta: la solución es «Primero la fila a la derecha y luego la columna hacia abajo». Mira arriba por qué.
-c) Incorrecta. «Primero la columna y luego la fila» no es la respuesta: la solución es «Primero la fila a la derecha y luego la columna hacia abajo». Mira arriba por qué.
-d) Incorrecta. «Fila a la izquierda y columna arriba» no es la respuesta: la solución es «Primero la fila a la derecha y luego la columna hacia abajo». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la b). F y C indican la fila y la columna. Con el signo + se desplaza primero la fila una casilla a la derecha y después la columna una casilla hacia abajo. Las piezas que salen por el borde reaparecen por el lado contrario.
+a) Incorrecta. Cada acción completa los dos giros, incluido el de columna.
+c) Incorrecta. Intercambiar el orden cambia qué pasa con la ficha que cruza la intersección.
+d) Incorrecta. Izquierda y arriba corresponden al signo −.
+Fuente: Práctica de Loopover, Estado.java, método aplicar.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -513,11 +513,11 @@ b) Solo en la fila 0
 c) Sí, siempre
 d) No: el grafo es dirigido
 R: d
-E: La correcta es la d). Cada acción es un 7-ciclo; FC− no es su inversa.
-a) Incorrecta. «Solo si F = C» no es la respuesta: la solución es «No: el grafo es dirigido». Mira arriba por qué.
-b) Incorrecta. «Solo en la fila 0» no es la respuesta: la solución es «No: el grafo es dirigido». Mira arriba por qué.
-c) Incorrecta. «Sí, siempre» no es la respuesta: la solución es «No: el grafo es dirigido». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la d). Para deshacer una acción compuesta hay que deshacer primero su último giro. Tras FC+, el inverso gira la columna hacia arriba y a continuación la fila a la izquierda. FC− hace esos giros en el orden de siempre y puede recolocar de otra manera las fichas de la intersección.
+a) Incorrecta. Una fila y una columna con el mismo índice también se cruzan y los giros conservan el mismo problema de orden.
+b) Incorrecta. La fila 0 también cruza la columna seleccionada. No es una excepción.
+c) Incorrecta. Cambiar ambos sentidos solo invierte cada giro aislado. Falta invertir también su orden.
+Fuente: Práctica de Loopover, Estado.java, método aplicar.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -527,11 +527,11 @@ b) 2¹⁶
 c) 16!/2
 d) 16!
 R: c
-E: La correcta es la c). Solo las permutaciones pares.
-a) Incorrecta. «32¹⁰» no es la respuesta: la solución es «16!/2». Mira arriba por qué.
-b) Incorrecta. «2¹⁶» no es la respuesta: la solución es «16!/2». Mira arriba por qué.
-d) Incorrecta. «16!» no es la respuesta: la solución es «16!/2». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la c). Cada giro de cuatro fichas equivale a tres intercambios, y una acción suma dos giros, seis intercambios. Se conserva así la paridad: si sales del tablero ordenado solo alcanzas permutaciones pares. La cifra 16!/2 también requiere demostrar que esos movimientos generan todas las permutaciones pares.
+a) Incorrecta. 32¹⁰ cuenta secuencias de diez acciones. Distintas secuencias pueden llevar al mismo tablero.
+b) Incorrecta. 2¹⁶ cuenta elecciones binarias. Las 16 fichas distintas pueden aparecer en muchos órdenes.
+d) Incorrecta. 16! incluye también las permutaciones impares, a las que no se llega mediante estos giros desde la meta.
+Fuente: Práctica de Loopover, Estado.java, método aplicar. Permutaciones del tablero, cálculo a partir de las reglas de la práctica.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -541,11 +541,11 @@ b) 0
 c) 1
 d) 2
 R: c
-E: La correcta es la c). mín(3, 4 − 3) = 1.
-a) Incorrecta. «3» no es la respuesta: la solución es «1». Mira arriba por qué.
-b) Incorrecta. «0» no es la respuesta: la solución es «1». Mira arriba por qué.
-d) Incorrecta. «2» no es la respuesta: la solución es «1». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la c). La distancia toroidal permite cruzar el borde. Desde la columna 0 se pasa a la 3 con un solo paso a la izquierda, que es más corto que ir tres pasos a la derecha.
+a) Incorrecta. 3 es la distancia si se prohíbe cruzar el borde.
+b) Incorrecta. Son dos columnas distintas. Cero solo sale al comparar una columna consigo misma.
+d) Incorrecta. Dos es la mayor distancia posible en un eje de cuatro casillas, pero estas dos son vecinas.
+Fuente: Práctica de Loopover, Heuristicas.java, métodos de distancia y Manhattan.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -555,11 +555,11 @@ b) 3
 c) 1
 d) 9
 R: a
-E: La correcta es la a). máx(⌈6/4⌉, ⌈3/4⌉) = máx(2, 1) = 2.
-b) Incorrecta. «3» no es la respuesta: la solución es «2». Mira arriba por qué.
-c) Incorrecta. «1» no es la respuesta: la solución es «2». Mira arriba por qué.
-d) Incorrecta. «9» no es la respuesta: la solución es «2». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la a). Se divide cada suma por 4, porque una acción puede mover cuatro fichas de cada eje un paso. Para las filas, 6/4 exige al menos 2 acciones al redondear arriba. Para las columnas, 3/4 exige 1. Deben cumplirse las dos cotas, así que se toma la mayor.
+b) Incorrecta. 3 suma las cotas 2 y 1 aunque un solo movimiento puede avanzar en ambos ejes.
+c) Incorrecta. 1 solo cubre la cota de columna. Una acción no puede quitar seis unidades de fila.
+d) Incorrecta. 9 suma las distancias sin dividir por el avance máximo por acción.
+Fuente: Práctica de Loopover, Heuristicas.java, métodos de distancia y Manhattan.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -569,11 +569,11 @@ b) 2
 c) 9
 d) 3
 R: c
-E: La correcta es la c). 6 + 3 = 9.
-a) Incorrecta. «6» no es la respuesta: la solución es «9». Mira arriba por qué.
-b) Incorrecta. «2» no es la respuesta: la solución es «9». Mira arriba por qué.
-d) Incorrecta. «3» no es la respuesta: la solución es «9». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la c). La Manhattan toroidal suma las distancias verticales y horizontales de todas las fichas. En este caso vale 6 + 3 = 9. El ajuste por avance simultáneo se usa en la variante admisible.
+a) Incorrecta. 6 solo cuenta las distancias verticales.
+b) Incorrecta. 2 es el resultado de aplicar la corrección de la variante admisible, que aquí no se pide.
+d) Incorrecta. 3 solo cuenta los pasos de columna.
+Fuente: Práctica de Loopover, Heuristicas.java, métodos de distancia y Manhattan.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -583,11 +583,11 @@ b) Porque hay 4 heurísticas
 c) Porque el tablero tiene 4 filas
 d) Por costumbre
 R: a
-E: La correcta es la a). Gira una fila (4 fichas) y una columna (4 fichas).
-b) Incorrecta. «Porque hay 4 heurísticas» no es la respuesta: la solución es «Porque una acción acerca como mucho 4 fichas en cada eje». Mira arriba por qué.
-c) Incorrecta. «Porque el tablero tiene 4 filas» no es la respuesta: la solución es «Porque una acción acerca como mucho 4 fichas en cada eje». Mira arriba por qué.
-d) Incorrecta. «Por costumbre» no es la respuesta: la solución es «Porque una acción acerca como mucho 4 fichas en cada eje». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la a). Al girar una columna se mueven hasta cuatro fichas una casilla en vertical. Al girar una fila se mueven hasta cuatro una casilla en horizontal. Dividir por 4 estima el mínimo de acciones necesario para reducir la suma de uno de esos ejes.
+b) Incorrecta. La fórmula se deduce de las fichas que puede mover un giro, no del número de heurísticas disponibles.
+c) Incorrecta. Que haya cuatro filas coincide con la longitud de las columnas. La razón operativa es que un giro mueve cuatro fichas.
+d) Incorrecta. La división hace que la cota respete el avance máximo de una acción.
+Fuente: Práctica de Loopover, Heuristicas.java, métodos de distancia y Manhattan.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -597,11 +597,11 @@ b) 2 y 2
 c) 2 y 0
 d) 1 y 1
 R: b
-E: La correcta es la b). Va en (1,1) y está en (3,3): mín(2,2) = 2 en cada eje.
-a) Incorrecta. «3 y 3» no es la respuesta: la solución es «2 y 2». Mira arriba por qué.
-c) Incorrecta. «2 y 0» no es la respuesta: la solución es «2 y 2». Mira arriba por qué.
-d) Incorrecta. «1 y 1» no es la respuesta: la solución es «2 y 2». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la b). La ficha 05 tiene destino (1,1) al numerar las casillas por filas de cuatro en cuatro. La casilla 15 es (3,3). En ambos ejes hay dos pasos tanto por dentro como cruzando el borde, de modo que las dos distancias son 2.
+a) Incorrecta. La diferencia absoluta entre 1 y 3 es 2, no 3.
+c) Incorrecta. Las columnas 1 y 3 tampoco coinciden. En horizontal faltan dos pasos.
+d) Incorrecta. Cruzar el borde no acorta la separación de dos pasos entre 1 y 3.
+Fuente: Práctica de Loopover, Heuristicas.java, métodos de distancia y Manhattan.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -611,11 +611,11 @@ b) Nunca sobreestima el coste real
 c) Puede sobreestimar un poco
 d) Es la suma de todas
 R: b
-E: La correcta es la b). h(n) ≤ h*(n).
-a) Incorrecta. «Siempre es exacta» no es la respuesta: la solución es «Nunca sobreestima el coste real». Mira arriba por qué.
-c) Incorrecta. «Puede sobreestimar un poco» no es la respuesta: la solución es «Nunca sobreestima el coste real». Mira arriba por qué.
-d) Incorrecta. «Es la suma de todas» no es la respuesta: la solución es «Nunca sobreestima el coste real». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la b). Una heurística es una estimación de lo que falta para llegar a la meta. Es admisible cuando nunca da una cifra mayor que el coste mínimo real. Por ejemplo, estimar 2 cuando hacen falta 5 acciones sigue siendo admisible.
+a) Incorrecta. Puede quedarse por debajo del coste real y continuar siendo admisible.
+c) Incorrecta. Sobrepasar el coste real, incluso por poco, incumple la condición.
+d) Incorrecta. Sumar estimaciones puede contar dos veces el mismo trabajo y pasar del coste real.
+Fuente: AIMA, 4.ª ed., §§ 3.5–3.6, búsqueda informada y heurísticas.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -625,11 +625,11 @@ b) Puede no encontrar solución
 c) Encuentra la solución óptima
 d) Es igual que voraz
 R: c
-E: La correcta es la c). Admisible → A* óptimo.
-a) Incorrecta. «No usa g» no es la respuesta: la solución es «Encuentra la solución óptima». Mira arriba por qué.
-b) Incorrecta. «Puede no encontrar solución» no es la respuesta: la solución es «Encuentra la solución óptima». Mira arriba por qué.
-d) Incorrecta. «Es igual que voraz» no es la respuesta: la solución es «Encuentra la solución óptima». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la c). A* ordena los nodos por el coste ya pagado más una estimación de lo que falta. Si la estimación es admisible, un camino óptimo que sigue pendiente no parece más caro que una solución peor. En árbol esto basta para la optimalidad en las condiciones habituales; en grafo hay que reabrir estados mejorados o usar una heurística consistente.
+a) Incorrecta. g es precisamente el coste ya pagado que A* suma a la estimación.
+b) Incorrecta. Con ramificación finita y costes no nulos acotados por abajo, la heurística admisible permite hallar una solución si existe.
+d) Incorrecta. La búsqueda voraz usa solo la estimación que falta. A* incorpora también lo que ya ha costado llegar.
+Fuente: AIMA, 4.ª ed., §§ 3.5–3.6, búsqueda informada y heurísticas.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -639,11 +639,11 @@ b) g + h
 c) g
 d) la profundidad
 R: a
-E: La correcta es la a). f = h.
-b) Incorrecta. «g + h» no es la respuesta: la solución es «h». Mira arriba por qué.
-c) Incorrecta. «g» no es la respuesta: la solución es «h». Mira arriba por qué.
-d) Incorrecta. «la profundidad» no es la respuesta: la solución es «h». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la a). La frontera contiene los nodos ya descubiertos que aún se pueden explorar. La búsqueda voraz elige el de menor h, la estimación de lo que falta hasta la meta.
+b) Incorrecta. Esta suma es el criterio de A*. Incluye el coste acumulado.
+c) Incorrecta. Ordenar solo por g corresponde a coste uniforme.
+d) Incorrecta. La profundidad es el número de pasos desde la raíz. La búsqueda voraz ordena según una estimación del futuro.
+Fuente: AIMA, 4.ª ed., §§ 3.5–3.6, búsqueda informada y heurísticas.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -653,11 +653,11 @@ b) Es admisible
 c) No se puede calcular
 d) No es admisible y puede dar soluciones no óptimas
 R: d
-E: La correcta es la d). Una acción mueve fichas de los dos patrones: se cuenta dos veces.
-a) Incorrecta. «Es igual que Manhattan» no es la respuesta: la solución es «No es admisible y puede dar soluciones no óptimas». Mira arriba por qué.
-b) Incorrecta. «Es admisible» no es la respuesta: la solución es «No es admisible y puede dar soluciones no óptimas». Mira arriba por qué.
-c) Incorrecta. «No se puede calcular» no es la respuesta: la solución es «No es admisible y puede dar soluciones no óptimas». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la d). Cada tabla de patrones guarda el mínimo de acciones para colocar su grupo de fichas. Un solo giro puede ayudar a colocar fichas pares e impares a la vez. Si ambos patrones cobran ese giro entero, la suma puede estimar dos acciones cuando basta una.
+a) Incorrecta. Manhattan mide separaciones de posiciones. Las tablas de patrones guardan costes de problemas simplificados.
+b) Incorrecta. Aunque cada tabla por separado sea una cota, sumarlas exige repartir los costes sin contarlos dos veces.
+c) Incorrecta. La práctica sí implementa la suma. El problema es su garantía de optimalidad.
+Fuente: Práctica de Loopover, HeuristicasPBD.java, PBD_8_SUMA. AIMA, 4.ª ed., § 3.6, bases de patrones.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -667,11 +667,11 @@ b) Siempre 0
 c) La suma
 d) No admisible
 R: a
-E: La correcta es la a). Sigue siendo cota inferior.
-b) Incorrecta. «Siempre 0» no es la respuesta: la solución es «Admisible». Mira arriba por qué.
-c) Incorrecta. «La suma» no es la respuesta: la solución es «Admisible». Mira arriba por qué.
-d) Incorrecta. «No admisible» no es la respuesta: la solución es «Admisible». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la a). Una estimación admisible nunca supera el coste mínimo real. Como las dos cumplen esa condición, la mayor de ellas también la cumple. Por ejemplo, ante un coste real de 6, tomar el máximo de 3 y 5 da 5, que sigue por debajo.
+b) Incorrecta. Si alguna estimación es positiva, el máximo también lo será.
+c) Incorrecta. El máximo escoge un valor. La suma puede ser mayor que ambos y superar el coste mínimo real.
+d) Incorrecta. Escoger la mayor de dos cotas inferiores no puede dejar atrás el valor que ambas acotan.
+Fuente: AIMA, 4.ª ed., §§ 3.5–3.6, búsqueda informada y heurísticas.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -681,11 +681,11 @@ b) La raíz
 c) El nodo de menor f
 d) Un nodo al azar
 R: a
-E: La correcta es la a). Y el padre guarda su f.
-b) Incorrecta. «La raíz» no es la respuesta: la solución es «La peor hoja (mayor f) que no sea la raíz». Mira arriba por qué.
-c) Incorrecta. «El nodo de menor f» no es la respuesta: la solución es «La peor hoja (mayor f) que no sea la raíz». Mira arriba por qué.
-d) Incorrecta. «Un nodo al azar» no es la respuesta: la solución es «La peor hoja (mayor f) que no sea la raíz». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la a). SMA* es una búsqueda que limita la memoria. Cuando se llena, borra una hoja con el mayor f, el coste estimado de una solución que pase por ella, y deja anotado su valor en el padre para poder reconsiderarla. La raíz sirve de punto de partida y no se descarta.
+b) Incorrecta. Borrar la raíz eliminaría el punto desde el que se puede reconstruir el árbol.
+c) Incorrecta. El menor f es el candidato más prometedor para continuar. Se hace espacio eliminando uno de los de peor prioridad.
+d) Incorrecta. La regla selecciona una hoja de peor f para conservar la información más prometedora.
+Fuente: AIMA, 4.ª ed., § 3.5, búsqueda con memoria limitada (SMA*).
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -695,11 +695,11 @@ b) MIN
 c) MAX
 d) Aleatorio
 R: b
-E: La correcta es la b). Nivel 0 = MIN: tiene el mínimo.
-a) Incorrecta. «Da igual» no es la respuesta: la solución es «MIN». Mira arriba por qué.
-c) Incorrecta. «MAX» no es la respuesta: la solución es «MIN». Mira arriba por qué.
-d) Incorrecta. «Aleatorio» no es la respuesta: la solución es «MIN». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la b). Un min-max heap es un árbol que alterna niveles de mínimos y máximos. La raíz tiene profundidad 0, nivel MIN, y su valor es menor o igual que el de todos sus descendientes.
+a) Incorrecta. La alternancia sí es importante: empieza por el mínimo en la convención del ejercicio.
+c) Incorrecta. MAX empieza en los hijos de la raíz, a profundidad 1.
+d) Incorrecta. El tipo del nivel depende de la profundidad y no se sortea.
+Fuente: Práctica de Loopover, estructura MinMaxHeap, niveles de mínimo y máximo.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -709,11 +709,11 @@ b) En el último nodo
 c) En una hoja cualquiera
 d) En la raíz
 R: a
-E: La correcta es la a). El nivel 1 es MAX.
-b) Incorrecta. «En el último nodo» no es la respuesta: la solución es «En uno de los dos hijos de la raíz». Mira arriba por qué.
-c) Incorrecta. «En una hoja cualquiera» no es la respuesta: la solución es «En uno de los dos hijos de la raíz». Mira arriba por qué.
-d) Incorrecta. «En la raíz» no es la respuesta: la solución es «En uno de los dos hijos de la raíz». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la a). Si hay al menos dos elementos, los hijos de la raíz están en nivel MAX. Cada uno contiene el mayor valor de su propio subárbol. Basta comparar los hijos que existan para encontrar el máximo global.
+b) Incorrecta. El lugar de inserción al final no garantiza el mayor valor.
+c) Incorrecta. Una hoja puede valer poco. Los niveles MAX contienen las cotas superiores de sus ramas.
+d) Incorrecta. La raíz conserva el mínimo. Solo en un árbol de un elemento es también el máximo.
+Fuente: Práctica de Loopover, MinMaxHeap, extracción del máximo.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -723,11 +723,11 @@ b) Se borra
 c) Sube por niveles MAX
 d) Se queda
 R: a
-E: La correcta es la a). Si es menor que su padre MIN, le corresponde un nivel MIN.
-b) Incorrecta. «Se borra» no es la respuesta: la solución es «Se intercambia con el padre y sigue subiendo por niveles MIN». Mira arriba por qué.
-c) Incorrecta. «Sube por niveles MAX» no es la respuesta: la solución es «Se intercambia con el padre y sigue subiendo por niveles MIN». Mira arriba por qué.
-d) Incorrecta. «Se queda» no es la respuesta: la solución es «Se intercambia con el padre y sigue subiendo por niveles MIN». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la a). Si un valor nuevo en un nivel MAX es menor que su padre de nivel MIN, el padre ya no cumple que sea como mucho todos sus descendientes. Se intercambian y el nuevo valor, ahora en MIN, se compara con sus abuelos de nivel MIN.
+b) Incorrecta. La inserción debe conservar el nuevo elemento. Se corrige su posición mediante intercambios.
+c) Incorrecta. Primero tiene que cruzar al nivel MIN porque es más pequeño que su padre.
+d) Incorrecta. Mantenerlo ahí dejaría al padre MIN por encima de un descendiente.
+Fuente: Práctica de Loopover, MinMaxHeap, inserción.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -737,11 +737,11 @@ b) Para calcular h
 c) Para guardar los visitados
 d) Para codificar acciones
 R: a
-E: La correcta es la a). Mejor para A*, peor para SMA*.
-b) Incorrecta. «Para calcular h» no es la respuesta: la solución es «Para sacar rápido el mejor nodo y la peor hoja». Mira arriba por qué.
-c) Incorrecta. «Para guardar los visitados» no es la respuesta: la solución es «Para sacar rápido el mejor nodo y la peor hoja». Mira arriba por qué.
-d) Incorrecta. «Para codificar acciones» no es la respuesta: la solución es «Para sacar rápido el mejor nodo y la peor hoja». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la a). La frontera guarda los nodos pendientes. El min-max heap permite obtener el menor valor cuando toca expandir el mejor nodo y el mayor cuando toca descartar una hoja al alcanzar el límite de memoria.
+b) Incorrecta. El cálculo de h se hace con la función heurística. La estructura guarda y ordena prioridades ya calculadas.
+c) Incorrecta. Los visitados se consultan para evitar repeticiones. La frontera se usa para escoger siguientes expansiones.
+d) Incorrecta. La acción se describe por fila, columna y signo. El montón ordena nodos, no codifica giros.
+Fuente: Práctica de Loopover, Busqueda.java y MinMaxHeap, gestión de la frontera.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -751,11 +751,11 @@ b) Es estocástico
 c) No cumple la propiedad de Markov
 d) Es determinista y cumple la propiedad de Markov
 R: d
-E: La correcta es la d). Cada acción da siempre el mismo tablero, y el tablero lo dice todo.
-a) Incorrecta. «Es parcialmente observable» no es la respuesta: la solución es «Es determinista y cumple la propiedad de Markov». Mira arriba por qué.
-b) Incorrecta. «Es estocástico» no es la respuesta: la solución es «Es determinista y cumple la propiedad de Markov». Mira arriba por qué.
-c) Incorrecta. «No cumple la propiedad de Markov» no es la respuesta: la solución es «Es determinista y cumple la propiedad de Markov». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la d). Determinista significa que una acción aplicada al mismo tablero da siempre el mismo resultado. Markov significa que basta el tablero actual y la acción para saber ese resultado, sin mirar movimientos anteriores. Loopover cumple las dos propiedades.
+a) Incorrecta. La representación de la práctica incluye la posición de cada ficha.
+b) Incorrecta. El azar puede usarse para barajar. Si ya están fijados tablero y acción, el giro no tiene azar.
+c) Incorrecta. El historial no afecta a cómo se desplazan las fichas actuales.
+Fuente: Práctica de Loopover, Estado.java, método aplicar.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -765,11 +765,11 @@ b) Porque es estocástico
 c) Porque el tablero actual tiene toda la información: el siguiente depende solo de él y de la acción
 d) Porque tiene 32 acciones
 R: c
-E: La correcta es la c). Da igual cómo llegaste al tablero.
-a) Incorrecta. «Porque usa A*» no es la respuesta: la solución es «Porque el tablero actual tiene toda la información: el siguiente depende solo de él y de la acción». Mira arriba por qué.
-b) Incorrecta. «Porque es estocástico» no es la respuesta: la solución es «Porque el tablero actual tiene toda la información: el siguiente depende solo de él y de la acción». Mira arriba por qué.
-d) Incorrecta. «Porque tiene 32 acciones» no es la respuesta: la solución es «Porque el tablero actual tiene toda la información: el siguiente depende solo de él y de la acción». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la c). Para aplicar una acción solo hay que conocer dónde están todas las fichas y qué fila, columna y signo se han elegido. Dos caminos que llegan al mismo tablero producen el mismo sucesor al aplicar la misma acción.
+a) Incorrecta. A* es una manera de buscar soluciones. El tablero conserva la propiedad con otros algoritmos o sin búsqueda.
+b) Incorrecta. Las transiciones de la práctica son deterministas. La propiedad de Markov puede darse con o sin azar.
+d) Incorrecta. El número de acciones no determina si hace falta recordar movimientos anteriores.
+Fuente: Práctica de Loopover, Estado.java, método aplicar.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -779,11 +779,11 @@ b) Depende de la heurística
 c) 0,8 / 0,1 / 0,1
 d) 1 para el tablero que sale y 0 para los demás
 R: d
-E: La correcta es la d). Es determinista.
-a) Incorrecta. «1/32 siempre» no es la respuesta: la solución es «1 para el tablero que sale y 0 para los demás». Mira arriba por qué.
-b) Incorrecta. «Depende de la heurística» no es la respuesta: la solución es «1 para el tablero que sale y 0 para los demás». Mira arriba por qué.
-c) Incorrecta. «0,8 / 0,1 / 0,1» no es la respuesta: la solución es «1 para el tablero que sale y 0 para los demás». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la d). P(s’|s,a) es la probabilidad de llegar al tablero s’ al hacer a desde el tablero s. Con tablero y acción fijados, el giro compuesto produce un único sucesor. Ese sucesor tiene probabilidad 1 y cualquier otro tiene 0.
+a) Incorrecta. 1/32 es la probabilidad de elegir una acción concreta al barajar uniformemente. Aquí ya se sabe qué acción se aplica.
+b) Incorrecta. La heurística influye en la elección al buscar una solución. No cambia el giro aplicado.
+c) Incorrecta. Esas tres probabilidades son las del mundo 4×3 de AIMA. Aquí cada giro se ejecuta tal como está indicado.
+Fuente: Práctica de Loopover, Estado.java, método aplicar.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -793,11 +793,11 @@ b) 4
 c) 0
 d) −4
 R: d
-E: La correcta es la d). U(s) = −h*(s).
-a) Incorrecta. «−1» no es la respuesta: la solución es «−4». Mira arriba por qué.
-b) Incorrecta. «4» no es la respuesta: la solución es «−4». Mira arriba por qué.
-c) Incorrecta. «0» no es la respuesta: la solución es «−4». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la d). La utilidad es la suma de los premios. Con γ = 1 no se rebaja ningún coste futuro. El camino óptimo usa cuatro acciones y cada acción aporta −1, por lo que el valor es −4.
+a) Incorrecta. −1 cuenta una sola acción.
+b) Incorrecta. 4 es el número de acciones; cada una cobra una penalización, de modo que el signo es negativo.
+c) Incorrecta. Cero corresponde al tablero resuelto, donde no hace falta pagar más acciones.
+Fuente: AIMA, 4.ª ed., §§ 16.1–16.2, decisiones secuenciales.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -807,11 +807,11 @@ b) −0,729
 c) −2,71
 d) −2,7
 R: c
-E: La correcta es la c). −1 − 0,9 − 0,81.
-a) Incorrecta. «−3» no es la respuesta: la solución es «−2,71». Mira arriba por qué.
-b) Incorrecta. «−0,729» no es la respuesta: la solución es «−2,71». Mira arriba por qué.
-d) Incorrecta. «−2,7» no es la respuesta: la solución es «−2,71». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la c). El camino óptimo necesita tres acciones. Se cobra −1 de inmediato, −0,9 por la segunda tras aplicar el descuento y −0,81 por la tercera. Al sumarlas queda −2,71.
+a) Incorrecta. −3 cuenta las tres penalizaciones sin descuento.
+b) Incorrecta. −0,729 es un único coste descontado tres veces. Se deben sumar los costes de los instantes 0, 1 y 2.
+d) Incorrecta. −2,7 pierde la centésima que aporta el tercer peso, 0,81.
+Fuente: AIMA, 4.ª ed., §§ 16.1–16.2, decisiones secuenciales.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -821,11 +821,11 @@ b) −1
 c) 8
 d) −8
 R: b
-E: La correcta es la b). La utilidad usa la distancia real, no la heurística.
-a) Incorrecta. «−2» no es la respuesta: la solución es «−1». Mira arriba por qué.
-c) Incorrecta. «8» no es la respuesta: la solución es «−1». Mira arriba por qué.
-d) Incorrecta. «−8» no es la respuesta: la solución es «−1». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la b). Con un coste de −1 por giro y sin descuento, importa el número mínimo real de acciones. Si basta una, la utilidad es −1. La Manhattan sin corregir cuenta movimientos de fichas y puede dar 8 aunque un solo giro compuesto los haga juntos.
+a) Incorrecta. −2 supondría dos acciones. El giro de fila y el de columna cuentan como una sola.
+c) Incorrecta. 8 es una estimación en pasos de fichas. La utilidad del modelo tiene signo negativo por el coste.
+d) Incorrecta. −8 supondría pagar ocho acciones aunque el tablero se resuelve en una.
+Fuente: Práctica de Loopover, Heuristicas.java, métodos de distancia y Manhattan. AIMA, 4.ª ed., §§ 16.1–16.2, decisiones secuenciales.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -835,11 +835,11 @@ b) h(s) = U(s)
 c) h(s) ≥ −U(s)
 d) h(s) ≤ U(s)
 R: a
-E: La correcta es la a). h ≤ h*.
-b) Incorrecta. «h(s) = U(s)» no es la respuesta: la solución es «h(s) ≤ −U(s)». Mira arriba por qué.
-c) Incorrecta. «h(s) ≥ −U(s)» no es la respuesta: la solución es «h(s) ≤ −U(s)». Mira arriba por qué.
-d) Incorrecta. «h(s) ≤ U(s)» no es la respuesta: la solución es «h(s) ≤ −U(s)». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la a). h* es el número mínimo real de acciones pendientes y U(s) es su negativo al cobrar −1 por acción. Una heurística admisible h no puede pasar de h*. Sustituir h* por −U(s) da la desigualdad de la opción.
+b) Incorrecta. U es una suma de penalizaciones, normalmente negativa. h estima un número de acciones de signo positivo.
+c) Incorrecta. La desigualdad permite estimar por encima de la distancia real, justo lo que debe evitarse.
+d) Incorrecta. Pide comparar h con un valor negativo. Para recuperar la distancia a partir de U hay que cambiarle el signo.
+Fuente: AIMA, 4.ª ed., §§ 3.5–3.6, búsqueda informada y heurísticas. AIMA, 4.ª ed., §§ 16.1–16.2, decisiones secuenciales.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -849,11 +849,11 @@ b) −2
 c) −1
 d) 0
 R: b
-E: La correcta es la b). U_k = −mín(d, k).
-a) Incorrecta. «−5» no es la respuesta: la solución es «−2». Mira arriba por qué.
-c) Incorrecta. «−1» no es la respuesta: la solución es «−2». Mira arriba por qué.
-d) Incorrecta. «0» no es la respuesta: la solución es «−2». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la b). Cada vuelta de la iteración añade una acción al futuro que se ha calculado. A distancia cinco, las dos primeras vueltas solo cuentan dos penalizaciones de −1, porque la meta aún queda fuera del alcance del cálculo. El valor estimado es −2.
+a) Incorrecta. −5 es el valor cuando ya se tiene en cuenta todo el camino óptimo.
+c) Incorrecta. −1 era la estimación después de una sola vuelta.
+d) Incorrecta. Cero era el valor inicial antes de cargar costes.
+Fuente: AIMA, 4.ª ed., §§ 16.1–16.2, decisiones secuenciales.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -863,11 +863,11 @@ b) 33
 c) 2
 d) 1057
 R: d
-E: La correcta es la d). 1 + 32 + 1024 (distancias 0, 1 y 2).
-a) Incorrecta. «1024» no es la respuesta: la solución es «1057». Mira arriba por qué.
-b) Incorrecta. «33» no es la respuesta: la solución es «1057». Mira arriba por qué.
-c) Incorrecta. «2» no es la respuesta: la solución es «1057». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la d). Después de dos vueltas ya se conoce el coste exacto de los tableros que pueden llegar a la meta en cero, uno o dos movimientos. Hay que contar hacia atrás porque invertir un giro compuesto exige invertir también su orden. Al enumerar los giros inversos hay 1 meta, 32 posiciones nuevas a un paso y 1024 nuevas a dos pasos, 1057 en total.
+a) Incorrecta. 1024 solo cuenta la capa que requiere dos giros. Faltan la meta y sus vecinos a un giro.
+b) Incorrecta. 33 solo incluye las capas de cero y un giro. La segunda vuelta incorpora otra capa.
+c) Incorrecta. Se han hecho dos vueltas, pero en cada vuelta se actualiza el valor de muchos tableros.
+Fuente: Práctica de Loopover, Estado.java, método aplicar. Enumeración de predecesores a profundidad dos.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -877,11 +877,11 @@ b) Porque hay unos 10¹³ estados
 c) Porque no es Markov
 d) Porque no hay recompensas
 R: b
-E: La correcta es la b). No cabe U en memoria.
-a) Incorrecta. «Porque es estocástico» no es la respuesta: la solución es «Porque hay unos 10¹³ estados». Mira arriba por qué.
-c) Incorrecta. «Porque no es Markov» no es la respuesta: la solución es «Porque hay unos 10¹³ estados». Mira arriba por qué.
-d) Incorrecta. «Porque no hay recompensas» no es la respuesta: la solución es «Porque hay unos 10¹³ estados». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la b). La iteración de valores tabular guarda un número por cada estado y recorre los estados al actualizar. Con unos diez billones de tableros alcanzables, la tabla ya resulta demasiado grande para el uso práctico de la actividad.
+a) Incorrecta. La acción tiene un resultado seguro. La dificultad aquí es el tamaño de la tabla.
+c) Incorrecta. El tablero actual y la acción determinan el resultado sin mirar el historial.
+d) Incorrecta. Se puede asignar −1 por acción para representar que se quieren soluciones cortas.
+Fuente: Práctica de Loopover, Estado.java, método aplicar. AIMA, 4.ª ed., §§ 16.1–16.2, decisiones secuenciales.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -891,11 +891,11 @@ b) Basta un plan: es determinista
 c) Hace falta una política, como en el 4×3
 d) Hace falta Q-learning
 R: b
-E: La correcta es la b). Sin sorpresas, la secuencia de acciones siempre funciona.
-a) Incorrecta. «Ninguno de los dos» no es la respuesta: la solución es «Basta un plan: es determinista». Mira arriba por qué.
-c) Incorrecta. «Hace falta una política, como en el 4×3» no es la respuesta: la solución es «Basta un plan: es determinista». Mira arriba por qué.
-d) Incorrecta. «Hace falta Q-learning» no es la respuesta: la solución es «Basta un plan: es determinista». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la b). Un plan es una lista de acciones que se calcula a partir de un tablero inicial. Como cada giro da siempre el resultado previsto, al ejecutar la lista se sigue el recorrido calculado hasta la meta.
+a) Incorrecta. Se puede encontrar una secuencia válida de giros hacia el tablero objetivo.
+c) Incorrecta. En el 4×3 los pasos se pueden desviar. Aquí un giro se ejecuta exactamente y no hace falta prever reacciones a desvíos.
+d) Incorrecta. Q-learning es una forma de aprender por experiencia. Se puede buscar un plan directamente con las reglas conocidas.
+Fuente: Práctica de Loopover, Estado.java, método aplicar. AIMA, 4.ª ed., §§ 16.1–16.2, decisiones secuenciales.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -905,11 +905,11 @@ b) Con mayor Manhattan
 c) Elegido al azar
 d) De mayor U (menor distancia)
 R: d
-E: La correcta es la d). MEU con un paso de anticipación.
-a) Incorrecta. «De menor U» no es la respuesta: la solución es «De mayor U (menor distancia)». Mira arriba por qué.
-b) Incorrecta. «Con mayor Manhattan» no es la respuesta: la solución es «De mayor U (menor distancia)». Mira arriba por qué.
-c) Incorrecta. «Elegido al azar» no es la respuesta: la solución es «De mayor U (menor distancia)». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la d). U dice cuánto vale seguir desde cada tablero. Como cada acción tiene el mismo coste y un solo destino, conviene elegir la que deja el mayor valor futuro. Con penalizaciones de −1, el valor de un destino cercano es menos negativo y por eso es mayor.
+a) Incorrecta. La menor U corresponde a pagar más penalizaciones en el futuro.
+b) Incorrecta. Manhattan solo estima distancias y una cifra mayor sugiere más separación, no mejor futuro.
+c) Incorrecta. El azar se podría usar para explorar, pero conocer los valores permite elegir un destino mejor.
+Fuente: AIMA, 4.ª ed., §§ 16.1–16.2, decisiones secuenciales.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -919,11 +919,11 @@ b) Una PDB
 c) Un plan óptimo
 d) Un MDP con política óptima
 R: a
-E: La correcta es la a). Cada tablero depende solo del anterior.
-b) Incorrecta. «Una PDB» no es la respuesta: la solución es «Una cadena de Markov de tableros». Mira arriba por qué.
-c) Incorrecta. «Un plan óptimo» no es la respuesta: la solución es «Una cadena de Markov de tableros». Mira arriba por qué.
-d) Incorrecta. «Un MDP con política óptima» no es la respuesta: la solución es «Una cadena de Markov de tableros». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la a). Al barajar con una regla fija, cada paso sortea independientemente una de las 32 acciones y la aplica al tablero actual. La probabilidad de cada nuevo tablero se puede calcular sin conocer los pasos anteriores. Esa es una cadena de Markov.
+b) Incorrecta. Una base de patrones guarda costes para configuraciones parciales. Aquí se generan configuraciones completas.
+c) Incorrecta. Barajar no busca minimizar un recorrido a una meta.
+d) Incorrecta. Puede modelarse la elección con un MDP, pero al fijarla al azar la trayectoria resultante sigue una cadena y no presupone optimalidad.
+Fuente: Práctica de Loopover, Estado.java, método aplicar. AIMA, 4.ª ed., §§ 16.1–16.2, decisiones secuenciales.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -933,11 +933,11 @@ b) 1/1024
 c) 1/32
 d) 1/2
 R: c
-E: La correcta es la c). Los 32 vecinos son distintos.
-a) Incorrecta. «1/16» no es la respuesta: la solución es «1/32». Mira arriba por qué.
-b) Incorrecta. «1/1024» no es la respuesta: la solución es «1/32». Mira arriba por qué.
-d) Incorrecta. «1/2» no es la respuesta: la solución es «1/32». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la c). Hay 32 giros posibles y todos tienen la misma probabilidad al barajar. Desde el tablero resuelto, las 32 acciones dan configuraciones distintas. Para el vecino concreto solo sirve una, así que su probabilidad es 1/32.
+a) Incorrecta. 1/16 sería acertar una pareja de fila y columna sin distinguir el signo.
+b) Incorrecta. 1/1024 corresponde a una pareja concreta de giros, no a uno solo.
+d) Incorrecta. 1/2 es la probabilidad de un signo concreto. Aún hay que acertar la fila y la columna.
+Fuente: Práctica de Loopover, Estado.java, método aplicar.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -947,11 +947,11 @@ b) 1/1024
 c) 1/32
 d) 0
 R: d
-E: La correcta es la d). Los 1024 tableros de distancia 2 son todos nuevos: FC− no deshace FC+.
-a) Incorrecta. «1/2» no es la respuesta: la solución es «0». Mira arriba por qué.
-b) Incorrecta. «1/1024» no es la respuesta: la solución es «0». Mira arriba por qué.
-c) Incorrecta. «1/32» no es la respuesta: la solución es «0». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la d). De los 32·32 pares de acciones, ninguno devuelve el tablero a la meta. Se puede comprobar aplicando los dos giros a la configuración resuelta. Para invertir un giro compuesto habría que cambiar los sentidos y hacer columna antes que fila, lo que no es una acción permitida.
+a) Incorrecta. Una probabilidad de 1/2 exigiría que la mitad de los pares fueran de ida y vuelta. No hay ningún par así.
+b) Incorrecta. 1/1024 contaría un único par que vuelve. Al probar los 1024 no aparece ese resultado.
+c) Incorrecta. 1/32 exigiría 32 pares de vuelta, uno por primera acción. La acción inversa no está entre las 32.
+Fuente: Práctica de Loopover, Estado.java, método aplicar. Enumeración de trayectorias de dos giros.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -961,11 +961,11 @@ b) Seguiría siendo Markov
 c) Sería más eficiente y exacto
 d) Sería estocástico pero Markov
 R: a
-E: La correcta es la a). Dos tableros con el mismo número reaccionan distinto.
-b) Incorrecta. «Seguiría siendo Markov» no es la respuesta: la solución es «Dejaría de ser Markov». Mira arriba por qué.
-c) Incorrecta. «Sería más eficiente y exacto» no es la respuesta: la solución es «Dejaría de ser Markov». Mira arriba por qué.
-d) Incorrecta. «Sería estocástico pero Markov» no es la respuesta: la solución es «Dejaría de ser Markov». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la a). El número de fichas bien colocadas oculta la identidad y posición de cada ficha. Al girar una fila o columna, el resultado depende de esas posiciones. Con el mismo recuento inicial y el mismo giro, el recuento siguiente puede cambiar según el tablero de origen.
+b) Incorrecta. El recuento no contiene lo suficiente para predecir el siguiente recuento sin conocer el tablero.
+c) Incorrecta. La representación es más pequeña a costa de perder la información que determina el resultado.
+d) Incorrecta. El movimiento real no adquiere azar. Se oculta información, por lo que no se garantiza la propiedad de Markov del recuento.
+Fuente: Práctica de Loopover, Estado.java, método aplicar. AIMA, 4.ª ed., §§ 16.1–16.2, decisiones secuenciales.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -975,11 +975,11 @@ b) 3,3·10¹⁴ casillas
 c) 1057 casillas
 d) 32 casillas
 R: b
-E: La correcta es la b). |S|·|A| ≈ 1,05·10¹³ · 32.
-a) Incorrecta. «16! casillas» no es la respuesta: la solución es «3,3·10¹⁴ casillas». Mira arriba por qué.
-c) Incorrecta. «1057 casillas» no es la respuesta: la solución es «3,3·10¹⁴ casillas». Mira arriba por qué.
-d) Incorrecta. «32 casillas» no es la respuesta: la solución es «3,3·10¹⁴ casillas». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la b). Q-learning tabular guarda una estimación por cada pareja de tablero y acción. Tomando unos 1,05·10¹³ tableros y 32 acciones por tablero, se necesitan del orden de 3,3·10¹⁴ entradas.
+a) Incorrecta. 16! cuenta todas las permutaciones sin distinguir las acciones de cada tablero, e incluye las inalcanzables.
+c) Incorrecta. 1057 solo cubre los tableros cercanos a la meta hasta dos giros y aún habría que contar 32 acciones por tablero.
+d) Incorrecta. 32 solo cubre las acciones de un tablero.
+Fuente: Práctica de Loopover, Estado.java, método aplicar. AIMA, 4.ª ed., §§ 23.2.3 y 23.3.3, diferencias temporales y Q-learning.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -989,11 +989,11 @@ b) Recompensas densas
 c) Política estacionaria
 d) Recompensas dispersas (sparse rewards)
 R: d
-E: La correcta es la d). Explorando al azar casi nunca se cobra.
-a) Incorrecta. «Horizonte finito» no es la respuesta: la solución es «Recompensas dispersas (sparse rewards)». Mira arriba por qué.
-b) Incorrecta. «Recompensas densas» no es la respuesta: la solución es «Recompensas dispersas (sparse rewards)». Mira arriba por qué.
-c) Incorrecta. «Política estacionaria» no es la respuesta: la solución es «Recompensas dispersas (sparse rewards)». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la d). Si todos los pasos menos el último dan cero, el agente recibe muy pocas señales sobre qué movimientos lo están acercando a resolver el tablero. Ese es el significado de recompensas dispersas.
+a) Incorrecta. El horizonte determina cuántos pasos puede durar la tarea. Dar premio solo al resolverla no fija un máximo de pasos.
+b) Incorrecta. Una recompensa densa informa en muchos pasos, no únicamente en el terminal.
+c) Incorrecta. La política dice qué acción escoger. La pregunta describe en qué pasos llega un premio.
+Fuente: Práctica de Loopover, Estado.java, método aplicar. AIMA, 4.ª ed., §§ 23.2.3 y 23.3.3, diferencias temporales y Q-learning.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -1003,11 +1003,11 @@ b) −2
 c) −3,5
 d) −5
 R: a
-E: La correcta es la a). Objetivo −5, error −2, −3 + 0,5·(−2).
-b) Incorrecta. «−2» no es la respuesta: la solución es «−4». Mira arriba por qué.
-c) Incorrecta. «−3,5» no es la respuesta: la solución es «−4». Mira arriba por qué.
-d) Incorrecta. «−5» no es la respuesta: la solución es «−4». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la a). El objetivo de TD es el coste presente más el valor futuro, −1 + 1·(−4) = −5. Desde la estimación anterior −3 se hace la mitad del cambio, −1, de modo que queda −4.
+b) Incorrecta. −2 implicaría una mejora. El objetivo −5 indica que la estimación debe bajar.
+c) Incorrecta. −3,5 solo bajaría 0,5. La mitad de la diferencia de 2 es 1.
+d) Incorrecta. −5 es el objetivo completo. Se alcanzaría de golpe si la tasa fuera 1.
+Fuente: AIMA, 4.ª ed., §§ 23.2.3 y 23.3.3, diferencias temporales y Q-learning.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -1017,11 +1017,11 @@ b) −5
 c) −4
 d) −6
 R: b
-E: La correcta es la b). Objetivo −4, error 2, −6 + 0,5·2.
-a) Incorrecta. «−4,5» no es la respuesta: la solución es «−5». Mira arriba por qué.
-c) Incorrecta. «−4» no es la respuesta: la solución es «−5». Mira arriba por qué.
-d) Incorrecta. «−6» no es la respuesta: la solución es «−5». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la b). Q-learning toma como objetivo el premio más el mejor valor futuro descontado. Aquí es −1 + 1·(−3) = −4. La tasa de 0,5 lleva el valor anterior −6 a medio camino, en −5.
+a) Incorrecta. −4,5 avanza 1,5 desde −6. La mitad de la distancia de 2 es 1.
+c) Incorrecta. −4 es el objetivo entero, que se copiaría con tasa 1.
+d) Incorrecta. −6 es el valor antiguo. Con un objetivo mejor y una tasa positiva hay un cambio.
+Fuente: AIMA, 4.ª ed., §§ 23.2.3 y 23.3.3, diferencias temporales y Q-learning.
 Verificación: deducida por IA
 ---
 T: Laboratorio · lo que cae (Loopover)
@@ -1031,9 +1031,9 @@ b) Dejaría de ser Markov
 c) No cambiaría nada
 d) Seguiría siendo Markov pero estocástico: haría falta una política
 R: d
-E: La correcta es la d). Pasa a ser un MDP de verdad.
-a) Incorrecta. «Bastaría un plan» no es la respuesta: la solución es «Seguiría siendo Markov pero estocástico: haría falta una política». Mira arriba por qué.
-b) Incorrecta. «Dejaría de ser Markov» no es la respuesta: la solución es «Seguiría siendo Markov pero estocástico: haría falta una política». Mira arriba por qué.
-c) Incorrecta. «No cambiaría nada» no es la respuesta: la solución es «Seguiría siendo Markov pero estocástico: haría falta una política». Mira arriba por qué.
-Fuente: Laboratorio de Loopover de la asignatura (Manhattan, búsqueda informada) y AIMA 4.ª ed., caps. 3, 16 y 23.
+E: La correcta es la d). Si un mismo giro da a veces dos desplazamientos y a veces solo uno, el resultado tiene azar. Si sus probabilidades se calculan con el tablero presente y la acción, se conserva la propiedad de Markov. Una política puede indicar cómo continuar desde cualquiera de los tableros que salga.
+a) Incorrecta. Un plan fijo puede quedar desajustado si el giro deja un tablero distinto del esperado.
+b) Incorrecta. Que un resultado sea incierto no implica que dependa de la historia. Importa qué datos determinan sus probabilidades.
+c) Incorrecta. Cambian los sucesores posibles y ya no se puede predecir un único recorrido para la lista de giros.
+Fuente: Práctica de Loopover, Estado.java, método aplicar. AIMA, 4.ª ed., §§ 16.1–16.2, decisiones secuenciales.
 Verificación: deducida por IA

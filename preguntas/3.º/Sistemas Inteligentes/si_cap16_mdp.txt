@@ -15,10 +15,10 @@ R: c
 E: La correcta es la c). IDEA: una cadena de Markov es un proceso aleatorio que va pasando de un estado a otro, y en el que para saber a dónde irá después te basta con saber DÓNDE ESTÁ AHORA. Lo que pasó antes no importa.
 EJEMPLO: el tiempo (soleado, nublado, lluvia) si fuera Markov: la probabilidad de que mañana llueva solo dependería del tiempo de hoy, no de lo que hizo ayer o la semana pasada.
 POR QUÉ NO LAS OTRAS: «depende de toda la historia» es justo lo contrario (eso NO sería Markov). «El agente elige acciones» ya no es una cadena, es un MDP (la cadena no tiene acciones ni recompensas). «Todos igual de probables» no tiene nada que ver: las probabilidades de transición pueden ser las que sean.
-a) Incorrecta. «Una secuencia de estados en la que todos los estados son igual de probables» no es la respuesta: la solución es «Una secuencia de estados en la que la probabilidad del siguiente estado depende solo del estado actual». Mira arriba por qué.
-b) Incorrecta. «Una secuencia de estados en la que el siguiente depende de toda la historia anterior» no es la respuesta: la solución es «Una secuencia de estados en la que la probabilidad del siguiente estado depende solo del estado actual». Mira arriba por qué.
-d) Incorrecta. «Una secuencia de estados en la que el agente elige acciones para maximizar la recompensa» no es la respuesta: la solución es «Una secuencia de estados en la que la probabilidad del siguiente estado depende solo del estado actual». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. Las probabilidades pueden ser distintas, como 80 % de seguir en el mismo estado y 20 % de pasar a otro.
+b) Incorrecta. Si conocer pasos anteriores cambia el pronóstico aun sabiendo el estado actual, falla la propiedad de Markov.
+d) Incorrecta. Elegir acciones y cobrar recompensas corresponde a un proceso de decisión de Markov (MDP).
+Fuente: Diapositivas de la asignatura, «Definition MDP», pp. 358–359.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -31,10 +31,10 @@ R: a
 E: La correcta es la a). IDEA: a la izquierda tienes «la probabilidad de estar ahora en un estado sabiendo TODO el pasado». La propiedad de Markov dice que todo ese pasado se puede ignorar salvo el último estado: queda P(S_t | S_t−1).
 EN PALABRAS DEL PROFESOR: «la probabilidad de encontrar el sistema en un estado depende solo del estado anterior».
 ERRORES TÍPICOS: P(S_t | S_0) significaría que solo importa el estado INICIAL (no es eso). P(S_t) a secas significaría que el pasado no importa nada, ni siquiera el último estado: ese sería un proceso sin memoria alguna, no una cadena.
-b) Incorrecta. «P(S_t | S_0)» no es la respuesta: la solución es «P(S_t | S_t−1)». Mira arriba por qué.
-c) Incorrecta. «P(S_t)» no es la respuesta: la solución es «P(S_t | S_t−1)». Mira arriba por qué.
-d) Incorrecta. «P(S_t | S_t−1, S_t−2) multiplicado por P(S_t−2)» no es la respuesta: la solución es «P(S_t | S_t−1)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+b) Incorrecta. S₀ es el estado inicial. Dos recorridos con el mismo inicio pueden tener estados actuales distintos y, por tanto, distinto pronóstico.
+c) Incorrecta. P(S_t) ignora también el estado actual. Eso requiere una independencia adicional que la propiedad de Markov no exige.
+d) Incorrecta. No hay que multiplicar por la probabilidad de un estado pasado. Una vez conocido S_t−1, S_t−2 ya no aporta información.
+Fuente: Diapositivas de la asignatura, «Definition MDP», pp. 358–359.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -47,10 +47,10 @@ R: d
 E: La correcta es la d). IDEA: las diapositivas del profesor lo dicen así: «un MDP es una extensión del modelo de Markov estándar». Le añade dos cosas: (1) en cada estado hay un conjunto de ACCIONES que el agente puede hacer y que mueven el sistema a otro estado; (2) una función de RECOMPENSA R.
 RESUMEN: cadena de Markov = estados + probabilidades de transición. MDP = estados + acciones + P(s’|s,a) + R(s,a,s’).
 POR QUÉ NO LAS OTRAS: sigue siendo Markov (solo cuenta el estado actual y la acción) y, por supuesto, las probabilidades de salida de cada estado siguen sumando 1.
-a) Incorrecta. «Que las probabilidades de transición dejan de sumar 1» no es la respuesta: la solución es «Acciones que el agente elige y una función de recompensa». Mira arriba por qué.
-b) Incorrecta. «Más estados, y nada más» no es la respuesta: la solución es «Acciones que el agente elige y una función de recompensa». Mira arriba por qué.
-c) Incorrecta. «Que el siguiente estado depende de toda la historia» no es la respuesta: la solución es «Acciones que el agente elige y una función de recompensa». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. Fijados el estado y la acción, tiene que ocurrir alguno de los resultados posibles, así que sus probabilidades siguen sumando 1.
+b) Incorrecta. Puedes construir ambos modelos con los mismos estados. La diferencia está en las decisiones y las recompensas.
+c) Incorrecta. Aunque puedas elegir acciones, basta el estado actual y la acción elegida para calcular el reparto de resultados.
+Fuente: Diapositivas de la asignatura, «Definition MDP», pp. 358–359.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -64,10 +64,10 @@ E: La correcta es la b). IDEA: lo que hace «especial» a un MDP frente a una ca
 ENTONCES: para pasar de s a s’ ya no hay que mirar la acción, porque siempre es π(s). Queda P(s’|s) = P(s’|s, π(s)): estados y probabilidades de transición, es decir, una cadena de Markov.
 Por eso, evaluar una política (iteración de políticas, TD pasivo) consiste en estudiar esa cadena y las recompensas que cobra.
 Las otras opciones no cuadran: un árbol minimax es de juegos con dos jugadores, y el entorno sigue siendo estocástico (hay incertidumbre).
-a) Incorrecta. «Otro MDP, pero con más acciones» no es la respuesta: la solución es «Una cadena de Markov, porque P(s’|s) = P(s’|s, π(s))». Mira arriba por qué.
-c) Incorrecta. «Un árbol minimax» no es la respuesta: la solución es «Una cadena de Markov, porque P(s’|s) = P(s’|s, π(s))». Mira arriba por qué.
-d) Incorrecta. «Un problema de búsqueda sin incertidumbre» no es la respuesta: la solución es «Una cadena de Markov, porque P(s’|s) = P(s’|s, π(s))». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. Solo se ejecuta la acción indicada por la política. Fijarla no crea acciones nuevas.
+c) Incorrecta. Minimax presupone un adversario que intenta reducir la puntuación del agente. Aquí se ha fijado qué hace un solo agente.
+d) Incorrecta. Una misma acción puede seguir teniendo varios resultados con distintas probabilidades.
+Fuente: AIMA, 4.ª ed., § 16.1.2, distribución de estados bajo una política fija.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -81,10 +81,10 @@ E: La correcta es la c). IDEA: desde un estado tienes que ir SIEMPRE a algún si
 COMPROBACIÓN: fila A: 0,7 + 0,3 = 1 ✓.  Fila B: 0,4 + 0,6 = 1 ✓.
 LAS OTRAS: la fila A de la 1.ª suma 1,4 (0,7 + 0,7); la fila A de la 2.ª suma 0,8 (0,5 + 0,3); la fila B de la 3.ª suma 0,8 (0,4 + 0,4). Si una fila no suma 1, no es un reparto de probabilidad válido.
 OJO: las COLUMNAS no tienen por qué sumar 1; solo las filas.
-a) Incorrecta. «A→A: 0,5  A→B: 0,3  |  B→A: 0,4  B→B: 0,6» no es la respuesta: la solución es «A→A: 0,7  A→B: 0,3  |  B→A: 0,4  B→B: 0,6». Mira arriba por qué.
-b) Incorrecta. «A→A: 0,7  A→B: 0,7  |  B→A: 0,4  B→B: 0,6» no es la respuesta: la solución es «A→A: 0,7  A→B: 0,3  |  B→A: 0,4  B→B: 0,6». Mira arriba por qué.
-d) Incorrecta. «A→A: 0,7  A→B: 0,3  |  B→A: 0,4  B→B: 0,4» no es la respuesta: la solución es «A→A: 0,7  A→B: 0,3  |  B→A: 0,4  B→B: 0,6». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. Desde A la suma es 0,5 + 0,3 = 0,8. Falta un 20 % de probabilidad y no hay más destinos.
+b) Incorrecta. Desde A la suma es 0,7 + 0,7 = 1,4, más del 100 % disponible.
+d) Incorrecta. Desde B la suma es 0,4 + 0,4 = 0,8, aunque la fila A sí suma 1.
+Fuente: Diapositivas de la asignatura, «Definition MDP», pp. 358–359.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -100,10 +100,10 @@ CUENTA:
   A→B→A = 0,3 · 0,4 = 0,12
   Total = 0,49 + 0,12 = 0,61
 ERRORES TÍPICOS: 0,49 es olvidarse del camino que pasa por B. 0,70 es mirar solo UN paso. 0,21 sería 0,7 · 0,3, que es la probabilidad del camino A→A→B (acaba en B, no en A).
-a) Incorrecta. «0,70» no es la respuesta: la solución es «0,61». Mira arriba por qué.
-b) Incorrecta. «0,49» no es la respuesta: la solución es «0,61». Mira arriba por qué.
-c) Incorrecta. «0,21» no es la respuesta: la solución es «0,61». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. 0,70 es la probabilidad de quedarse en A en un solo paso.
+b) Incorrecta. 0,49 solo cuenta A→A→A. También se puede volver pasando por B.
+c) Incorrecta. 0,21 sale de 0,7·0,3 y corresponde a A→A→B, un recorrido que acaba en B.
+Fuente: Diapositivas de la asignatura, «Definition MDP», pp. 358–359.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -116,10 +116,10 @@ R: b
 E: La correcta es la b). IDEA: la propiedad de Markov permite multiplicar paso a paso, porque cada paso solo depende del anterior. La probabilidad de una secuencia es el PRODUCTO de las probabilidades de cada salto.
 SALTOS: A→A (0,7), A→B (0,3), B→B (0,6). Producto: 0,7 · 0,3 · 0,6 = 0,126.
 ERRORES TÍPICOS: sumar las probabilidades (1,6 es imposible: una probabilidad nunca pasa de 1). 0,084 usa B→A (0,4) en vez de B→B (0,6): el último salto es B→B. 0,18 se olvida del primer salto A→A.
-a) Incorrecta. «0,7 + 0,3 + 0,6 = 1,6» no es la respuesta: la solución es «0,7 · 0,3 · 0,6 = 0,126». Mira arriba por qué.
-c) Incorrecta. «0,7 · 0,3 · 0,4 = 0,084» no es la respuesta: la solución es «0,7 · 0,3 · 0,6 = 0,126». Mira arriba por qué.
-d) Incorrecta. «0,3 · 0,6 = 0,18» no es la respuesta: la solución es «0,7 · 0,3 · 0,6 = 0,126». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. Los tres saltos tienen que ocurrir uno después de otro, así que se multiplican sus probabilidades condicionadas. La suma de 1,6 supera el 100 %.
+c) Incorrecta. El 0,4 corresponde al salto B→A. El tercer salto del recorrido pedido es B→B y vale 0,6.
+d) Incorrecta. El producto omite el primer salto A→A, que tiene probabilidad 0,7.
+Fuente: Diapositivas de la asignatura, «Definition MDP», pp. 358–359.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -132,10 +132,10 @@ R: b
 E: La correcta es la b). IDEA: absorbente = una vez dentro, te quedas para siempre. Su fila de la tabla de transición es «yo→yo: 1, todo lo demás: 0».
 EJEMPLO: en el mundo 4×3 los dos estados terminales, (4,3) con +1 y (4,2) con −1: cuando el agente llega, el episodio acaba.
 OJO: que sea absorbente NO significa que se llegue desde todas partes ni que la recompensa sea positiva (el (4,2) vale −1 y también es absorbente).
-a) Incorrecta. «Uno con probabilidad 0 de visitarse» no es la respuesta: la solución es «Uno del que no se sale: P(s→s) = 1». Mira arriba por qué.
-c) Incorrecta. «Uno con recompensa positiva» no es la respuesta: la solución es «Uno del que no se sale: P(s→s) = 1». Mira arriba por qué.
-d) Incorrecta. «Uno al que se llega siempre desde cualquier estado» no es la respuesta: la solución es «Uno del que no se sale: P(s→s) = 1». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. Un estado que nunca se alcanza puede tener salidas. Ser absorbente es una propiedad de lo que sucede una vez dentro.
+c) Incorrecta. Una cadena no necesita recompensas, y que un estado tenga premio no impide que se pueda salir.
+d) Incorrecta. Puede que desde otros estados jamás se llegue a él. Solo se exige que no se pueda salir una vez alcanzado.
+Fuente: Diapositivas de la asignatura, «Definition MDP», pp. 358–359.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -148,10 +148,10 @@ R: a
 E: La correcta es la a). IDEA: la acción cumple su efecto con probabilidad 0,8 y el 0,2 restante se reparte a partes iguales entre los dos lados (ángulos rectos): 0,1 a cada lado.
 DESDE (1,1) CON UP: arriba → (1,2) con 0,8. Desvío a la derecha → (2,1) con 0,1. Desvío a la izquierda → hay pared, así que NO te mueves y te quedas en (1,1) con 0,1. Suman 0,8 + 0,1 + 0,1 = 1.
 ERRORES TÍPICOS: dar 0,2 al desvío derecho olvida que el otro desvío choca con la pared y vuelve a (1,1). Poner (1,2): 1 sería el entorno determinista. Y (1,3) es imposible: está a dos casillas, no a un paso.
-b) Incorrecta. «(1,2): 1» no es la respuesta: la solución es «(1,2): 0,8 · (2,1): 0,1 · (1,1): 0,1». Mira arriba por qué.
-c) Incorrecta. «(1,2): 0,8 · (2,1): 0,1 · (1,3): 0,1» no es la respuesta: la solución es «(1,2): 0,8 · (2,1): 0,1 · (1,1): 0,1». Mira arriba por qué.
-d) Incorrecta. «(1,2): 0,8 · (2,1): 0,2» no es la respuesta: la solución es «(1,2): 0,8 · (2,1): 0,1 · (1,1): 0,1». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+b) Incorrecta. Solo el 80 % del movimiento va hacia arriba. El resto corresponde a los dos desvíos laterales.
+c) Incorrecta. El desvío que falta va hacia la izquierda, donde hay pared. El agente se queda en (1,1) en vez de avanzar dos casillas.
+d) Incorrecta. Solo el desvío derecho lleva a (2,1). El izquierdo choca con la pared.
+Fuente: AIMA, 4.ª ed., § 16.1, figura 16.1.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -166,10 +166,10 @@ PERO hay una pequeña probabilidad extra de llegar al +1 por el camino de abajo,
 El libro (16.1) y las diapositivas del profesor dan justo este resultado: 0,32776.
 LECCIÓN: con acciones que fallan, un plan fijo funciona solo un tercio de las veces. Por eso hace falta una POLÍTICA (qué hacer en cada estado), no un plan.
 ERRORES: 0,8 olvida que hay 5 pasos que deben salir bien. 0,32768 «exacto» olvida el camino extra, aunque sea diminuto.
-a) Incorrecta. «0,32768 exactamente, porque no hay otro camino» no es la respuesta: la solución es «0,32776 (0,8⁵ más una pequeña probabilidad de llegar por el otro lado)». Mira arriba por qué.
-c) Incorrecta. «0,8» no es la respuesta: la solución es «0,32776 (0,8⁵ más una pequeña probabilidad de llegar por el otro lado)». Mira arriba por qué.
-d) Incorrecta. «0,5» no es la respuesta: la solución es «0,32776 (0,8⁵ más una pequeña probabilidad de llegar por el otro lado)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. 0,32768 cuenta el camino por encima del obstáculo. También se puede rodear por el otro lado debido a los desvíos.
+c) Incorrecta. 0,8 se refiere a acertar la dirección de un solo movimiento. El plan completo dura cinco pasos.
+d) Incorrecta. Los recorridos posibles no se reparten al 50 %. Sus probabilidades suman 0,32776 para el resultado pedido.
+Fuente: AIMA, 4.ª ed., § 16.1, figura 16.1. Diapositivas de la asignatura, p. 357.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -183,10 +183,10 @@ E: La correcta es la c). IDEA: el determinismo es un caso particular, no una exc
 Y la propiedad de Markov se cumple de sobra: el siguiente estado depende solo del actual (y de la acción).
 EJEMPLO: Loopover. Cada acción da un tablero concreto con probabilidad 1: P(s’|s,a) = 1. Es determinista y es Markov.
 ERRORES: pensar que «Markov» y «aleatorio» son lo mismo. Markov habla de qué información necesitas para predecir (solo el estado actual), no de si hay azar.
-a) Incorrecta. «No: una cadena exige probabilidades distintas de 0 y de 1» no es la respuesta: la solución es «Sí: cada fila tiene un 1 (un único estado siguiente con probabilidad 1) y el resto 0». Mira arriba por qué.
-b) Incorrecta. «No: sin azar no hay estados» no es la respuesta: la solución es «Sí: cada fila tiene un 1 (un único estado siguiente con probabilidad 1) y el resto 0». Mira arriba por qué.
-d) Incorrecta. «Sí, pero entonces la propiedad de Markov deja de cumplirse» no es la respuesta: la solución es «Sí: cada fila tiene un 1 (un único estado siguiente con probabilidad 1) y el resto 0». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. Una probabilidad de 1 sigue siendo una probabilidad válida. Simplemente indica que el resultado es seguro.
+b) Incorrecta. Los estados son las situaciones que puede ocupar el sistema. Existen aunque la ruta sea predecible.
+d) Incorrecta. Si el destino queda fijado por el estado actual, la propiedad de Markov sigue cumpliéndose.
+Fuente: Diapositivas de la asignatura, «Definition MDP», pp. 358–359.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -199,10 +199,10 @@ R: a
 E: La correcta es la a). IDEA: el ESTADO tiene que ser lo bastante completo como para que el pasado no aporte nada más. Si con el estado actual (y la acción) ya puedes predecir el siguiente, el estado es Markov.
 EJEMPLO BUENO: el tablero completo de Loopover. EJEMPLO MALO: usar solo «cuántas fichas están bien colocadas»: dos tableros distintos con 3 fichas bien dan resultados distintos al mover, así que ese número NO basta para predecir.
 Las otras opciones no son: «no cambia» sería una cadena aburrida; «recuerda todos los anteriores» es lo opuesto de Markov; y ser determinista es otra propiedad distinta.
-b) Incorrecta. «Que el agente recuerda todos los estados anteriores» no es la respuesta: la solución es «Que contiene toda la información necesaria para predecir lo que pasará después». Mira arriba por qué.
-c) Incorrecta. «Que todas las acciones son deterministas» no es la respuesta: la solución es «Que contiene toda la información necesaria para predecir lo que pasará después». Mira arriba por qué.
-d) Incorrecta. «Que el estado nunca cambia» no es la respuesta: la solución es «Que contiene toda la información necesaria para predecir lo que pasará después». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+b) Incorrecta. Puedes cumplir la propiedad aunque no guardes un historial, siempre que el estado actual contenga la información pertinente.
+c) Incorrecta. Una acción puede tener varios resultados posibles. Basta con que su reparto de probabilidades dependa del estado actual y de la acción.
+d) Incorrecta. El estado puede cambiar en cada paso. La propiedad indica de qué depende ese cambio.
+Fuente: Diapositivas de la asignatura, «Definition MDP», pp. 358–359.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -216,10 +216,10 @@ E: La correcta es la a). IDEA: «estacionaria» = no depende del instante t. Si 
 CONTRASTE: con horizonte FINITO (hay un tiempo N tras el cual no importa nada), la mejor acción depende de cuánto tiempo queda → política NO estacionaria.
 EJEMPLO del libro: en (3,1) del 4×3, con N = 3 conviene ir arriba (arriesgado pero rápido); con N = 100 hay tiempo para ir a la izquierda (más seguro).
 ERRORES: «estacionaria» no quiere decir «siempre la misma acción en todos los estados» (eso sería una política tonta), ni «quieta».
-b) Incorrecta. «Hace que el agente no se mueva» no es la respuesta: la solución es «Recomienda siempre la misma acción en el mismo estado, sin depender del tiempo». Mira arriba por qué.
-c) Incorrecta. «No cambia nunca de acción, sea cual sea el estado» no es la respuesta: la solución es «Recomienda siempre la misma acción en el mismo estado, sin depender del tiempo». Mira arriba por qué.
-d) Incorrecta. «Es la que tiene γ = 1» no es la respuesta: la solución es «Recomienda siempre la misma acción en el mismo estado, sin depender del tiempo». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+b) Incorrecta. Una política estacionaria puede recomendar moverse. Lo que se mantiene es la regla de elección.
+c) Incorrecta. Puede recomendar subir en una casilla y bajar en otra. Solo pide coherencia cuando vuelves a la misma casilla.
+d) Incorrecta. γ mide cuánto pesan los premios futuros. Una regla puede ser estacionaria con γ menor que 1.
+Fuente: AIMA, 4.ª ed., § 16.1.1, utilidades a lo largo del tiempo.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -232,10 +232,10 @@ R: d
 E: La correcta es la d). IDEA: «primer orden» significa que la memoria es de 1 paso: el estado actual lo resume todo. Es lo que usamos en MDP.
 Si hicieran falta los dos últimos sería de segundo orden, y se puede convertir en uno de primer orden metiendo esos dos estados dentro del «estado» (el estado pasa a ser la pareja).
 Ninguno sería un proceso sin memoria, donde ni el estado actual influye.
-a) Incorrecta. «Todos los anteriores» no es la respuesta: la solución es «Solo el estado actual (uno)». Mira arriba por qué.
-b) Incorrecta. «Los dos últimos» no es la respuesta: la solución es «Solo el estado actual (uno)». Mira arriba por qué.
-c) Incorrecta. «Ninguno» no es la respuesta: la solución es «Solo el estado actual (uno)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. Recordar todo sería necesario si el estado actual no resumiera la información relevante del pasado.
+b) Incorrecta. Si ambos estados fueran necesarios, se trataría de un modelo de segundo orden.
+c) Incorrecta. El pronóstico puede depender del estado actual. Ignorarlo también sería suponer independencia entre estados consecutivos.
+Fuente: Diapositivas de la asignatura, «Definition MDP», pp. 358–359.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -249,10 +249,10 @@ E: La correcta es la c). IDEA: P(·|s,a) es un reparto de probabilidad sobre los
 EJEMPLO: desde (1,1) con Up: 0,8 + 0,1 + 0,1 = 1.
 TE SIRVE para comprobar tablas: si una fila no suma 1, está mal.
 ERRORES: el 0,8 es solo el valor del 4×3 para el efecto «deseado», no una regla; y la recompensa va en R, no en P.
-a) Incorrecta. «Es siempre 0,8 para el estado buscado» no es la respuesta: la solución es «Suma 1». Mira arriba por qué.
-b) Incorrecta. «Suma el número de estados» no es la respuesta: la solución es «Suma 1». Mira arriba por qué.
-d) Incorrecta. «Suma la recompensa total» no es la respuesta: la solución es «Suma 1». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. 0,8 pertenece al ejemplo de movimiento en el tablero, no a cualquier MDP.
+b) Incorrecta. El número de destinos indica cuántas probabilidades hay, no su suma.
+d) Incorrecta. La recompensa mide el beneficio o coste del paso. Se registra por separado de la probabilidad.
+Fuente: AIMA, 4.ª ed., § 16.1, modelo de transición.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -265,10 +265,10 @@ R: b
 E: La correcta es la b). IDEA: cada recompensa se multiplica por γ elevado al número de pasos que faltan para cobrarla. Las recompensas lejanas cuentan menos.
 γ cerca de 0 → casi solo importa lo inmediato. γ = 1 → recompensas sin descontar (suma pura).
 POR QUÉ SE USA ASÍ (16.1.1): (1) las personas y animales prefieren lo cercano; (2) en dinero, lo antes cobrado se puede invertir; (3) hay incertidumbre de que la recompensa llegue; (4) es la ÚNICA forma de utilidad con preferencias estacionarias; (5) hace finitas las sumas infinitas.
-a) Incorrecta. «La media de las recompensas de la historia» no es la respuesta: la solución es «U([s0,a0,s1,…]) = R(s0,a0,s1) + γ·R(s1,a1,s2) + γ²·R(s2,a2,s3) + …». Mira arriba por qué.
-c) Incorrecta. «La mayor recompensa de la historia» no es la respuesta: la solución es «U([s0,a0,s1,…]) = R(s0,a0,s1) + γ·R(s1,a1,s2) + γ²·R(s2,a2,s3) + …». Mira arriba por qué.
-d) Incorrecta. «La suma de las recompensas sin descontar, siempre» no es la respuesta: la solución es «U([s0,a0,s1,…]) = R(s0,a0,s1) + γ·R(s1,a1,s2) + γ²·R(s2,a2,s3) + …». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. La media divide por el número de pasos. Aquí cada premio se suma con un peso según cuándo se recibe.
+c) Incorrecta. El máximo se quedaría con un solo cobro. La utilidad descontada combina todos los cobros.
+d) Incorrecta. Sumar sin descuento equivale a usar γ = 1. Para γ menor que 1, los cobros lejanos pesan menos.
+Fuente: AIMA, 4.ª ed., § 16.1.1, utilidades a lo largo del tiempo.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -280,10 +280,10 @@ d) 2,80
 R: c
 E: La correcta es la c). Paso a paso: 1 + 0,9·1 + 0,9²·1 = 1 + 0,9 + 0,81 = 2,71.
 ERRORES TÍPICOS: «3» es no descontar. «2,80» es descontar solo con 0,9 en cada paso en vez de 0,9, 0,9², 0,9³… «2,439» es empezar a descontar ya en la primera recompensa (la primera se cobra sin descontar: γ⁰ = 1).
-a) Incorrecta. «2,439» no es la respuesta: la solución es «2,71». Mira arriba por qué.
-b) Incorrecta. «3,00» no es la respuesta: la solución es «2,71». Mira arriba por qué.
-d) Incorrecta. «2,80» no es la respuesta: la solución es «2,71». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. 2,439 sale de descontar incluso el primer cobro, usando 0,9 + 0,81 + 0,729. El primero se recibe de inmediato y vale 1.
+b) Incorrecta. 3 es 1 + 1 + 1, la suma sin descuento.
+d) Incorrecta. 2,80 saldría de contar 0,9 para los dos últimos cobros. El último está dos pasos más lejos y pesa 0,81.
+Fuente: AIMA, 4.ª ed., § 16.1.1, utilidades a lo largo del tiempo.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -296,10 +296,10 @@ R: b
 E: La correcta es la b). IDEA: es una serie geométrica: 4 + 4·0,5 + 4·0,25 + … = 4 · (1 + 0,5 + 0,25 + …) = 4 / (1 − 0,5) = 8.
 FÓRMULA DEL LIBRO (16.1): si γ < 1 y las recompensas valen como mucho R_max, la utilidad está acotada por R_max / (1 − γ). Con R_max = 4, γ = 0,5 → 4 / 0,5 = 8.
 POR ESO se usa el descuento: aunque la historia sea infinita, la utilidad es FINITA (sin descuento sería infinita). «Infinito» solo pasa con γ = 1.
-a) Incorrecta. «Infinito» no es la respuesta: la solución es «8». Mira arriba por qué.
-c) Incorrecta. «2» no es la respuesta: la solución es «8». Mira arriba por qué.
-d) Incorrecta. «4» no es la respuesta: la solución es «8». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. El descuento reduce cada término a la mitad del anterior. Aunque haya infinitos cobros, su suma se acerca a un número finito.
+c) Incorrecta. 2 es el valor descontado del segundo cobro. Falta el primero, que ya vale 4, y faltan todos los siguientes.
+d) Incorrecta. 4 es solo lo que se cobra en el primer paso. Los demás pagos siguen aportando cantidades positivas.
+Fuente: AIMA, 4.ª ed., § 16.1.1, utilidades a lo largo del tiempo.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -313,10 +313,10 @@ E: La correcta es la b). IDEA: «lo que vale un estado = lo que cobro en el sigu
 PASOS: para cada acción a calculas su valor esperado Σ P(s’|s,a)[R + γU(s’)] (la media sobre los resultados posibles) y te quedas con la mejor (max_a).
 POR QUÉ NO LAS OTRAS: sin el max sería la ecuación de una política FIJA (iteración de políticas). «max R» no tiene en cuenta el futuro. La última omite probabilidades y γ.
 VERSIÓN DEL PROFESOR: V(s) = R(s) + max_a Σ T(s,a,s’) γ V(s’). Es la misma idea con la recompensa dependiendo solo del estado.
-a) Incorrecta. «U(s) = max_a R(s,a,s’)» no es la respuesta: la solución es «U(s) = max_a Σ_s’ P(s’|s,a) [ R(s,a,s’) + γ·U(s’) ]». Mira arriba por qué.
-c) Incorrecta. «U(s) = R(s) + U(s’)» no es la respuesta: la solución es «U(s) = max_a Σ_s’ P(s’|s,a) [ R(s,a,s’) + γ·U(s’) ]». Mira arriba por qué.
-d) Incorrecta. «U(s) = Σ_s’ P(s’|s,a) [ R(s,a,s’) + γ·U(s’) ] sin el máximo» no es la respuesta: la solución es «U(s) = max_a Σ_s’ P(s’|s,a) [ R(s,a,s’) + γ·U(s’) ]». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. Solo se fija en la recompensa inmediata. Puede interesar una acción con un primer coste si deja mejores opciones después.
+c) Incorrecta. Fija un solo destino y lo da por seguro. Bellman considera todos los destinos posibles con sus probabilidades y aplica el descuento al futuro.
+d) Incorrecta. Con una acción fija, esa suma calcula su valor esperado. Para obtener la utilidad óptima hay que comparar todas las acciones disponibles.
+Fuente: AIMA, 4.ª ed., § 16.1.2, ecuaciones 16.5–16.8.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -328,10 +328,10 @@ d) Tiene demasiadas incógnitas siempre
 R: b
 E: La correcta es la b). IDEA: un sistema de ecuaciones lineales se resuelve rápido (O(n³)). Pero el max no es lineal. Por eso se resuelve de forma iterativa (iteración de valores): se empieza con U arbitraria y se aplica la ecuación una y otra vez hasta que se estabiliza.
 CONTRASTE: si fijas una política, el max desaparece (la acción en cada estado está decidida) y quedan n ecuaciones LINEALES con n incógnitas → se puede resolver exacto. Eso es la evaluación de política de la iteración de políticas.
-a) Incorrecta. «Contiene γ» no es la respuesta: la solución es «Contiene el operador max, que no es lineal». Mira arriba por qué.
-c) Incorrecta. «Contiene probabilidades» no es la respuesta: la solución es «Contiene el operador max, que no es lineal». Mira arriba por qué.
-d) Incorrecta. «Tiene demasiadas incógnitas siempre» no es la respuesta: la solución es «Contiene el operador max, que no es lineal». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. γ es un coeficiente fijo que multiplica el valor futuro. Esa multiplicación es lineal.
+c) Incorrecta. Las probabilidades también son coeficientes fijos. Una suma de valores multiplicados por esas probabilidades sigue siendo lineal.
+d) Incorrecta. El máximo ya rompe la linealidad con dos acciones. Tener más estados solo aumenta el tamaño del sistema.
+Fuente: AIMA, 4.ª ed., § 16.1.2, ecuaciones 16.5–16.8.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -344,10 +344,10 @@ R: c
 E: La correcta es la c). IDEA: la política óptima elige en cada estado la acción con mayor Q: π*(s) = argmax_a Q(s,a) (ecuación 16.7). Aquí las tres acciones valen 3,2 / 3,9 / 2,0, y la mayor es 3,9, que es a2.
 LA UTILIDAD del estado es ese valor máximo: U(s) = max_a Q(s,a) = 3,9 (ecuación 16.6). Tiene sentido: U(s) es lo que vale s si actúas de forma óptima, y actuar óptimamente en s es elegir la mejor acción.
 ERRORES: la media (3,03) no sirve, porque el agente no elige al azar: elige la mejor. a3 (Q = 2,0) sería la peor y a1 (3,2) la segunda. Fíjate en que π* devuelve una ACCIÓN y U devuelve un NÚMERO.
-a) Incorrecta. «π*(s) = a1 y U(s) = 3,2» no es la respuesta: la solución es «π*(s) = a2 y U(s) = 3,9». Mira arriba por qué.
-b) Incorrecta. «π*(s) = a2 y U(s) = 3,03 (la media)» no es la respuesta: la solución es «π*(s) = a2 y U(s) = 3,9». Mira arriba por qué.
-d) Incorrecta. «π*(s) = a3 y U(s) = 2,0» no es la respuesta: la solución es «π*(s) = a2 y U(s) = 3,9». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. Accionar a1 da 3,2, que es inferior a los 3,9 de a2.
+b) Incorrecta. Elige bien la acción, pero promedia las tres Q. Como puedes elegir a2, la utilidad óptima es su valor entero, 3,9.
+d) Incorrecta. a3 da 2,0 y es la opción de menor valor.
+Fuente: AIMA, 4.ª ed., § 16.1.2, ecuaciones 16.5–16.8.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -362,10 +362,10 @@ E: La correcta es la d). Paso a paso: Q = Σ P·(R + γ·U(s’)).
   Salida 2: 0,3 · (−0,1 + 0,9·(−1)) = 0,3 · (−1,0) = −0,30
   Q = 1,19 − 0,30 = 0,89.
 ERRORES: olvidar γ (usar 1) da 1,00. Olvidar R y γ da 1,10 (0,7·2 + 0,3·(−1)). Tomar la recompensa −0,1 como +0,1 da 1,09.
-a) Incorrecta. «1,00» no es la respuesta: la solución es «0,89». Mira arriba por qué.
-b) Incorrecta. «1,10» no es la respuesta: la solución es «0,89». Mira arriba por qué.
-c) Incorrecta. «1,09» no es la respuesta: la solución es «0,89». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. El futuro esperado antes de descontar vale 1,1. Al multiplicarlo por 0,9 y cobrar el coste actual de 0,1 queda 0,89.
+b) Incorrecta. Es el promedio de los valores futuros sin descuento ni coste, 0,7·2 + 0,3·(−1).
+c) Incorrecta. El futuro descontado vale 0,99. El coste inmediato se resta a esa cifra, no se suma.
+Fuente: AIMA, 4.ª ed., § 16.1.2, ecuaciones 16.5–16.8.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -378,10 +378,10 @@ R: c
 E: La correcta es la c). IDEA (16.1.2): si π*_a es óptima empezando en a y π*_b lo es empezando en b, cuando llegan a un tercer estado c no hay motivo para que discrepen sobre qué hacer en c. Por eso hay una única política óptima π*.
 OJO: la SECUENCIA de acciones sí depende del estado inicial (desde (1,1) y desde (3,1) haces cosas distintas), pero porque estás en estados distintos, no porque la política cambie.
 NOTA: esto vale con descuento e infinito; con horizonte finito NO es cierto (la mejor acción depende del tiempo restante).
-a) Incorrecta. «Solo si γ = 1» no es la respuesta: la solución es «No: π* es la misma sea cual sea el estado inicial (otra cosa es la secuencia de acciones)». Mira arriba por qué.
-b) Incorrecta. «Solo si hay un estado terminal» no es la respuesta: la solución es «No: π* es la misma sea cual sea el estado inicial (otra cosa es la secuencia de acciones)». Mira arriba por qué.
-d) Incorrecta. «Sí: cada estado inicial tiene su propia política óptima» no es la respuesta: la solución es «No: π* es la misma sea cual sea el estado inicial (otra cosa es la secuencia de acciones)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. El resultado del libro se obtiene con descuento, γ menor que 1. Tomar γ = 1 puede requerir condiciones adicionales.
+b) Incorrecta. La política puede ser óptima desde todos los estados en una tarea que continúa indefinidamente, sin casillas terminales.
+d) Incorrecta. Cada inicio puede producir un recorrido distinto, pero la misma regla puede recomendar la mejor acción en todos los estados.
+Fuente: AIMA, 4.ª ed., § 16.1.2, ecuaciones 16.2 y 16.3.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -393,10 +393,10 @@ d) El problema no tiene política óptima
 R: a
 E: La correcta es la a). IDEA: puede haber varias políticas óptimas. Que dos acciones empaten significa que cualquiera da la misma utilidad esperada. En (3,1): ir a la izquierda es más seguro pero tarda más (gasta más −0,04); ir arriba es más rápido pero hay riesgo de caer en (4,2) por accidente (−1). Los dos efectos se compensan exactamente.
 TRUCO: en un empate en la iteración de políticas no cambias la acción (la mejora solo cambia si es ESTRICTAMENTE mejor).
-b) Incorrecta. «El agente está perdido y hay que reiniciarlo» no es la respuesta: la solución es «Hay dos políticas óptimas: el agente es indiferente (Left es más seguro pero más largo; Up más rápido pero arriesgado)». Mira arriba por qué.
-c) Incorrecta. «Es un error del algoritmo» no es la respuesta: la solución es «Hay dos políticas óptimas: el agente es indiferente (Left es más seguro pero más largo; Up más rápido pero arriesgado)». Mira arriba por qué.
-d) Incorrecta. «El problema no tiene política óptima» no es la respuesta: la solución es «Hay dos políticas óptimas: el agente es indiferente (Left es más seguro pero más largo; Up más rápido pero arriesgado)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+b) Incorrecta. El agente tiene dos buenas decisiones disponibles y puede ejecutar cualquiera de ellas sin perder utilidad esperada.
+c) Incorrecta. Dos acciones distintas pueden dar el mismo promedio. El camino rápido y arriesgado puede empatar con el lento y seguro.
+d) Incorrecta. Un empate en el máximo da más de una manera de alcanzar el mejor resultado, no impide que exista.
+Fuente: AIMA, 4.ª ed., § 16.1, figura 16.2(a).
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -409,10 +409,10 @@ R: b
 E: La correcta es la b). IDEA (16.1): cuanto más duele vivir (r muy negativo), menos compensa dar rodeos o ir a por lo seguro. Con r < −1,6497, cada paso cuesta más que morir en el −1: el agente corre a la salida más cercana, incluso a la de −1.
 OTROS CASOS DEL LIBRO: r ligeramente negativo (−0,0274 < r < 0) → política que no arriesga nada. r > 0 → vivir es placentero y el agente evita ambas salidas para siempre (utilidad infinita).
 ERRORES: «evita salidas» solo ocurre con r positivo.
-a) Incorrecta. «Evita siempre las salidas» no es la respuesta: la solución es «Se va directo a la salida más cercana, aunque sea la de −1». Mira arriba por qué.
-c) Incorrecta. «No se mueve» no es la respuesta: la solución es «Se va directo a la salida más cercana, aunque sea la de −1». Mira arriba por qué.
-d) Incorrecta. «Elige siempre el camino más seguro» no es la respuesta: la solución es «Se va directo a la salida más cercana, aunque sea la de −1». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. Evitar los terminales obliga a seguir pagando un coste grande en cada paso. Eso podría interesar si vivir diera una recompensa positiva.
+c) Incorrecta. Quedarse también cuesta. Intentar llegar a una salida reduce el número esperado de pasos penalizados.
+d) Incorrecta. Dar un rodeo para reducir el riesgo puede acumular un coste mayor que aceptar la salida de −1.
+Fuente: AIMA, 4.ª ed., § 16.1, figura 16.2(b).
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -425,10 +425,10 @@ R: a
 E: La correcta es la a). IDEA (16.1.3): la escala de la utilidad es arbitraria. Una transformación afín con m > 0 reordena las utilidades pero mantiene qué acción es mejor. Es como pasar de grados Celsius a Fahrenheit: la ordenación de temperaturas no cambia.
 OJO: m debe ser POSITIVO. Con m < 0 se invertiría el orden (lo mejor pasaría a ser lo peor).
 BONUS (shaping theorem): sumar un potencial R’ = R + γΦ(s’) − Φ(s) tampoco cambia la política óptima; se usa para dar «pistas» al agente.
-b) Incorrecta. «Hace que γ valga otra cosa» no es la respuesta: la solución es «No cambia la política óptima (solo cambia la escala y el origen de las utilidades)». Mira arriba por qué.
-c) Incorrecta. «Cambia siempre la política óptima» no es la respuesta: la solución es «No cambia la política óptima (solo cambia la escala y el origen de las utilidades)». Mira arriba por qué.
-d) Incorrecta. «Solo cambia la política si b < 0» no es la respuesta: la solución es «No cambia la política óptima (solo cambia la escala y el origen de las utilidades)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+b) Incorrecta. γ es el peso temporal y la transformación solo modifica los premios de cada paso.
+c) Incorrecta. Con b = 0 y m positivo solo se cambia la unidad de medida, así que la mejor política sigue siéndolo.
+d) Incorrecta. En el modelo descontado que aplica la transformación en cada paso, la constante añade el mismo total para ambos signos de b.
+Fuente: AIMA, 4.ª ed., § 16.1.3, escalas de recompensa.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -441,10 +441,10 @@ R: c
 E: La correcta es la c). IDEA: propia = termina siempre. Si todas las historias acaban, la suma de recompensas es finita aunque no haya descuento, y puedes usar γ = 1.
 IMPROPIA = puede no acabar nunca. Con recompensas positivas por vivir, una política impropia acumularía infinito sin entrar en ningún terminal; eso puede romper los algoritmos. Por eso se usa descuento.
 De las 4 políticas del libro (fig. 16.2b), las tres primeras son propias y la cuarta (r > 0) no.
-a) Incorrecta. «La que usa γ < 1» no es la respuesta: la solución es «La que garantiza llegar a un estado terminal; con ellas se puede usar γ = 1». Mira arriba por qué.
-b) Incorrecta. «La que es estacionaria» no es la respuesta: la solución es «La que garantiza llegar a un estado terminal; con ellas se puede usar γ = 1». Mira arriba por qué.
-d) Incorrecta. «La que es óptima» no es la respuesta: la solución es «La que garantiza llegar a un estado terminal; con ellas se puede usar γ = 1». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. Usar descuento limita el peso de premios futuros, pero no obliga al agente a terminar.
+b) Incorrecta. Una regla fija puede hacer que el agente dé vueltas para siempre.
+d) Incorrecta. Una política que termina puede perder más que otra que también termina. Ser propia habla de la llegada al final.
+Fuente: AIMA, 4.ª ed., § 16.1.1, utilidades a lo largo del tiempo.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -457,10 +457,10 @@ R: c
 E: La correcta es la c). IDEA: se empieza con U₀ = 0 para todos los estados. En cada vuelta i se calcula, para CADA estado, U_i+1(s) = max_a Σ P(s’|s,a)[R + γ·U_i(s’)]. Se repite hasta que el cambio máximo δ es muy pequeño.
 POR QUÉ FUNCIONA: la información de las recompensas «se propaga» poco a poco por actualizaciones locales: tras k vueltas, ya han llegado a los estados que están a k pasos.
 LAS OTRAS: la 1.ª es la evaluación de política (iteración de políticas). La 2.ª no es ninguna técnica. La 3.ª es de juegos.
-a) Incorrecta. «Probar políticas al azar y quedarse con la mejor» no es la respuesta: la solución es «Aplicar la actualización de Bellman a todos los estados, una y otra vez, hasta que los valores dejan de cambiar (mucho)». Mira arriba por qué.
-b) Incorrecta. «Resolver un sistema lineal con la política fija» no es la respuesta: la solución es «Aplicar la actualización de Bellman a todos los estados, una y otra vez, hasta que los valores dejan de cambiar (mucho)». Mira arriba por qué.
-d) Incorrecta. «Recorrer el árbol de juego con poda alfa-beta» no es la respuesta: la solución es «Aplicar la actualización de Bellman a todos los estados, una y otra vez, hasta que los valores dejan de cambiar (mucho)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. El método calcula valores usando las probabilidades conocidas del modelo, sin sortear políticas completas.
+b) Incorrecta. Eso evalúa una política concreta. La iteración de valores compara acciones durante cada actualización.
+d) Incorrecta. La poda alfa-beta ahorra ramas al analizar el enfrentamiento de dos jugadores.
+Fuente: AIMA, 4.ª ed., § 16.2.1, ecuaciones 16.10–16.13.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -473,10 +473,10 @@ R: b
 E: La correcta es la b). IDEA: el libro (16.10) dice «la actualización se aplica simultáneamente a todos los estados». En el algoritmo hay dos vectores: U (el viejo) y U’ (el nuevo). Cada U’[s] se calcula con el U viejo.
 CONSECUENCIA PARA UN EJERCICIO A MANO: si calculas el estado A y luego B, para B usa los valores de la vuelta ANTERIOR de A, no el A recién calculado. Es el error más común.
 NOTA: usar los valores nuevos al vuelo es otra variante (Gauss-Seidel / asíncrona) que también converge, pero no es el algoritmo del libro.
-a) Incorrecta. «Solo las recompensas» no es la respuesta: la solución es «Los valores U_i de la iteración anterior (actualización simultánea)». Mira arriba por qué.
-c) Incorrecta. «Los valores U_i+1 que ya llevo calculados en esta vuelta» no es la respuesta: la solución es «Los valores U_i de la iteración anterior (actualización simultánea)». Mira arriba por qué.
-d) Incorrecta. «La política óptima ya conocida» no es la respuesta: la solución es «Los valores U_i de la iteración anterior (actualización simultánea)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. Las recompensas inmediatas no incluyen el valor del destino. La actualización también usa las estimaciones anteriores.
+c) Incorrecta. Reutilizar resultados antes de acabar la vuelta es una variante de actualización en sitio. La fórmula simultánea usa una copia de la vuelta previa.
+d) Incorrecta. Se puede empezar sin conocer la política óptima. Las acciones se eligen al comparar los valores calculados.
+Fuente: AIMA, 4.ª ed., § 16.2.1, ecuaciones 16.10–16.13.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -491,10 +491,10 @@ E: La correcta es la b). Paso a paso: calculas Q de cada acción y te quedas con
  Acción B: 0,4·0,35 + 0,6·(−0,55) = 0,140 − 0,330 = −0,190.
  U_i+1(s) = max(0,080; −0,190) = 0,080.
 ERRORES: el mínimo (−0,190) es elegir la peor acción. Sumar las dos acciones (−0,110) no tiene sentido: el agente hace UNA acción. Olvidar γ da otro número (0,100).
-a) Incorrecta. «0,100» no es la respuesta: la solución es «0,080». Mira arriba por qué.
-c) Incorrecta. «−0,190» no es la respuesta: la solución es «0,080». Mira arriba por qué.
-d) Incorrecta. «−0,110» no es la respuesta: la solución es «0,080». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. 0,100 sería un resultado distinto de ambas medias. Para A, la media de los destinos es 0,2 y queda 0,08 tras descontar y restar el coste.
+c) Incorrecta. −0,190 es el valor de B. El máximo se queda con A.
+d) Incorrecta. −0,110 se obtiene promediando de otra manera los destinos o aplicando mal el coste. La media de B es −0,1 y tras el descuento y el coste queda −0,19.
+Fuente: AIMA, 4.ª ed., § 16.2.1, ecuaciones 16.10–16.13.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -507,10 +507,10 @@ R: b
 E: La correcta es la b). Paso a paso: con U₀ = 0 en todas partes, para cualquier acción Σ P·(R + γ·U₀(s’)) = Σ P·(−0,04 + 0) = −0,04 (las probabilidades suman 1 y todas las transiciones dan −0,04, si ninguna entra a un terminal).
 POR TANTO U₁(1,1) = −0,04. Solo los estados que pueden entrar en un terminal en un paso (como (3,3), junto al +1) tienen otro valor en la primera vuelta (0,792).
 IDEA: ver cómo «se propaga» el +1: tras 1 vuelta lo nota (3,3); tras 2, los vecinos de (3,3); etc. Los estados lejanos acumulan −0,04 por vuelta hasta que les llega el camino a la meta.
-a) Incorrecta. «0» no es la respuesta: la solución es «−0,04». Mira arriba por qué.
-c) Incorrecta. «−1» no es la respuesta: la solución es «−0,04». Mira arriba por qué.
-d) Incorrecta. «0,8» no es la respuesta: la solución es «−0,04». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. Cero es la estimación inicial del futuro. Al pasar al primer paso ya se añade la penalización inmediata.
+c) Incorrecta. −1 se cobra al entrar en la salida negativa, a la que no se llega en un salto desde (1,1).
+d) Incorrecta. 0,8 es la probabilidad de acertar la dirección, no el valor de una casilla.
+Fuente: AIMA, 4.ª ed., § 16.1, figura 16.1. AIMA, 4.ª ed., § 16.2.1, ecuaciones 16.10–16.13.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -523,10 +523,10 @@ R: b
 E: La correcta es la b). IDEA: se mide δ = el mayor cambio de utilidad de cualquier estado en esa vuelta. Cuando δ es lo bastante pequeño, se garantiza que el error respecto a la utilidad verdadera es menor que ε. El umbral exacto del libro (ecuación 16.12) es ε(1 − γ)/γ.
 EJEMPLO: ε = 0,01 y γ = 0,9 → se para cuando δ ≤ 0,01·0,1/0,9 ≈ 0,0011.
 OJO: con γ cerca de 1 el umbral es muy pequeño (hay que iterar mucho); la política puede ser ya óptima mucho antes de que U converja (en el 4×3 con γ = 0,9 la política es óptima en i = 5 con error aún 0,51).
-a) Incorrecta. «La política deja de cambiar una vez» no es la respuesta: la solución es «El cambio máximo δ en una vuelta es ≤ ε(1 − γ)/γ». Mira arriba por qué.
-c) Incorrecta. «Se han visitado todos los estados una vez» no es la respuesta: la solución es «El cambio máximo δ en una vuelta es ≤ ε(1 − γ)/γ». Mira arriba por qué.
-d) Incorrecta. «U vale 0 en todos los estados» no es la respuesta: la solución es «El cambio máximo δ en una vuelta es ≤ ε(1 − γ)/γ». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. La acción recomendada puede mantenerse en una vuelta aun cuando los valores sigan alejados de los correctos.
+c) Incorrecta. Una sola vuelta incorpora un paso adicional de futuro. Eso suele ser insuficiente para alcanzar la precisión pedida.
+d) Incorrecta. Cero suele ser la estimación inicial. El umbral mide el cambio de valores, sean cuales sean.
+Fuente: AIMA, 4.ª ed., § 16.2.1, ecuaciones 16.10–16.13.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -539,10 +539,10 @@ R: d
 E: La correcta es la d). IDEA (16.2.1): una contracción acerca cualquier par de entradas al menos un factor γ. Tiene un único punto fijo y repetirla siempre llega a él. Ese punto fijo es la solución de Bellman (U = BU).
 FÓRMULA: ‖BU − BU’‖ ≤ γ‖U − U’‖ (norma del máximo). Con U’ = U verdadera: el error cae al menos un factor γ por vuelta → convergencia EXPONENCIAL.
 CONSECUENCIA: cuanto más cerca de 1 esté γ, más lenta (γ = 0,5 converge rápido; γ = 0,99, lentísimo).
-a) Incorrecta. «Porque se visita cada estado muchas veces al azar» no es la respuesta: la solución es «Porque la actualización de Bellman es una contracción de factor γ: el error baja al menos un factor γ en cada vuelta». Mira arriba por qué.
-b) Incorrecta. «Porque el número de estados es finito, sin más» no es la respuesta: la solución es «Porque la actualización de Bellman es una contracción de factor γ: el error baja al menos un factor γ en cada vuelta». Mira arriba por qué.
-c) Incorrecta. «Porque las utilidades son siempre positivas» no es la respuesta: la solución es «Porque la actualización de Bellman es una contracción de factor γ: el error baja al menos un factor γ en cada vuelta». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. El algoritmo simultáneo aplica la misma fórmula a todos los estados en cada vuelta. La prueba no depende de visitas al azar.
+b) Incorrecta. Un conjunto finito puede tener actualizaciones que oscilen. La contracción es la condición que garantiza que las diferencias se reduzcan.
+c) Incorrecta. Puede haber premios o utilidades negativos. La contracción acota las diferencias entre estimaciones.
+Fuente: AIMA, 4.ª ed., § 16.2.1, ecuaciones 16.10–16.13.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -558,10 +558,10 @@ E: La correcta es la a). Paso a paso:
  3) log(1/γ) = log(1/0,9) ≈ 0,1054.
  4) N = ⌈7,60 / 0,1054⌉ = ⌈72,1⌉ = 73.
 LECCIÓN: N depende poco de ε (va dentro de un logaritmo), pero crece MUCHO cuando γ se acerca a 1: con γ = 0,99 harían falta ~760 iteraciones. Por eso un γ pequeño converge rápido pero da un agente miope.
-b) Incorrecta. «94» no es la respuesta: la solución es «73». Mira arriba por qué.
-c) Incorrecta. «53» no es la respuesta: la solución es «73». Mira arriba por qué.
-d) Incorrecta. «757» no es la respuesta: la solución es «73». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+b) Incorrecta. 94 vueltas también satisfacen la cota, pero la fórmula pide redondear hacia arriba el cociente, que da aproximadamente 72,14.
+c) Incorrecta. 53 queda por debajo de 72,14 y el error garantizado aún supera la tolerancia.
+d) Incorrecta. 757 supera ampliamente la cota. El denominador correcto es log(1/0,9), y el cociente es cercano a 72.
+Fuente: AIMA, 4.ª ed., § 16.2.1, ecuaciones 16.10–16.13.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -573,10 +573,10 @@ d) ‖U^π_i − U‖ < 2ε
 R: d
 E: La correcta es la d). IDEA (ecuación 16.13): la pérdida de política es lo máximo que pierdes por usar π_i en vez de la óptima. Si el error en U es menor que ε, la política MEU sacada de U_i pierde como mucho 2ε. Tener una U casi correcta da una política casi óptima.
 PRÁCTICA: π_i suele ser óptima mucho antes de que U_i converja, porque basta con acertar CUÁL acción es mejor, no su valor exacto.
-a) Incorrecta. «‖U^π_i − U‖ < ε/2» no es la respuesta: la solución es «‖U^π_i − U‖ < 2ε». Mira arriba por qué.
-b) Incorrecta. «‖U^π_i − U‖ > 2ε» no es la respuesta: la solución es «‖U^π_i − U‖ < 2ε». Mira arriba por qué.
-c) Incorrecta. «‖U^π_i − U‖ = 0 siempre» no es la respuesta: la solución es «‖U^π_i − U‖ < 2ε». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. La garantía del apartado es 2ε. Con solo saber el error de U no se puede prometer una pérdida tan pequeña como ε/2.
+b) Incorrecta. La desigualdad demuestra un límite superior. No obliga a perder más de 2ε.
+c) Incorrecta. Si dos acciones tienen valores muy cercanos, una estimación aproximada puede elegir la peor. La pérdida puede ser pequeña sin ser cero.
+Fuente: AIMA, 4.ª ed., § 16.2.1, ecuaciones 16.10–16.13.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -588,10 +588,10 @@ d) Crece muchísimo (la convergencia se hace muy lenta)
 R: d
 E: La correcta es la d). IDEA: el error se multiplica por γ en cada vuelta. Con γ = 0,5 pasa de 1 a 0,001 en 10 vueltas. Con γ = 0,99 hacen falta ~690 para lo mismo. Con γ = 1 en entornos con terminales hay otras garantías, pero sin ellas no converge.
 COMPROMISO: γ pequeño → rápido pero el agente solo ve lo cercano. γ grande → ve a largo plazo pero cuesta converger.
-a) Incorrecta. «Se vuelve negativo» no es la respuesta: la solución es «Crece muchísimo (la convergencia se hace muy lenta)». Mira arriba por qué.
-b) Incorrecta. «No cambia» no es la respuesta: la solución es «Crece muchísimo (la convergencia se hace muy lenta)». Mira arriba por qué.
-c) Incorrecta. «Baja a casi cero» no es la respuesta: la solución es «Crece muchísimo (la convergencia se hace muy lenta)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. El número de actualizaciones cuenta vueltas y no puede ser negativo.
+b) Incorrecta. El error se multiplica por un factor que se acerca a 1. Cada vuelta puede corregir menos que antes.
+c) Incorrecta. Un descuento cercano a cero es el que hace pequeño el efecto de rondas futuras, no uno cercano a 1.
+Fuente: AIMA, 4.ª ed., § 16.2.1, ecuaciones 16.10–16.13.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -603,10 +603,10 @@ d) Todos, desde la primera vuelta
 R: b
 E: La correcta es la b). IDEA: la iteración de valores propaga la información por actualizaciones LOCALES. En la vuelta 1, solo los vecinos de la meta ven la recompensa. En la 2, los vecinos de esos vecinos. En la k, los que están a k pasos.
 EJEMPLO: Loopover con r = −1, γ = 1 y U₀ = 0: tras k vueltas U_k(s) = −mín(d(s), k) (d = distancia a la meta). Los estados a más de k acciones aún no «saben» dónde está la meta.
-a) Incorrecta. «Los que están a más de k pasos» no es la respuesta: la solución es «Los que pueden llegar a la meta en k pasos o menos». Mira arriba por qué.
-c) Incorrecta. «Solo la propia meta» no es la respuesta: la solución es «Los que pueden llegar a la meta en k pasos o menos». Mira arriba por qué.
-d) Incorrecta. «Todos, desde la primera vuelta» no es la respuesta: la solución es «Los que pueden llegar a la meta en k pasos o menos». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. Cada vuelta extiende la información un paso. Un estado a mayor distancia aún tiene que esperar más vueltas.
+c) Incorrecta. Al actualizar los vecinos se cuenta la posibilidad de entrar en la meta y recibir el premio.
+d) Incorrecta. En la primera vuelta solo cuentan las transiciones directas. Un estado remoto necesita que el valor se propague por estados intermedios.
+Fuente: AIMA, 4.ª ed., § 16.2.1, ecuaciones 16.10–16.13.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -621,10 +621,10 @@ E: La correcta es la b). IDEA (16.2.2): empiezas con una política cualquiera π
  2) MEJORA: para cada estado coges la acción que maximiza Q(s,a) con ese U_i (un paso de anticipación). Eso da π_i+1.
 Se para cuando la mejora ya no cambia nada: entonces U_i cumple Bellman y π_i es óptima.
 LAS OTRAS: exploración/explotación es de refuerzo activo; poda alfa-beta es de juegos; expandir nodos con heurística es búsqueda informada.
-a) Incorrecta. «Poda alfa y poda beta» no es la respuesta: la solución es «Evaluación de la política (calcular U^π) y mejora de la política (elegir la mejor acción con un paso de anticipación)». Mira arriba por qué.
-c) Incorrecta. «Exploración y explotación» no es la respuesta: la solución es «Evaluación de la política (calcular U^π) y mejora de la política (elegir la mejor acción con un paso de anticipación)». Mira arriba por qué.
-d) Incorrecta. «Expansión de nodos y evaluación de la heurística» no es la respuesta: la solución es «Evaluación de la política (calcular U^π) y mejora de la política (elegir la mejor acción con un paso de anticipación)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. La poda alfa-beta recorta ramas al analizar juegos entre adversarios. No calcula la utilidad de una política dada.
+c) Incorrecta. Explorar y explotar son formas de elegir acciones cuando se está aprendiendo de experiencias. Aquí se usa el modelo para calcular y mejorar la regla de acción.
+d) Incorrecta. Estos son pasos de búsqueda en un árbol guiado por una estimación. La iteración de políticas evalúa y cambia una regla de acción para todo el MDP.
+Fuente: AIMA, 4.ª ed., § 16.2.2, iteración de políticas.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -637,10 +637,10 @@ R: d
 E: La correcta es la d). IDEA: la ecuación de una política fija es U(s) = Σ P(s’|s,π(s))[R + γU(s’)]. Sin el max, son n ecuaciones lineales con n incógnitas, que se resuelven EXACTAMENTE con álgebra lineal en O(n³).
 SÍ hay probabilidades y recompensas; sí se mira todos los estados a la vez. Lo único que cambia es que ya no hay que decidir (el max), porque la política decide.
 SI n ES GRANDE O(n³) es mucho: en ese caso se hacen unos pocos pasos de iteración simplificada (iteración de políticas modificada).
-a) Incorrecta. «Porque no hay probabilidades» no es la respuesta: la solución es «Porque al fijar la acción de cada estado desaparece el max y quedan ecuaciones lineales». Mira arriba por qué.
-b) Incorrecta. «Porque no hay recompensas» no es la respuesta: la solución es «Porque al fijar la acción de cada estado desaparece el max y quedan ecuaciones lineales». Mira arriba por qué.
-c) Incorrecta. «Porque solo se mira un estado» no es la respuesta: la solución es «Porque al fijar la acción de cada estado desaparece el max y quedan ecuaciones lineales». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. Los resultados de la acción fijada pueden seguir siendo inciertos. Sus probabilidades quedan como coeficientes conocidos.
+b) Incorrecta. El valor sigue siendo la suma esperada de premios. La recompensa aparece en cada ecuación.
+c) Incorrecta. Hace falta calcular el valor de cada estado, pues los posibles destinos conectan unas ecuaciones con otras.
+Fuente: AIMA, 4.ª ed., § 16.2.2, iteración de políticas.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -654,10 +654,10 @@ E: La correcta es la a). Es la evaluación de una política: U(A) = 1 + 0,8·(0,
 Despejas: U(A)·(1 − 0,4) = 1 → U(A) = 1 / 0,6 = 1,667.
 ERRORES TÍPICOS: 2,000 es olvidar el γ (1/(1−0,5)). 5,000 es ignorar la probabilidad de acabar (1/(1−0,8)). 1,400 es parar en la primera sustitución (1 + 0,4·1): una aproximación, pero no la solución exacta.
 LECCIÓN: una ecuación lineal con U a ambos lados se despeja; por eso la evaluación es exacta y barata en problemas pequeños.
-b) Incorrecta. «2,000» no es la respuesta: la solución es «1,667». Mira arriba por qué.
-c) Incorrecta. «5,000» no es la respuesta: la solución es «1,667». Mira arriba por qué.
-d) Incorrecta. «1,400» no es la respuesta: la solución es «1,667». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+b) Incorrecta. 2 sería el valor si se usara γ = 1: 1/(1−0,5). El descuento reduce el valor de los regresos.
+c) Incorrecta. 5 sería la suma de unos descontados con γ = 0,8 si nunca se terminara. Aquí la mitad de los pasos desde A acaba en T.
+d) Incorrecta. 1,4 solo cuenta el primer cobro y la opción de un segundo. También pueden darse tres pasos o más.
+Fuente: AIMA, 4.ª ed., § 16.2.2, iteración de políticas.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -670,10 +670,10 @@ R: b
 E: La correcta es la b). IDEA: la mejora mira cada estado y compara Q de la acción actual con la mejor Q. Si la mejor es ESTRICTAMENTE mejor, cambia π(s). Si hay empate entre la actual y otra, no cambia (para no dar vueltas).
 Aquí Up vale 0,6 y las otras 0,9: se cambia. Si empatan Left y Right, cualquiera de las dos vale.
 TERMINA cuando en ningún estado hay una acción estrictamente mejor.
-a) Incorrecta. «Se queda en Up porque ya estaba» no es la respuesta: la solución es «Cambia a Left o Right: son estrictamente mejores que Up (Q = 0,9 > 0,6)». Mira arriba por qué.
-c) Incorrecta. «Cambia a Up si γ < 1» no es la respuesta: la solución es «Cambia a Left o Right: son estrictamente mejores que Up (Q = 0,9 > 0,6)». Mira arriba por qué.
-d) Incorrecta. «Elige la media de las tres» no es la respuesta: la solución es «Cambia a Left o Right: son estrictamente mejores que Up (Q = 0,9 > 0,6)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. Up vale 0,6 y ambas alternativas valen 0,9. Mantener la acción se justifica ante un empate con ella, no ante una mejora estricta.
+c) Incorrecta. Con las Q dadas ya basta para comparar acciones. Up queda por debajo de las dos alternativas.
+d) Incorrecta. La mejora elige una acción disponible. Promediar las tres Q no identifica la mejor.
+Fuente: AIMA, 4.ª ed., § 16.2.2, iteración de políticas.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -685,10 +685,10 @@ d) Porque hay un número finito de políticas y cada mejora da una política est
 R: d
 E: La correcta es la d). IDEA: cada vuelta produce una política al menos tan buena (y mejor si hay cambio). No puede repetir una política anterior (sería peor o igual). Como hay un número finito de políticas (|A|^|S|), tarde o temprano se acaba, y cuando no cambia, es óptima.
 IMPORTANTE: converge en pocas vueltas normalmente, pero cada vuelta es cara (resolver el sistema). La iteración de valores hace muchas vueltas baratas.
-a) Incorrecta. «Porque se hace un número fijo de vueltas» no es la respuesta: la solución es «Porque hay un número finito de políticas y cada mejora da una política estrictamente mejor (o se para)». Mira arriba por qué.
-b) Incorrecta. «Porque γ < 1» no es la respuesta: la solución es «Porque hay un número finito de políticas y cada mejora da una política estrictamente mejor (o se para)». Mira arriba por qué.
-c) Incorrecta. «Porque se visita cada estado una vez» no es la respuesta: la solución es «Porque hay un número finito de políticas y cada mejora da una política estrictamente mejor (o se para)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. La condición de parada se comprueba después de cada mejora. El algoritmo no fija de antemano un número de vueltas.
+b) Incorrecta. El descuento ayuda a definir los valores. La terminación en un número finito de mejoras se debe a que no se repite una política.
+c) Incorrecta. Cada mejora puede cambiar decisiones en varios estados. A menudo hay que volver a evaluarlos.
+Fuente: AIMA, 4.ª ed., § 16.2.2, iteración de políticas.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -700,10 +700,10 @@ d) Un algoritmo que no usa política
 R: a
 E: La correcta es la a). IDEA: la evaluación exacta cuesta O(n³). En vez de eso, se hacen unos pocos pasos de la actualización simplificada U_i+1(s) ← Σ P(s’|s,π(s))[R + γU_i(s’)] (sin max) y se pasa a la mejora. Se pierde exactitud pero se gana velocidad en problemas grandes.
 Y la iteración de políticas ASÍNCRONA es la más general: en cada vuelta se elige cualquier subconjunto de estados y se les aplica mejora o actualización. Permite concentrarse en los estados que probablemente se visiten.
-b) Incorrecta. «Una iteración de valores con γ = 1» no es la respuesta: la solución es «Evalúa la política con solo k pasos de iteración de valores simplificada (política fija) en vez de resolver el sistema exacto». Mira arriba por qué.
-c) Incorrecta. «Una versión que solo vale para dos estados» no es la respuesta: la solución es «Evalúa la política con solo k pasos de iteración de valores simplificada (política fija) en vez de resolver el sistema exacto». Mira arriba por qué.
-d) Incorrecta. «Un algoritmo que no usa política» no es la respuesta: la solución es «Evalúa la política con solo k pasos de iteración de valores simplificada (política fija) en vez de resolver el sistema exacto». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+b) Incorrecta. La modificación cambia la precisión de la evaluación, no el factor de descuento.
+c) Incorrecta. La evaluación aproximada también se puede aplicar a problemas con muchos estados.
+d) Incorrecta. Cada evaluación necesita la política vigente para saber qué acción usar en cada estado.
+Fuente: AIMA, 4.ª ed., § 16.2.2, iteración de políticas.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -717,10 +717,10 @@ E: La correcta es la a). IDEA: las dos resuelven el mismo problema (hallar π*).
 • VALORES: parte de U₀, aplica Bellman con max. Cada vuelta es barata (una pasada por los estados).
 • POLÍTICAS: parte de π₀ y alterna evaluar (sistema lineal) y mejorar. Pocas vueltas, cada una más cara.
 Las opciones incorrectas: valores no necesita política inicial (empieza con U₀ = 0); la de políticas sí usa Bellman, solo que la versión sin max (política fija) y luego la mejora usa Q.
-b) Incorrecta. «La de valores necesita una política inicial» no es la respuesta: la solución es «Las dos dan la política óptima; valores hace vueltas baratas pero muchas; políticas hace pocas pero cada una resuelve un sistema». Mira arriba por qué.
-c) Incorrecta. «La de políticas no usa la ecuación de Bellman» no es la respuesta: la solución es «Las dos dan la política óptima; valores hace vueltas baratas pero muchas; políticas hace pocas pero cada una resuelve un sistema». Mira arriba por qué.
-d) Incorrecta. «Solo la de políticas da la política óptima» no es la respuesta: la solución es «Las dos dan la política óptima; valores hace vueltas baratas pero muchas; políticas hace pocas pero cada una resuelve un sistema». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+b) Incorrecta. La iteración de valores empieza a partir de estimaciones de utilidad y compara acciones sobre la marcha.
+c) Incorrecta. La evaluación usa la ecuación de Bellman para la acción fijada y la mejora vuelve a comparar acciones.
+d) Incorrecta. La iteración de valores también permite extraer la política óptima cuando se alcanza la precisión necesaria.
+Fuente: AIMA, 4.ª ed., § 16.2.2, iteración de políticas.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -732,10 +732,10 @@ d) Solo sirve para un estado
 R: c
 E: La correcta es la c). IDEA (16.2): son cuatro algoritmos: valores, políticas y programación lineal (exactos, offline) y los de planificación Monte Carlo (online, aproximados). La LP escribe «U(s) ≥ Σ P(...)[R + γU(s’)] para toda acción» y minimiza Σ U(s): el max se convierte en un conjunto de desigualdades lineales.
 NO te lo van a pedir a mano; basta con saber que es exacto, offline, y que sí necesita el modelo.
-a) Incorrecta. «No necesita el modelo» no es la respuesta: la solución es «Da una solución exacta (offline), planteando las ecuaciones de Bellman como restricciones lineales». Mira arriba por qué.
-b) Incorrecta. «Es un método online aproximado» no es la respuesta: la solución es «Da una solución exacta (offline), planteando las ecuaciones de Bellman como restricciones lineales». Mira arriba por qué.
-d) Incorrecta. «Solo sirve para un estado» no es la respuesta: la solución es «Da una solución exacta (offline), planteando las ecuaciones de Bellman como restricciones lineales». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. Las restricciones llevan las recompensas y las probabilidades del modelo.
+b) Incorrecta. Se puede resolver el sistema de restricciones antes de actuar. Los métodos en línea calculan decisiones durante la ejecución.
+d) Incorrecta. Se introducen variables para todos los estados y restricciones para cada acción disponible.
+Fuente: AIMA, 4.ª ed., § 16.2.3, programación lineal.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -747,10 +747,10 @@ d) Un MDP en el que el agente no observa directamente el estado, solo observacio
 R: d
 E: La correcta es la d). IDEA (16.4): en un MDP el agente SABE en qué estado está. En un POMDP (Partially Observable MDP) solo recibe observaciones e, ruidosas, relacionadas con el estado por un modelo de sensor P(e|s). El agente mantiene una creencia (belief state): una distribución de probabilidad sobre en qué estado puede estar.
 Es bastante más difícil que un MDP. Lo que cae del cap. 16 es sobre todo 16.1 y 16.2, así que esto es de cultura general.
-a) Incorrecta. «Un MDP con γ = 0» no es la respuesta: la solución es «Un MDP en el que el agente no observa directamente el estado, solo observaciones (percepciones) del mismo». Mira arriba por qué.
-b) Incorrecta. «Un MDP sin recompensas» no es la respuesta: la solución es «Un MDP en el que el agente no observa directamente el estado, solo observaciones (percepciones) del mismo». Mira arriba por qué.
-c) Incorrecta. «Un MDP determinista» no es la respuesta: la solución es «Un MDP en el que el agente no observa directamente el estado, solo observaciones (percepciones) del mismo». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. γ = 0 ignora las recompensas futuras. Eso es independiente de qué información recibe el agente.
+b) Incorrecta. Aunque el estado esté oculto, las acciones producen premios o costes.
+c) Incorrecta. Un entorno determinista puede ser plenamente observable, y un POMDP puede tener transiciones al azar.
+Fuente: AIMA, 4.ª ed., § 16.4, decisiones con observación parcial.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -762,10 +762,10 @@ d) Elegir el estado inicial
 R: b
 E: La correcta es la b). IDEA (16.3): tienes varias «máquinas tragaperras» con premios desconocidos. Si siempre tiras de la que parece mejor (explotar), puedes perderte una mejor que no has probado. Si siempre pruebas otras (explorar), pierdes premios. Hay que equilibrar.
 Este mismo dilema reaparece en el cap. 23 (aprendizaje activo: función de exploración y GLIE).
-a) Incorrecta. «Elegir el factor γ» no es la respuesta: la solución es «Explorar (probar brazos para conocerlos) frente a explotar (tirar del que parece mejor)». Mira arriba por qué.
-c) Incorrecta. «Minimizar la profundidad del árbol» no es la respuesta: la solución es «Explorar (probar brazos para conocerlos) frente a explotar (tirar del que parece mejor)». Mira arriba por qué.
-d) Incorrecta. «Elegir el estado inicial» no es la respuesta: la solución es «Explorar (probar brazos para conocerlos) frente a explotar (tirar del que parece mejor)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+a) Incorrecta. El descuento pesa los premios futuros. El dilema existe incluso al contar premios de igual manera.
+c) Incorrecta. Puedes elegir un brazo sin tener que buscar a una profundidad concreta. Importa cuánto sabes de los premios de cada uno.
+d) Incorrecta. El dilema reaparece al decidir qué brazo probar. No se resuelve escogiendo dónde empezar.
+Fuente: AIMA, 4.ª ed., § 16.3, bandidos multibrazo.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -775,11 +775,11 @@ b) Determinista y totalmente observable
 c) Determinista y parcialmente observable
 d) Totalmente observable y estocástico
 R: d
-E: La correcta es la d). MDP: totalmente observable, estocástico, transiciones markovianas y recompensas aditivas.
-a) Incorrecta. «Multiagente» no es la respuesta: la solución es «Totalmente observable y estocástico». Mira arriba por qué.
-b) Incorrecta. «Determinista y totalmente observable» no es la respuesta: la solución es «Totalmente observable y estocástico». Mira arriba por qué.
-c) Incorrecta. «Determinista y parcialmente observable» no es la respuesta: la solución es «Totalmente observable y estocástico». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la d). El agente conoce el estado actual y el modelo puede asignar probabilidades distintas a varios resultados de una acción. Eso es un entorno totalmente observable y estocástico, el caso general que describe AIMA. Un entorno determinista también se puede representar como caso particular, con probabilidades de 0 y 1.
+a) Incorrecta. El modelo se puede usar con un solo agente que elige acciones.
+b) Incorrecta. Limita el modelo a un único resultado seguro para cada acción. Esto es un caso particular y la pregunta busca la descripción general.
+c) Incorrecta. Si el agente desconoce el estado exacto, hace falta un modelo de observaciones, como un POMDP.
+Fuente: AIMA, 4.ª ed., § 16.1, definición de proceso de decisión de Markov.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -789,11 +789,11 @@ b) ACTIONS(s)
 c) R(s,a,s’)
 d) P(s’|s,a)
 R: a
-E: La correcta es la a). Un MDP son estados (con s₀), acciones, modelo de transición y recompensas.
-b) Incorrecta. «ACTIONS(s)» no es la respuesta: la solución es «Una heurística h(n)». Mira arriba por qué.
-c) Incorrecta. «R(s,a,s’)» no es la respuesta: la solución es «Una heurística h(n)». Mira arriba por qué.
-d) Incorrecta. «P(s’|s,a)» no es la respuesta: la solución es «Una heurística h(n)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la a). Una heurística h(n) es una estimación que ayuda a guiar una búsqueda, por ejemplo una distancia aproximada a la meta. Se puede usar al resolver ciertos problemas, pero el MDP queda definido por los estados, las acciones, las probabilidades de cambio y las recompensas.
+b) Incorrecta. ACTIONS(s) indica qué puede hacer el agente cuando está en el estado s. Es parte del modelo.
+c) Incorrecta. R(s,a,s’) indica qué se cobra al pasar de s a s’ usando a. Es parte del modelo.
+d) Incorrecta. P(s’|s,a) indica con qué probabilidad se alcanza el destino s’ al hacer a desde s. Es parte del modelo.
+Fuente: AIMA, 4.ª ed., § 16.1, definición de proceso de decisión de Markov.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -803,11 +803,11 @@ b) Del tiempo t
 c) Solo de s y a
 d) Solo de s’
 R: c
-E: La correcta es la c). Solo del estado actual (y la acción), no de los anteriores.
-a) Incorrecta. «De toda la historia» no es la respuesta: la solución es «Solo de s y a». Mira arriba por qué.
-b) Incorrecta. «Del tiempo t» no es la respuesta: la solución es «Solo de s y a». Mira arriba por qué.
-d) Incorrecta. «Solo de s’» no es la respuesta: la solución es «Solo de s y a». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la c). Fijamos el posible destino s’ y preguntamos qué probabilidad tiene. En el modelo del capítulo, esa distribución se obtiene con el estado actual s y la acción a. La ruta anterior deja de aportar información una vez que ya sabes en qué estado estás.
+a) Incorrecta. Depender de historiales distintos aun con el mismo estado y acción rompería la propiedad.
+b) Incorrecta. Si la hora modifica el resultado, puede incluirse en el estado. El modelo del capítulo usa una regla fija para cada par de estado y acción.
+d) Incorrecta. Conocer el destino posible no indica su probabilidad. El mismo destino puede estar a un paso desde un estado y ser inalcanzable desde otro.
+Fuente: AIMA, 4.ª ed., § 16.1, modelo de transición de Markov.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -817,11 +817,11 @@ b) 0,2
 c) 0
 d) 0,8
 R: a
-E: La correcta es la a). El desvío a la izquierda choca con la pared: 0,1.
-b) Incorrecta. «0,2» no es la respuesta: la solución es «0,1». Mira arriba por qué.
-c) Incorrecta. «0» no es la respuesta: la solución es «0,1». Mira arriba por qué.
-d) Incorrecta. «0,8» no es la respuesta: la solución es «0,1». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la a). Up significa intentar subir. En este tablero la ficha sube el 80 % de las veces y se desvía a cada lado el 10 %. Desde (1,1) solo el desvío izquierdo choca con la pared y deja la ficha donde estaba.
+b) Incorrecta. 0,2 suma los dos desvíos, pero el de la derecha sí mueve al agente a (2,1).
+c) Incorrecta. Hay una posibilidad real de quedarse: el desvío izquierdo contra la pared.
+d) Incorrecta. 0,8 corresponde a subir con éxito a (1,2).
+Fuente: AIMA, 4.ª ed., § 16.1, figura 16.1.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -831,11 +831,11 @@ b) 0,1
 c) 0,8
 d) 0,32768
 R: d
-E: La correcta es la d). 0,8⁵ = 0,32768 (más 0,00008 por el otro lado: 0,32776).
-a) Incorrecta. «0,5» no es la respuesta: la solución es «0,32768». Mira arriba por qué.
-b) Incorrecta. «0,1» no es la respuesta: la solución es «0,32768». Mira arriba por qué.
-c) Incorrecta. «0,8» no es la respuesta: la solución es «0,32768». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la d). Por el camino superior hacen falta cinco movimientos en la dirección pedida. Cada uno tiene probabilidad 0,8. Para que ocurran los cinco seguidos, multiplicamos 0,8 por sí mismo cinco veces y sale 0,32768.
+a) Incorrecta. No hay dos rutas igual de probables entre las que se reparta el 50 %. Se multiplican las probabilidades de los cinco pasos de esta ruta.
+b) Incorrecta. 0,1 es la probabilidad de un desvío lateral concreto. Esta ruta necesita movimientos en la dirección pedida.
+c) Incorrecta. 0,8 solo tiene en cuenta un movimiento bien ejecutado.
+Fuente: AIMA, 4.ª ed., § 16.1, figura 16.1.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -845,11 +845,11 @@ b) Un estado meta
 c) Una secuencia de acciones
 d) Una política π(s)
 R: d
-E: La correcta es la d). No sabes dónde acabarás: necesitas qué hacer en cada estado.
-a) Incorrecta. «Un árbol minimax» no es la respuesta: la solución es «Una política π(s)». Mira arriba por qué.
-b) Incorrecta. «Un estado meta» no es la respuesta: la solución es «Una política π(s)». Mira arriba por qué.
-c) Incorrecta. «Una secuencia de acciones» no es la respuesta: la solución es «Una política π(s)». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la d). Una política es una regla que dice qué hacer en cada estado posible. Como una acción puede tener varios resultados, la regla permite mirar dónde se ha acabado y decidir el siguiente paso desde ahí.
+a) Incorrecta. Minimax es un método para juegos con un adversario que intenta reducir el resultado del agente.
+b) Incorrecta. La meta indica adónde interesa llegar. No indica qué hacer si un movimiento termina en un lugar imprevisto.
+c) Incorrecta. Un plan fijo ordena las acciones antes de ver sus resultados. No puede adaptarse a los desvíos.
+Fuente: AIMA, 4.ª ed., § 16.1, definición de política.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -859,11 +859,11 @@ b) Siempre aleatoria
 c) Estacionaria
 d) No estacionaria
 R: d
-E: La correcta es la d). La mejor acción depende del tiempo que queda.
-a) Incorrecta. «Igual a la de horizonte infinito» no es la respuesta: la solución es «No estacionaria». Mira arriba por qué.
-b) Incorrecta. «Siempre aleatoria» no es la respuesta: la solución es «No estacionaria». Mira arriba por qué.
-c) Incorrecta. «Estacionaria» no es la respuesta: la solución es «No estacionaria». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la d). Con un horizonte finito quedan un número limitado de pasos. En general conviene que la regla de acción dependa tanto del estado como del tiempo que queda. Por ejemplo, a falta de un solo movimiento puede ser mejor un premio pequeño cercano que una meta grande a tres pasos.
+a) Incorrecta. Con un plazo fijo algunos premios quedan fuera de alcance. En horizonte infinito no existe ese último turno.
+b) Incorrecta. Una vez fijados el estado y los pasos restantes se puede elegir una acción que dé la mejor media sin sortearla.
+c) Incorrecta. Una regla estacionaria actúa igual en ese estado con cualquier plazo restante. Esto puede funcionar en casos particulares, pero no está garantizado.
+Fuente: AIMA, 4.ª ed., § 16.1.1, utilidades a lo largo del tiempo.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -873,11 +873,11 @@ b) Casi solo valora lo inmediato
 c) Es igual que con γ = 1
 d) Valora mucho el futuro
 R: b
-E: La correcta es la b). Las recompensas lejanas cuentan casi nada.
-a) Incorrecta. «No converge nunca» no es la respuesta: la solución es «Casi solo valora lo inmediato». Mira arriba por qué.
-c) Incorrecta. «Es igual que con γ = 1» no es la respuesta: la solución es «Casi solo valora lo inmediato». Mira arriba por qué.
-d) Incorrecta. «Valora mucho el futuro» no es la respuesta: la solución es «Casi solo valora lo inmediato». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la b). γ es el factor de descuento. Un premio a un paso pesa γ y uno a dos pasos pesa γ². Cuando γ está cerca de cero, incluso los premios del próximo paso pesan poco comparados con lo que se cobra ahora.
+a) Incorrecta. Un γ pequeño hace que el efecto de los errores futuros decaiga pronto en la iteración de valores.
+c) Incorrecta. Con γ = 1 todos los premios pesan igual aunque se cobren tarde.
+d) Incorrecta. Para dar más peso a lo lejano se acerca γ a 1.
+Fuente: AIMA, 4.ª ed., § 16.1.1, utilidades a lo largo del tiempo.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -887,11 +887,11 @@ b) 0,9
 c) 10
 d) 9
 R: c
-E: La correcta es la c). R_max / (1 − γ) = 1 / 0,1 = 10.
-a) Incorrecta. «1» no es la respuesta: la solución es «10». Mira arriba por qué.
-b) Incorrecta. «0,9» no es la respuesta: la solución es «10». Mira arriba por qué.
-d) Incorrecta. «9» no es la respuesta: la solución es «10». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la c). Cada recompensa es como mucho 1. Para obtener una cota sumamos 1 ahora, 0,9 dentro de un paso, 0,81 dentro de dos y así sucesivamente. Esa suma, en la que cada término es el 90 % del anterior, vale 1/(1−0,9) = 10.
+a) Incorrecta. 1 acota un cobro individual. La historia permite cobrar muchas veces.
+b) Incorrecta. 0,9 acota el segundo cobro descontado. Faltan el primero y los posteriores.
+d) Incorrecta. 9 es lo que suman los cobros futuros máximos al excluir el de ahora, que añade 1.
+Fuente: AIMA, 4.ª ed., § 16.1.1, utilidades a lo largo del tiempo.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -901,11 +901,11 @@ b) 3
 c) 3,5
 d) 6
 R: c
-E: La correcta es la c). 2 + 0,5·2 + 0,25·2 = 3,5.
-a) Incorrecta. «2,5» no es la respuesta: la solución es «3,5». Mira arriba por qué.
-b) Incorrecta. «3» no es la respuesta: la solución es «3,5». Mira arriba por qué.
-d) Incorrecta. «6» no es la respuesta: la solución es «3,5». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la c). El primer premio se cobra entero. Cada paso de espera multiplica el peso por 0,5, así que los tres premios aportan 2, luego 1 y luego 0,5. El total es 3,5.
+a) Incorrecta. 2,5 deja fuera el aporte de 1 del segundo cobro.
+b) Incorrecta. 3 cuenta solo los dos primeros cobros, 2 + 1.
+d) Incorrecta. 6 es la suma si los tres premios cuentan enteros, sin aplicar descuento.
+Fuente: AIMA, 4.ª ed., § 16.1.1, utilidades a lo largo del tiempo.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -915,11 +915,11 @@ b) No depende del estado
 c) Usa γ < 1
 d) Siempre llega a un estado terminal
 R: d
-E: La correcta es la d). Con políticas propias se puede usar γ = 1.
-a) Incorrecta. «Es óptima» no es la respuesta: la solución es «Siempre llega a un estado terminal». Mira arriba por qué.
-b) Incorrecta. «No depende del estado» no es la respuesta: la solución es «Siempre llega a un estado terminal». Mira arriba por qué.
-c) Incorrecta. «Usa γ < 1» no es la respuesta: la solución es «Siempre llega a un estado terminal». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la d). Una política es la regla de acción del agente. Se llama propia si cuando se sigue se acaba en un estado terminal con probabilidad 1. Eso permite prescindir del descuento al sumar premios en el MDP finito del capítulo.
+a) Incorrecta. Una política puede terminar y aun así cobrar menos que otras.
+b) Incorrecta. La regla puede recomendar distintas acciones para salir desde distintos estados.
+c) Incorrecta. Descontar reduce el peso del futuro, pero no obliga a terminar.
+Fuente: AIMA, 4.ª ed., § 16.1.1, utilidades a lo largo del tiempo.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -929,11 +929,11 @@ b) 9 %
 c) 11,1 %
 d) 10 %
 R: c
-E: La correcta es la c). (1/0,9) − 1 = 0,111.
-a) Incorrecta. «90 %» no es la respuesta: la solución es «11,1 %». Mira arriba por qué.
-b) Incorrecta. «9 %» no es la respuesta: la solución es «11,1 %». Mira arriba por qué.
-d) Incorrecta. «10 %» no es la respuesta: la solución es «11,1 %». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la c). Un descuento de 0,9 dice que cobrar 1 en el siguiente periodo equivale a cobrar 0,9 ahora. Para que 0,9 crezca hasta 1 hay que multiplicar por 1/0,9. El interés es ese factor menos 1, aproximadamente 0,1111, o 11,1 %.
+a) Incorrecta. 90 % expresa el factor aplicado al cobro futuro. No es el crecimiento necesario para recuperarlo.
+b) Incorrecta. Un interés del 9 % daría un factor de descuento 1/1,09, aproximadamente 0,917.
+d) Incorrecta. 10 % es la rebaja al pasar de 1 a 0,9. El interés invierte el cálculo y toma como base 0,9.
+Fuente: AIMA, 4.ª ed., § 16.1.1, utilidades a lo largo del tiempo.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -943,11 +943,11 @@ b) Tiene γ
 c) Tiene un max
 d) Tiene probabilidades
 R: c
-E: La correcta es la c). El max no es lineal: por eso se itera.
-a) Incorrecta. «Tiene demasiados estados» no es la respuesta: la solución es «Tiene un max». Mira arriba por qué.
-b) Incorrecta. «Tiene γ» no es la respuesta: la solución es «Tiene un max». Mira arriba por qué.
-d) Incorrecta. «Tiene probabilidades» no es la respuesta: la solución es «Tiene un max». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la c). La ecuación de Bellman calcula el valor de cada acción y toma la mayor. Ese máximo puede pasar de una acción a otra según cambien los valores de los estados. Por eso la ecuación no es una combinación lineal fija de las incógnitas.
+a) Incorrecta. Un sistema lineal puede tener muchas incógnitas. El máximo rompe la linealidad incluso con pocas.
+b) Incorrecta. El descuento γ es un número conocido que multiplica los valores futuros. Ese producto es lineal.
+d) Incorrecta. Las probabilidades son también números conocidos. Hacer una media ponderada con ellas es lineal.
+Fuente: AIMA, 4.ª ed., § 16.2.1, iteración de valores.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -957,11 +957,11 @@ b) Up
 c) Right
 d) Left
 R: d
-E: La correcta es la d). argmax: la acción con la Q más alta.
-a) Incorrecta. «No se puede saber» no es la respuesta: la solución es «Left». Mira arriba por qué.
-b) Incorrecta. «Up» no es la respuesta: la solución es «Left». Mira arriba por qué.
-c) Incorrecta. «Right» no es la respuesta: la solución es «Left». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la d). Q(s,a) mide el valor de elegir a en el estado s y actuar bien a partir de ahí. La política óptima escoge la acción con mayor Q. Left, que significa izquierda, da 0,7 y supera a 0,6 y 0,4.
+a) Incorrecta. Las tres Q bastan para identificar el máximo y no hay empate.
+b) Incorrecta. Up da el valor más bajo, 0,4.
+c) Incorrecta. Right da 0,6. Está cerca de Left, pero la diferencia de 0,1 decide.
+Fuente: AIMA, 4.ª ed., § 16.1.2, ecuaciones 16.5–16.8.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -971,11 +971,11 @@ b) Los U_i de la iteración anterior para todos
 c) Los U ya actualizados de esta iteración
 d) Los valores de la figura 16.3
 R: b
-E: La correcta es la b). Se actualizan todos a la vez con los valores anteriores.
-a) Incorrecta. «Solo las recompensas» no es la respuesta: la solución es «Los U_i de la iteración anterior para todos». Mira arriba por qué.
-c) Incorrecta. «Los U ya actualizados de esta iteración» no es la respuesta: la solución es «Los U_i de la iteración anterior para todos». Mira arriba por qué.
-d) Incorrecta. «Los valores de la figura 16.3» no es la respuesta: la solución es «Los U_i de la iteración anterior para todos». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la b). En la versión simultánea se guardan las estimaciones U_i de la ronda anterior. Se calcula el nuevo valor de cada estado consultando esa misma copia, de forma que el orden en que se recorren los estados no cambia el resultado.
+a) Incorrecta. El valor futuro de los posibles destinos también entra en el cálculo.
+c) Incorrecta. Reutilizar resultados de la misma vuelta es otra manera de programar las actualizaciones. La versión simultánea usa solo los de la vuelta previa.
+d) Incorrecta. La figura muestra valores del tablero de ejemplo. Cada ejecución calcula sus propias estimaciones.
+Fuente: AIMA, 4.ª ed., § 16.2.1, iteración de valores.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -985,11 +985,11 @@ b) 0,76
 c) 0,8
 d) 0,792
 R: d
-E: La correcta es la d). Right: 0,8·1 + 0,1·(−0,04) + 0,1·(−0,04) = 0,792.
-a) Incorrecta. «1» no es la respuesta: la solución es «0,792». Mira arriba por qué.
-b) Incorrecta. «0,76» no es la respuesta: la solución es «0,792». Mira arriba por qué.
-c) Incorrecta. «0,8» no es la respuesta: la solución es «0,792». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la d). En el tablero de AIMA, desde (3,3) la acción Right llega a la salida positiva con probabilidad 0,8. En los dos desvíos de probabilidad 0,1 se cobra −0,04. Como el valor inicial del futuro es cero, la media de esos tres cobros es 0,8·1 + 0,2·(−0,04) = 0,792.
+a) Incorrecta. 1 sería el cobro si se llegara con seguridad a la salida. Right puede desviarse.
+b) Incorrecta. 0,76 sale de restar −0,04 como coste completo a 0,8. El coste solo se cobra en el 20 % de resultados sin salida.
+c) Incorrecta. 0,8 recoge el término de la salida positiva, pero omite el coste de los desvíos.
+Fuente: AIMA, 4.ª ed., § 16.1, figura 16.1. AIMA, 4.ª ed., § 16.2.1, iteración de valores.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -999,11 +999,11 @@ b) Aleatoria
 c) Lineal
 d) Una heurística admisible
 R: a
-E: La correcta es la a). Con la norma del máximo, ‖BU − BU’‖ ≤ γ‖U − U’‖.
-b) Incorrecta. «Aleatoria» no es la respuesta: la solución es «Una contracción de factor γ». Mira arriba por qué.
-c) Incorrecta. «Lineal» no es la respuesta: la solución es «Una contracción de factor γ». Mira arriba por qué.
-d) Incorrecta. «Una heurística admisible» no es la respuesta: la solución es «Una contracción de factor γ». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la a). Con γ menor que 1, si tomas dos tablas de valores y aplicas Bellman a ambas, su mayor diferencia se reduce como mínimo por ese factor. A eso se le llama contracción. Repetir el cálculo acerca las tablas a la solución que ya no cambia al aplicar la fórmula.
+b) Incorrecta. La fórmula usa probabilidades conocidas como pesos. Al aplicarla produce un resultado determinado.
+c) Incorrecta. Contiene un máximo sobre acciones, que impide que sea lineal. Aun así reduce las diferencias.
+d) Incorrecta. Una heurística admisible es una estimación que no sobrestima el coste en ciertos algoritmos de búsqueda. Aquí la garantía viene de la contracción.
+Fuente: AIMA, 4.ª ed., § 16.2.1, iteración de valores.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -1013,11 +1013,11 @@ b) No cambia
 c) Baja
 d) Es 1
 R: a
-E: La correcta es la a). N = ⌈log(2R_max/ε(1−γ)) / log(1/γ)⌉ crece rápido.
-b) Incorrecta. «No cambia» no es la respuesta: la solución es «Sube mucho». Mira arriba por qué.
-c) Incorrecta. «Baja» no es la respuesta: la solución es «Sube mucho». Mira arriba por qué.
-d) Incorrecta. «Es 1» no es la respuesta: la solución es «Sube mucho». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la a). γ mide cuánto pesa el futuro. La cota del error se multiplica por γ en cada vuelta. Si γ está muy cerca de 1, cada actualización apenas reduce la cota, y pueden hacer falta muchas más vueltas para garantizar la misma precisión.
+b) Incorrecta. La garantía de precisión depende de cuánto se reduce la cota en cada vuelta, y eso sí cambia con γ.
+c) Incorrecta. La mayor reducción por vuelta ocurre con γ pequeño. Cerca de 1, el proceso puede ir más despacio.
+d) Incorrecta. Una vuelta puede bastar en un problema especial, pero no ofrece esa garantía al acercar γ a 1.
+Fuente: AIMA, 4.ª ed., § 16.2.1, iteración de valores.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -1027,11 +1027,11 @@ b) U deja de cambiar
 c) Se visitan todos los estados
 d) La política no cambia en la mejora
 R: d
-E: La correcta es la d). Si la mejora no cambia nada, la política es óptima.
-a) Incorrecta. «δ ≤ ε» no es la respuesta: la solución es «La política no cambia en la mejora». Mira arriba por qué.
-b) Incorrecta. «U deja de cambiar» no es la respuesta: la solución es «La política no cambia en la mejora». Mira arriba por qué.
-c) Incorrecta. «Se visitan todos los estados» no es la respuesta: la solución es «La política no cambia en la mejora». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la d). Una vuelta calcula cuánto vale seguir la regla actual y después revisa todas sus decisiones. Si la revisión no encuentra ninguna acción estrictamente mejor, la regla ya cumple la ecuación de valor óptimo y el algoritmo termina.
+a) Incorrecta. Comparar un cambio de valor δ con un umbral ε es una condición de la iteración de valores. Aquí se comprueba si cambian las acciones.
+b) Incorrecta. La evaluación obtiene los valores de una política fija. La parada del algoritmo exterior se decide con la fase de mejora.
+c) Incorrecta. En cada vuelta se pueden revisar todos los estados y todavía encontrar cambios que exigen evaluar otra vez.
+Fuente: AIMA, 4.ª ed., § 16.2.2, iteración de políticas.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -1041,11 +1041,11 @@ b) Solo mira un estado
 c) No tiene probabilidades
 d) Usa γ = 0
 R: a
-E: La correcta es la a). π fija la acción: n ecuaciones lineales, O(n³).
-b) Incorrecta. «Solo mira un estado» no es la respuesta: la solución es «No tiene max: es lineal». Mira arriba por qué.
-c) Incorrecta. «No tiene probabilidades» no es la respuesta: la solución es «No tiene max: es lineal». Mira arriba por qué.
-d) Incorrecta. «Usa γ = 0» no es la respuesta: la solución es «No tiene max: es lineal». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la a). La política fija qué acción hacer en cada estado. Entonces se puede calcular el valor de cada estado como recompensa media más una suma ponderada de valores futuros. Al desaparecer el máximo entre acciones, queda un sistema de ecuaciones lineales que se puede resolver conjuntamente.
+b) Incorrecta. El cálculo cubre todos los estados. El valor de uno puede depender del valor de los demás.
+c) Incorrecta. Aunque se fije la acción, esta todavía puede tener varios resultados con distintas probabilidades.
+d) Incorrecta. γ sigue dando peso a los cobros futuros. No es necesario ponerlo a cero para eliminar el máximo.
+Fuente: AIMA, 4.ª ed., § 16.2.2, iteración de políticas.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -1055,11 +1055,11 @@ b) Evalúa con unos pasos de iteración simplificada
 c) Solo vale con γ = 1
 d) No usa política
 R: b
-E: La correcta es la b). En vez de resolver exacto, k pasos con π fija.
-a) Incorrecta. «Usa programación lineal» no es la respuesta: la solución es «Evalúa con unos pasos de iteración simplificada». Mira arriba por qué.
-c) Incorrecta. «Solo vale con γ = 1» no es la respuesta: la solución es «Evalúa con unos pasos de iteración simplificada». Mira arriba por qué.
-d) Incorrecta. «No usa política» no es la respuesta: la solución es «Evalúa con unos pasos de iteración simplificada». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la b). La versión habitual puede resolver la evaluación de cada política hasta obtener sus valores exactos. La modificada fija esa política y aplica unas pocas vueltas de actualización para obtener estimaciones antes de pasar a mejorarla.
+a) Incorrecta. La programación lineal plantea otra forma de resolver el MDP. Aquí se acorta la fase de evaluación con actualizaciones repetidas.
+c) Incorrecta. Se puede aplicar con descuento: la fórmula conserva γ y mantiene fija la acción durante la evaluación.
+d) Incorrecta. Hace falta una política vigente que indique la acción para cada actualización.
+Fuente: AIMA, 4.ª ed., § 16.2.2, iteración de políticas.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -1069,11 +1069,11 @@ b) No hay política
 c) Se actualiza un subconjunto de estados cada vez
 d) Se usa minimax
 R: c
-E: La correcta es la c). Puedes elegir qué estados actualizar.
-a) Incorrecta. «Se usa γ = 0» no es la respuesta: la solución es «Se actualiza un subconjunto de estados cada vez». Mira arriba por qué.
-b) Incorrecta. «No hay política» no es la respuesta: la solución es «Se actualiza un subconjunto de estados cada vez». Mira arriba por qué.
-d) Incorrecta. «Se usa minimax» no es la respuesta: la solución es «Se actualiza un subconjunto de estados cada vez». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la c). En la variante asíncrona se pueden actualizar las estimaciones o decisiones de algunos estados por turno. Por ejemplo, se puede actualizar uno solo usando los valores más recientes y visitar otros después. Esto evita exigir una vuelta simultánea a toda la tabla.
+a) Incorrecta. Actualizar estados por turnos no cambia cuánto cuentan las recompensas futuras.
+b) Incorrecta. En la iteración de políticas se sigue manteniendo una regla de acción, aunque algunas entradas se actualicen en distintos turnos.
+d) Incorrecta. Minimax presupone un adversario que elige sus respuestas. El cambio aquí es cuándo se actualiza cada estado.
+Fuente: AIMA, 4.ª ed., § 16.2.2, iteración de políticas.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -1083,11 +1083,11 @@ b) U ya sea exacta
 c) El error máximo de U sea aún 0,51
 d) γ sea 1
 R: c
-E: La correcta es la c). La política es óptima mucho antes de que U converja.
-a) Incorrecta. «No haya convergido la política» no es la respuesta: la solución es «El error máximo de U sea aún 0,51». Mira arriba por qué.
-b) Incorrecta. «U ya sea exacta» no es la respuesta: la solución es «El error máximo de U sea aún 0,51». Mira arriba por qué.
-d) Incorrecta. «γ sea 1» no es la respuesta: la solución es «El error máximo de U sea aún 0,51». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la c). La figura 16.8 muestra que en la quinta vuelta la regla ya elige acciones óptimas, aunque su estimación de valor aún se desvía hasta 0,51. Basta con ordenar bien las acciones; los valores absolutos pueden seguir mejorando.
+a) Incorrecta. En esa vuelta la política ya alcanza el resultado óptimo. La estimación que todavía tiene error es U.
+b) Incorrecta. Si U fuera exacta, su error sería cero. La figura señala que aún hay una diferencia.
+d) Incorrecta. La figura usa γ = 0,9. Cambiarlo a 1 sería analizar otro caso.
+Fuente: AIMA, 4.ª ed., § 16.2.1, figura 16.8.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -1097,11 +1097,11 @@ b) ε/2
 c) ε
 d) γε
 R: a
-E: La correcta es la a). Ecuación 16.13: ‖Uπᵢ − U‖ < 2ε.
-b) Incorrecta. «ε/2» no es la respuesta: la solución es «2ε». Mira arriba por qué.
-c) Incorrecta. «ε» no es la respuesta: la solución es «2ε». Mira arriba por qué.
-d) Incorrecta. «γε» no es la respuesta: la solución es «2ε». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la a). Se toma la peor diferencia de valor entre todos los estados. Si esa diferencia entre la estimación Uᵢ y la utilidad óptima U es menor que ε, la ecuación 16.13 del libro acota por 2ε lo que se pierde al usar la política elegida a partir de Uᵢ.
+b) Incorrecta. La ecuación no promete que la pérdida sea menor que la mitad del error permitido.
+c) Incorrecta. La regla puede ordenar mal dos acciones de valor parecido. La cota indicada en el libro usa el doble de ε.
+d) Incorrecta. El descuento no sustituye al factor 2 de esa cota. Con γ menor que 1 esto pediría una garantía aún más estricta que ε.
+Fuente: AIMA, 4.ª ed., § 16.2.1, ecuación 16.13.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -1111,11 +1111,11 @@ b) |A|²
 c) 2^|S|
 d) |S|²·|A|
 R: d
-E: La correcta es la d). En el 4×3: 11²·4 = 484 entradas.
-a) Incorrecta. «|S|·|A|» no es la respuesta: la solución es «|S|²·|A|». Mira arriba por qué.
-b) Incorrecta. «|A|²» no es la respuesta: la solución es «|S|²·|A|». Mira arriba por qué.
-c) Incorrecta. «2^|S|» no es la respuesta: la solución es «|S|²·|A|». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la d). Una entrada se identifica por el estado de partida, la acción y el estado de destino. Una tabla completa necesita |S|·|A|·|S| entradas. Si se guardan tanto la probabilidad como la recompensa, se guardan dos números por entrada, con el mismo orden de tamaño.
+a) Incorrecta. Cuenta los pares de estado inicial y acción, pero cada par puede tener varios destinos.
+b) Incorrecta. El modelo tiene un solo índice de acción. Los otros dos índices son estados.
+c) Incorrecta. El tamaño de la tabla se obtiene multiplicando índices. No hace falta enumerar todos los subconjuntos de estados.
+Fuente: AIMA, 4.ª ed., § 16.1.4, representación de MDP.
 Verificación: deducida por IA
 ---
 T: Cap. 16 · MDP (decisiones secuenciales)
@@ -1125,9 +1125,9 @@ b) Hace la media ponderada
 c) Toma el máximo
 d) Poda
 R: b
-E: La correcta es la b). Media en los de azar y máximo en los de decisión.
-a) Incorrecta. «Toma el mínimo» no es la respuesta: la solución es «Hace la media ponderada». Mira arriba por qué.
-c) Incorrecta. «Toma el máximo» no es la respuesta: la solución es «Hace la media ponderada». Mira arriba por qué.
-d) Incorrecta. «Poda» no es la respuesta: la solución es «Hace la media ponderada». Mira arriba por qué.
-Fuente: AIMA 4.ª ed., cap. 16 (16.1 y 16.2) y diapositivas de la asignatura sobre MDP.
+E: La correcta es la b). Expectimax es una búsqueda que alterna decisiones y resultados al azar. Cuando decide el agente, compara alternativas y elige la mejor. Cuando decide el azar, calcula la media de los posibles resultados, multiplicando el valor de cada uno por su probabilidad.
+a) Incorrecta. El mínimo modela un adversario que elige el peor resultado. Un suceso al azar sigue probabilidades.
+c) Incorrecta. El máximo se usa donde el agente controla la elección. El agente no puede escoger a qué resultado lleva el azar.
+d) Incorrecta. Podar significa saltarse algunas ramas bajo ciertas condiciones. No es la operación que define el valor de un nodo de azar.
+Fuente: AIMA, 4.ª ed., § 16.2.4, planificación en línea.
 Verificación: deducida por IA
