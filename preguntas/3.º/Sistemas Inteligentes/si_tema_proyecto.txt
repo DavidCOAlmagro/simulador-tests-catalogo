@@ -13,9 +13,9 @@ c) 20 %
 d) 140 %
 R: b
 E: La correcta es la b). 14 / 20 = 0,70.
-a) Incorrecta. «14 %» no es la respuesta: la solución es «70 %». Mira arriba por qué.
-c) Incorrecta. «20 %» no es la respuesta: la solución es «70 %». Mira arriba por qué.
-d) Incorrecta. «140 %» no es la respuesta: la solución es «70 %». Mira arriba por qué.
+a) Incorrecta. 14 es el número de casos resueltos. Para expresarlo como porcentaje hay que dividirlo entre las 20 instancias.
+c) Incorrecta. 20 es el número total de instancias. La tasa compara los 14 casos resueltos con ese total.
+d) Incorrecta. 140 % supera el 100 % que correspondería a resolver las 20 instancias. Aquí se han resuelto 14 de 20.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Interpretar experimentos (proyecto)»).
 Verificación: deducida por IA
 ---
@@ -27,9 +27,9 @@ c) 80 puntos
 d) 2 puntos
 R: a
 E: La correcta es la a). La diferencia entre porcentajes se da en puntos porcentuales.
-b) Incorrecta. «10 %» no es la respuesta: la solución es «10 puntos porcentuales». Mira arriba por qué.
-c) Incorrecta. «80 puntos» no es la respuesta: la solución es «10 puntos porcentuales». Mira arriba por qué.
-d) Incorrecta. «2 puntos» no es la respuesta: la solución es «10 puntos porcentuales». Mira arriba por qué.
+b) Incorrecta. Un 10 % de aumento relativo sobre 70 % serían 7 puntos porcentuales. La pregunta pide la diferencia directa entre 80 % y 70 %.
+c) Incorrecta. 80 % es la tasa final. Para calcular la diferencia aún hay que restar la tasa de partida, 70 %.
+d) Incorrecta. Restar 70 a 80 da 10. Se comparan las dos tasas en la misma escala de porcentajes.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Interpretar experimentos (proyecto)»).
 Verificación: deducida por IA
 ---
@@ -41,8 +41,8 @@ c) En las instancias que ambos resuelven, A tiene menor mediana de tiempo en est
 d) Los timeouts no cuentan
 R: c
 E: La correcta es la c). La conclusión debe limitarse a la muestra y a las instancias comparadas.
-a) Incorrecta. «A expande menos nodos, así que tarda menos» no es la respuesta: la solución es «En las instancias que ambos resuelven, A tiene menor mediana de tiempo en esta muestra». Mira arriba por qué.
-b) Incorrecta. «A es siempre más rápido» no es la respuesta: la solución es «En las instancias que ambos resuelven, A tiene menor mediana de tiempo en esta muestra». Mira arriba por qué.
-d) Incorrecta. «Los timeouts no cuentan» no es la respuesta: la solución es «En las instancias que ambos resuelven, A tiene menor mediana de tiempo en esta muestra». Mira arriba por qué.
+a) Incorrecta. Los nodos expandidos y el tiempo miden cosas distintas. Para afirmar que A tarda menos hay que comparar los tiempos.
+b) Incorrecta. Una comparación en una muestra solo da evidencia sobre las instancias medidas. La palabra «siempre» extiende la conclusión a casos que no se han probado.
+d) Incorrecta. Los casos que agotan el tiempo son fallos con el límite de la prueba. Se tienen en cuenta al calcular cuántas instancias de la muestra se resuelven.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Interpretar experimentos (proyecto)»).
 Verificación: deducida por IA

@@ -13,9 +13,9 @@ c) g + h
 d) La profundidad
 R: b
 E: La correcta es la b). Voraz mira solo la estimación h.
-a) Incorrecta. «g» no es la respuesta: la solución es «h». Mira arriba por qué.
-c) Incorrecta. «g + h» no es la respuesta: la solución es «h». Mira arriba por qué.
-d) Incorrecta. «La profundidad» no es la respuesta: la solución es «h». Mira arriba por qué.
+a) Incorrecta. g es el coste acumulado desde el inicio. Ordenar solo por g corresponde a la búsqueda de coste uniforme.
+c) Incorrecta. Sumar g y h combina lo gastado con lo que se estima que falta. Esa es la prioridad de A*.
+d) Incorrecta. La profundidad cuenta cuántas acciones hay en el camino desde la raíz. La búsqueda voraz usa la estimación de lo que falta desde ese nodo.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda informada»).
 Verificación: deducida por IA
 ---
@@ -27,9 +27,9 @@ c) Siempre es menor que 0
 d) Nunca sobrestima el coste real que falta
 R: d
 E: La correcta es la d). Admisible = no sobrestima el coste real restante.
-a) Incorrecta. «Siempre supera a g» no es la respuesta: la solución es «Nunca sobrestima el coste real que falta». Mira arriba por qué.
-b) Incorrecta. «Es igual a g + h» no es la respuesta: la solución es «Nunca sobrestima el coste real que falta». Mira arriba por qué.
-c) Incorrecta. «Siempre es menor que 0» no es la respuesta: la solución es «Nunca sobrestima el coste real que falta». Mira arriba por qué.
+a) Incorrecta. g mide cuánto ha costado llegar al nodo. La admisibilidad compara la estimación con el coste real desde el nodo hasta la meta.
+b) Incorrecta. g + h es la prioridad de A*. La admisibilidad es una propiedad de h, la parte que estima el coste pendiente.
+c) Incorrecta. Una estimación positiva puede ser admisible. Por ejemplo, si quedan como mínimo cinco unidades de coste, estimar cuatro sigue sin pasarse.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda informada»).
 Verificación: deducida por IA
 ---
@@ -42,7 +42,7 @@ d) Da un coste distinto
 R: b
 E: La correcta es la b). Mayor h admisible = más informada = menos expansiones.
 a) Incorrecta. «Expande más nodos» no es la respuesta: la solución es «Expande menos nodos o los mismos». Mira arriba por qué.
-c) Incorrecta. «No es óptimo» no es la respuesta: la solución es «Expande menos nodos o los mismos». Mira arriba por qué.
-d) Incorrecta. «Da un coste distinto» no es la respuesta: la solución es «Expande menos nodos o los mismos». Mira arriba por qué.
+c) Incorrecta. Una estimación más alta puede seguir siendo admisible, siempre que quede por debajo del coste real que falta. La dominancia por sí sola no rompe las garantías de A*.
+d) Incorrecta. La heurística puede cambiar el orden de exploración. Cuando se cumplen las condiciones de optimalidad de A*, el coste de la solución sigue siendo el mínimo con cualquiera de las dos.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda informada»).
 Verificación: deducida por IA

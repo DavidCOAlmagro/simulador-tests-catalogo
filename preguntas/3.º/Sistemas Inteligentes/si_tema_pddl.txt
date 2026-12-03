@@ -13,9 +13,9 @@ c) Una heurística
 d) Un algoritmo de búsqueda
 R: b
 E: La correcta es la b). Un fichero .pddl no se ejecuta: lo lee otro programa (p. 8).
-a) Incorrecta. «Un planificador» no es la respuesta: la solución es «Un lenguaje para describir problemas de planificación». Mira arriba por qué.
-c) Incorrecta. «Una heurística» no es la respuesta: la solución es «Un lenguaje para describir problemas de planificación». Mira arriba por qué.
-d) Incorrecta. «Un algoritmo de búsqueda» no es la respuesta: la solución es «Un lenguaje para describir problemas de planificación». Mira arriba por qué.
+a) Incorrecta. El planificador es el programa que lee el dominio y el problema escritos en PDDL. El lenguaje describe la tarea que ese programa resuelve.
+c) Incorrecta. Una heurística estima lo que falta para llegar a la meta. PDDL especifica el problema, incluidas las acciones permitidas y la meta.
+d) Incorrecta. Un algoritmo de búsqueda recorre posibles soluciones. PDDL describe las condiciones que ese algoritmo debe tener en cuenta.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -27,9 +27,9 @@ c) (s \ del) ∪ add
 d) s ∪ pre
 R: c
 E: La correcta es la c). Primero se borra y luego se añade (p. 11).
-a) Incorrecta. «(s ∪ add) \ del» no es la respuesta: la solución es «(s \ del) ∪ add». Mira arriba por qué.
-b) Incorrecta. «add \ del» no es la respuesta: la solución es «(s \ del) ∪ add». Mira arriba por qué.
-d) Incorrecta. «s ∪ pre» no es la respuesta: la solución es «(s \ del) ∪ add». Mira arriba por qué.
+a) Incorrecta. Si un hecho estuviera tanto en add como en del, esta fórmula terminaría borrándolo. La convención del ejercicio aplica primero los borrados y después las adiciones. Si las dos listas no coinciden en ningún hecho, ambas fórmulas dan lo mismo.
+b) Incorrecta. Quitar del de add deja fuera los hechos del estado anterior que la acción no modifica. Esos hechos deben conservarse.
+d) Incorrecta. Las precondiciones son hechos que ya deben cumplirse. La actualización aplica add y del, que especifican los efectos de la acción.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -41,9 +41,9 @@ c) del(a) = ∅
 d) s ⊆ pre(a)
 R: a
 E: La correcta es la a). Todas las precondiciones tienen que estar en el estado.
-b) Incorrecta. «add(a) ⊆ s» no es la respuesta: la solución es «pre(a) ⊆ s». Mira arriba por qué.
-c) Incorrecta. «del(a) = ∅» no es la respuesta: la solución es «pre(a) ⊆ s». Mira arriba por qué.
-d) Incorrecta. «s ⊆ pre(a)» no es la respuesta: la solución es «pre(a) ⊆ s». Mira arriba por qué.
+b) Incorrecta. add(a) reúne efectos que aparecerán después. Una acción puede aplicarse aunque aún falten esos hechos.
+c) Incorrecta. La lista de borrados puede contener hechos que se deban quitar al actuar. Eso no impide que la acción sea aplicable.
+d) Incorrecta. s ⊆ pre(a) exige que cada hecho del estado sea una precondición. La acción solo necesita que estén los hechos que pide, aunque s contenga otros.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -55,9 +55,9 @@ c) El número de estados es finito
 d) Lo que no está en el estado es falso
 R: d
 E: La correcta es la d). La de «no cambia» es la de persistencia.
-a) Incorrecta. «Lo no mencionado en la acción no cambia» no es la respuesta: la solución es «Lo que no está en el estado es falso». Mira arriba por qué.
-b) Incorrecta. «No hay eventos externos» no es la respuesta: la solución es «Lo que no está en el estado es falso». Mira arriba por qué.
-c) Incorrecta. «El número de estados es finito» no es la respuesta: la solución es «Lo que no está en el estado es falso». Mira arriba por qué.
+a) Incorrecta. Esa es la suposición de persistencia. Se usa al calcular qué queda igual después de una acción.
+b) Incorrecta. La ausencia de eventos externos corresponde a un mundo estático. El mundo cerrado especifica cómo leer un hecho ausente.
+c) Incorrecta. La finitud limita el número de estados. El mundo cerrado permite interpretar los hechos que no aparecen escritos en un estado concreto.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -69,9 +69,9 @@ c) El tipado
 d) La métrica
 R: a
 E: La correcta es la a). Basta escribir lo que cambia (pp. 9 y 11).
-b) Incorrecta. «La complejidad PSPACE» no es la respuesta: la solución es «La suposición de persistencia». Mira arriba por qué.
-c) Incorrecta. «El tipado» no es la respuesta: la solución es «La suposición de persistencia». Mira arriba por qué.
-d) Incorrecta. «La métrica» no es la respuesta: la solución es «La suposición de persistencia». Mira arriba por qué.
+b) Incorrecta. PSPACE es una clase de complejidad que habla de la memoria necesaria para resolver problemas. El marco trata de describir los hechos que no cambian.
+c) Incorrecta. El tipado sirve para clasificar objetos y parámetros. No dice qué hechos conserva la acción.
+d) Incorrecta. Una métrica permite comparar planes, por ejemplo por coste. Para resolver el problema del marco basta saber cómo se tratan los hechos ajenos a los efectos.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -83,9 +83,9 @@ c) :action y :precondition
 d) :types y las acciones
 R: b
 E: La correcta es la b). El dominio lleva lo común; el problema, el caso concreto (p. 13).
-a) Incorrecta. «Predicados y acciones» no es la respuesta: la solución es «:objects, :init y :goal». Mira arriba por qué.
-c) Incorrecta. «:action y :precondition» no es la respuesta: la solución es «:objects, :init y :goal». Mira arriba por qué.
-d) Incorrecta. «:types y las acciones» no es la respuesta: la solución es «:objects, :init y :goal». Mira arriba por qué.
+a) Incorrecta. Predicados y acciones van en el dominio, que se reutiliza para distintas instancias.
+c) Incorrecta. :action declara una acción del dominio y :precondition enumera lo que exige. El fichero de problema da los datos de partida de la instancia.
+d) Incorrecta. Los tipos y las acciones forman parte de la descripción común del dominio. En el problema se indican los objetos concretos y las condiciones iniciales y finales.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -97,9 +97,9 @@ c) Válido pero no óptimo
 d) No aplicable
 R: c
 E: La correcta es la c). Es válido; óptimo exige coste mínimo.
-a) Incorrecta. «No válido» no es la respuesta: la solución es «Válido pero no óptimo». Mira arriba por qué.
-b) Incorrecta. «Óptimo» no es la respuesta: la solución es «Válido pero no óptimo». Mira arriba por qué.
-d) Incorrecta. «No aplicable» no es la respuesta: la solución es «Válido pero no óptimo». Mira arriba por qué.
+a) Incorrecta. Si se aplican todos los pasos y se alcanza la meta, el plan es válido incluso con movimientos sobrantes.
+b) Incorrecta. Los pasos sobrantes pueden eliminarse manteniendo la meta. Por tanto, el plan original no tiene el menor número de pasos.
+d) Incorrecta. Una acción es inaplicable si le falta una precondición. Que se pueda quitar un paso por redundante es una cuestión diferente.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -111,9 +111,9 @@ c) 9
 d) 7
 R: d
 E: La correcta es la d). 2³ − 1 = 7.
-a) Incorrecta. «3» no es la respuesta: la solución es «7». Mira arriba por qué.
-b) Incorrecta. «6» no es la respuesta: la solución es «7». Mira arriba por qué.
-c) Incorrecta. «9» no es la respuesta: la solución es «7». Mira arriba por qué.
+a) Incorrecta. Tres es un movimiento por disco. Antes de mover el disco mayor hay que apartar los pequeños y luego volver a colocarlos.
+b) Incorrecta. Se necesitan tres movimientos para apartar los dos discos pequeños y otros tres para volver a colocarlos. Seis omite mover el disco grande.
+c) Incorrecta. El procedimiento mínimo hace tres pasos con los pequeños, uno con el mayor y tres con los pequeños otra vez. Nueve añade pasos que no necesita ese procedimiento.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -125,9 +125,9 @@ c) smaller(d2,B) es falso
 d) on(d2,d3) es falso
 R: a
 E: La correcta es la a). d1 está encima de d2 (p. 21).
-b) Incorrecta. «clear(B) es falso» no es la respuesta: la solución es «clear(d2) es falso». Mira arriba por qué.
-c) Incorrecta. «smaller(d2,B) es falso» no es la respuesta: la solución es «clear(d2) es falso». Mira arriba por qué.
-d) Incorrecta. «on(d2,d3) es falso» no es la respuesta: la solución es «clear(d2) es falso». Mira arriba por qué.
+b) Incorrecta. B está libre al inicio y clear(B) se cumple. El disco que no está libre es d2.
+c) Incorrecta. B es un pilar que puede recibir d2 en el modelo. Lo que impide moverlo es que todavía tiene a d1 encima.
+d) Incorrecta. d2 empieza sobre d3. Ese hecho se cumple y no causa el fallo de la acción.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -139,9 +139,9 @@ c) No encuentra plan
 d) Sigue dando 7 acciones
 R: b
 E: La correcta es la b). No avisa: el estado queda inconsistente (pp. 21–22).
-a) Incorrecta. «Da un error de sintaxis» no es la respuesta: la solución es «Encuentra un plan de 3 acciones que para ese dominio es válido». Mira arriba por qué.
-c) Incorrecta. «No encuentra plan» no es la respuesta: la solución es «Encuentra un plan de 3 acciones que para ese dominio es válido». Mira arriba por qué.
-d) Incorrecta. «Sigue dando 7 acciones» no es la respuesta: la solución es «Encuentra un plan de 3 acciones que para ese dominio es válido». Mira arriba por qué.
+a) Incorrecta. Suprimir los efectos de borrado puede dejar un fichero bien formado. El error está en que conserva hechos que el movimiento debería quitar.
+c) Incorrecta. El modelo sin borrados permite un atajo precisamente porque siguen ciertos hechos que de otro modo se perderían. En el ejemplo se obtiene un plan para ese modelo.
+d) Incorrecta. Siete es la longitud del plan óptimo de Hanói con los borrados correctos. Al conservar los hechos viejos se puede alcanzar la meta del dominio modificado en tres pasos.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -153,9 +153,9 @@ c) :negative-preconditions
 d) :fluents
 R: c
 E: La correcta es la c). Tabla de requisitos (p. 15).
-a) Incorrecta. «:strips» no es la respuesta: la solución es «:negative-preconditions». Mira arriba por qué.
-b) Incorrecta. «:equality» no es la respuesta: la solución es «:negative-preconditions». Mira arriba por qué.
-d) Incorrecta. «:fluents» no es la respuesta: la solución es «:negative-preconditions». Mira arriba por qué.
+a) Incorrecta. :strips ya permite not como borrado en un efecto. Las precondiciones del fragmento básico deben ser positivas.
+b) Incorrecta. :equality habilita la comparación con =. Aquí se quiere comprobar la falsedad de un hecho.
+d) Incorrecta. :fluents se refiere a cantidades numéricas del estado. La negación en una precondición es una extensión lógica distinta.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -167,9 +167,9 @@ c) El primer lenguaje de la competición
 d) Acciones con duración, fluentes numéricos y métricas
 R: d
 E: La correcta es la d). Preferencias es PDDL3; el lenguaje común es PDDL1.2.
-a) Incorrecta. «Preferencias y trayectorias» no es la respuesta: la solución es «Acciones con duración, fluentes numéricos y métricas». Mira arriba por qué.
-b) Incorrecta. «Las listas add y delete» no es la respuesta: la solución es «Acciones con duración, fluentes numéricos y métricas». Mira arriba por qué.
-c) Incorrecta. «El primer lenguaje de la competición» no es la respuesta: la solución es «Acciones con duración, fluentes numéricos y métricas». Mira arriba por qué.
+a) Incorrecta. Las preferencias y las restricciones sobre la trayectoria son de PDDL 3. PDDL 2.1 incorporó funciones numéricas, métricas y duración.
+b) Incorrecta. Las listas de adición y borrado son parte de STRIPS, anterior a PDDL 2.1.
+c) Incorrecta. El primer lenguaje común de la competición fue PDDL 1.2. PDDL 2.1 extendió el lenguaje que ya se usaba.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -181,9 +181,9 @@ c) Un hecho que se borra
 d) Un hecho que se añade
 R: a
 E: La correcta es la a). Efectos condicionales vienen de ADL.
-b) Incorrecta. «Una precondición positiva» no es la respuesta: la solución es «Un efecto condicional». Mira arriba por qué.
-c) Incorrecta. «Un hecho que se borra» no es la respuesta: la solución es «Un efecto condicional». Mira arriba por qué.
-d) Incorrecta. «Un hecho que se añade» no es la respuesta: la solución es «Un efecto condicional». Mira arriba por qué.
+b) Incorrecta. Una precondición positiva exige que un hecho esté presente. Es justamente el tipo de precondición del fragmento básico.
+c) Incorrecta. Un hecho que se borra puede escribirse en la lista del de la acción.
+d) Incorrecta. Un hecho que pasa a ser cierto se escribe en la lista add de la acción.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -195,9 +195,9 @@ c) Siempre indecidible
 d) Lineal
 R: b
 E: La correcta es la b). Bylander, 1994.
-a) Incorrecta. «Polinómico» no es la respuesta: la solución es «PSPACE-completo». Mira arriba por qué.
-c) Incorrecta. «Siempre indecidible» no es la respuesta: la solución es «PSPACE-completo». Mira arriba por qué.
-d) Incorrecta. «Lineal» no es la respuesta: la solución es «PSPACE-completo». Mira arriba por qué.
+a) Incorrecta. El método polinómico del material vale para el caso sin borrados y con precondiciones positivas. La pregunta trata del fragmento proposicional general.
+c) Incorrecta. El caso proposicional es decidible porque hay un número finito de combinaciones de hechos. La posible indecidibilidad aparece al ampliar el lenguaje con símbolos de función.
+d) Incorrecta. En general, una descripción pequeña puede requerir un plan con un número exponencial de acciones. La clasificación general es PSPACE-completo.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -209,7 +209,7 @@ c) Si las acciones solo añaden y las precondiciones son positivas
 d) Con precondiciones negativas y sin borrados
 R: c
 E: La correcta es la c). Hanói tiene una acción y sus planes crecen exponencialmente.
-a) Incorrecta. «Con efectos condicionales» no es la respuesta: la solución es «Si las acciones solo añaden y las precondiciones son positivas». Mira arriba por qué.
+a) Incorrecta. Los efectos condicionales aumentan la expresividad. Su presencia por sí sola no da la garantía del caso en que solo se añaden hechos y las precondiciones son positivas.
 b) Incorrecta. «Cuando el dominio tiene una sola acción» no es la respuesta: la solución es «Si las acciones solo añaden y las precondiciones son positivas». Mira arriba por qué.
 d) Incorrecta. «Con precondiciones negativas y sin borrados» no es la respuesta: la solución es «Si las acciones solo añaden y las precondiciones son positivas». Mira arriba por qué.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
@@ -223,9 +223,9 @@ c) Contar pasos al azar
 d) h_max
 R: d
 E: La correcta es la d). h_add puede contar dos veces una misma acción.
-a) Incorrecta. «h_add» no es la respuesta: la solución es «h_max». Mira arriba por qué.
-b) Incorrecta. «La de FF» no es la respuesta: la solución es «h_max». Mira arriba por qué.
-c) Incorrecta. «Contar pasos al azar» no es la respuesta: la solución es «h_max». Mira arriba por qué.
+a) Incorrecta. h_add suma los costes de los hechos de la meta. Una acción que consiga dos hechos puede aparecer dos veces en esa suma.
+b) Incorrecta. La heurística de FF usa un plan relajado encontrado. Si ese plan no es el óptimo del problema relajado, su longitud puede ser mayor que el coste relajado mínimo.
+c) Incorrecta. Para ser una cota debe relacionar el número de pasos con los hechos que faltan. Un conteo al azar no asegura quedar por debajo del coste.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -237,9 +237,9 @@ c) POPF
 d) STRIPS
 R: a
 E: La correcta es la a). LAMA está construido sobre Fast Downward.
-b) Incorrecta. «FF» no es la respuesta: la solución es «LAMA». Mira arriba por qué.
-c) Incorrecta. «POPF» no es la respuesta: la solución es «LAMA». Mira arriba por qué.
-d) Incorrecta. «STRIPS» no es la respuesta: la solución es «LAMA». Mira arriba por qué.
+b) Incorrecta. FF orienta la búsqueda con la longitud de un plan relajado. La combinación de landmarks y mejora sucesiva del plan se atribuye a LAMA.
+c) Incorrecta. POPF trabaja con acciones temporales y planes parcialmente ordenados. Los landmarks y la búsqueda anytime caracterizan a LAMA en el material.
+d) Incorrecta. STRIPS es el formalismo de precondiciones y listas de efectos. LAMA es el planificador que usa esa información de búsqueda.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -251,9 +251,9 @@ c) FF
 d) POPF
 R: b
 E: La correcta es la b). Tres fases: traducir, precalcular y buscar.
-a) Incorrecta. «OPTIC» no es la respuesta: la solución es «Fast Downward». Mira arriba por qué.
-c) Incorrecta. «FF» no es la respuesta: la solución es «Fast Downward». Mira arriba por qué.
-d) Incorrecta. «POPF» no es la respuesta: la solución es «Fast Downward». Mira arriba por qué.
+a) Incorrecta. OPTIC se describe como una extensión de POPF con preferencias y costes continuos. La traducción a SAS+ corresponde a Fast Downward.
+c) Incorrecta. FF usa un plan relajado para orientar su búsqueda hacia delante. Esa característica es distinta de la traducción previa a variables multivaluadas.
+d) Incorrecta. POPF se emplea para construir planes temporalmente ordenados en parte. El planificador descrito con la traducción a SAS+ es Fast Downward.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -265,9 +265,9 @@ c) Se conforma con un plan válido
 d) Solo admite :strips
 R: c
 E: La correcta es la c). No garantiza optimalidad (p. 24).
-a) Incorrecta. «Garantiza el plan óptimo» no es la respuesta: la solución es «Se conforma con un plan válido». Mira arriba por qué.
-b) Incorrecta. «Busca hacia atrás» no es la respuesta: la solución es «Se conforma con un plan válido». Mira arriba por qué.
-d) Incorrecta. «Solo admite :strips» no es la respuesta: la solución es «Se conforma con un plan válido». Mira arriba por qué.
+a) Incorrecta. La búsqueda satisficing puede devolver un plan válido aunque exista otro de menor coste. La garantía de mínimo corresponde a la búsqueda óptima.
+b) Incorrecta. Ir hacia atrás es una posible dirección de búsqueda. Un planificador satisficing también puede buscar hacia delante, como FF.
+d) Incorrecta. El término indica qué calidad se exige al plan devuelto. Las construcciones que acepta el programa son una cuestión aparte.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -279,9 +279,9 @@ c) Pedir el plan más corto en acciones
 d) Pedir el plan más barato
 R: d
 E: La correcta es la d). Sin métrica, lo habitual es contar acciones.
-a) Incorrecta. «Declarar tipos» no es la respuesta: la solución es «Pedir el plan más barato». Mira arriba por qué.
-b) Incorrecta. «Limitar la memoria» no es la respuesta: la solución es «Pedir el plan más barato». Mira arriba por qué.
-c) Incorrecta. «Pedir el plan más corto en acciones» no es la respuesta: la solución es «Pedir el plan más barato». Mira arriba por qué.
+a) Incorrecta. Los tipos se declaran con :typing en los requisitos y con las anotaciones correspondientes, no con la métrica.
+b) Incorrecta. Una métrica define qué valor se quiere minimizar. La memoria disponible es un límite del proceso de búsqueda, no total-cost.
+c) Incorrecta. La métrica suma los costes declarados. Si las acciones tienen costes distintos, un plan con menos acciones puede resultar más caro.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -293,9 +293,9 @@ c) :typing
 d) :durative-actions
 R: a
 E: La correcta es la a). Por eso casi cualquier planificador lo lee.
-b) Incorrecta. «:adl» no es la respuesta: la solución es «:strips». Mira arriba por qué.
-c) Incorrecta. «:typing» no es la respuesta: la solución es «:strips». Mira arriba por qué.
-d) Incorrecta. «:durative-actions» no es la respuesta: la solución es «:strips». Mira arriba por qué.
+b) Incorrecta. :adl agrupa extensiones como precondiciones negativas y efectos condicionales. El movimiento de Hanói del ejemplo se define con hechos positivos y listas de adición y borrado.
+c) Incorrecta. :typing habilita anotaciones de tipos. La regla de tamaño puede expresarse como el hecho smaller que pide move.
+d) Incorrecta. :durative-actions habilita acciones con duración. En el modelo del ejemplo, move actualiza el estado en un paso.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -321,9 +321,9 @@ c) La lista de supresión
 d) El estado actual
 R: b
 E: La correcta es la b). La lista de adición es lo que la acción hace verdadero.
-a) Incorrecta. «La lista de precondiciones» no es la respuesta: la solución es «La lista de adición». Mira arriba por qué.
-c) Incorrecta. «La lista de supresión» no es la respuesta: la solución es «La lista de adición». Mira arriba por qué.
-d) Incorrecta. «El estado actual» no es la respuesta: la solución es «La lista de adición». Mira arriba por qué.
+a) Incorrecta. Las precondiciones son hechos que la acción necesita encontrar antes de actuar. No hacen aparecer por sí mismas un objetivo que falta.
+c) Incorrecta. La lista de supresión elimina hechos. Para conseguir un hecho que ahora falta hace falta una acción que lo añada.
+d) Incorrecta. El enunciado ya dice que el hecho no está en el estado actual. Se necesita un efecto que lo incorpore a un estado siguiente.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA
 ---
@@ -335,8 +335,8 @@ c) Cuando el estado contiene todos los literales del objetivo
 d) Cuando el estado tiene literales negativos
 R: c
 E: La correcta es la c). El estado puede tener más cosas: basta con que contenga todo el objetivo.
-a) Incorrecta. «Cuando el estado es exactamente igual al objetivo» no es la respuesta: la solución es «Cuando el estado contiene todos los literales del objetivo». Mira arriba por qué.
-b) Incorrecta. «Cuando el objetivo mezcla literales positivos y negativos» no es la respuesta: la solución es «Cuando el estado contiene todos los literales del objetivo». Mira arriba por qué.
-d) Incorrecta. «Cuando el estado tiene literales negativos» no es la respuesta: la solución es «Cuando el estado contiene todos los literales del objetivo». Mira arriba por qué.
+a) Incorrecta. El objetivo puede ser parcial. Un estado sirve aunque contenga hechos adicionales que no aparecen en la meta.
+b) Incorrecta. La mezcla de clases de literales no es un criterio para saber si se llegó. Lo decisivo es si el estado satisface los hechos requeridos.
+d) Incorrecta. El mundo cerrado interpreta como falso un hecho que no aparece. Para llegar a la meta se comprueban los hechos que se piden, no la presencia de literales negativos.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Planificación clásica y PDDL»).
 Verificación: deducida por IA

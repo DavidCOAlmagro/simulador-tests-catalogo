@@ -13,9 +13,9 @@ c) Tiene todos los dominios vacíos
 d) Usa la heurística MRV
 R: b
 E: La correcta es la b). Completa = todas las variables tienen valor. Consistente = no viola restricciones.
-a) Incorrecta. «No viola restricciones» no es la respuesta: la solución es «Da valor a todas las variables». Mira arriba por qué.
-c) Incorrecta. «Tiene todos los dominios vacíos» no es la respuesta: la solución es «Da valor a todas las variables». Mira arriba por qué.
-d) Incorrecta. «Usa la heurística MRV» no es la respuesta: la solución es «Da valor a todas las variables». Mira arriba por qué.
+a) Incorrecta. No violar restricciones hace consistente a una asignación. Todavía puede quedar alguna variable sin valor.
+c) Incorrecta. Un dominio indica los valores que puede tomar una variable. Si una variable aún sin asignar se queda sin valores posibles, la búsqueda debe retroceder.
+d) Incorrecta. MRV sirve para elegir qué variable asignar a continuación. Una asignación es completa se haya usado o no esa regla.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Satisfacción de restricciones (PSR)»).
 Verificación: deducida por IA
 ---
@@ -27,9 +27,9 @@ c) Se quitan valores incompatibles de los vecinos sin asignar
 d) Se elige el valor más grande
 R: c
 E: La correcta es la c). Se podan los vecinos sin asignar; si un dominio se vacía, la rama falla.
-a) Incorrecta. «Se borra X del PSR» no es la respuesta: la solución es «Se quitan valores incompatibles de los vecinos sin asignar». Mira arriba por qué.
-b) Incorrecta. «Se revisan todos los arcos del problema» no es la respuesta: la solución es «Se quitan valores incompatibles de los vecinos sin asignar». Mira arriba por qué.
-d) Incorrecta. «Se elige el valor más grande» no es la respuesta: la solución es «Se quitan valores incompatibles de los vecinos sin asignar». Mira arriba por qué.
+a) Incorrecta. X conserva el valor v como parte de la asignación. Lo que se elimina son valores de los dominios de sus vecinos sin asignar.
+b) Incorrecta. El paso adelante revisa los vecinos sin asignar de X. Procesar una cola de arcos y propagar los cambios corresponde a la comprobación de arco-consistencia.
+d) Incorrecta. Se quitan los valores que incumplen las restricciones con X = v, sean grandes o pequeños.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Satisfacción de restricciones (PSR)»).
 Verificación: deducida por IA
 ---
@@ -41,9 +41,9 @@ c) AC-3
 d) MRV
 R: d
 E: La correcta es la d). MRV = minimum remaining values.
-a) Incorrecta. «Grado» no es la respuesta: la solución es «MRV». Mira arriba por qué.
-b) Incorrecta. «LCV» no es la respuesta: la solución es «MRV». Mira arriba por qué.
-c) Incorrecta. «AC-3» no es la respuesta: la solución es «MRV». Mira arriba por qué.
+a) Incorrecta. La heurística de grado cuenta restricciones con variables aún sin asignar y favorece la que tiene más.
+b) Incorrecta. LCV elige el valor que deja más opciones a las variables vecinas después de haber elegido la variable.
+c) Incorrecta. AC-3 elimina valores sin un valor compatible al otro lado de un arco. Sirve para reducir dominios antes o durante la búsqueda.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Satisfacción de restricciones (PSR)»).
 Verificación: deducida por IA
 ---
@@ -55,9 +55,9 @@ c) Una asignación completa que cumple las restricciones
 d) Un dominio no vacío
 R: c
 E: La correcta es la c). Completa y consistente. El examen antiguo escribía solo «asignación completa».
-a) Incorrecta. «El camino hasta asignar un nodo» no es la respuesta: la solución es «Una asignación completa que cumple las restricciones». Mira arriba por qué.
-b) Incorrecta. «Una asignación parcial que se puede completar» no es la respuesta: la solución es «Una asignación completa que cumple las restricciones». Mira arriba por qué.
-d) Incorrecta. «Un dominio no vacío» no es la respuesta: la solución es «Una asignación completa que cumple las restricciones». Mira arriba por qué.
+a) Incorrecta. El camino describe el orden de las decisiones. La solución son los valores asignados que cumplen las restricciones.
+b) Incorrecta. Aunque se pueda completar, aún faltan valores. Hay que llegar a una asignación completa que cumpla todas las restricciones.
+d) Incorrecta. Que una variable tenga algún valor disponible no garantiza que todas puedan tomar valores que sean compatibles entre sí.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Satisfacción de restricciones (PSR)»).
 Verificación: deducida por IA
 ---
@@ -69,9 +69,9 @@ c) Con menos restricciones
 d) Con más restricciones
 R: a
 E: La correcta es la a). La de más restricciones es la heurística de grado.
-b) Incorrecta. «Con más valores legales» no es la respuesta: la solución es «Con menos valores legales». Mira arriba por qué.
-c) Incorrecta. «Con menos restricciones» no es la respuesta: la solución es «Con menos valores legales». Mira arriba por qué.
-d) Incorrecta. «Con más restricciones» no es la respuesta: la solución es «Con menos valores legales». Mira arriba por qué.
+b) Incorrecta. Elegir la variable con más valores deja para después la que tiene mayor riesgo de quedarse sin opciones.
+c) Incorrecta. MRV cuenta los valores que aún se pueden asignar a la variable. Una variable con pocas restricciones puede tener muchos valores legales.
+d) Incorrecta. Contar las restricciones con variables sin asignar es la regla de grado, que puede servir para desempatar en MRV.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Satisfacción de restricciones (PSR)»).
 Verificación: deducida por IA
 ---
@@ -83,8 +83,8 @@ c) Toda variable tiene restricciones unarias
 d) El orden en que se asignan las variables se puede cambiar
 R: d
 E: La correcta es la d). Son conmutativos: otro orden de asignación llega a las mismas soluciones.
-a) Incorrecta. «El número de variables es múltiplo de la profundidad» no es la respuesta: la solución es «El orden en que se asignan las variables se puede cambiar». Mira arriba por qué.
-b) Incorrecta. «Las restricciones binarias son siempre simétricas» no es la respuesta: la solución es «El orden en que se asignan las variables se puede cambiar». Mira arriba por qué.
-c) Incorrecta. «Toda variable tiene restricciones unarias» no es la respuesta: la solución es «El orden en que se asignan las variables se puede cambiar». Mira arriba por qué.
+a) Incorrecta. En la búsqueda que asigna una variable por paso, una solución completa tiene un paso por variable. Lo que se puede cambiar es qué variable se asigna en cada paso.
+b) Incorrecta. Una restricción binaria relaciona dos variables, pero puede imponer una condición como X < Y, que distingue cuál debe ser menor.
+c) Incorrecta. Una restricción unaria afecta a una sola variable. Un PSR puede plantearse con restricciones entre pares de variables sin exigir una unaria para cada una.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Satisfacción de restricciones (PSR)»).
 Verificación: deducida por IA

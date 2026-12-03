@@ -13,9 +13,9 @@ c) 4,8
 d) 2
 R: b
 E: La correcta es la b). 4 + 0,5·2 + 0,25·8 = 4 + 1 + 2 = 7.
-a) Incorrecta. «14» no es la respuesta: la solución es «7». Mira arriba por qué.
-c) Incorrecta. «4,8» no es la respuesta: la solución es «7». Mira arriba por qué.
-d) Incorrecta. «2» no es la respuesta: la solución es «7». Mira arriba por qué.
+a) Incorrecta. 14 suma todas las recompensas sin descuento. Con γ = 0,5, las que llegan después pesan menos.
+c) Incorrecta. 4,8 no aplica los pesos 1, 0,5 y 0,25 de los tres instantes. El tercer premio aporta 8·0,25 = 2 por sí solo.
+d) Incorrecta. 2 es solo la contribución de la última recompensa descontada. Aún hay que sumar 4 y 0,5·2.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
 Verificación: deducida por IA
 ---
@@ -27,9 +27,9 @@ c) La recompensa inmediata
 d) El de la acción que realmente se toma
 R: d
 E: La correcta es la d). SARSA usa la acción elegida; Q-learning usa el máximo.
-a) Incorrecta. «El máximo Q del siguiente estado» no es la respuesta: la solución es «El de la acción que realmente se toma». Mira arriba por qué.
-b) Incorrecta. «Siempre cero» no es la respuesta: la solución es «El de la acción que realmente se toma». Mira arriba por qué.
-c) Incorrecta. «La recompensa inmediata» no es la respuesta: la solución es «El de la acción que realmente se toma». Mira arriba por qué.
+a) Incorrecta. Tomar el mayor Q del siguiente estado corresponde a Q-learning. SARSA usa el Q de la acción que el agente elige allí.
+b) Incorrecta. El valor futuro depende de la acción elegida y de la estimación de su Q. En una transición terminal se omite la parte futura, pero no se fija siempre a cero.
+c) Incorrecta. La recompensa inmediata ya es un término aparte del objetivo. A ella se suma la contribución descontada de Q para la siguiente acción.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
 Verificación: deducida por IA
 ---
@@ -41,9 +41,9 @@ c) Se duplica
 d) Depende de ε
 R: a
 E: La correcta es la a). Con α = 0 no se aprende nada.
-b) Incorrecta. «Se sustituye por el objetivo» no es la respuesta: la solución es «No cambia». Mira arriba por qué.
-c) Incorrecta. «Se duplica» no es la respuesta: la solución es «No cambia». Mira arriba por qué.
-d) Incorrecta. «Depende de ε» no es la respuesta: la solución es «No cambia». Mira arriba por qué.
+b) Incorrecta. Sustituir Q por el objetivo ocurriría con α = 1. Con α = 0, el ajuste entero vale cero.
+c) Incorrecta. El valor anterior aparece una vez y el ajuste está multiplicado por cero. No hay un segundo término que lo duplique.
+d) Incorrecta. ε controla la exploración. Aunque influya en qué acción se prueba, con α = 0 una transición observada no modifica Q.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
 Verificación: deducida por IA
 ---
@@ -55,9 +55,9 @@ c) Las recompensas
 d) Los estados terminales
 R: b
 E: La correcta es la b). La política es lo que se evalúa o mejora (p. 6).
-a) Incorrecta. «Las probabilidades de transición» no es la respuesta: la solución es «La política». Mira arriba por qué.
-c) Incorrecta. «Las recompensas» no es la respuesta: la solución es «La política». Mira arriba por qué.
-d) Incorrecta. «Los estados terminales» no es la respuesta: la solución es «La política». Mira arriba por qué.
+a) Incorrecta. Las probabilidades de transición indican qué estados puede producir cada acción. Describen cómo responde el entorno al agente.
+c) Incorrecta. Las recompensas son la señal que devuelve el entorno y que el agente busca acumular.
+d) Incorrecta. Los estados terminales pertenecen al modelo y marcan cuándo acaba un episodio. La política decide cómo actuar donde hay acciones que elegir.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
 Verificación: deducida por IA
 ---
@@ -69,9 +69,9 @@ c) 0,85
 d) 0,05
 R: c
 E: La correcta es la c). 0,8 + 0,2/4 = 0,85.
-a) Incorrecta. «0,80» no es la respuesta: la solución es «0,85». Mira arriba por qué.
-b) Incorrecta. «0,20» no es la respuesta: la solución es «0,85». Mira arriba por qué.
-d) Incorrecta. «0,05» no es la respuesta: la solución es «0,85». Mira arriba por qué.
+a) Incorrecta. 0,80 solo cuenta la elección directa de la mejor acción. Al explorar también puede salir esa acción.
+b) Incorrecta. 0,20 es la probabilidad total de explorar. En esa rama se reparte entre las cuatro acciones posibles.
+d) Incorrecta. 0,05 es la parte asignada a la mejor acción al sortear entre las cuatro. Falta sumar el 0,80 de elegirla directamente.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
 Verificación: deducida por IA
 ---
@@ -83,9 +83,9 @@ c) 0,752
 d) 1,112
 R: d
 E: La correcta es la d). 0,5 + 0,2·(3,56 − 0,5) = 1,112.
-a) Incorrecta. «3,56» no es la respuesta: la solución es «1,112». Mira arriba por qué.
-b) Incorrecta. «0,572» no es la respuesta: la solución es «1,112». Mira arriba por qué.
-c) Incorrecta. «0,752» no es la respuesta: la solución es «1,112». Mira arriba por qué.
+a) Incorrecta. 3,56 es el objetivo de la actualización, obtenido con −0,04 + 0,9·4. Con α = 0,2 solo se recorre una parte de la distancia hacia ese valor.
+b) Incorrecta. 0,572 resulta al usar Q = 1 para la siguiente acción. Aquí Q-learning usa el máximo, que es 4.
+c) Incorrecta. Con el máximo de 4, la diferencia respecto al valor actual es 3,56 − 0,5 = 3,06. El cambio debe ser 0,2·3,06 = 0,612, que no lleva a 0,752.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
 Verificación: deducida por IA
 ---
@@ -97,9 +97,9 @@ c) 0,86
 d) 0,5
 R: a
 E: La correcta es la a). Objetivo 0,86; 0,5 + 0,2·0,36 = 0,572.
-b) Incorrecta. «1,112» no es la respuesta: la solución es «0,572». Mira arriba por qué.
-c) Incorrecta. «0,86» no es la respuesta: la solución es «0,572». Mira arriba por qué.
-d) Incorrecta. «0,5» no es la respuesta: la solución es «0,572». Mira arriba por qué.
+b) Incorrecta. 1,112 se obtiene usando el máximo 4 en el estado siguiente, como hace Q-learning. SARSA toma el 1 de la acción que se eligió.
+c) Incorrecta. 0,86 es el objetivo −0,04 + 0,9·1. Con α = 0,2 se avanza solo una parte del camino desde 0,5 hacia ese objetivo.
+d) Incorrecta. 0,5 es el valor anterior. Como α es positivo y el objetivo que da la transición supera 0,5, el valor sube.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
 Verificación: deducida por IA
 ---
@@ -111,9 +111,9 @@ c) No se explora
 d) Hace falta el modelo
 R: b
 E: La correcta es la b). Off-policy no es offline (p. 41).
-a) Incorrecta. «Se aprende sin conexión» no es la respuesta: la solución es «El objetivo puede usar una acción distinta de la que se ejecuta». Mira arriba por qué.
-c) Incorrecta. «No se explora» no es la respuesta: la solución es «El objetivo puede usar una acción distinta de la que se ejecuta». Mira arriba por qué.
-d) Incorrecta. «Hace falta el modelo» no es la respuesta: la solución es «El objetivo puede usar una acción distinta de la que se ejecuta». Mira arriba por qué.
+a) Incorrecta. Sin conexión describe cuándo se recogen y se usan los datos. Off-policy distingue la política que genera la experiencia de la que se usa como objetivo.
+c) Incorrecta. Q-learning puede explorar con ε y usar el mejor Q en el cálculo del objetivo. El aprendizaje off-policy es compatible con la exploración.
+d) Incorrecta. Q-learning puede actualizar a partir de una transición observada sin conocer las probabilidades del entorno.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
 Verificación: deducida por IA
 ---
@@ -125,9 +125,9 @@ c) r
 d) 0
 R: c
 E: La correcta es la c). No hay futuro que sumar.
-a) Incorrecta. «r + γ·max Q(s’)» no es la respuesta: la solución es «r». Mira arriba por qué.
-b) Incorrecta. «γ·max Q(s’)» no es la respuesta: la solución es «r». Mira arriba por qué.
-d) Incorrecta. «0» no es la respuesta: la solución es «r». Mira arriba por qué.
+a) Incorrecta. El término con el máximo correspondería a un estado en el que habrá otra decisión. En este fin de episodio se omite ese valor futuro.
+b) Incorrecta. Además de introducir un futuro que no existe, la expresión deja fuera la recompensa de la última transición.
+d) Incorrecta. Que no haya acciones futuras solo elimina ese término. La última transición puede seguir dando una recompensa distinta de cero.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
 Verificación: deducida por IA
 ---
@@ -139,9 +139,9 @@ c) TD(0) con muestras
 d) Iteración de valores
 R: d
 E: La correcta es la d). Es planificación con modelo conocido.
-a) Incorrecta. «Q-learning» no es la respuesta: la solución es «Iteración de valores». Mira arriba por qué.
-b) Incorrecta. «SARSA» no es la respuesta: la solución es «Iteración de valores». Mira arriba por qué.
-c) Incorrecta. «TD(0) con muestras» no es la respuesta: la solución es «Iteración de valores». Mira arriba por qué.
+a) Incorrecta. Q-learning actualiza con el estado que salió en la transición observada. No necesita sumar sobre todas las probabilidades del entorno.
+b) Incorrecta. SARSA usa la recompensa, el estado observado y la acción que se elige a continuación. Esos datos se pueden obtener de la experiencia.
+c) Incorrecta. TD(0) actualiza con el sucesor que se observó en la muestra. No hace falta conocer las probabilidades de los demás sucesores.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
 Verificación: deducida por IA
 ---
@@ -153,9 +153,9 @@ c) Iteración de valores
 d) Resolver el MDP con programación dinámica
 R: b
 E: La correcta es la b). TD usa las transiciones observadas; ADP y la programación dinámica necesitan P.
-a) Incorrecta. «ADP» no es la respuesta: la solución es «TD». Mira arriba por qué.
-c) Incorrecta. «Iteración de valores» no es la respuesta: la solución es «TD». Mira arriba por qué.
-d) Incorrecta. «Resolver el MDP con programación dinámica» no es la respuesta: la solución es «TD». Mira arriba por qué.
+a) Incorrecta. ADP estima un modelo a partir de la experiencia y lo usa para calcular las utilidades. Por eso sí emplea probabilidades de transición.
+c) Incorrecta. Cada actualización de iteración de valores pondera los sucesores por sus probabilidades. Necesita disponer de P para calcular esa media.
+d) Incorrecta. En programación dinámica se usa el modelo para relacionar el valor de un estado con todos sus sucesores posibles y sus probabilidades.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
 Verificación: deducida por IA
 ---
@@ -167,9 +167,9 @@ c) No converge nunca
 d) Solo vale con γ = 0
 R: b
 E: La correcta es la b). Trata cada visita como un ejemplo suelto y aprende más lento.
-a) Incorrecta. «Necesita el modelo» no es la respuesta: la solución es «Ignora que los valores de estados vecinos están relacionados (Bellman)». Mira arriba por qué.
-c) Incorrecta. «No converge nunca» no es la respuesta: la solución es «Ignora que los valores de estados vecinos están relacionados (Bellman)». Mira arriba por qué.
-d) Incorrecta. «Solo vale con γ = 0» no es la respuesta: la solución es «Ignora que los valores de estados vecinos están relacionados (Bellman)». Mira arriba por qué.
+a) Incorrecta. La utilidad directa calcula promedios de los retornos observados. Puede hacerlo aunque no conozca la probabilidad de cada transición.
+c) Incorrecta. Con suficientes muestras, los promedios pueden acercarse a su valor esperado. Lo que se pierde es la oportunidad de aprender más rápido aprovechando la relación entre estados.
+d) Incorrecta. El retorno que se promedia puede contener recompensas de varios instantes con descuento. La estimación directa también se usa con γ distinto de cero.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
 Verificación: deducida por IA
 ---
@@ -181,9 +181,9 @@ c) 0,88
 d) 0,96
 R: b
 E: La correcta es la b). Objetivo 0,92; 0,88 + 0,5·0,04 = 0,90.
-a) Incorrecta. «0,92» no es la respuesta: la solución es «0,90». Mira arriba por qué.
-c) Incorrecta. «0,88» no es la respuesta: la solución es «0,90». Mira arriba por qué.
-d) Incorrecta. «0,96» no es la respuesta: la solución es «0,90». Mira arriba por qué.
+a) Incorrecta. 0,92 es el objetivo que da la transición. Con α = 0,5 se hace solo la mitad de la corrección entre 0,88 y 0,92.
+c) Incorrecta. 0,88 es el valor previo. La transición aporta un objetivo mayor y α es positivo, por lo que la actualización lo eleva.
+d) Incorrecta. 0,96 es la utilidad del estado siguiente. Aún hay que sumar la recompensa negativa y ajustar el valor anterior con α.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
 Verificación: deducida por IA
 ---
@@ -195,9 +195,9 @@ c) Usa siempre ε = 0,5
 d) Necesita conocer P
 R: b
 E: La correcta es la b). Con ε fijo se explora siempre y no se llega a ser voraz.
-a) Incorrecta. «Nunca explora» no es la respuesta: la solución es «Prueba cada acción infinitas veces y acaba siendo voraz». Mira arriba por qué.
-c) Incorrecta. «Usa siempre ε = 0,5» no es la respuesta: la solución es «Prueba cada acción infinitas veces y acaba siendo voraz». Mira arriba por qué.
-d) Incorrecta. «Necesita conocer P» no es la respuesta: la solución es «Prueba cada acción infinitas veces y acaba siendo voraz». Mira arriba por qué.
+a) Incorrecta. El requisito exige probar cada acción de cada estado infinitas veces en el límite. Dejar de explorar por completo impediría cumplirlo.
+c) Incorrecta. Con ε fijo en 0,5 la probabilidad de exploración sigue siendo la mitad. La política no se acerca a elegir siempre la acción mejor valorada.
+d) Incorrecta. El esquema controla cómo se eligen las acciones a lo largo del aprendizaje. Puede usar visitas y estimaciones observadas sin un modelo de transición.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
 Verificación: deducida por IA
 ---
@@ -209,9 +209,9 @@ c) 3
 d) 0
 R: b
 E: La correcta es la b). n < Nₑ, así que f = R⁺ = 2.
-a) Incorrecta. «1» no es la respuesta: la solución es «2». Mira arriba por qué.
-c) Incorrecta. «3» no es la respuesta: la solución es «2». Mira arriba por qué.
-d) Incorrecta. «0» no es la respuesta: la solución es «2». Mira arriba por qué.
+a) Incorrecta. 1 es el valor u que se usaría al alcanzar al menos cinco visitas. Todavía se han hecho tres.
+c) Incorrecta. 3 es el número de visitas n. Sirve para elegir qué rama de la función utilizar, pero no se devuelve como puntuación.
+d) Incorrecta. Como 3 es menor que 5, la función devuelve el incentivo R⁺ de 2. La regla no fija un retorno nulo en esa rama.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
 Verificación: deducida por IA
 ---
@@ -223,9 +223,9 @@ c) Para aprender el modelo P
 d) Para bajar α
 R: b
 E: La correcta es la b). Evita el olvido catastrófico.
-a) Incorrecta. «Para explorar más» no es la respuesta: la solución es «Para no olvidar zonas del espacio que ya no se visitan». Mira arriba por qué.
-c) Incorrecta. «Para aprender el modelo P» no es la respuesta: la solución es «Para no olvidar zonas del espacio que ya no se visitan». Mira arriba por qué.
-d) Incorrecta. «Para bajar α» no es la respuesta: la solución es «Para no olvidar zonas del espacio que ya no se visitan». Mira arriba por qué.
+a) Incorrecta. Repetir una experiencia usa transiciones antiguas. No hace que el agente ejecute una acción nueva para visitar otra zona.
+c) Incorrecta. Se pueden reutilizar las transiciones para entrenar la función de valor. El método de repetición por sí mismo no exige estimar las probabilidades de transición.
+d) Incorrecta. α regula cuánto cambia una estimación con una actualización. La repetición decide qué experiencias antiguas volver a usar.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
 Verificación: deducida por IA
 ---
@@ -238,8 +238,8 @@ d) Hace las recompensas escasas
 R: b
 E: La correcta es la b). La política óptima se mantiene.
 a) Incorrecta. «Cambia la política óptima» no es la respuesta: la solución es «No cambia la política óptima». Mira arriba por qué.
-c) Incorrecta. «Solo vale con γ = 1» no es la respuesta: la solución es «No cambia la política óptima». Mira arriba por qué.
-d) Incorrecta. «Hace las recompensas escasas» no es la respuesta: la solución es «No cambia la política óptima». Mira arriba por qué.
+c) Incorrecta. La fórmula del teorema incluye γ multiplicando el potencial del siguiente estado. El ejemplo con γ = 1 solo simplifica la suma para mostrar cómo se cancela el potencial intermedio.
+d) Incorrecta. El cambio añade una diferencia de potencial a las recompensas de transición. No tiene como objetivo que haya menos transiciones con recompensa.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
 Verificación: deducida por IA
 ---
@@ -251,9 +251,9 @@ c) No cambia
 d) Elige siempre la peor
 R: b
 E: La correcta es la b). Todas las acciones tienen probabilidad parecida.
-a) Incorrecta. «Es voraz» no es la respuesta: la solución es «Es casi uniforme». Mira arriba por qué.
-c) Incorrecta. «No cambia» no es la respuesta: la solución es «Es casi uniforme». Mira arriba por qué.
-d) Incorrecta. «Elige siempre la peor» no es la respuesta: la solución es «Es casi uniforme». Mira arriba por qué.
+a) Incorrecta. La elección se acerca a la voraz cuando β es grande comparado con las diferencias de valor. Cerca de cero el peso de esas diferencias se reduce.
+c) Incorrecta. β controla cuánto pesan las diferencias entre los valores de las acciones. Cerca de cero sus pesos se aproximan entre sí.
+d) Incorrecta. Con β cercano a cero el reparto se aproxima al azar uniforme. Una acción peor no recibe toda la probabilidad.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
 Verificación: deducida por IA
 ---
@@ -265,8 +265,8 @@ c) El modelo P
 d) Los hiperparámetros
 R: b
 E: La correcta es la b). Copiar la política es imitación; IRL deduce la recompensa.
-a) Incorrecta. «La política del experto, copiándola» no es la respuesta: la solución es «La función de recompensa que optimiza el experto». Mira arriba por qué.
-c) Incorrecta. «El modelo P» no es la respuesta: la solución es «La función de recompensa que optimiza el experto». Mira arriba por qué.
-d) Incorrecta. «Los hiperparámetros» no es la respuesta: la solución es «La función de recompensa que optimiza el experto». Mira arriba por qué.
+a) Incorrecta. Copiar directamente las acciones del experto es imitación de su política. El método inverso intenta explicar esa conducta mediante la recompensa que la produce.
+c) Incorrecta. P describe cómo responde el mundo a cada acción. La tarea inversa pregunta por qué resultados valora el experto al actuar en ese mundo.
+d) Incorrecta. Los hiperparámetros regulan cómo se ejecuta el algoritmo. Aquí se infiere la recompensa del problema a partir de la conducta observada.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Aprendizaje por refuerzo»).
 Verificación: deducida por IA

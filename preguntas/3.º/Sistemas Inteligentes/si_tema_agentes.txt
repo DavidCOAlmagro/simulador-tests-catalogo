@@ -13,9 +13,9 @@ c) Basado en utilidad
 d) Reactivo sin sensores
 R: b
 E: La correcta es la b). Guarda un estado interno del mundo, aunque ahora no lo perciba.
-a) Incorrecta. «Reactivo simple» no es la respuesta: la solución es «Basado en modelos». Mira arriba por qué.
-c) Incorrecta. «Basado en utilidad» no es la respuesta: la solución es «Basado en modelos». Mira arriba por qué.
-d) Incorrecta. «Reactivo sin sensores» no es la respuesta: la solución es «Basado en modelos». Mira arriba por qué.
+a) Incorrecta. Un reactivo simple toma decisiones con lo que percibe en ese instante. Si deja de ver la puerta, carece de memoria para recordar cómo estaba.
+c) Incorrecta. Un agente basado en utilidad compara lo deseables que son los resultados posibles. Recordar cómo estaba la puerta solo da información sobre el estado interno.
+d) Incorrecta. El robot obtuvo la información al ver la puerta. Lo que se describe es que conserva esa percepción cuando la puerta queda fuera de su vista.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Agentes inteligentes»).
 Verificación: deducida por IA
 ---
@@ -27,9 +27,9 @@ c) A
 d) S
 R: a
 E: La correcta es la a). P viene de Performance.
-b) Incorrecta. «E» no es la respuesta: la solución es «P». Mira arriba por qué.
-c) Incorrecta. «A» no es la respuesta: la solución es «P». Mira arriba por qué.
-d) Incorrecta. «S» no es la respuesta: la solución es «P». Mira arriba por qué.
+b) Incorrecta. E viene de Environment, el entorno donde actúa el agente.
+c) Incorrecta. A viene de Actuators, los mecanismos con los que el agente actúa sobre el entorno.
+d) Incorrecta. S viene de Sensors, los dispositivos con los que percibe el entorno.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Agentes inteligentes»).
 Verificación: deducida por IA
 ---
@@ -41,8 +41,8 @@ c) Estocástico
 d) Estático
 R: c
 E: La correcta es la c). Hay azar en los resultados.
-a) Incorrecta. «Determinista» no es la respuesta: la solución es «Estocástico». Mira arriba por qué.
-b) Incorrecta. «Episódico» no es la respuesta: la solución es «Estocástico». Mira arriba por qué.
-d) Incorrecta. «Estático» no es la respuesta: la solución es «Estocástico». Mira arriba por qué.
+a) Incorrecta. En un entorno determinista, la misma acción desde el mismo estado siempre produce el mismo resultado.
+b) Incorrecta. Episódico describe si una decisión afecta a las siguientes. Aquí se pregunta si una acción puede tener más de un resultado.
+d) Incorrecta. Estático describe si el entorno cambia mientras el agente decide. El enunciado habla de lo que sucede al ejecutar la acción.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Agentes inteligentes»).
 Verificación: deducida por IA

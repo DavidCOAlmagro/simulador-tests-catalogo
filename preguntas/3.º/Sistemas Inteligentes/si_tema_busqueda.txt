@@ -13,9 +13,9 @@ c) Usa menos memoria que DFS
 d) Ordena la frontera por h
 R: b
 E: La correcta es la b). Completo es encontrar solución si existe. Óptimo es lo de menor coste.
-a) Incorrecta. «Siempre encuentra la solución de menor coste» no es la respuesta: la solución es «Encuentra una solución si existe». Mira arriba por qué.
-c) Incorrecta. «Usa menos memoria que DFS» no es la respuesta: la solución es «Encuentra una solución si existe». Mira arriba por qué.
-d) Incorrecta. «Ordena la frontera por h» no es la respuesta: la solución es «Encuentra una solución si existe». Mira arriba por qué.
+a) Incorrecta. Encontrar la solución de menor coste se llama optimalidad. La completitud solo exige encontrar alguna solución cuando existe.
+c) Incorrecta. La cantidad de memoria mide los recursos que usa la búsqueda. Por sí sola no dice si encontrará una solución que existe.
+d) Incorrecta. Ordenar por h, la estimación del coste que falta, es la regla de la búsqueda voraz. La completitud describe si la búsqueda llega a una solución cuando la hay.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda no informada»).
 Verificación: deducida por IA
 ---
@@ -27,9 +27,9 @@ c) Cola con prioridad por g
 d) Cola con prioridad por h
 R: c
 E: La correcta es la c). UCS saca siempre el nodo con menor coste acumulado g.
-a) Incorrecta. «Cola FIFO» no es la respuesta: la solución es «Cola con prioridad por g». Mira arriba por qué.
-b) Incorrecta. «Pila LIFO» no es la respuesta: la solución es «Cola con prioridad por g». Mira arriba por qué.
-d) Incorrecta. «Cola con prioridad por h» no es la respuesta: la solución es «Cola con prioridad por g». Mira arriba por qué.
+a) Incorrecta. Una cola FIFO saca el nodo que entró primero. Esa es la regla de la búsqueda en anchura, aunque el nodo más antiguo tenga un coste mayor.
+b) Incorrecta. Una pila LIFO saca el último nodo introducido. Así se explora en profundidad, sin comparar los costes acumulados.
+d) Incorrecta. La prioridad por h usa lo que se estima que falta hasta la meta. El coste uniforme compara lo que ya ha costado llegar a cada nodo.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda no informada»).
 Verificación: deducida por IA
 ---
@@ -41,8 +41,8 @@ c) DFS
 d) Voraz
 R: a
 E: La correcta es la a). IDS repite DLS con un límite que crece.
-b) Incorrecta. «DLS» no es la respuesta: la solución es «IDS». Mira arriba por qué.
-c) Incorrecta. «DFS» no es la respuesta: la solución es «IDS». Mira arriba por qué.
-d) Incorrecta. «Voraz» no es la respuesta: la solución es «IDS». Mira arriba por qué.
+b) Incorrecta. La búsqueda con límite fijo puede detenerse antes de la primera meta si esta queda más allá de ese límite.
+c) Incorrecta. En profundidad sin límite, una rama infinita puede impedir que se prueben otras ramas donde hay una meta.
+d) Incorrecta. La búsqueda voraz escoge por el coste estimado que queda hasta la meta. Ese criterio no reproduce la exploración por niveles con límites crecientes.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda no informada»).
 Verificación: deducida por IA

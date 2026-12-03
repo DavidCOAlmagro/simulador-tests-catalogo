@@ -13,9 +13,9 @@ c) 25
 d) 18
 R: a
 E: La correcta es la a). 2 + 4·1 + 16 = 22.
-b) Incorrecta. «6» no es la respuesta: la solución es «22». Mira arriba por qué.
-c) Incorrecta. «25» no es la respuesta: la solución es «22». Mira arriba por qué.
-d) Incorrecta. «18» no es la respuesta: la solución es «22». Mira arriba por qué.
+b) Incorrecta. 6 = 2 + 4·1 solo codifica fila y columna. Sin sumar 16, el signo codificado es −.
+c) Incorrecta. 25 se descompone como 16 + 4·2 + 1. Codifica fila 1 y columna 2, con las coordenadas intercambiadas respecto de 21+.
+d) Incorrecta. 18 = 16 + 2. Falta el 4 de la columna 1, con lo que codifica la columna 0.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Práctica Loopover»).
 Verificación: deducida por IA
 ---
@@ -27,9 +27,9 @@ c) 2
 d) 3
 R: d
 E: La correcta es la d). max(ceil(10/4), ceil(6/4)) = max(3, 2) = 3.
-a) Incorrecta. «5» no es la respuesta: la solución es «3». Mira arriba por qué.
-b) Incorrecta. «16» no es la respuesta: la solución es «3». Mira arriba por qué.
-c) Incorrecta. «2» no es la respuesta: la solución es «3». Mira arriba por qué.
+a) Incorrecta. 5 suma las dos cotas por separado, 3 + 2. Una acción puede mover fichas en ambos ejes, así que se usa el máximo.
+b) Incorrecta. 16 = 10 + 6 es la distancia toroidal sin dividir. Una sola acción puede reducirla en más de una unidad.
+c) Incorrecta. 2 es solo la cota de columnas. La de filas es mayor, porque 10/4 exige redondear a tres movimientos.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Práctica Loopover»).
 Verificación: deducida por IA
 ---
@@ -41,9 +41,9 @@ c) 6
 d) 12
 R: c
 E: La correcta es la c). Con el máximo, la cota es 6. Sumar podría contar dos veces una misma acción.
-a) Incorrecta. «9» no es la respuesta: la solución es «6». Mira arriba por qué.
-b) Incorrecta. «3» no es la respuesta: la solución es «6». Mira arriba por qué.
-d) Incorrecta. «12» no es la respuesta: la solución es «6». Mira arriba por qué.
+a) Incorrecta. 9 suma los dos valores. Como ambos patrones cobran las acciones completas, la suma puede contar dos veces un mismo movimiento.
+b) Incorrecta. 3 es una cota por separado, pero elegir la menor de las dos pierde la información de que el segundo patrón ya exige como mínimo 6.
+d) Incorrecta. 12 supera las dos estimaciones. Que ambas sean cotas inferiores no justifica duplicar el mayor valor.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Práctica Loopover»).
 Verificación: deducida por IA
 ---
@@ -69,9 +69,9 @@ c) 32
 d) 64
 R: c
 E: La correcta es la c). 4 filas × 4 columnas × 2 signos.
-a) Incorrecta. «8» no es la respuesta: la solución es «32». Mira arriba por qué.
-b) Incorrecta. «16» no es la respuesta: la solución es «32». Mira arriba por qué.
-d) Incorrecta. «64» no es la respuesta: la solución es «32». Mira arriba por qué.
+a) Incorrecta. 8 cuenta cuatro filas y cuatro columnas como si se eligiera solo una de ellas. En cada acción se elige una fila y una columna.
+b) Incorrecta. 16 cuenta las parejas de fila y columna. Cada pareja permite dos signos distintos.
+d) Incorrecta. 64 contaría cuatro opciones de sentido por pareja. Aquí se usa un solo signo para toda la acción, con dos valores posibles.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Práctica Loopover»).
 Verificación: deducida por IA
 ---
@@ -83,9 +83,9 @@ c) −profundidad
 d) h
 R: d
 E: La correcta es la d). Solo la heurística.
-a) Incorrecta. «g» no es la respuesta: la solución es «h». Mira arriba por qué.
-b) Incorrecta. «g + h» no es la respuesta: la solución es «h». Mira arriba por qué.
-c) Incorrecta. «−profundidad» no es la respuesta: la solución es «h». Mira arriba por qué.
+a) Incorrecta. g es el coste acumulado. El código de coste uniforme usa ese valor para dar prioridad al nodo.
+b) Incorrecta. g + h es lo que calcula A* en el código. La prioridad de voraz no incorpora el coste acumulado.
+c) Incorrecta. La profundidad con signo negativo da prioridad a los nodos más profundos. En el código se asigna a la búsqueda en profundidad.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Práctica Loopover»).
 Verificación: deducida por IA
 ---
@@ -97,9 +97,9 @@ c) PERMUTACIONES
 d) Las tres
 R: a
 E: La correcta es la a). Las otras dos tienen contraejemplos.
-b) Incorrecta. «Manhattan toroidal» no es la respuesta: la solución es «Manhattan admisible». Mira arriba por qué.
+b) Incorrecta. La Manhattan toroidal suma las distancias sin dividir. Una acción puede reducir esa suma en varias unidades aunque solo cueste una.
 c) Incorrecta. «PERMUTACIONES» no es la respuesta: la solución es «Manhattan admisible». Mira arriba por qué.
-d) Incorrecta. «Las tres» no es la respuesta: la solución es «Manhattan admisible». Mira arriba por qué.
+d) Incorrecta. La Manhattan toroidal ya da un contraejemplo a que las tres sean admisibles. Puede estimar más movimientos de los que hacen falta.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Práctica Loopover»).
 Verificación: deducida por IA
 ---
@@ -111,9 +111,9 @@ c) 3
 d) 9
 R: b
 E: La correcta es la b). max(ceil(5/4), ceil(4/4)) = max(2, 1) = 2.
-a) Incorrecta. «1» no es la respuesta: la solución es «2». Mira arriba por qué.
-c) Incorrecta. «3» no es la respuesta: la solución es «2». Mira arriba por qué.
-d) Incorrecta. «9» no es la respuesta: la solución es «2». Mira arriba por qué.
+a) Incorrecta. 1 es la cota del eje de columnas. En filas, 5/4 se redondea hacia arriba a 2.
+c) Incorrecta. 3 suma las cotas 2 y 1. La acción mueve una fila y una columna en el mismo paso, por lo que se toma el máximo.
+d) Incorrecta. 9 suma 5 y 4 sin dividir. Es la Manhattan toroidal del ejemplo, no la cota de movimientos.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Práctica Loopover»).
 Verificación: deducida por IA
 ---

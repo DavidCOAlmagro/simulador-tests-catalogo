@@ -13,9 +13,9 @@ c) Cuando α es mayor que 10
 d) Cuando el nodo es una hoja
 R: b
 E: La correcta es la b). Se poda cuando β ≤ α.
-a) Incorrecta. «Cuando α ≥ 0» no es la respuesta: la solución es «Cuando β ≤ α». Mira arriba por qué.
-c) Incorrecta. «Cuando α es mayor que 10» no es la respuesta: la solución es «Cuando β ≤ α». Mira arriba por qué.
-d) Incorrecta. «Cuando el nodo es una hoja» no es la respuesta: la solución es «Cuando β ≤ α». Mira arriba por qué.
+a) Incorrecta. Un α no negativo por sí solo permite seguir si β sigue por encima de α: la rama aún podría afectar a la elección.
+c) Incorrecta. El número 10 no es un umbral del algoritmo. El corte depende de comparar las dos cotas de esa rama.
+d) Incorrecta. Una hoja ya carece de hijos. La poda evita explorar hijos que sí existen cuando sus valores ya no pueden cambiar la decisión.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda con adversario»).
 Verificación: deducida por IA
 ---
@@ -27,9 +27,9 @@ c) 3,5
 d) 8
 R: c
 E: La correcta es la c). 0,25·8 + 0,75·2 = 2 + 1,5 = 3,5.
-a) Incorrecta. «5» no es la respuesta: la solución es «3,5». Mira arriba por qué.
-b) Incorrecta. «2» no es la respuesta: la solución es «3,5». Mira arriba por qué.
-d) Incorrecta. «8» no es la respuesta: la solución es «3,5». Mira arriba por qué.
+a) Incorrecta. 5 es la media de 8 y 2 si fueran igual de probables. Aquí el 2 ocurre tres veces más a menudo que el 8.
+b) Incorrecta. 2 es el resultado más probable, pero también hay que sumar lo que aporta el 8, que ocurre una de cada cuatro veces.
+d) Incorrecta. 8 solo ocurre una de cada cuatro veces. El otro resultado, 2, también contribuye a la media ponderada.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda con adversario»).
 Verificación: deducida por IA
 ---
@@ -41,9 +41,9 @@ c) No sirve con nodos MIN
 d) Da el mismo valor y puede mirar menos hojas
 R: d
 E: La correcta es la d). Solo cambia el número de hojas que se miran.
-a) Incorrecta. «Da otro valor distinto» no es la respuesta: la solución es «Da el mismo valor y puede mirar menos hojas». Mira arriba por qué.
-b) Incorrecta. «Siempre mira más hojas» no es la respuesta: la solución es «Da el mismo valor y puede mirar menos hojas». Mira arriba por qué.
-c) Incorrecta. «No sirve con nodos MIN» no es la respuesta: la solución es «Da el mismo valor y puede mirar menos hojas». Mira arriba por qué.
+a) Incorrecta. Los hijos que se omiten no pueden mejorar la decisión de un jugador en un nodo anterior. Por eso el valor de la raíz se conserva.
+b) Incorrecta. El algoritmo solo puede ahorrar evaluaciones respecto de minimax en el mismo árbol. Si no consigue podar, mira las mismas hojas.
+c) Incorrecta. Un nodo MIN actualiza β según el menor valor visto. Esta actualización permite cortar si β llega a ser menor o igual que α.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda con adversario»).
 Verificación: deducida por IA
 ---
@@ -55,8 +55,8 @@ c) Se exploran seguro en el orden 6, 4, 2
 d) El orden no cambia la eficiencia
 R: b
 E: La correcta es la b). En MIN conviene ver primero el menor: con 2 ≤ α se podan los otros dos.
-a) Incorrecta. «Se exploran seguro en el orden 2, 4, 6» no es la respuesta: la solución es «No se sabe el orden, pero el mejor para podar sería 2, 4, 6». Mira arriba por qué.
-c) Incorrecta. «Se exploran seguro en el orden 6, 4, 2» no es la respuesta: la solución es «No se sabe el orden, pero el mejor para podar sería 2, 4, 6». Mira arriba por qué.
-d) Incorrecta. «El orden no cambia la eficiencia» no es la respuesta: la solución es «No se sabe el orden, pero el mejor para podar sería 2, 4, 6». Mira arriba por qué.
+a) Incorrecta. Los números son valores de los hijos, no un orden de visita. Si se empieza por 2, el corte impide visitar los otros dos.
+c) Incorrecta. El enunciado tampoco obliga a comenzar por 6. Si se visita 6 y después 4, ambos siguen por encima de α y hay que llegar al 2.
+d) Incorrecta. Empezar por 2 hace que β baje a 2 inmediatamente, por debajo de α = 3. Dejar el 2 para el final obliga a mirar las tres hojas.
 Fuente: Apuntes y diapositivas de la asignatura y AIMA 4.ª ed. (tema «Búsqueda con adversario»).
 Verificación: deducida por IA
