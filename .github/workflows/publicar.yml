@@ -21,6 +21,7 @@ jobs:
       - name: Copiar los bancos y la guía de estudio cifrados
         run: |
           cp privado.enc.json guia-si.enc.json dist/
+          cp -r aima dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
