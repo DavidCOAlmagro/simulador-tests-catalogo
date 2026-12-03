@@ -1,0 +1,403 @@
+% Banco de preguntas del laboratorio de Arquitectura de Computadores: CUDA (GPUs).
+% Basado en las diapositivas de Campus "CUDA Programming Part 1" (Lab 8) y "Part 2" (Lab 9)
+% y en los cuadernos de los laboratorios 8 y 9.
+% Los resultados y tiempos citados salen de ejecutar los cuadernos en Kaggle (2 x Tesla T4, 4 núcleos de CPU).
+
+@titulo: ARCO Lab - CUDA
+@tiempo: 30
+@penalizacion: 0
+@preguntas: 28
+
+% ======================================================================
+% LAB 8 - Conceptos básicos de CUDA
+% ======================================================================
+---
+T: Lab 8 - Host, device y kernel
+P: ¿Qué es un kernel en CUDA?
+a) Una función marcada con __global__ que se llama desde el host y se ejecuta en la GPU, con muchos hilos ejecutando el mismo código.
+b) Una función de la CPU que reparte los datos entre los núcleos del procesador.
+c) La parte del sistema operativo que controla la tarjeta gráfica.
+d) Un tipo de memoria de la GPU que comparten todos los hilos.
+R: a
+E: La correcta es la a). Un kernel es una función que se escribe una vez con __global__ pero se ejecuta en la GPU por muchísimos hilos a la vez, cada uno sobre un dato distinto. Se lanza desde el código de la CPU (el host) y no devuelve valores (es void).
+b) Incorrecta. Repartir datos entre núcleos de la CPU es el trabajo de herramientas como OpenMP, no de un kernel de CUDA.
+c) Incorrecta. El kernel es una función del programa del usuario, no una parte del sistema operativo ni del controlador de la tarjeta.
+d) Incorrecta. Un kernel es código que se ejecuta, no un tipo de memoria.
+Fuente: Lab 8, diapositiva 4 (Un kernel: una función, muchos hilos).
+Verificación: comprobada
+---
+T: Lab 8 - Host, device y kernel
+P: En CUDA, ¿qué significa que el host y el device tienen memorias separadas?
+a) Que la GPU no puede ver las variables de la CPU y los datos hay que copiarlos de forma explícita entre una memoria y otra.
+b) Que la CPU y la GPU comparten automáticamente la misma memoria, por lo que no hace falta copiar nada.
+c) Que la GPU solo puede usar memoria de disco y la CPU solo memoria RAM.
+d) Que un puntero de la GPU se puede usar sin problema en el código de la CPU.
+R: a
+E: La correcta es la a). El host es la CPU con su memoria y el device es la GPU con la suya. Una no ve las variables de la otra: por eso un programa CUDA reserva memoria en la GPU y copia los datos de ida y de vuelta con cudaMemcpy.
+b) Incorrecta. Es justo lo contrario: no se comparten automáticamente y la copia es necesaria (y tiene un coste de tiempo).
+c) Incorrecta. Ambas son memorias de acceso aleatorio (RAM); no tiene que ver con el disco.
+d) Incorrecta. Un puntero de device solo se puede desreferenciar dentro de un kernel; usarlo en el host da un fallo o datos basura.
+Fuente: Lab 8, diapositiva 3 (Host y device: dos memorias separadas).
+Verificación: comprobada
+---
+T: Lab 8 - Hilos, bloques y malla
+P: ¿Cuántos hilos puede tener como máximo un bloque en CUDA?
+a) 256
+b) 512
+c) 1024
+d) 2048
+R: c
+E: La correcta es la c). Un bloque admite como máximo 1024 hilos en total (sumando todas sus dimensiones: por ejemplo 32 x 32 o 1024 x 1). Si se pide más, el lanzamiento del kernel falla.
+a) Incorrecta. 256 es un tamaño muy usado, pero no es el máximo.
+b) Incorrecta. 512 tampoco es el límite; se puede llegar hasta 1024.
+d) Incorrecta. 2048 supera el límite; un bloque de 64 x 32 hilos tiene 2048 y da el error «invalid argument».
+Fuente: Lab 8, diapositiva 5 (Hilos, bloques y malla); comprobado en el Lab 9 con un bloque de 64 x 32.
+Verificación: comprobada
+---
+T: Lab 8 - Hilos, bloques y malla
+P: Un kernel se lanza con kernel<<<8, 128>>>(...). ¿Cuántos hilos se ejecutan en total?
+a) 136
+b) 128
+c) 8
+d) 1024
+R: d
+E: La correcta es la d). En <<<bloques, hilosPorBloque>>> el primer número es la cantidad de bloques (8) y el segundo los hilos de cada bloque (128). El total es 8 x 128 = 1024 hilos.
+a) Incorrecta. 136 sería 8 + 128; los hilos se multiplican, no se suman.
+b) Incorrecta. 128 son los hilos de un solo bloque, no del total.
+c) Incorrecta. 8 es el número de bloques, no de hilos.
+Fuente: Lab 8, diapositiva 5 y cuaderno Lab8_CUDA_Basic_Concepts.
+Verificación: comprobada
+---
+T: Lab 8 - Índice global
+P: En un kernel 1D, ¿qué expresión da el índice global del hilo?
+a) blockIdx.x * blockDim.x + threadIdx.x
+b) blockIdx.x + blockDim.x + threadIdx.x
+c) threadIdx.x * gridDim.x + blockIdx.x
+d) blockDim.x * gridDim.x
+R: a
+E: La correcta es la a). Cada bloque tiene blockDim.x hilos; el hilo número threadIdx.x dentro del bloque número blockIdx.x ocupa la posición blockIdx.x * blockDim.x + threadIdx.x contando desde el primer hilo de toda la malla. Es la fórmula básica de CUDA.
+b) Incorrecta. Sumar los tres valores no cuenta bien: hay que multiplicar el número de bloque por el tamaño del bloque.
+c) Incorrecta. Mezcla las variables equivocadas; threadIdx.x * gridDim.x no tiene ningún significado útil como índice.
+d) Incorrecta. blockDim.x * gridDim.x es el número total de hilos de la malla, la misma cifra para todos los hilos, no el índice de cada uno.
+Fuente: Lab 8, diapositiva 6 (¿Qué elemento es el mío? El índice global).
+Verificación: comprobada
+---
+T: Lab 8 - Hilos, bloques y malla
+P: ¿Cuáles de estas variables integradas existen en CUDA? (Elige todas las correctas)
+a) threadIdx
+b) blockIdx
+c) gridIdx
+d) blockDim
+R: a, b, d
+E: Las correctas son la a), la b) y la d). threadIdx es el número del hilo dentro de su bloque, blockIdx es el número del bloque dentro de la malla y blockDim es el tamaño del bloque (hilos por bloque). Junto con gridDim (tamaño de la malla) son las cuatro variables integradas.
+c) Incorrecta. gridIdx no existe: la malla es una sola y lo que existe es gridDim, que dice cuántos bloques tiene.
+Fuente: Lab 8, diapositiva 5 (variables integradas threadIdx, blockIdx, blockDim, gridDim).
+Verificación: comprobada
+---
+T: Lab 8 - Número de bloques
+P: Hay N = 1000 elementos y se lanzan bloques de T = 256 hilos con la fórmula de división con techo (N + T - 1) / T. ¿Cuántos bloques salen y cuántos hilos sobran?
+a) 3 bloques y 0 hilos sobran
+b) 4 bloques y 24 hilos sobran
+c) 4 bloques y 0 hilos sobran
+d) 3 bloques y 232 hilos sobran
+R: b
+E: La correcta es la b). (1000 + 256 - 1) / 256 = 1255 / 256 = 4 (división entera). Con 4 bloques hay 4 x 256 = 1024 hilos para 1000 elementos, así que sobran 24 y por eso el kernel necesita una guarda (if (i < n)).
+a) Incorrecta. 3 bloques serían 768 hilos, que no cubren los 1000 elementos: es lo que pasa si se divide N / T sin techo.
+c) Incorrecta. 4 bloques dan 1024 hilos y 1000 elementos: sobran 24, no cero.
+d) Incorrecta. Con 3 bloques faltarían hilos (768 < 1000), no sobrarían.
+Fuente: Lab 8, diapositiva 6 y cuaderno Lab8_CUDA_Basic_Concepts (división con techo).
+Verificación: comprobada
+---
+T: Lab 8 - Número de bloques
+P: ¿Por qué un kernel 1D suele empezar con if (i < n)?
+a) Porque al redondear hacia arriba el número de bloques sobran hilos, y esos hilos no deben leer ni escribir fuera del array.
+b) Porque CUDA obliga a poner esa condición en todos los kernels.
+c) Porque así el kernel se ejecuta más rápido.
+d) Porque sincroniza los hilos del bloque antes de seguir.
+R: a
+E: La correcta es la a). El número de bloques se redondea hacia arriba para cubrir todos los datos, de modo que el último bloque suele tener hilos de más. Sin la guarda, esos hilos accederían más allá del final del array, lo que da errores o corrompe memoria.
+b) Incorrecta. CUDA no obliga a nada: la condición la pone el programador cuando hace falta.
+c) Incorrecta. La guarda no acelera nada; solo evita accesos inválidos.
+d) Incorrecta. La sincronización de hilos se hace con otras funciones (como __syncthreads()), no con un if.
+Fuente: Lab 8, diapositivas 6 y 7 (patrón del kernel).
+Verificación: comprobada
+---
+T: Lab 8 - Patrón de 5 pasos
+P: ¿Cuál es el orden correcto del patrón de 5 pasos de un programa CUDA?
+a) Reservar en device, copiar de host a device, lanzar el kernel, copiar de device a host, liberar.
+b) Lanzar el kernel, reservar en device, copiar de host a device, liberar, copiar de device a host.
+c) Copiar de host a device, reservar en device, lanzar el kernel, liberar, copiar de device a host.
+d) Reservar en device, lanzar el kernel, copiar de host a device, copiar de device a host, liberar.
+R: a
+E: La correcta es la a). Primero se reserva memoria en la GPU (cudaMalloc), después se copian a ella los datos de entrada (cudaMemcpy de host a device), se lanza el kernel, se traen los resultados a la CPU (cudaMemcpy de device a host) y por último se libera la memoria (cudaFree).
+b) Incorrecta. El kernel no puede lanzarse antes de tener memoria reservada y datos copiados.
+c) Incorrecta. No se pueden copiar datos a una memoria que todavía no se ha reservado.
+d) Incorrecta. Lanzar el kernel antes de copiar las entradas haría que trabajase con datos vacíos.
+Fuente: Lab 8, diapositiva 7 (El patrón de 5 pasos).
+Verificación: comprobada
+---
+T: Lab 8 - API de memoria
+P: ¿Qué línea copia el resultado desde la memoria de la GPU (d_c) a la memoria de la CPU (h_c)?
+a) cudaMemcpy(h_c, d_c, bytes, cudaMemcpyDeviceToHost);
+b) cudaMemcpy(d_c, h_c, bytes, cudaMemcpyDeviceToHost);
+c) cudaMemcpy(d_c, h_c, bytes, cudaMemcpyHostToDevice);
+d) cudaMemcpy(h_c, d_c, bytes, cudaMemcpyHostToDevice);
+R: a
+E: La correcta es la a). cudaMemcpy recibe (destino, origen, bytes, dirección): primero va el destino (h_c, en la CPU), luego el origen (d_c, en la GPU), el tamaño en bytes y la dirección, que aquí es de device a host.
+b) Incorrecta. Pone el destino y el origen al revés: indica copiar de h_c a d_c pero con la dirección contraria. Compila, pero falla o copia mal.
+c) Incorrecta. Esta línea copia de la CPU a la GPU (h_c a d_c), es decir, lo contrario de lo que se pide.
+d) Incorrecta. Los punteros están en el orden bueno, pero la dirección HostToDevice no coincide con ellos.
+Fuente: Lab 8, diapositiva 7 y cuaderno Lab8_CUDA_Basic_Concepts.
+Verificación: comprobada
+---
+T: Lab 8 - API de memoria
+P: Para reservar en la GPU espacio para N números float, ¿qué es correcto?
+a) cudaMalloc(&d_a, N * sizeof(float));
+b) cudaMalloc(&d_a, N);
+c) cudaMalloc(d_a, N);
+d) malloc(&d_a, N * sizeof(float));
+R: a
+E: La correcta es la a). cudaMalloc recibe la dirección del puntero (&d_a) para poder rellenarlo y el tamaño en bytes, que es N elementos por el tamaño de cada float (sizeof(float), 4 bytes).
+b) Incorrecta. N sin multiplicar reserva N bytes, que son solo N/4 floats: falta espacio y se escribirá fuera de lo reservado.
+c) Incorrecta. Falta el &: cudaMalloc necesita la dirección del puntero para guardar en él la dirección reservada.
+d) Incorrecta. malloc reserva memoria en la CPU y no admite ese formato; para la GPU se usa cudaMalloc.
+Fuente: Lab 8, diapositiva 7 y cuaderno Lab8_CUDA_Basic_Concepts.
+Verificación: comprobada
+---
+T: Lab 8 - Lanzamientos y errores
+P: ¿Qué ocurre si se mide el tiempo de un kernel justo después de lanzarlo, sin llamar a cudaDeviceSynchronize()?
+a) Se mide solo lo que tarda en lanzarse, no lo que tarda en ejecutarse, porque el lanzamiento es asíncrono.
+b) Se produce un error de compilación.
+c) Se mide el tiempo exacto del kernel, porque la CPU espera siempre a la GPU.
+d) Se mide el doble del tiempo real.
+R: a
+E: La correcta es la a). Cuando la CPU lanza un kernel no espera: sigue con la siguiente línea mientras la GPU trabaja (lanzamiento asíncrono). Si se para el reloj sin sincronizar, se obtiene un tiempo muy pequeño que no es el del kernel. cudaDeviceSynchronize() hace que la CPU espere a que acabe.
+b) Incorrecta. El código compila y se ejecuta sin quejarse; simplemente da una medida equivocada.
+c) Incorrecta. La CPU no espera salvo que se le pida (cudaDeviceSynchronize) o que haga una llamada bloqueante como cudaMemcpy.
+d) Incorrecta. El error no es de factor 2: se mide mucho menos de lo real.
+Fuente: Lab 8, cuaderno Lab8_CUDA_Basic_Concepts (sección de medida del tiempo) y Lab 9, diapositiva 7.
+Verificación: comprobada
+---
+T: Lab 8 - Lanzamientos y errores
+P: Un kernel se lanza con una configuración inválida. ¿Qué pasa si el programa no comprueba errores?
+a) Los errores de CUDA son silenciosos: el programa sigue y puede dar resultados incorrectos sin avisar.
+b) El sistema operativo detiene el programa con un mensaje claro.
+c) La CPU repite el cálculo automáticamente para corregirlo.
+d) El compilador no deja generar el ejecutable.
+R: a
+E: La correcta es la a). Las llamadas de CUDA no detienen el programa cuando fallan: devuelven un código de error que hay que mirar. Por eso se usa una macro de comprobación (CHECK) y cudaGetLastError() justo después de lanzar un kernel.
+b) Incorrecta. No hay ningún aviso automático del sistema operativo si el programa no lo pide.
+c) Incorrecta. Nadie repite el cálculo: simplemente no se ejecuta o se ejecuta mal.
+d) Incorrecta. El error aparece al ejecutar, no al compilar, así que el compilador no lo detecta.
+Fuente: Lab 8, cuaderno Lab8_CUDA_Basic_Concepts (macro CHECK) y Lab 9 (error «invalid argument» con 64 x 32).
+Verificación: comprobada
+---
+T: Lab 8 - Cuándo compensa la GPU
+P: En la suma de vectores del Lab 8, ¿qué resultado se obtuvo al comparar con la CPU en Kaggle?
+a) Midiendo solo el kernel, la GPU gana desde unos 1.000.000 de elementos; contando las copias, no gana en ningún tamaño probado.
+b) La GPU gana siempre, con cualquier tamaño y contando las copias.
+c) La CPU gana siempre, incluso midiendo solo el kernel.
+d) La GPU gana con tamaños pequeños, pero pierde con tamaños grandes.
+R: a
+E: La correcta es la a). Sumar vectores es una operación muy barata (una suma por elemento). Solo el kernel gana a la CPU desde N = 1.000.000 (unas 4 veces más rápido); con 100.000 todavía pierde. Si se cuentan las copias por el bus entre CPU y GPU, el speedup máximo fue de unos 0,4, es decir, la GPU nunca ganó.
+b) Incorrecta. Con copias la GPU no ganó en ningún tamaño: el tiempo de copiar supera al del cálculo.
+c) Incorrecta. Midiendo solo el kernel, con tamaños grandes la GPU sí fue más rápida.
+d) Incorrecta. Es al revés: la GPU necesita tamaños grandes para compensar y con tamaños pequeños pierde.
+Fuente: Ejecución propia en Kaggle (2 x Tesla T4) del cuaderno Lab8_CUDA_Basic_Concepts; Lab 8, diapositiva 9 (¿Cuándo compensa la GPU?). Valores aproximados.
+Verificación: comprobada
+% ======================================================================
+% LAB 9 - Kernels 2D, imágenes y rendimiento
+% ======================================================================
+---
+T: Lab 9 - Bloques y mallas 2D
+P: Una imagen de 512 x 384 píxeles (ancho x alto) se procesa con bloques de dim3 block(16, 16). ¿Qué malla (grid) hay que lanzar?
+a) dim3 grid(32, 24)
+b) dim3 grid(24, 32)
+c) dim3 grid(512, 384)
+d) dim3 grid(16, 16)
+R: a
+E: La correcta es la a). En el eje x (ancho) hacen falta 512 / 16 = 32 bloques y en el eje y (alto) 384 / 16 = 24 bloques. Para el caso general se usa la división con techo en cada eje: (width + block.x - 1) / block.x y (height + block.y - 1) / block.y.
+b) Incorrecta. Intercambia los ejes: el primer valor de dim3 corresponde a x (el ancho) y el segundo a y (el alto).
+c) Incorrecta. Eso sería un bloque por píxel; la malla cuenta bloques, no píxeles.
+d) Incorrecta. 16 x 16 es el tamaño del bloque, no el número de bloques de la malla.
+Fuente: Lab 9, diapositiva 4 (Bloques y mallas con dim3) y cuaderno, sección 1 (imagen de 512 x 384).
+Verificación: comprobada
+---
+T: Lab 9 - Datos 2D en memoria lineal
+P: Una imagen de ancho width se guarda fila a fila en un array 1D. ¿En qué posición está el píxel de la columna x y la fila y?
+a) y * width + x
+b) x * width + y
+c) x + y
+d) y * height + x
+R: a
+E: La correcta es la a). Cada fila ocupa width posiciones, así que para llegar a la fila y hay que saltar y * width posiciones y luego avanzar x columnas dentro de esa fila. Por ejemplo, en una imagen de 4 x 3 el píxel x=1, y=2 está en 2 * 4 + 1 = 9.
+b) Incorrecta. Mezcla filas y columnas: x * width + y recorrería la imagen por columnas con el ancho equivocado.
+c) Incorrecta. Sumar x e y no distingue los píxeles: (2, 1) y (1, 2) darían la misma posición.
+d) Incorrecta. Multiplicar por height (el alto) no vale; el salto entre filas es el ancho.
+Fuente: Lab 9, diapositiva 3 (Los datos 2D viven en memoria lineal) y cuaderno, sección 1.
+Verificación: comprobada
+---
+T: Lab 9 - Guardas y bordes
+P: Los bloques cubren la imagen como baldosas y sobran hilos en el borde derecho e inferior. ¿Qué guarda descarta correctamente a los hilos que quedan fuera de la imagen?
+a) if (x >= width || y >= height) return;
+b) if (x < width || y < height) return;
+c) if (x >= width && y >= height) return;
+d) No hace falta guarda si se usan bloques de 16 x 16.
+R: a
+E: La correcta es la a). Un hilo está fuera de la imagen si se sale en cualquiera de los dos ejes: por la derecha (x >= width) o por abajo (y >= height). Por eso se unen con «o» (||) y se sale con return.
+b) Incorrecta. Esa condición es verdadera para casi todos los hilos de dentro, así que los descartaría a ellos, y deja pasar a algunos de fuera.
+c) Incorrecta. Con «y» (&&) solo se descarta el rincón inferior derecho; los hilos que se salen solo por la derecha o solo por abajo siguen ejecutándose y escriben fuera.
+d) Incorrecta. Si el ancho o el alto no son múltiplos del bloque, sobran hilos siempre, sea cual sea el tamaño del bloque.
+Fuente: Lab 9, diapositiva 5 (Bordes: guardas y vecinos) y cuaderno, sección 1.
+Verificación: comprobada
+---
+T: Lab 9 - Operaciones punto a punto y stencil
+P: ¿Cuáles de estas operaciones son de tipo stencil (cada píxel de salida depende de sus vecinos)? (Elige todas las correctas)
+a) Desenfoque (blur) con una ventana de 3 x 3.
+b) Pasar una imagen a escala de grises.
+c) Suavizado con una ventana de 11 x 11.
+d) Invertir los colores de la imagen.
+R: a, c
+E: Las correctas son la a) y la c). En un stencil, para calcular un píxel de salida hay que leer también los píxeles de alrededor: el desenfoque promedia la ventana completa, sea de 3 x 3 o de 11 x 11.
+b) Incorrecta. El gris se calcula solo con los tres colores del propio píxel: es una operación punto a punto (point-wise).
+d) Incorrecta. Invertir los colores solo usa el valor de cada píxel, sin mirar a los vecinos: es punto a punto.
+Fuente: Lab 9, diapositiva 6 (Operaciones punto a punto y stencil).
+Verificación: comprobada
+---
+T: Lab 9 - Operaciones punto a punto y stencil
+P: ¿Por qué un stencil como el desenfoque necesita un buffer de entrada y otro de salida distintos?
+a) Porque si se escribe sobre la misma imagen, otros hilos leerían píxeles que ya han sido modificados y el resultado sería incorrecto.
+b) Porque la GPU no permite escribir en el mismo array del que lee.
+c) Porque así se usa menos memoria.
+d) Porque el kernel solo puede tener dos argumentos.
+R: a
+E: La correcta es la a). Cada hilo lee varios píxeles vecinos de la entrada. Como no hay orden de ejecución garantizado, si otro hilo ya ha escrito su resultado en esa misma imagen, el primero leería un valor nuevo en vez del original y el resultado dependería del azar.
+b) Incorrecta. La GPU sí permite leer y escribir en el mismo array; el problema no es técnico sino de resultados incorrectos.
+c) Incorrecta. Usar dos buffers gasta más memoria, no menos.
+d) Incorrecta. Un kernel puede tener todos los argumentos que haga falta.
+Fuente: Lab 9, diapositiva 6 y cuaderno, sección 2 (desenfoque).
+Verificación: comprobada
+---
+T: Lab 9 - Bordes y vecinos
+P: En el desenfoque, cuando la ventana se sale de la imagen, el cuaderno usa clamp_val(v, 0, max). ¿Qué hace?
+a) Limita la coordenada al intervalo [0, max], de modo que un vecino fuera de la imagen se sustituye por el píxel del borde más cercano.
+b) Pone a cero los píxeles que están fuera de la imagen.
+c) Descarta el hilo si el vecino está fuera.
+d) Repite la imagen como un mosaico al llegar al borde.
+R: a
+E: La correcta es la a). clamp_val devuelve v si está entre 0 y max, 0 si es menor y max si es mayor. Así, un vecino que cae fuera se convierte en el píxel del borde de la imagen, y el promedio se calcula siempre con una ventana completa.
+b) Incorrecta. No se usan ceros: se repite el valor del borde.
+c) Incorrecta. El hilo no se descarta; el píxel se calcula igual usando coordenadas ajustadas.
+d) Incorrecta. Repetir como mosaico sería un envoltorio circular (wrap); clamp repite el borde, no la imagen.
+Fuente: Lab 9, diapositiva 5 y cuaderno, sección 2 (kernel de desenfoque con clamp_val).
+Verificación: comprobada
+---
+T: Lab 9 - Bordes y vecinos
+P: ¿Para qué sirve declarar clamp_val como __host__ __device__?
+a) Para poder usar la misma función en el código de la CPU y dentro de un kernel de la GPU.
+b) Para que la función se ejecute de forma asíncrona.
+c) Para reservar memoria en el host y en el device a la vez.
+d) Para que el compilador la ejecute en la GPU y la CPU a la vez cada vez que se llama.
+R: a
+E: La correcta es la a). __host__ __device__ hace que el compilador genere dos versiones de la función, una para la CPU y otra para la GPU, y así se puede llamar tanto desde el código normal (la versión de CPU del desenfoque) como desde un kernel.
+b) Incorrecta. Esa etiqueta no tiene que ver con la asincronía; solo dice dónde se puede usar la función.
+c) Incorrecta. No reserva memoria; para eso están cudaMalloc y malloc.
+d) Incorrecta. No se ejecuta en los dos sitios a la vez: en cada llamada se usa la versión del lugar desde el que se llama.
+Fuente: Lab 9, cuaderno, sección 2 (common.h, función clamp_val).
+Verificación: comprobada
+---
+T: Lab 9 - Medir el rendimiento
+P: ¿Qué pasos forman parte de medir bien el tiempo de un kernel? (Elige todas las correctas)
+a) Hacer una llamada de calentamiento (warm-up) que no se cuenta.
+b) Llamar a cudaDeviceSynchronize() antes de parar el reloj.
+c) Medir una sola vez, incluyendo la primera llamada a CUDA.
+d) Repetir la medida y quedarse con la mejor o la media.
+R: a, b, d
+E: Las correctas son la a), la b) y la d). La primera llamada a CUDA tarda más porque inicializa el contexto, así que se hace una de calentamiento que no se cuenta. Como el lanzamiento es asíncrono, hay que sincronizar antes de parar el reloj. Y como el tiempo varía, se repite la medida y se toma la mejor o la media.
+c) Incorrecta. Medir una vez y con la primera llamada incluye el tiempo de inicialización y el ruido de una sola medida: el resultado no es fiable.
+Fuente: Lab 9, diapositiva 7 (Medir el rendimiento correctamente) y cuaderno, sección 3.
+Verificación: comprobada
+---
+T: Lab 9 - Medir el rendimiento
+P: En el benchmark del desenfoque (R = 1, imagen de 8192 x 8192) en Kaggle, la versión secuencial tardó unos 3131 ms y el kernel de la GPU unos 12,3 ms. ¿Cuál es el speedup del kernel respecto a la versión secuencial?
+a) Unas 254 veces
+b) Unas 3,3 veces
+c) Unas 76 veces
+d) Unas 0,004 veces
+R: a
+E: La correcta es la a). El speedup es T_CPU / T_GPU = 3131,4 / 12,307, que da aproximadamente 254. Es decir, el kernel es unas 254 veces más rápido que el código secuencial (solo kernel, sin contar las copias).
+b) Incorrecta. 3,3 es el speedup de OpenMP con 4 núcleos frente al secuencial (3131 / 954), no el de la GPU.
+c) Incorrecta. 76 es el speedup de la GPU contando también las copias de ida y vuelta (3131 / 41,2), no el del kernel solo.
+d) Incorrecta. Es la división al revés (T_GPU / T_CPU): daría el inverso, y un valor menor que 1 significaría que la GPU pierde.
+Fuente: Ejecución propia en Kaggle (2 x Tesla T4) del cuaderno Lab9_CUDA_2D_Kernels_Images_and_Performance, benchmark.csv con R = 1. Valores aproximados.
+Verificación: comprobada
+---
+T: Lab 9 - Medir el rendimiento
+P: Al pasar de R = 1 a R = 5 en el desenfoque (más cálculo por píxel), con 8192 x 8192 el speedup de la GPU contando las copias subió de unas 76 a unas 207 veces. ¿Cómo se explica?
+a) Hay más cálculo por cada byte copiado, así que el coste de las copias pesa menos en el total.
+b) Porque con R = 5 se copian menos datos.
+c) Porque con R = 5 la CPU pasa a ser más lenta por las copias.
+d) Porque la GPU se vuelve más rápida al aumentar R.
+R: a
+E: La correcta es la a). Los datos que se copian son los mismos (la imagen), pero el cálculo es mucho mayor (ventana de 11 x 11 en vez de 3 x 3). El tiempo de copia se reparte entre más trabajo útil y la GPU compensa mejor. La regla: la GPU rinde más cuando hay mucho cálculo por dato.
+b) Incorrecta. La imagen es del mismo tamaño en los dos casos; se copian los mismos bytes.
+c) Incorrecta. Las copias no afectan a la CPU secuencial; el speedup sube porque el cálculo de la CPU crece mucho más que el coste de copiar.
+d) Incorrecta. La GPU no se acelera por usar un R mayor; su tiempo de kernel también aumenta (de 12,3 a 44,7 ms), solo que crece menos que el de la CPU.
+Fuente: Ejecución propia en Kaggle (2 x Tesla T4), benchmark con R = 1 y R = 5 (./benchmark 5). Valores aproximados.
+Verificación: comprobada
+---
+T: Lab 9 - Línea base con OpenMP
+P: En la versión de CPU del desenfoque, ¿dónde se coloca #pragma omp parallel for para repartir el trabajo entre los núcleos?
+a) Sobre el bucle exterior (el de las filas y), de modo que cada hilo procesa filas distintas.
+b) Dentro del bucle más interior, sobre la suma de la ventana.
+c) Dentro del kernel de la GPU.
+d) Solo en la función main, fuera de cualquier bucle.
+R: a
+E: La correcta es la a). OpenMP reparte las iteraciones del bucle que sigue a la directiva; paralelizar el exterior da a cada hilo un buen trozo de trabajo (filas completas) con poca sobrecarga. Se compila con -Xcompiler -fopenmp cuando se usa nvcc.
+b) Incorrecta. Paralelizar el bucle interior crearía y sincronizaría muchos grupos de hilos para trozos de trabajo diminutos: sería mucho más lento y complicaría la suma.
+c) Incorrecta. OpenMP es para la CPU; un kernel de CUDA se paraleliza con hilos de GPU.
+d) Incorrecta. Una directiva solo afecta al bucle que tiene justo debajo, no al programa entero.
+Fuente: Lab 9, cuaderno, sección 3 (benchmark.cu, TODO 6).
+Verificación: comprobada
+---
+T: Lab 9 - Forma del bloque
+P: En el desenfoque en Kaggle, el bloque de 256 x 1 tardó unos 1,89 ms y el de 1 x 256 unos 20,8 ms. ¿A qué se debe la diferencia?
+a) En un bloque ancho los hilos vecinos en x leen posiciones contiguas de la misma fila, y la imagen se guarda por filas, por lo que los accesos a memoria son más eficientes.
+b) A que 256 x 1 tiene más hilos que 1 x 256.
+c) A que el resultado de 1 x 256 es distinto.
+d) A que 1 x 256 supera el límite de 1024 hilos.
+R: a
+E: La correcta es la a). Los hilos de un bloque se agrupan de 32 en 32 (warps) y con un bloque ancho hilos consecutivos tocan píxeles consecutivos de una fila, que están juntos en memoria (acceso coalescido). Con un bloque alto cada hilo de un warp pertenece a una fila distinta y los accesos quedan dispersos, lo que da unas 11 veces más de tiempo.
+b) Incorrecta. Ambos bloques tienen 256 hilos; la diferencia está en su forma, no en su número.
+c) Incorrecta. La forma del bloque no cambia el resultado, solo el tiempo.
+d) Incorrecta. 256 hilos está muy por debajo del límite de 1024.
+Fuente: Ejecución propia en Kaggle (2 x Tesla T4), medida de formas de bloque del Lab 9; Lab 9, diapositiva 7. Valores aproximados.
+Verificación: comprobada
+---
+T: Lab 9 - Forma del bloque
+P: Un kernel 2D se lanza con dim3 block(64, 32). ¿Qué ocurre?
+a) Falla con el error «invalid argument», porque 64 x 32 = 2048 hilos y el máximo por bloque es 1024.
+b) Funciona y es más rápido que con 16 x 16.
+c) Funciona, pero CUDA reduce el bloque automáticamente a 1024 hilos.
+d) Falla al compilar con nvcc.
+R: a
+E: La correcta es la a). El número de hilos de un bloque es el producto de sus dimensiones: 64 x 32 = 2048, mayor que el máximo de 1024. El lanzamiento falla en tiempo de ejecución; en el benchmark apareció «CUDA error at blur.cu:32: invalid argument».
+b) Incorrecta. Ni siquiera llega a ejecutarse: la configuración es inválida.
+c) Incorrecta. CUDA no ajusta nada por su cuenta; devuelve un error.
+d) Incorrecta. El compilador no ve el problema: se detecta al ejecutar, y solo si el programa comprueba errores.
+Fuente: Ejecución propia en Kaggle (2 x Tesla T4), medida measure(64, 32) del Lab 9; Lab 8, diapositiva 5.
+Verificación: comprobada
+---
+T: Lab 9 - Interpretar el speedup
+P: Un compañero dice «mi GPU es 50 veces más rápida». ¿Qué falta para que ese dato sea útil?
+a) Decir contra qué se compara (CPU secuencial u OpenMP) y qué tiempos se midieron (solo el kernel o con las copias).
+b) Nada: un speedup siempre es comparable.
+c) Decir cuántos hilos usa cada bloque, y nada más.
+d) Dar solo el tiempo de la CPU.
+R: a
+E: La correcta es la a). Un speedup depende de la línea base y de lo medido. Por ejemplo, en el Lab 9 con 8192 x 8192 la GPU puede ser 254 veces más rápida que el secuencial (solo kernel), 76 veces con copias, y mucho menos frente a OpenMP. Sin esos datos, la cifra no se puede interpretar.
+b) Incorrecta. No es comparable: el mismo kernel da cifras muy distintas según se cuenten las copias o se compare con OpenMP.
+c) Incorrecta. La forma del bloque influye, pero no basta: sigue sin saberse con qué se compara ni qué se midió.
+d) Incorrecta. Un speedup necesita los dos tiempos (CPU y GPU); con solo uno no se puede calcular.
+Fuente: Lab 9, diapositiva 7 y cuaderno, resumen de la sección 3 («un speedup sin decir contra qué se compara y qué se midió no significa nada»).
+Verificación: comprobada
