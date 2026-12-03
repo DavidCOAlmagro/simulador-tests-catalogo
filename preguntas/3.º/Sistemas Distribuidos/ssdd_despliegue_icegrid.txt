@@ -1,0 +1,490 @@
+% Banco del trabajo «Spotifice deployment using IceGrid» (Sistemas Distribuidos, 28/11/2026).
+% No se entrega nada: se evalúa solo con preguntas tipo test el día del examen final.
+% Fuentes: enunciado deploy_en.pdf (secciones 1 a 5) y manual «Computación distribuida
+% con ZeroC Ice» (ice-manual.pdf, cap. 3 IceGrid, §6.3 Factoría IceGrid y §7.1 Grupo de
+% réplicas). Las preguntas genéricas de IceGrid (caché del Locator, tipos de balanceo,
+% registry replicado) ya están en ssdd_p2_lab.txt; aquí van las del despliegue de Spotifice.
+% Las que dependen de cómo se comporta Ice más allá de lo que dicen el enunciado o el
+% manual van marcadas como «deducida por IA».
+
+@titulo: SSDD - Despliegue de Spotifice con IceGrid
+@tiempo: 20
+@penalizacion: 3
+@preguntas: 12
+
+% ======================================================================
+% ELEMENTOS DE UN DESPLIEGUE (enunciado §1)
+% ======================================================================
+---
+T: Elementos de un despliegue
+P: En un despliegue con IceGrid, ¿qué componente arranca, vigila y para los servidores de una máquina?
+a) El registry (icegridregistry).
+b) El propio cliente media_control.py, mediante activación bajo demanda.
+c) La herramienta icegridadmin.
+d) El nodo (icegridnode) de esa máquina.
+R: d
+E: La correcta es la d). En cada máquina que va a ejecutar servidores corre un nodo de IceGrid (icegridnode). El nodo se registra en el registry y es quien lanza los procesos de los servidores que tiene asignados, comprueba si siguen vivos y los detiene.
+a) Incorrecta. El registry guarda las aplicaciones desplegadas y hace de Locator: traduce proxies indirectos a endpoints reales. No lanza procesos en las máquinas; se lo pide a los nodos.
+b) Incorrecta. Un cliente puede provocar que se arranque un servidor con activación bajo demanda (on-demand), pero solo indirectamente, al pedir al Locator un proxy. Quien lanza el proceso sigue siendo el nodo.
+c) Incorrecta. icegridadmin es una herramienta de administración por línea de órdenes: con ella pides al registry que arranque o pare un servidor, pero quien lanza el proceso es el nodo.
+Fuente: deploy_en.pdf, §1 (Elements of an IceGrid deployment).
+Verificación: comprobada
+---
+P: ¿Qué hace el registry de IceGrid cuando un cliente usa el proxy `mediaProvider1 @ Provider1.MediaProviderAdapter`?
+a) Traduce el identificador del adaptador a los endpoints reales de ese adaptador, para que el cliente se conecte directamente.
+b) Reenvía la invocación al servidor y devuelve el resultado al cliente.
+c) Arranca siempre un servidor nuevo para atender esa invocación.
+d) Comprueba los permisos del cliente y, si son correctos, abre un túnel hacia el nodo.
+R: a
+E: La correcta es la a). El registry hace de Locator: guarda dónde escucha cada adaptador registrado. Un proxy indirecto como `objeto@adaptador` no lleva dirección ni puerto; el cliente le pregunta al Locator, recibe los endpoints (por ejemplo `tcp -h 10.0.0.5 -p 41233`) y a partir de ahí habla directamente con el servidor.
+b) Incorrecta. El registry no es un intermediario de las invocaciones: solo resuelve direcciones. Los datos de la invocación van del cliente al servidor sin pasar por él.
+c) Incorrecta. Si el servidor tiene activación bajo demanda y está parado, la consulta al Locator hace que el nodo lo arranque, pero no se crea un servidor nuevo por cada invocación.
+d) Incorrecta. Los verificadores de permisos del registry controlan el acceso a la administración (sesiones de icegridadmin, icegridgui), no las invocaciones normales, y no hay ningún túnel.
+Fuente: deploy_en.pdf, §1; ice-manual.pdf, §3.5.3.
+Verificación: comprobada
+---
+P: ¿Qué es el descriptor de una aplicación IceGrid?
+a) El fichero de configuración del nodo (IceGrid.Node.Name, IceGrid.Node.Data…).
+b) El fichero .ice con las interfaces de Spotifice.
+c) Un fichero XML que dice qué servidores hay, en qué nodo se ejecuta cada uno, qué adaptadores y objetos ofrecen y qué propiedades los configuran.
+d) El inventario de ansible con las máquinas a las que se copian los ficheros.
+R: c
+E: La correcta es la c). La aplicación se describe en XML (a mano o con icegridgui, que en realidad edita ese mismo XML). Ahí aparecen los nodos, los servidores de cada nodo, sus adaptadores, los objetos bien conocidos y las propiedades. Las plantillas (server-template) sirven para crear varios servidores iguales cambiando unos pocos parámetros.
+a) Incorrecta. La configuración del nodo es un fichero de propiedades para arrancar icegridnode (su nombre, su directorio de datos, sus endpoints y el Locator). No describe la aplicación.
+b) Incorrecta. El .ice (Slice) define las interfaces y los tipos. No dice nada de dónde ni cómo se ejecuta cada servidor.
+d) Incorrecta. El inventario de ansible solo dice a qué máquinas se copian los ficheros. Es una parte opcional del despliegue y no la entiende IceGrid.
+Fuente: deploy_en.pdf, §1; ice-manual.pdf, §3.8.2.
+Verificación: comprobada
+---
+P: ¿Para qué sirve la propiedad `IceGrid.Node.CollocateRegistry=1` en la configuración de un nodo?
+a) Para que el nodo replique el registry de otra máquina.
+b) Para que el nodo ejecute también el registry en el mismo proceso, cómodo cuando solo hay una máquina.
+c) Para que el nodo guarde una copia de la base de datos del registry por si este se cae.
+d) Para que todos los servidores del nodo compartan un mismo adaptador.
+R: b
+E: La correcta es la b). Por comodidad, un nodo puede llevar dentro el registry: así basta con lanzar un único icegridnode, y en la misma configuración se ponen las propiedades del registry (sus endpoints, con el Client en el puerto 4061, y la ruta de su base de datos).
+a) Incorrecta. La replicación del registry se configura aparte (un registry maestro y réplicas con su propio nombre). CollocateRegistry solo mete el registry en el proceso del nodo.
+c) Incorrecta. El nodo no guarda copias de la base de datos del registry. El registry guarda sus datos en el directorio que indica IceGrid.Registry.LMDB.Path.
+d) Incorrecta. Cada servidor tiene sus propios adaptadores. Esta propiedad no tiene nada que ver con ellos.
+Fuente: deploy_en.pdf, §1; ice-manual.pdf, §3.2.2.
+Verificación: comprobada
+---
+P: ¿Qué herramientas propone el enunciado para administrar e inspeccionar el despliegue?
+a) icebox, icestormadmin y slice2py.
+b) icegridadmin (línea de órdenes), icegridgui (gráfica) e iwa (web).
+c) ansible, make y docker.
+d) Solo media_control.py, porque es el cliente de la aplicación.
+R: b
+E: La correcta es la b). Las tres herramientas de administración de IceGrid son icegridadmin (órdenes como `server list` o `adapter endpoints`), icegridgui (interfaz gráfica, la que usa el manual) e iwa (web).
+a) Incorrecta. icebox es el contenedor de servicios donde corre IceStorm, icestormadmin administra los topics de IceStorm y slice2py genera código Python a partir del .ice. Ninguna administra IceGrid.
+c) Incorrecta. ansible sirve para distribuir los ficheros a los nodos, make para preparar la distribución y docker para tener «máquinas» en contenedores. No inspeccionan el registry.
+d) Incorrecta. media_control.py sirve para comprobar que la aplicación funciona de extremo a extremo, pero no muestra el estado de nodos, servidores ni adaptadores.
+Fuente: deploy_en.pdf, §1 y §5.
+Verificación: comprobada
+---
+P: ¿Qué hace ansible en el despliegue que propone el enunciado?
+a) Genera el descriptor XML de la aplicación a partir del código.
+b) Sustituye al registry: resuelve los proxies indirectos.
+c) Arranca los servidores y los reinicia si se caen.
+d) Copia los ficheros que necesitan los servidores (código, interfaces, configuración, contenido multimedia) del nodo de desarrollo a los nodos de producción.
+R: d
+E: La correcta es la d). IceGrid arranca y para los servidores, pero no copia sus programas: el descriptor solo dice qué ejecutable lanzar y en qué directorio. Alguien tiene que poner los ficheros ahí, y para eso se usa ansible (por SSH, o en local si todos los nodos están en la misma máquina). Es opcional: si cada nodo ya tiene una copia del proyecto, no hace falta.
+a) Incorrecta. El descriptor se escribe a mano o con icegridgui. Ansible no lo genera.
+b) Incorrecta. Resolver proxies indirectos es el trabajo del registry (el Locator). Ansible no participa mientras la aplicación se ejecuta.
+c) Incorrecta. Arrancar, vigilar y parar servidores es el trabajo del nodo de IceGrid. El playbook del manual solo deshabilita los servidores antes de copiar y los vuelve a habilitar después.
+Fuente: deploy_en.pdf, §1; ice-manual.pdf, §3.5.1.
+Verificación: comprobada
+
+% ======================================================================
+% SPOTIFICE COMO APLICACIÓN ICEGRID (enunciado §2)
+% ======================================================================
+---
+T: Spotifice como aplicación IceGrid
+P: En el descriptor, el servidor del provider declara `<adapter name="ProviderAdapter" id="${server}.ProviderAdapter" endpoints="tcp"/>`, pero media_provider.py hace `createObjectAdapter("Spotifice.MediaProviderAdapter")`. ¿Qué pasa?
+a) La configuración que genera IceGrid (endpoints, AdapterId) es para un adaptador que el código no crea, así que el adaptador real no se registra en IceGrid y el cliente no puede localizar el provider.
+b) Funciona igual: IceGrid renombra el adaptador del código para que coincida con el del descriptor.
+c) Falla al cargar el descriptor, porque IceGrid lee el código Python y comprueba los nombres.
+d) Funciona, pero el adaptador usa el puerto 10000 de provider.config.
+R: a
+E: La correcta es la a). El atributo `name` del adaptador en el descriptor tiene que ser exactamente el nombre que el código pasa a createObjectAdapter(). IceGrid configura el adaptador mediante propiedades con ese nombre delante (`ProviderAdapter.Endpoints`, `ProviderAdapter.AdapterId`…). Si el código crea `Spotifice.MediaProviderAdapter`, esas propiedades no le afectan: el adaptador del código no tiene endpoints configurados ni identificador, y nadie lo registra en IceGrid. El enunciado insiste en usar Spotifice.MediaProviderAdapter y Spotifice.MediaRenderAdapter.
+b) Incorrecta. IceGrid no toca el código ni renombra nada: solo genera propiedades.
+c) Incorrecta. IceGrid no analiza el código de los servidores. El descriptor se acepta; el fallo aparece al ejecutar.
+d) Incorrecta. Dentro de IceGrid el servidor no usa provider.config: la configuración la genera el nodo a partir del descriptor. Además, el adaptador mal nombrado no tendría endpoints.
+Fuente: deploy_en.pdf, §2; ice-manual.pdf, §3.4 (el nombre debe corresponder con el de createObjectAdapter()).
+Verificación: deducida por IA
+---
+P: Fuera de IceGrid, provider.config fija `Spotifice.MediaProviderAdapter.Endpoints = tcp -p 10000`. Al desplegarlo con IceGrid y endpoints="tcp", ¿qué cambia?
+a) Nada: el adaptador sigue escuchando en el puerto 10000.
+b) Hay que abrir el puerto 4061 en cada servidor, porque es el que usan todos los adaptadores.
+c) El adaptador deja de usar TCP y pasa a usar el protocolo interno del registry.
+d) El adaptador ya no está atado a un puerto fijo (el sistema le da uno libre cada vez que arranca) y necesita un id único en toda la aplicación para que los clientes lo encuentren a través del registry.
+R: d
+E: La correcta es la d). Con IceGrid los clientes no necesitan saber el puerto: usan proxies indirectos o bien conocidos, y el registry les da los endpoints actuales. Por eso el adaptador puede escuchar en cualquier puerto libre, que puede cambiar en cada arranque. A cambio, el adaptador necesita un identificador (id, el AdapterId) único en toda la aplicación, que es lo que aparece detrás de la @ en los proxies indirectos.
+a) Incorrecta. Con endpoints="tcp" sin -p, el puerto lo elige el sistema operativo. El 10000 era de la configuración directa de provider.config, que bajo IceGrid ya no se usa.
+b) Incorrecta. El 4061 es el puerto del Locator del registry (endpoint Client). Los adaptadores de los servidores no lo usan.
+c) Incorrecta. El adaptador sigue usando TCP normal. El registry solo dice a qué dirección y puerto conectarse.
+Fuente: deploy_en.pdf, §2 («Under IceGrid, endpoints are no longer bound to a fixed port»).
+Verificación: comprobada
+---
+P: Con una plantilla se crean dos providers, Provider1 y Provider2, y su adaptador lleva `id="${server}.MediaProviderAdapter"`. ¿Por qué se usa `${server}` en el id?
+a) Porque si no, los dos providers compartirían el mismo puerto.
+b) Porque `${server}` se sustituye por el nombre de la máquina, y así el cliente sabe a qué host conectarse.
+c) Porque así cada instancia tiene un id de adaptador distinto (Provider1.MediaProviderAdapter y Provider2.MediaProviderAdapter), y el id debe ser único en toda la aplicación.
+d) Es obligatorio por sintaxis, pero el id de adaptador no se usa nunca.
+R: c
+E: La correcta es la c). `${server}` se sustituye por el id del servidor. El nombre del adaptador (el del código) es el mismo en todas las instancias, pero su identificador público debe ser distinto en cada una; si no, el registry no sabría a cuál de los dos se refiere `objeto@id`. El manual lo explica: tener un nombre interno y un identificador público permite crear varias instancias del mismo servidor sin repetir el identificador.
+a) Incorrecta. Los puertos los asigna el sistema operativo a cada proceso. El id del adaptador no influye en el puerto.
+b) Incorrecta. El nombre del nodo es `${node}`, no `${server}`. Además, el id no contiene direcciones: esas las da el registry.
+d) Incorrecta. El id es justo lo que aparece en los proxies indirectos (`mediaProvider1 @ Provider1.MediaProviderAdapter`), así que sí se usa.
+Fuente: deploy_en.pdf, §2; ice-manual.pdf, §3.5.2 (nota sobre ${server}.PrinterAdapter).
+Verificación: comprobada
+---
+P: Se despliegan dos MediaProvider y ambos usan la identidad por defecto `mediaProvider0` (Spotifice.MediaProvider.Identity sin cambiar), declarada como objeto bien conocido en los dos adaptadores. ¿Qué problema hay?
+a) Cada instancia debe tener su propia identidad. Un objeto bien conocido se localiza solo por su identidad, así que dos objetos con la misma no pueden registrarse a la vez y el cliente no podría elegir con cuál trabajar.
+b) Ninguno: el registry reparte las invocaciones entre los dos.
+c) Solo falla si los dos providers están en el mismo nodo.
+d) Que el render no podrá reproducir pistas, porque el render solo acepta providers llamados mediaProvider0.
+R: a
+E: La correcta es la a). El enunciado pide que cada instancia tenga su propia identidad (Spotifice.MediaProvider.Identity y Spotifice.MediaRender.Identity). Un objeto bien conocido se localiza solo con su identidad (`mediaProvider1`), sin adaptador; si dos objetos tuvieran la misma, el proxy `mediaProvider0` sería ambiguo. IceGrid no acepta en una aplicación dos objetos bien conocidos con la misma identidad, y en cualquier caso el cliente no podría elegir provider, que es justo lo que pide el escenario 3.
+b) Incorrecta. Repartir invocaciones entre varios servidores es lo que hace un grupo de réplicas, que se declara aparte (replica-group). Repetir una identidad no crea un grupo.
+c) Incorrecta. La identidad de un objeto bien conocido debe ser única en todo el registry, estén los servidores en el mismo nodo o no.
+d) Incorrecta. El render recibe el proxy del provider que se le pasa; no exige ningún nombre concreto.
+Fuente: deploy_en.pdf, §2 («If there are several instances, each one must have its own»).
+Verificación: deducida por IA
+---
+P: El servidor del provider tiene `pwd="/opt/spotifice/${node}"` y la propiedad `Spotifice.MediaProvider.Content=media`. El nodo se lanzó desde /home/ana. ¿Dónde buscará el provider las pistas?
+a) En /opt/spotifice/<nombre del nodo>/media.
+b) En /home/ana/media.
+c) En el directorio de datos del nodo (IceGrid.Node.Data)/media.
+d) En el directorio desde el que se ejecute media_control.py.
+R: a
+E: La correcta es la a). Las rutas relativas de las propiedades (el contenido, las playlists del ejercicio 2, el fichero de usuarios del ejercicio 3…) se resuelven contra el directorio de trabajo del servidor, que es el atributo pwd del descriptor. `${node}` se sustituye por el nombre del nodo, así que con dos nodos en la misma máquina cada uno tiene su propia carpeta.
+b) Incorrecta. Es el error típico: el enunciado avisa de que las rutas relativas no se resuelven contra el directorio desde el que lanzaste el nodo.
+c) Incorrecta. El directorio de datos del nodo es donde IceGrid guarda su información interna (por ejemplo, la configuración que genera para los servidores). No es el directorio de trabajo de los servidores.
+d) Incorrecta. media_control.py es un cliente que corre fuera de IceGrid, en otro proceso. Su directorio no afecta al servidor.
+Fuente: deploy_en.pdf, §2 (Relative paths); ice-manual.pdf, §3.4.
+Verificación: comprobada
+---
+P: ¿Cómo detiene el nodo de IceGrid a los servidores de Spotifice?
+a) Mata los procesos con SIGKILL directamente, sin darles opción a cerrar.
+b) Invoca una operación remota shutdown() que deben implementar en el .ice.
+c) Les envía la señal SIGTERM, que media_provider.py y media_render.py ya capturan para cerrarse limpiamente.
+d) No puede detenerlos: hay que pulsar Control-C en el terminal de cada servidor.
+R: c
+E: La correcta es la c). El nodo para los servidores con la señal SIGTERM. En el código de Spotifice hay `signal.signal(signal.SIGTERM, shutdown)`, así que al recibirla apagan el communicator de forma ordenada. Por eso no hay que cambiar el código para desplegarlo.
+a) Incorrecta. SIGKILL no se puede capturar y no deja cerrar limpiamente. El enunciado dice SIGTERM; matar a la fuerza solo tendría sentido si el servidor no termina.
+b) Incorrecta. No hace falta ninguna operación en la interfaz Slice: la parada se hace con una señal del sistema operativo.
+d) Incorrecta. Los servidores de IceGrid no tienen terminal propio. Se paran desde icegridadmin, icegridgui o iwa, y el nodo envía la señal.
+Fuente: deploy_en.pdf, §2; spotifice_v0/media_provider.py (manejador de SIGTERM).
+Verificación: comprobada
+---
+P: ¿Por qué media_control.py no aparece en el descriptor de la aplicación?
+a) Porque media_control.py no usa Ice.
+b) Porque IceGrid prohíbe ejecutar clientes como servidores.
+c) Porque es un cliente: se ejecuta fuera de IceGrid, con Ice.Default.Locator apuntando al registry y con proxies indirectos o bien conocidos en lugar de los proxies directos de control.config.
+d) Porque sí aparece: todo programa de la aplicación debe estar en el descriptor.
+R: c
+E: La correcta es la c). La aplicación IceGrid son los servidores (provider y render). El cliente se lanza a mano desde fuera; para encontrar los objetos solo necesita la dirección del registry (Ice.Default.Locator) y las identidades. Los proxies directos de control.config (`mediaProvider0:tcp -p 10000`) ya no valen, porque el puerto deja de ser fijo.
+a) Incorrecta. media_control.py es un cliente Ice: invoca al provider y al render a través de proxies.
+b) Incorrecta. El enunciado dice que nada impide lanzarlo también como servidor de IceGrid si resulta más cómodo, y el manual dice que un «servidor» de IceGrid puede ser incluso un cliente o un programa sin Ice.
+d) Incorrecta. El descriptor recoge lo que IceGrid tiene que arrancar y vigilar. Un cliente que se lanza a mano no tiene por qué estar.
+Fuente: deploy_en.pdf, §2; ice-manual.pdf, §3.2.1 (definición de Servidor).
+Verificación: comprobada
+---
+P: Ejecutas media_control.py sin la propiedad Ice.Default.Locator y le pasas el proxy bien conocido `mediaRender1`. ¿Qué ocurre?
+a) Funciona: Ice busca el registry automáticamente en la red.
+b) Funciona, porque los objetos bien conocidos llevan los endpoints dentro de la identidad.
+c) Funciona, pero solo si el render está en la misma máquina que el cliente.
+d) Falla: sin Locator el cliente no tiene a quién pedir los endpoints, y el proxy no lleva dirección.
+R: d
+E: La correcta es la d). Un proxy bien conocido es solo la identidad, y uno indirecto es identidad@adaptador: ninguno dice dónde está el objeto. El cliente tiene que preguntarlo al Locator (el registry), y para eso necesita saber dónde está, que es lo que dice Ice.Default.Locator (por ejemplo `IceGrid/Locator:tcp -h 192.168.1.10 -p 4061`). Sin él, Ice no puede resolver el proxy y la invocación falla.
+a) Incorrecta. Un cliente normal no descubre el registry solo: hay que darle su dirección. (icegridgui sí ofrece descubrir registries al crear una conexión, pero es una ayuda de esa herramienta.)
+b) Incorrecta. Una identidad es un nombre (con categoría opcional). No contiene host ni puerto.
+c) Incorrecta. Estar en la misma máquina no cambia nada: sin dirección ni Locator, el cliente sigue sin saber el puerto, que además cambia en cada arranque.
+Fuente: deploy_en.pdf, §2; ice-manual.pdf, §3.5.3.
+Verificación: comprobada
+---
+P: Despliegas un render en un nodo que corre dentro de un contenedor Docker sin dispositivo de sonido. ¿Qué cabe esperar?
+a) Que el render falle o necesite otra solución, porque el render reproduce el audio en la máquina donde se ejecuta.
+b) Que el audio suene en la máquina del cliente, porque el render envía el sonido al que lo controla.
+c) Que IceGrid mueva el render automáticamente a un nodo con sonido.
+d) Nada especial: IceGrid emula el dispositivo de audio.
+R: a
+E: La correcta es la a). El render toca el audio en la máquina en la que se ejecuta. Un nodo en un contenedor o en una máquina sin audio puede fallar, o necesitar otra solución (por ejemplo, otra salida de audio), para que los renders funcionen.
+b) Incorrecta. El cliente solo controla (play, stop…). El flujo de audio va del provider al render, y suena donde está el render.
+c) Incorrecta. El descriptor fija en qué nodo va cada servidor. IceGrid no los mueve por sus características.
+d) Incorrecta. IceGrid gestiona procesos y localización de objetos. No emula hardware.
+Fuente: deploy_en.pdf, §2 (último punto).
+Verificación: comprobada
+
+% ======================================================================
+% ESCENARIOS (enunciado §3)
+% ======================================================================
+---
+T: Escenarios de despliegue
+P: Lanzas dos nodos de IceGrid en la misma máquina (escenario 2). ¿Qué debe ser distinto en la configuración de cada uno?
+a) Solo el puerto del registry.
+b) El valor de Ice.Default.Locator, que debe apuntar a un registry distinto para cada nodo.
+c) Nada: dos nodos en la misma máquina se fusionan en uno.
+d) El nombre (IceGrid.Node.Name), el directorio de datos (IceGrid.Node.Data) y los endpoints del nodo.
+R: d
+E: La correcta es la d). Un nodo de IceGrid es un «nodo lógico»: puede haber varios en el mismo ordenador. Cada uno se registra con su nombre (que debe coincidir con el `<node name="…">` del descriptor), necesita su propio directorio de datos para no pisar el del otro y sus propios endpoints para que no choquen.
+a) Incorrecta. El registry es uno para todos y su dirección es la misma para ambos nodos; lo que cambia es la configuración propia de cada nodo.
+b) Incorrecta. Si apuntaran a registries distintos, serían dos sistemas aislados y no formarían una misma aplicación. Los dos deben apuntar al mismo registry.
+c) Incorrecta. Cada icegridnode es un nodo independiente; el registry los ve por separado.
+Fuente: deploy_en.pdf, §3 (escenario 2); ice-manual.pdf, §3.2.1 y §3.2.2.
+Verificación: comprobada
+---
+P: En el escenario 3 se despliegan 2 providers con distinto contenido y 3 renders, todos con identidades propias. ¿Qué debe comprobarse?
+a) Que los dos providers devuelven exactamente las mismas pistas.
+b) Que cada render solo puede usar el provider de su mismo nodo.
+c) Que cualquier render puede reproducir pistas de cualquier provider, y que se puede elegir con cuál trabajar.
+d) Que el registry reparte las peticiones de forma aleatoria entre los tres renders.
+R: c
+E: La correcta es la c). Con varias instancias, el objetivo es que la combinación funcione en todos los sentidos: cualquier render con cualquier provider, eligiendo con cuál trabajar gracias a que cada uno tiene identidad propia (y se localiza por el registry, sin saber en qué nodo está).
+a) Incorrecta. El enunciado pide precisamente contenido distinto en cada provider.
+b) Incorrecta. La localización por el registry permite que un render use un provider de cualquier nodo. Limitarlo al mismo nodo sería no aprovechar IceGrid.
+d) Incorrecta. Aquí no hay grupos de réplicas: cada render se elige por su identidad, no al azar.
+Fuente: deploy_en.pdf, §3 (escenario 3).
+Verificación: comprobada
+---
+P: Escenario 4: en vez de un proceso por provider (escenario 3), un solo proceso crea tres sirvientes provider con identidades distintas. ¿Qué pasa si ese proceso termina?
+a) Solo deja de estar disponible uno de los tres objetos.
+b) Nada, porque los sirvientes se guardan en el registry.
+c) IceGrid reparte los sirvientes entre otros procesos automáticamente.
+d) Dejan de estar disponibles los tres a la vez, porque comparten proceso; a cambio, se gastan menos recursos que con tres procesos.
+R: d
+E: La correcta es la d). Varios objetos en el mismo servidor comparten su suerte: si el proceso muere o se reactiva, todos caen o se reinician a la vez. Con un proceso por objeto los fallos están aislados, pero cada proceso cuesta más recursos (el manual lo compara al hablar de la Factoría IceGrid: crear procesos es mucho más costoso que crear objetos en un mismo proceso). Este escenario necesita un pequeño cambio en el código para leer de propiedades cuántos objetos crear y sus identidades.
+a) Incorrecta. Los sirvientes viven en la memoria del proceso: si el proceso termina, desaparecen todos.
+b) Incorrecta. El registry guarda descriptores y endpoints, no los sirvientes, que son objetos del lenguaje dentro del servidor.
+c) Incorrecta. IceGrid gestiona servidores (procesos), no sirvientes sueltos. No mueve objetos de un proceso a otro.
+Fuente: deploy_en.pdf, §3 (escenario 4); ice-manual.pdf, §6.3.
+Verificación: deducida por IA
+---
+P: Escenario 5: modificas un fichero del provider y lo vuelves a distribuir con ansible. ¿Qué pasa con los servidores?
+a) Todos los servidores de la aplicación se reinician solos.
+b) Ansible solo copia ficheros: los servidores que usan el fichero cambiado tienen que reiniciarse para cargar la nueva versión (a mano, o al reactivarse si tienen activación bajo demanda).
+c) Los servidores en marcha cargan el fichero nuevo sin reiniciarse.
+d) El registry detecta el cambio y actualiza el descriptor.
+R: b
+E: La correcta es la b). Distribuir solo copia ficheros a los nodos. Un proceso que ya está en marcha sigue con lo que cargó al arrancar. El manual dice que el playbook deshabilita los servidores antes de copiar y los vuelve a habilitar, pero no los arranca: hay que hacerlo a mano, salvo que tengan activación implícita (bajo demanda). El enunciado propone justo eso: cambiar un fichero, redistribuir y ver qué servidores se ven afectados.
+a) Incorrecta. Ni ansible ni IceGrid reinician toda la aplicación por copiar un fichero.
+c) Incorrecta. Python carga el código al arrancar el proceso; no recarga los ficheros por su cuenta.
+d) Incorrecta. El descriptor no ha cambiado (solo cambió un fichero en disco), y el registry no vigila los ficheros de los nodos.
+Fuente: deploy_en.pdf, §3 (escenario 5); ice-manual.pdf, §3.5.1 y §3.8.1.
+Verificación: comprobada
+
+% ======================================================================
+% RED ENTRE MÁQUINAS (escenario 6)
+% ======================================================================
+---
+T: Nodos en máquinas distintas
+P: Todo funciona en tu portátil, pero al poner el render en el portátil de un compañero, su render no consigue conectar con tu provider. El registry devuelve para el provider el endpoint `tcp -h 127.0.0.1 -p 39211`. ¿Cuál es el problema?
+a) El puerto 39211 está reservado por la IANA.
+b) El registry está mal, porque siempre debería devolver la dirección del propio registry.
+c) El render debería usar UDP en lugar de TCP.
+d) El adaptador anuncia una dirección que no es alcanzable desde otra máquina: 127.0.0.1 es la interfaz loopback, que en el portátil del compañero es su propia máquina.
+R: d
+E: La correcta es la d). Los endpoints que el adaptador publica son los que el registry da a los clientes. 127.0.0.1 es la dirección de loopback: cada máquina se refiere a sí misma con ella. Si el provider anuncia 127.0.0.1, el render del compañero intenta conectar con su propio portátil. El enunciado cita este problema (junto con las interfaces de Docker) como típico al pasar a varias máquinas. Se arregla haciendo que el adaptador escuche o publique una dirección alcanzable desde la red (por ejemplo con -h y la IP de la máquina).
+a) Incorrecta. Los puertos altos como ese los da el sistema operativo y no tienen nada de especial. El problema es la dirección.
+b) Incorrecta. El registry solo resuelve direcciones: devuelve los endpoints del adaptador, no los suyos. Las invocaciones no pasan por él.
+c) Incorrecta. Cambiar de protocolo no arregla una dirección que apunta a la máquina equivocada.
+Fuente: deploy_en.pdf, §3 (escenario 6: «endpoints advertising an unreachable address»).
+Verificación: deducida por IA
+---
+P: En un despliegue con nodos en varias máquinas, ¿qué dirección deben conocer de antemano todos los nodos y todos los clientes?
+a) La de cada uno de los servidores, para configurar sus proxies directos.
+b) La del registry, para configurar Ice.Default.Locator.
+c) La del nodo donde está el provider.
+d) Ninguna: IceGrid las descubre todas automáticamente.
+R: b
+E: La correcta es la b). El registry es el único punto fijo: los nodos se registran en él y los clientes le preguntan por los objetos. Todos lo encuentran mediante Ice.Default.Locator, que incluye la dirección y el puerto del registry (por defecto 4061). Si alguno tiene mal esa dirección, no podrá unirse al despliegue. El enunciado la incluye entre los problemas típicos de usar varias máquinas.
+a) Incorrecta. Precisamente, con IceGrid nadie necesita conocer las direcciones de los servidores: el registry las da cuando hacen falta.
+c) Incorrecta. Saber en qué nodo está el provider no basta, porque el puerto del adaptador cambia en cada arranque. Se usan proxies indirectos o bien conocidos, que resuelve el registry.
+d) Incorrecta. La dirección del registry hay que configurarla; es la que permite descubrir todo lo demás.
+Fuente: deploy_en.pdf, §3 (escenario 6); ice-manual.pdf, §3.2.2.
+Verificación: comprobada
+
+% ======================================================================
+% CICLO DE VIDA Y FALLOS (escenario 7)
+% ======================================================================
+---
+T: Ciclo de vida y fallos
+P: ¿Qué diferencia hay entre la activación `on-demand` y la activación `always` de un servidor en IceGrid?
+a) Son iguales; solo cambia el nombre según la versión de Ice.
+b) Con on-demand el servidor se arranca a mano desde icegridadmin; con always lo arranca el cliente.
+c) Con on-demand el nodo arranca el servidor cuando un cliente lo necesita (al resolver su proxy en el Locator); con always el nodo lo mantiene siempre en marcha y lo vuelve a arrancar si termina.
+d) Con on-demand el servidor atiende una sola petición y termina; con always atiende muchas.
+R: c
+E: La correcta es la c). Con on-demand (activación implícita) el registry usa las consultas al Locator como peticiones de arranque: si el servidor está parado, el nodo lo lanza en cuanto un cliente intenta usar uno de sus objetos. Con always el nodo lo arranca enseguida y, si muere, lo relanza sin esperar a ningún cliente.
+a) Incorrecta. Son modos distintos y se comportan distinto ante un fallo, que es lo que pide comprobar el escenario 7.
+b) Incorrecta. Arrancar solo a mano es la activación manual, la que usa al principio el ejemplo del manual. El cliente nunca arranca el proceso él mismo.
+d) Incorrecta. Un servidor on-demand sigue en marcha después de atender peticiones. Solo se apaga si se le pone un tiempo de inactividad (Ice.ServerIdleTime) o si se para.
+Fuente: deploy_en.pdf, §3 (escenario 7); ice-manual.pdf, §3.7 y Listado 7.1.
+Verificación: deducida por IA
+---
+P: Matas con `kill -9` un provider con activación on-demand. Un minuto después, media_control.py pide reproducir una pista usando el proxy bien conocido del provider. ¿Qué ocurre?
+a) Falla para siempre: hay que arrancarlo a mano desde icegridadmin.
+b) La consulta al Locator hace que el nodo vuelva a arrancar el provider (quizá en otro puerto) y el cliente recibe sus endpoints nuevos.
+c) El registry atiende la petición en lugar del provider.
+d) El nodo lo relanzó en cuanto murió, porque on-demand reinicia siempre al momento.
+R: b
+E: La correcta es la b). Con activación bajo demanda, cuando el cliente pregunta al Locator por un objeto de un servidor parado, el nodo lo arranca. Como el adaptador no tiene puerto fijo, puede quedar en otro puerto, pero da igual: el cliente usa un proxy indirecto o bien conocido y recibe los endpoints nuevos. (Si el cliente tenía en caché los endpoints viejos, la invocación falla y Ice vuelve a consultar al Locator.)
+a) Incorrecta. Eso pasaría con activación manual. On-demand existe precisamente para que no haga falta.
+c) Incorrecta. El registry nunca atiende invocaciones de la aplicación; solo resuelve direcciones.
+d) Incorrecta. Relanzar en cuanto muere es lo propio de always. On-demand espera a que alguien lo necesite.
+Fuente: deploy_en.pdf, §3 (escenario 7); ice-manual.pdf, §3.5.3 y §3.7.
+Verificación: deducida por IA
+---
+P: Paras y vuelves a arrancar el registry (que guarda su base de datos en IceGrid.Registry.LMDB.Path). ¿Qué se conserva?
+a) Nada: hay que volver a añadir la aplicación con icegridadmin.
+b) Solo los objetos bien conocidos; los servidores se paran.
+c) Las aplicaciones desplegadas, porque están en la base de datos del registry; los servidores que estaban en marcha siguen ejecutándose, porque son procesos de los nodos, no del registry.
+d) Todo, incluido el estado en memoria de los servidores, porque el registry lo guarda.
+R: c
+E: La correcta es la c). El registry guarda las aplicaciones en su base de datos en disco, así que al volver a arrancar sigue conociéndolas. Los servidores son procesos que lanzaron los nodos; que el registry se pare no los mata. Mientras el registry está caído, los clientes que ya tenían los endpoints en caché pueden seguir funcionando, pero no se pueden resolver proxies nuevos ni activar servidores bajo demanda.
+a) Incorrecta. Si se conserva el directorio de la base de datos, no hay que volver a añadir la aplicación. (Por eso el enunciado pide repetir cada escenario «sin bases de datos ni directorios del anterior»: si no los borras, lo anterior sigue ahí.)
+b) Incorrecta. Los objetos bien conocidos forman parte de la aplicación guardada, igual que el resto. Y los servidores no se paran porque se pare el registry.
+d) Incorrecta. El registry no sabe nada del estado en memoria de los servidores (sesiones, streams…). Eso solo existe dentro de cada proceso.
+Fuente: deploy_en.pdf, §3 (introducción y escenario 7); ice-manual.pdf, §3.2.1 y §3.2.2.
+Verificación: deducida por IA
+---
+P: Con la aplicación en marcha, cambias en el descriptor una propiedad del Render2 y haces `application update`. ¿Qué servidores se reinician?
+a) Solo los servidores cuya descripción ha cambiado (aquí, Render2); los demás siguen en marcha.
+b) Todos los de la aplicación.
+c) Ninguno: los cambios solo se aplican la próxima vez que se arranque el registry.
+d) Todos los del nodo donde está Render2.
+R: a
+E: La correcta es la a). Al actualizar la aplicación en caliente, IceGrid compara la descripción nueva con la anterior y solo reinicia los servidores afectados, porque sus propiedades nuevas solo se aplican al arrancar el proceso. Los demás siguen en marcha sin perder su estado. El escenario 7 propone justo observar qué servidores se reinician.
+b) Incorrecta. Reiniciar toda la aplicación por cambiar un servidor sería innecesario y perdería el estado de todos.
+c) Incorrecta. La actualización se aplica en el momento; no hay que reiniciar el registry.
+d) Incorrecta. Los otros servidores de ese nodo no han cambiado, así que no hay motivo para reiniciarlos.
+Fuente: deploy_en.pdf, §3 (escenario 7: «updating the application on the fly»).
+Verificación: deducida por IA
+
+% ======================================================================
+% DESPLIEGUE DE LOS EJERCICIOS (enunciado §4)
+% ======================================================================
+---
+T: Despliegue de los ejercicios
+P: Con dos providers en nodos distintos, ¿tienen que ser iguales las playlists (ejercicio 2) y el fichero de usuarios (ejercicio 3) en los dos?
+a) Sí, IceGrid lo exige para dejar arrancar los providers.
+b) No necesariamente. Lo que sí hace falta es que lleguen al nodo de cada provider, igual que el contenido multimedia.
+c) No hace falta copiarlos: el provider los lee del nodo de desarrollo a través del registry.
+d) Sí, porque el registry guarda una única copia que comparten todos los providers.
+R: b
+E: La correcta es la b). Esos ficheros son como el contenido: cada provider los lee de su disco, desde su directorio de trabajo, así que tienen que estar en el nodo donde corre (copiados a mano o distribuidos con ansible). Pero cada provider puede tener los suyos; el enunciado lo dice: «Must they be the same in every provider? Not necessarily».
+a) Incorrecta. IceGrid no mira el contenido de los ficheros de los servidores.
+c) Incorrecta. El registry no sirve ficheros: solo guarda aplicaciones y resuelve proxies. Si el fichero no está en el nodo, el provider no lo encuentra.
+d) Incorrecta. El registry no almacena ficheros de los servidores.
+Fuente: deploy_en.pdf, §4 (Additional files).
+Verificación: comprobada
+---
+P: Las sesiones de los ejercicios 3 y 4 no aparecen en el descriptor: las crea el provider en tiempo de ejecución en su adaptador, que bajo IceGrid tiene un AdapterId. ¿Qué proxy de sesión recibe el cliente y qué pasa si el provider se reinicia en otro puerto?
+a) Un proxy directo con el puerto actual; tras el reinicio el puerto deja de valer, pero la sesión sigue existiendo.
+b) Un objeto bien conocido; tras el reinicio IceGrid recrea la sesión automáticamente.
+c) Un proxy indirecto (`identidad @ id-del-adaptador`); tras el reinicio el registry lo sigue resolviendo al puerto nuevo, pero la sesión ya no existe, porque vivía en la memoria del proceso anterior.
+d) Ninguno: los objetos que no están en el descriptor no pueden recibir invocaciones.
+R: c
+E: La correcta es la c). Un adaptador con AdapterId crea por defecto proxies indirectos: la identidad de la sesión y el id del adaptador, sin puerto. Por eso, aunque el provider se reactive en otro puerto, el registry resuelve el proxy al sitio nuevo. Pero el sirviente de la sesión se creó en tiempo de ejecución y solo existía en la memoria del proceso viejo: en el proceso nuevo no hay ningún objeto con esa identidad, así que el cliente recibe un error de que el objeto no existe (ObjectNotExistException) y tiene que abrir otra sesión.
+a) Incorrecta. Al estar bajo IceGrid el adaptador crea proxies indirectos, no directos. Y aunque fuera directo, la sesión tampoco sobreviviría al reinicio.
+b) Incorrecta. Un objeto bien conocido se declara en el descriptor. Las sesiones se crean dinámicamente, y IceGrid no recrea el estado en memoria de nadie.
+d) Incorrecta. Un objeto añadido al adaptador en tiempo de ejecución recibe invocaciones con normalidad; lo que no hace es figurar en el registry como objeto bien conocido.
+Fuente: deploy_en.pdf, §4 (Dynamically created objects).
+Verificación: deducida por IA
+---
+P: Un render tiene activación on-demand y guarda en memoria su historial de reproducción. El nodo lo para (por inactividad o porque lo paras tú) y más tarde un cliente lo reactiva. ¿Qué pasa con el historial?
+a) Se conserva, porque IceGrid guarda el estado del servidor al pararlo.
+b) Se recupera del provider, que guarda una copia del historial de cada render.
+c) Se conserva solo si el render tiene un objeto bien conocido.
+d) Se pierde: un servidor que guarda su estado en memoria lo pierde si el nodo lo para y lo vuelve a arrancar.
+R: d
+E: La correcta es la d). El estado en memoria (sesiones, streams abiertos, el historial del render) vive dentro del proceso. Si el nodo lo para, aunque luego lo vuelva a arrancar, el proceso nuevo empieza vacío. Hay que tenerlo en cuenta al elegir la activación (por ejemplo, cómo encaja on-demand con la caducidad de las sesiones del ejercicio 4) y qué debe hacer el render si su provider desaparece.
+a) Incorrecta. IceGrid no guarda el estado interno de los servidores; solo los arranca y los para.
+b) Incorrecta. El provider no guarda nada del render; además el provider también podría reiniciarse.
+c) Incorrecta. Ser objeto bien conocido solo hace que se pueda localizar por su identidad. No da persistencia.
+Fuente: deploy_en.pdf, §4 (State and activation).
+Verificación: comprobada
+---
+P: ¿Cómo se despliega IceStorm (ejercicio 5) dentro de la aplicación IceGrid, según el enunciado?
+a) Como servidor IceBox de la aplicación, usando la plantilla instalada con Ice (/usr/share/ice/templates.xml); los providers localizan el TopicManager como objeto bien conocido, sin poner su dirección en la configuración.
+b) No se puede: IceStorm tiene que ejecutarse siempre fuera de IceGrid con una dirección fija.
+c) Copiando el código de IceStorm dentro de media_provider.py.
+d) Como un nodo más de IceGrid, configurado con IceGrid.Node.CollocateIceStorm=1.
+R: a
+E: La correcta es la a). IceStorm es un servicio de IceBox, y puede desplegarse como un servidor más de la aplicación con la plantilla que trae Ice en /usr/share/ice/templates.xml. Su TopicManager queda registrado como objeto bien conocido, así que los providers lo encuentran a través del registry sin dirección fija. Con varios providers en nodos distintos hay que comprobar que las búsquedas llegan a todos y que el proxy que cada uno devuelve en track_found() se puede usar desde cualquier otra máquina.
+b) Incorrecta. El enunciado dice expresamente que también puede desplegarse como servidor de la aplicación.
+c) Incorrecta. IceStorm es un servicio aparte; los providers se comunican con él a través de proxies, no lo llevan dentro.
+d) Incorrecta. Esa propiedad no existe. La que existe es IceGrid.Node.CollocateRegistry, que mete el registry (no IceStorm) en el nodo.
+Fuente: deploy_en.pdf, §4 (Ice services).
+Verificación: comprobada
+---
+P: ¿Tiene sentido meter varios providers en un grupo de réplicas?
+a) Siempre, porque así se reparte la carga.
+b) Depende del estado de cada uno y de si son de verdad intercambiables: si tienen distinto contenido o guardan sesiones, el Locator podría mandar al cliente a uno que no tiene la pista o su sesión.
+c) Nunca: IceGrid solo permite replicar el registry.
+d) Solo si están en el mismo nodo.
+R: b
+E: La correcta es la b). Un grupo de réplicas hace que el Locator elija por el cliente uno de varios adaptadores. Eso solo funciona si da igual cuál toque: réplicas sin estado (o con estado compartido) y con el mismo contenido. Providers con contenido distinto o con sesiones en memoria no son intercambiables. Algo parecido pasa con los renders: cada uno suena en su máquina, así que normalmente no da igual cuál elija el Locator.
+a) Incorrecta. Repartir la carga solo sirve si todas las réplicas pueden atender cualquier petición. Si no, el cliente recibe errores o resultados distintos.
+c) Incorrecta. IceGrid permite grupos de réplicas de adaptadores (escenario 8), además de replicar el registry.
+d) Incorrecta. Las réplicas pueden estar en nodos distintos; de hecho, así se gana disponibilidad.
+Fuente: deploy_en.pdf, §4 (Replication) y §3 (escenario 8); ice-manual.pdf, §7.1.
+Verificación: comprobada
+
+% ======================================================================
+% VERIFICACIÓN (enunciado §5)
+% ======================================================================
+---
+T: Verificación del despliegue
+P: Quieres ver con icegridadmin en qué dirección y puerto está escuchando ahora el adaptador `Provider1.MediaProviderAdapter`. ¿Qué orden usas?
+a) `server state Provider1`
+b) `node list`
+c) `adapter endpoints Provider1.MediaProviderAdapter`
+d) `object find Provider1.MediaProviderAdapter`
+R: c
+E: La correcta es la c). `adapter endpoints <id>` muestra los endpoints que el adaptador ha registrado, que son los que el registry da a los clientes. Sirve, por ejemplo, para ver si se está anunciando 127.0.0.1 o una interfaz de Docker.
+a) Incorrecta. `server state` dice si el servidor está activo o parado, no en qué puerto escuchan sus adaptadores.
+b) Incorrecta. `node list` solo lista los nodos registrados.
+d) Incorrecta. `object find` busca objetos bien conocidos por su tipo (por ejemplo `::Spotifice::MediaProvider`), no adaptadores.
+Fuente: deploy_en.pdf, §5 (lista de órdenes de icegridadmin).
+Verificación: deducida por IA
+---
+P: Los servidores arrancan y icegridadmin los muestra activos. ¿Basta eso para dar el despliegue por bueno?
+a) No: hay que comprobar que la aplicación funciona de extremo a extremo y que de verdad se usa cada servidor desplegado, por ejemplo reproduciendo con media_control.py distintas combinaciones de render y provider usando solo la dirección del registry y las identidades.
+b) Sí: si los servidores arrancan, el despliegue funciona.
+c) No: hay que reiniciar el registry dos veces para confirmar que funciona.
+d) Sí, siempre que icegridgui muestre los nodos en verde.
+R: a
+E: La correcta es la a). El enunciado lo dice al principio de la verificación: un despliegue no está hecho solo porque los servidores arranquen. Hay que probar la aplicación entera (con media_control.py o un cliente propio, sin más información que la dirección del registry y las identidades) y mirar las salidas de cada servidor para saber quién atiende cada petición.
+b) Incorrecta. Un servidor puede arrancar y, por ejemplo, anunciar una dirección inalcanzable o no encontrar su contenido por una ruta relativa mal resuelta.
+c) Incorrecta. Reiniciar el registry es un experimento del escenario 7, no una forma de comprobar que el despliegue funciona.
+d) Incorrecta. Que los nodos estén conectados no dice nada de si los servidores atienden bien las peticiones.
+Fuente: deploy_en.pdf, §5.
+Verificación: comprobada
+---
+P: Quieres saber qué provider ha atendido cada petición, pero los servidores de IceGrid no tienen terminal. ¿Qué propones?
+a) No se puede saber: IceGrid oculta qué servidor atiende cada petición.
+b) Lanzar cada servidor con nohup en otro terminal.
+c) Ponerles activación manual, porque así escriben en el terminal del nodo.
+d) Redirigir su salida a ficheros con las propiedades Ice.StdOut e Ice.StdErr, o verla desde la herramienta de administración.
+R: d
+E: La correcta es la d). Con Ice.StdOut e Ice.StdErr en las propiedades del servidor (por ejemplo `/tmp/spotifice/${node}/provider-out.txt`), su salida va a ficheros que puedes leer, o descargar desde icegridgui con Retrieve stdout / Retrieve stderr.
+a) Incorrecta. Se puede averiguar con las salidas de los servidores y con las trazas (por ejemplo, IceGrid.Registry.Trace.Locator o Ice.Trace.Locator en el cliente muestran a qué endpoints se resolvió cada proxy).
+b) Incorrecta. Si los lanzas tú en un terminal, ya no los gestiona IceGrid, y eso es justo lo que se quiere probar.
+c) Incorrecta. El modo de activación solo decide cuándo arranca el servidor; no cambia adónde va su salida.
+Fuente: deploy_en.pdf, §5; ice-manual.pdf, §3.4 y §3.8.
+Verificación: comprobada
+---
+P: Algo falla y no sabes por qué: el cliente no encuentra el render. ¿Qué trazas propone el enunciado activar?
+a) Spotifice.Debug=1 en media_control.py.
+b) IceGrid.Node.Trace.Activator, IceGrid.Registry.Trace.Locator e Ice.Trace.Network.
+c) Ninguna: IceGrid no tiene trazas, hay que usar Wireshark.
+d) Ice.ServerIdleTime=0 en todos los servidores.
+R: b
+E: La correcta es la b). Las trazas de Ice e IceGrid se activan con propiedades: IceGrid.Node.Trace.Activator muestra cuándo el nodo arranca o para servidores, IceGrid.Registry.Trace.Locator muestra las consultas al Locator y cómo se resuelven, e Ice.Trace.Network muestra las conexiones de red.
+a) Incorrecta. Esa propiedad no existe en Spotifice; las trazas útiles son las de Ice e IceGrid.
+c) Incorrecta. Ice e IceGrid traen muchas trazas configurables por propiedades.
+d) Incorrecta. Ice.ServerIdleTime controla cuándo se apaga un servidor inactivo; no da información de qué falla.
+Fuente: deploy_en.pdf, §5.
+Verificación: comprobada
