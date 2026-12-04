@@ -39,3 +39,11 @@ Un banco que no debe leerse en abierto se sube **cifrado** en `privado.enc.json`
     python scripts/cifrar_privado.py <carpeta_preguntas> "3.º/Sistemas Inteligentes" privado.enc.json
 
 La web lo pide en «Actualizar preguntas» → «Bancos privados» y lo descifra en el navegador con la contraseña. Un archivo cifrado en un repositorio público se puede intentar descifrar por fuerza bruta: usa una contraseña que no sea trivial.
+
+## Guía y libro de Sistemas Inteligentes
+
+La guía interactiva (`guia-si.enc.json`), las páginas citadas del libro (`aima/*.enc`) y el PDF completo (`aima.pdf.enc`) se sirven junto al catálogo y se descifran en el navegador con la misma contraseña de los bancos privados. Para regenerar el PDF cifrado:
+
+    python scripts/cifrar_recurso.py "Libro AIMA - Artificial Intelligence a Modern Approach (4.ª ed).pdf" aima.pdf.enc
+
+El workflow `Publicar catálogo` copia esos archivos a `dist/` antes de desplegar. No se publican en claro.
