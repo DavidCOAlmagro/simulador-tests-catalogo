@@ -18,9 +18,9 @@ jobs:
           python-version: "3.13"
       - run: python validar.py preguntas
       - run: python catalogo.py preguntas dist/catalogo.json
-      - name: Copiar los bancos y la guía de estudio cifrados
+      - name: Copiar los bancos, la guía y el libro cifrados
         run: |
-          cp privado.enc.json guia-si.enc.json dist/
+          cp privado.enc.json guia-si.enc.json aima.pdf.enc dist/
           cp -r aima dist/
       - uses: actions/upload-pages-artifact@v3
         with:
