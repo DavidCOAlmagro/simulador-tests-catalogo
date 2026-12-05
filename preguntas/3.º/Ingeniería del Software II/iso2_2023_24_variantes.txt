@@ -1,0 +1,15 @@
+@titulo: ISO II (2023-24) — Variantes por grupo
+@tiempo: 45
+@penalizacion: 3
+@preguntas: 50
+
+T: L02
+P: B05-L02-Q02: ¿Qué es el branching?:
+a) Versión operativa del sistema o de un componente que incorpora un subconjunto específico de las capacidades que la versión final deberá tener.
+b) Colección de versiones de componentes que construyen un sistema.
+c) Creación de una nueva línea base a partir de una versión existente.
+d) Conjunto software liberada/publicada de una aplicación, que puede contener todo o parte de dicha aplicación.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/blob/c4c2c83/preguntas/2023-24/B05.txt
+Verificación: sin revisar
+---
