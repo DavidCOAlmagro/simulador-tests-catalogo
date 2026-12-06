@@ -767,3 +767,579 @@ E: La correcta es la a). El modelo intercala instrucciones de distintos hilos ci
 b) Incorrecta. Esperar a una parada larga para cambiar de hilo describe el grano grueso, no el fino.
 Fuente: Apuntes de teoría de ArCo, tema 5, Multihilo de grano fino y grueso.
 Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: ¿Qué cambia si dos CPUs usan la misma ISA pero una incorpora ejecución fuera de orden?
+a) La organización interna.
+b) La ISA visible.
+c) La taxonomía de Flynn pasa de SISD a MIMD por ese motivo.
+R: a
+E: La correcta es la a). Cambia cómo la CPU ejecuta las instrucciones. La ISA es el contrato visible al software, por ejemplo los códigos de operación y los registros arquitectónicos.
+b) Incorrecta. El mismo binario puede usar la misma ISA aunque los mecanismos internos sean distintos.
+c) Incorrecta. Ejecutar fuera de orden dentro de un hilo no introduce varios flujos de instrucciones independientes.
+Fuente: Apuntes de teoría de ArCo, tema 1, ISA, organización y hardware.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: Una CPU ejecuta varias instrucciones por ciclo y usa cachés separadas para instrucciones y datos. Si el nivel de memoria principal almacena ambos en un espacio común, ¿qué afirmación describe su modelo de programa almacenado?
+a) Ya no es de programa almacenado.
+b) Es compatible con el modelo de Von Neumann.
+c) Es Harvard puro en toda la jerarquía.
+R: b
+E: La correcta es la b). Las instrucciones y los datos pueden compartir la memoria principal. Dividir las cachés para servir accesos distintos no cambia por sí solo el modelo visible.
+a) Incorrecta. Emitir varias instrucciones por ciclo cambia el rendimiento, no dónde se guardan las instrucciones.
+c) Incorrecta. La memoria principal descrita no separa los dos espacios.
+Fuente: Apuntes de teoría de ArCo, tema 1, Modelo de Von Neumann.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: ¿Cuál es un ejemplo de SISD según la clasificación de Flynn?
+a) La misma instrucción suma varios pares de elementos a la vez.
+b) Dos núcleos ejecutan programas diferentes sobre datos diferentes.
+c) Un flujo escalar de instrucciones sobre un flujo de datos.
+R: c
+E: La correcta es la c). SISD significa un solo flujo de instrucciones y un solo flujo de datos.
+a) Incorrecta. Eso corresponde a SIMD.
+b) Incorrecta. Eso corresponde a MIMD.
+Fuente: Apuntes de teoría de ArCo, tema 1, Taxonomía de Flynn.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: ¿Cómo se clasifica, en el modelo ideal de Flynn, un sistema que aplica procesos distintos a un mismo flujo de datos para comparar sus resultados?
+a) MISD.
+b) SIMD.
+c) MIMD.
+R: a
+E: La correcta es la a). El ejemplo supone varios flujos de instrucciones sobre un solo flujo de datos. La clasificación describe flujos, no la cantidad de dispositivos.
+b) Incorrecta. En SIMD un único flujo de instrucciones gobierna varios flujos de datos.
+c) Incorrecta. Harían falta varios flujos de datos además de los de instrucciones.
+Fuente: Apuntes de teoría de ArCo, tema 1, Taxonomía de Flynn.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: ¿Por qué puede ahorrar energía un acelerador de dominio específico?
+a) Necesita obligatoriamente más frecuencia que un núcleo general.
+b) Adapta las unidades y la memoria a las operaciones y accesos frecuentes.
+c) Acelera cualquier programa en la misma proporción.
+R: b
+E: La correcta es la b). Esa especialización evita parte del trabajo y movimiento de datos que hace una máquina general, a cambio de flexibilidad.
+a) Incorrecta. La organización especializada puede reducir trabajo incluso a igual frecuencia.
+c) Incorrecta. Su ventaja se concentra en operaciones y patrones del dominio diseñado.
+Fuente: Apuntes de teoría de ArCo, tema 1, Especificidad y heterogeneidad.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: ¿Qué criterio tiene sentido al repartir tareas entre núcleos grandes y pequeños en un diseño heterogéneo?
+a) Ejecutar dos copias de toda tarea para terminar antes.
+b) Elegir siempre el núcleo con frecuencia nominal más alta.
+c) Usar capacidad alta en tareas sensibles a latencia y núcleos eficientes en tareas ligeras.
+R: c
+E: La correcta es la c). La asignación depende de la carga y de sus plazos. Mezclar diseños permite equilibrar respuesta y consumo.
+a) Incorrecta. Duplicar el trabajo no equivale a partirlo y puede desperdiciar energía.
+b) Incorrecta. Importan también el consumo, el tipo de carga y el tiempo objetivo.
+Fuente: Apuntes de teoría de ArCo, tema 1, Núcleos heterogéneos.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: ¿Qué observación corresponde más directamente al memory wall?
+a) La CPU acaba rápido los cálculos pero espera mucho a que lleguen los datos.
+b) Aumentar frecuencia obliga a reducirla por temperatura.
+c) Aumentar las vías apenas ayuda por dependencias entre instrucciones.
+R: a
+E: La correcta es la a). El avance del cómputo y el de la latencia o ancho de banda de memoria no tienen por qué ir al mismo ritmo.
+b) Incorrecta. Es un límite térmico vinculado al power wall.
+c) Incorrecta. Es un límite del ILP.
+Fuente: Apuntes de teoría de ArCo, tema 1, Muros de rendimiento.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: Con fracción paralela 0,8, cuatro núcleos iguales y una comunicación que cuesta el 5 % del tiempo original, ¿cuál es la aceleración?
+a) 4,00×.
+b) Aproximadamente 2,22×.
+c) 2,50×.
+R: b
+E: La correcta es la b). El tiempo relativo es 0,20 + 0,80/4 + 0,05 = 0,45. La aceleración es 1/0,45.
+a) Incorrecta. Es el factor de la parte paralela ideal, y no el del programa completo.
+c) Incorrecta. Ese valor sale al omitir el coste de comunicación.
+Fuente: Apuntes de teoría de ArCo, tema 1, Amdahl con sobrecoste.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Si V es proporcional a f y se mantienen fijas capacidad y actividad, ¿cómo escala la potencia dinámica?
+a) Linealmente con f.
+b) Con el cuadrado de f.
+c) Con el cubo de f.
+R: c
+E: La correcta es la c). La expresión contiene V²·f. Sustituir V por una constante multiplicada por f deja f³.
+a) Incorrecta. Eso requiere mantener V fijo.
+b) Incorrecta. Considera V², pero omite el factor directo de frecuencia.
+Fuente: Apuntes de teoría de ArCo, tema 2, Escalado de frecuencia y voltaje.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: En un modelo de potencia total P = 10 W + 20 W/GHz · f, con límite sostenido de 70 W, ¿qué frecuencia máxima cumple el límite?
+a) 3 GHz.
+b) 3,5 GHz.
+c) 4 GHz.
+R: a
+E: La correcta es la a). Primero se reservan 10 W de consumo fijo. Los 60 W restantes permiten 60/20 = 3 GHz.
+b) Incorrecta. Dividir directamente 70/20 omite el consumo fijo.
+c) Incorrecta. A esa frecuencia el modelo da 90 W, por encima del límite.
+Fuente: Apuntes de teoría de ArCo, tema 2, Presupuesto térmico.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: ¿Por qué un modo turbo puede superar brevemente la potencia que la refrigeración puede disipar de forma continua?
+a) Porque al subir la frecuencia desaparecen las corrientes de fuga.
+b) Porque hay inercia térmica y la temperatura tarda en subir.
+c) Porque el TDP se expresa en julios y solo se aplica a una instrucción.
+R: b
+E: La correcta es la b). Un pico corto calienta el sistema gradualmente. Si se prolonga y se alcanza el límite, se puede reducir la frecuencia.
+a) Incorrecta. El aumento de frecuencia no elimina el componente estático.
+c) Incorrecta. Es una especificación de diseño térmico expresada en vatios.
+Fuente: Apuntes de teoría de ArCo, tema 2, Potencia y transitorios térmicos.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Dos bloques consumen 12 W y 8 W de potencia dinámica. Se reduce a la mitad la actividad del primero y lo demás sigue igual. ¿Qué potencia dinámica total queda?
+a) 10 W.
+b) 16 W.
+c) 14 W.
+R: c
+E: La correcta es la c). El primer bloque pasa a 6 W, el segundo sigue en 8 W y se suman las contribuciones.
+a) Incorrecta. Dividir toda la potencia por dos aplicaría el cambio también al segundo bloque.
+b) Incorrecta. Resultaría de reducir a la mitad los 8 W del segundo bloque.
+Fuente: Apuntes de teoría de ArCo, tema 2, Consumo por bloques.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Un circuito funciona a 2 V y 3 A durante 10 s con valores constantes. ¿Qué energía consume?
+a) 60 J.
+b) 6 J.
+c) 15 J.
+R: a
+E: La correcta es la a). P = V·I = 6 W y E = P·t = 60 J.
+b) Incorrecta. Se confunde la potencia de 6 W con la energía durante los diez segundos.
+c) Incorrecta. Dividir el voltaje por la corriente no calcula la potencia.
+Fuente: Apuntes de teoría de ArCo, tema 2, Conversiones de energía.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Un dispositivo consume 4 W activo y 0,5 W dormido. Está activo el 20 % del tiempo y dispone de 24 Wh útiles. ¿Qué autonomía ideal tiene?
+a) 48 h.
+b) 20 h.
+c) 6 h.
+R: b
+E: La correcta es la b). La media es 0,20×4 + 0,80×0,5 = 1,2 W. La autonomía es 24 Wh/1,2 W = 20 h.
+a) Incorrecta. Supone que el dispositivo siempre permanece dormido.
+c) Incorrecta. Supone 4 W durante todo el tiempo.
+Fuente: Apuntes de teoría de ArCo, tema 2, Batería y ciclo de trabajo.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: El modo A usa 28 J y tarda 6 s. B usa 34 J y tarda 5 s. C usa 42 J y tarda 4 s. ¿Qué modo minimiza energía si la tarea debe terminar en 5 s o menos?
+a) A.
+b) C.
+c) B.
+R: c
+E: La correcta es la c). A incumple el plazo. Entre B y C, que sí lo cumplen, B consume menos energía.
+a) Incorrecta. Tiene menor energía pero termina tarde.
+b) Incorrecta. Es el más rápido, aunque B también cumple el plazo y usa menos energía.
+Fuente: Apuntes de teoría de ArCo, tema 2, Energía y plazos.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Si A y B hacen la misma tarea, A en 2 s a 55 W y B en 3 s a 40 W, ¿qué modo consigue más tareas por julio?
+a) A.
+b) B.
+c) Empatan.
+R: a
+E: La correcta es la a). Cada tarea cuesta 110 J en A y 120 J en B. Con la misma energía se completan más tareas usando A.
+b) Incorrecta. Tener menos vatios no basta si el tiempo extra eleva la energía por tarea.
+c) Incorrecta. Las energías por tarea difieren en 10 J.
+Fuente: Apuntes de teoría de ArCo, tema 2, Eficiencia energética.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: ¿Qué propiedad tiene un bloque básico en planificación estática?
+a) Todas las operaciones pueden emitirse juntas.
+b) Entrada al comienzo y salida al final, sin saltos intermedios que permitan entrar o salir por otro punto.
+c) Todos sus registros son de solo lectura.
+R: b
+E: La correcta es la b). Una vez iniciado, el flujo normal recorre sus instrucciones hasta el final. Eso permite analizar juntas sus dependencias.
+a) Incorrecta. Puede haber dependencias y límites de recursos.
+c) Incorrecta. El bloque puede contener lecturas y escrituras.
+Fuente: Apuntes de teoría de ArCo, tema 3, Bloques básicos.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Un VLIW de cuatro huecos ejecuta 18 operaciones útiles en seis ciclos y procesa tres elementos. ¿Qué métricas obtiene?
+a) 3 ciclos/elemento, 2 operaciones útiles/ciclo y 75 %.
+b) 2 ciclos/elemento, 3 operaciones útiles/ciclo y 100 %.
+c) 2 ciclos/elemento, 3 operaciones útiles/ciclo y 75 % de ocupación.
+R: c
+E: La correcta es la c). Las divisiones son 6/3, 18/6 y 18/(6×4), respectivamente.
+a) Incorrecta. Invierte las dos primeras magnitudes.
+b) Incorrecta. Quedan 6 huecos sin operación útil de un total de 24.
+Fuente: Apuntes de teoría de ArCo, tema 3, Ciclos por elemento, IPC y ocupación.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: ¿Por qué se deja un NOP en un hueco libre de una palabra VLIW?
+a) Porque no hay una operación legal lista y compatible con el recurso de ese hueco.
+b) Porque una operación que usa memoria puede ocupar cualquier hueco aritmético.
+c) Porque hay que esperar al commit del NOP anterior en todos los diseños VLIW.
+R: a
+E: La correcta es la a). Un hueco libre no autoriza a violar una dependencia ni a usar una unidad que no corresponde.
+b) Incorrecta. Los huecos tienen restricciones según la arquitectura.
+c) Incorrecta. Un NOP no hace trabajo útil y esa regla general de retirada no define el empaquetado.
+Fuente: Apuntes de teoría de ArCo, tema 3, NOP y recursos.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Un bucle tarda 8 ciclos por elemento. Después de desenrollar por 3, tarda 15 ciclos para procesar tres elementos. ¿Cuánto se acelera?
+a) 3×.
+b) 1,6×.
+c) 0,53×.
+R: b
+E: La correcta es la b). Para comparar el mismo trabajo, antes tardaba 3×8 = 24 ciclos y ahora tarda 15. El cociente es 24/15.
+a) Incorrecta. Es el factor de desenrollado, no la ganancia real de tiempo.
+c) Incorrecta. Dividir 8/15 compara un elemento contra tres.
+Fuente: Apuntes de teoría de ArCo, tema 3, Desenrollado y comparación de rendimiento.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: ¿Qué hace el kernel de un bucle con software pipelining?
+a) Ejecuta cada iteración completa antes de iniciar la siguiente.
+b) Se ejecuta únicamente cuando acaba el bucle.
+c) Solapa etapas de iteraciones distintas en un patrón repetido.
+R: c
+E: La correcta es la c). El prólogo llena ese solapamiento, el kernel lo mantiene y el epílogo termina las operaciones pendientes.
+a) Incorrecta. Eso elimina el solapamiento buscado.
+b) Incorrecta. Esa función corresponde al epílogo.
+Fuente: Apuntes de teoría de ArCo, tema 3, Software pipelining.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Si en software pipelining el límite por recursos exige al menos 2 ciclos y las recurrencias al menos 4, ¿qué cota inferior tiene el intervalo de iniciación?
+a) 4 ciclos.
+b) 2 ciclos.
+c) 6 ciclos necesariamente.
+R: a
+E: La correcta es la a). Se deben cumplir simultáneamente ambas restricciones. La cota es su máximo, aunque un calendario real puede necesitar más.
+b) Incorrecta. Incumpliría la separación exigida por las recurrencias.
+c) Incorrecta. Las dos cotas son requisitos simultáneos, no tiempos que se deban sumar.
+Fuente: Apuntes de teoría de ArCo, tema 3, Intervalo de iniciación.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: ¿Por qué puede necesitar código de compensación una planificación por trazas?
+a) Para que todas las ramas sean tomadas.
+b) Para conservar el resultado cuando la ejecución se desvía del camino optimizado.
+c) Para restaurar en software todo fallo de predicción de un superescalar.
+R: b
+E: La correcta es la b). El compilador reordena la traza frecuente y repara los efectos del movimiento en salidas o entradas relevantes.
+a) Incorrecta. Optimizar un camino no cambia qué decide el programa.
+c) Incorrecta. La especulación dinámica se recupera mediante mecanismos de hardware.
+Fuente: Apuntes de teoría de ArCo, tema 3, Trace scheduling y compensación.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Al convertir una rama corta a instrucciones predicadas, ¿qué efecto se busca?
+a) Eliminar automáticamente las dependencias de datos.
+b) Confirmar siempre los resultados de ambos caminos.
+c) Evitar el salto haciendo efectivos los resultados solo bajo su condición.
+R: c
+E: La correcta es la c). Se reduce dependencia de control a costa de poder ocupar recursos con operaciones de ambos caminos.
+a) Incorrecta. La operación aún necesita sus operandos y un predicado.
+b) Incorrecta. Solo los efectos con el predicado adecuado deben hacerse visibles.
+Fuente: Apuntes de teoría de ArCo, tema 3, Predicación.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Si un arco artificial al salto tiene peso 0 porque el enunciado permite coemisión, ¿puede hacerse también 0 una arista RAW real de una instrucción que produce su condición?
+a) No. La RAW conserva la latencia exigida.
+b) Sí, toda arista al salto tiene peso 0.
+c) Sí, siempre que haya dos unidades libres.
+R: a
+E: La correcta es la a). La arista artificial solo impone orden. El salto todavía necesita el dato del productor tras la separación real.
+b) Incorrecta. La regla de coemisión de aristas añadidas no cambia dependencias reales.
+c) Incorrecta. Las unidades permiten coemitir, pero no hacen que llegue antes el operando.
+Fuente: Apuntes de teoría de ArCo, tema 3, Warren, arco final y latencia real.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: Un procesador puede emitir hasta dos instrucciones por ciclo pero se detiene si la siguiente en orden no está lista. ¿Cómo se describe?
+a) Fuera de orden necesariamente.
+b) Superescalar en orden.
+c) Escalar necesariamente.
+R: b
+E: La correcta es la b). Superescalar indica varias vías. La política descrita mantiene el orden de emisión, aunque haya operaciones jóvenes independientes.
+a) Incorrecta. Emitir varias instrucciones no implica adelantar una joven sobre una antigua.
+c) Incorrecta. Tiene capacidad para emitir dos juntas cuando están listas.
+Fuente: Apuntes de teoría de ArCo, tema 4, Superescalar en orden y fuera de orden.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: Si un núcleo sostiene hasta seis operaciones ejecutadas por ciclo, pero solo retira cuatro instrucciones por ciclo, ¿qué máximo sostenido permite la retirada?
+a) Seis retiradas por ciclo.
+b) Diez retiradas por ciclo.
+c) Cuatro instrucciones retiradas por ciclo.
+R: c
+E: La correcta es la c). La cola puede absorber diferencias temporales, pero al llenarse el ritmo de salida limita al conjunto.
+a) Incorrecta. Confunde capacidad de las unidades con el límite de retirada.
+b) Incorrecta. Las capacidades de etapas en serie no se suman.
+Fuente: Apuntes de teoría de ArCo, tema 4, Anchura y cuellos de botella.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: ¿Por qué doblar la anchura de emisión suele requerir más que doblar algunas conexiones de hardware?
+a) Porque crecen las comparaciones de dependencias y las rutas de reenvío entre varias posiciones.
+b) Porque se duplica automáticamente la latencia de cada instrucción.
+c) Porque el software pierde el acceso a la caché.
+R: a
+E: La correcta es la a). Si muchas posiciones pueden interactuar entre sí, el número de pares crece aproximadamente con el cuadrado de la anchura.
+b) Incorrecta. La anchura y la latencia de una operación individual son magnitudes distintas.
+c) Incorrecta. El problema descrito es comunicación dentro del núcleo, no acceso del programa.
+Fuente: Apuntes de teoría de ArCo, tema 4, Recursos de un superescalar ancho.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: En el formato de clase, ¿cómo se interpreta una fila con rb=8, ok1=0, op1=3 y ok2=1, op2=12?
+a) Espera el ROB 12 y escribe en ROB 3.
+b) La instrucción espera el resultado de ROB 3, tiene el segundo dato 12 y producirá para ROB 8.
+c) Sus dos operandos son los números 3 y 12.
+R: b
+E: La correcta es la b). Con ok=0, op es etiqueta pendiente. Con ok=1, es el valor listo. rb identifica su propia entrada.
+a) Incorrecta. ok2=1 indica el valor listo 12 y rb identifica la entrada 8.
+c) Incorrecta. El indicador ok1=0 señala que 3 es una etiqueta, no un dato.
+Fuente: Apuntes de teoría de ArCo, tema 4, WinSuperDLX, ventana de instrucciones.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: B escribe su resultado en el ciclo 7. A es anterior y hace commit en 9. Si hay una sola retirada por ciclo y B necesita al menos un ciclo entre W y C, ¿cuándo se puede retirar B?
+a) En el ciclo 8.
+b) En el ciclo 9.
+c) En el ciclo 10.
+R: c
+E: La correcta es la c). W impone que no se retire antes del 8. A ocupa el único hueco del 9, así que B puede hacerlo desde el 10.
+a) Incorrecta. Satisface su W pero viola el orden respecto de A.
+b) Incorrecta. A ya usa el único hueco de retirada de ese ciclo.
+Fuente: Apuntes de teoría de ArCo, tema 4, Cronograma F D I X M W C.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: En Tomasulo clásico, dos estaciones esperan la etiqueta Q7. ¿Qué ocurre si el bus común anuncia Q7 junto al resultado?
+a) Ambas pueden capturar el dato en la misma difusión.
+b) Solo puede verlo la estación que tenga el número 7.
+c) Deben esperar que el compilador renombre el CDB.
+R: a
+E: La correcta es la a). Cada estación compara la etiqueta. Las que coinciden guardan el valor y dejan de esperar ese operando.
+b) Incorrecta. La etiqueta identifica al productor, y varias consumidoras pueden esperarlo.
+c) Incorrecta. La captura y comparación de etiquetas son dinámicas.
+Fuente: Apuntes de teoría de ArCo, tema 4, Tomasulo clásico y CDB.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: ¿En qué se distingue un predictor de un bit de la regla estática de predecir tomados los saltos hacia atrás?
+a) La regla estática necesita la historia global de saltos.
+b) El de un bit aprende el último resultado y la regla estática no cambia según las ejecuciones pasadas.
+c) Ambos memorizan el último resultado.
+R: b
+E: La correcta es la b). Si el comportamiento cambia, el de un bit actualiza su predicción para la próxima vez.
+a) Incorrecta. Solo utiliza una propiedad fija del salto.
+c) Incorrecta. La regla estática se aplica por dirección del salto sin actualizarse con sus resultados.
+Fuente: Apuntes de teoría de ArCo, tema 4, Predicción estática y de un bit.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: ¿Qué combina gshare para elegir la entrada de la tabla de predicción?
+a) Dos destinos del BTB.
+b) El PC y solo el último resultado de ese mismo salto.
+c) Bits del PC del salto y un registro de historia global, mediante XOR.
+R: c
+E: La correcta es la c). El PC distingue ramas y la historia facilita aprender correlaciones con otras ramas recientes.
+a) Incorrecta. El BTB ayuda con destinos, y aquí se está indexando una tabla de predicción de dirección.
+b) Incorrecta. Eso describe información local simple y omite la historia de otras ramas.
+Fuente: Apuntes de teoría de ArCo, tema 4, Predicción local, global y gshare.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: ¿Para qué sirve el selector en un predictor de torneo con componentes local y global?
+a) Para dar prioridad al predictor que ha funcionado mejor para el contexto.
+b) Para retirar del ROB el salto más antiguo.
+c) Para usar el destino tomado solo si los dos predictores tienen el mismo PC.
+R: a
+E: La correcta es la a). Se actualiza a partir de sus aciertos cuando difieren. El predictor local mira patrones de esa rama y el global puede captar correlaciones.
+b) Incorrecta. El selector no controla la retirada.
+c) Incorrecta. Los componentes dan predicciones y la selección se basa en su comportamiento.
+Fuente: Apuntes de teoría de ArCo, tema 4, Predictor de torneo.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: Dos funciones distintas llaman a la misma rutina. ¿Por qué una pila de direcciones de retorno ayuda más que guardar un solo destino para su instrucción de retorno?
+a) Porque la pila sustituye todos los predictores de saltos indirectos.
+b) Cada llamada apila su dirección de vuelta y el retorno toma la más reciente.
+c) Porque todos los retornos van a la misma dirección de memoria.
+R: b
+E: La correcta es la b). El mismo PC del retorno puede tener destinos distintos. La pila conserva el orden de llamadas anidadas.
+a) Incorrecta. Está especializada en retornos. Otros indirectos pueden requerir mecanismos diferentes.
+c) Incorrecta. Precisamente pueden volver a sitios distintos.
+Fuente: Apuntes de teoría de ArCo, tema 4, Saltos indirectos y pila de retorno.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: En un núcleo de cuatro vías, un hilo usa dos huecos de un ciclo y deja dos libres. ¿De qué hueco se trata y qué puede hacer SMT?
+a) Hueco vertical, porque quedan vías sin usar.
+b) Hueco horizontal que solo se aprovecha cambiando todo el núcleo de hilo el ciclo siguiente.
+c) Hueco horizontal. SMT puede intentar llenar las vías libres con instrucciones de otro hilo.
+R: c
+E: La correcta es la c). Un hueco vertical es un ciclo en el que el hilo no emite nada.
+a) Incorrecta. Hay emisión parcial durante el ciclo, así que el hueco es horizontal.
+b) Incorrecta. SMT puede emitir desde varios hilos dentro del mismo ciclo.
+Fuente: Apuntes de teoría de ArCo, tema 5, Huecos verticales, horizontales y SMT.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Si ocho núcleos consiguen un speedup de 4,8× para la misma tarea, ¿qué eficiencia tienen?
+a) 60 %.
+b) 4,8 %.
+c) 167 %.
+R: a
+E: La correcta es la a). La eficiencia relativa al ideal lineal es 4,8/8 = 0,6.
+b) Incorrecta. El factor de aceleración no es un porcentaje de eficiencia.
+c) Incorrecta. Divide ocho entre 4,8 y obtiene el inverso de la eficiencia pedida.
+Fuente: Apuntes de teoría de ArCo, tema 5, Eficiencia y velocidad con varios núcleos.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Con CPI base 0,5, una tasa de 0,5 % de accesos remotos por instrucción y 120 ciclos de penalización adicional por acceso, ¿qué CPI resulta?
+a) 60,5.
+b) 1,1.
+c) 0,6.
+R: b
+E: La correcta es la b). El coste medio es 0,005×120 = 0,6 ciclos por instrucción. Se suma al 0,5 base.
+a) Incorrecta. El 0,5 % es 0,005, no 0,5.
+c) Incorrecta. Solo incluye la parte debida a accesos remotos.
+Fuente: Apuntes de teoría de ArCo, tema 5, UMA, NUMA y accesos remotos.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: ¿Qué cambio suele reducir accesos remotos en un programa con datos separados por hilo en NUMA?
+a) Colocar todas las páginas lejos de todos los hilos.
+b) Migrar los hilos continuamente sin mover sus páginas.
+c) Colocar páginas cerca del núcleo que las usa y mantener afinidad cuando proceda.
+R: c
+E: La correcta es la c). Así se aprovecha que la memoria local tiene menor latencia en esta organización.
+a) Incorrecta. Eso sacrifica la localidad de los accesos.
+b) Incorrecta. Puede dejar el cómputo en un nodo distinto de sus datos habituales.
+Fuente: Apuntes de teoría de ArCo, tema 5, Afinidad y localidad NUMA.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Con MSI por invalidación, ¿en qué se diferencian BusRd y BusRdX si la caché solicitante está en I?
+a) BusRd pide una copia para leer. BusRdX pide el bloque y permiso exclusivo para modificarlo.
+b) Ambas peticiones exigen que todas las demás cachés pasen a I.
+c) BusRdX solo pide permiso sin traer datos aunque I no tenga copia válida.
+R: a
+E: La correcta es la a). La petición exclusiva invalida otras copias. Una lectura puede dejar varias copias compartidas.
+b) Incorrecta. Una lectura normal puede coexistir con otras copias en S.
+c) Incorrecta. Desde I suele necesitarse el contenido además de la propiedad.
+Fuente: Apuntes de teoría de ArCo, tema 5, MSI, lectura y petición exclusiva.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Si el directorio de un bloque indica Modified y llega una lectura remota, ¿quién proporciona el dato vigente?
+a) Cualquier caché en S que elija el solicitante.
+b) La caché propietaria de la copia modificada, tras coordinarse con el home.
+c) Siempre la memoria del home sin consultar a nadie.
+R: b
+E: La correcta es la b). El home conserva el directorio, pero su copia en memoria puede estar desactualizada.
+a) Incorrecta. El estado modificado identifica una copia dueña, no un conjunto de copias compartidas.
+c) Incorrecta. En Modified no se puede asumir que esa memoria tenga el valor nuevo.
+Fuente: Apuntes de teoría de ArCo, tema 5, Directorio, propietario y home.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: ¿Qué hace compare-and-swap sobre la posición compartida?
+a) Incrementa el valor y devuelve el anterior sin comparación.
+b) Intercambia siempre memoria y registro.
+c) Comprueba si contiene el valor esperado y, solo si coincide, la actualiza atómicamente.
+R: c
+E: La correcta es la c). La comprobación y escritura condicionada forman una operación indivisible a efectos de otros hilos.
+a) Incorrecta. Eso describe fetch-and-increment.
+b) Incorrecta. Eso describe un intercambio atómico sin condición.
+Fuente: Apuntes de teoría de ArCo, tema 5, Primitivas atómicas.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Un hilo ejecuta lr y otro núcleo invalida después la reserva antes de sc. ¿Qué indica sc en RISC-V al fallar?
+a) Devuelve un valor distinto de cero y no hace la escritura solicitada.
+b) Escribe de todas formas y devuelve cero.
+c) Vuelve a ejecutar lr automáticamente y devuelve el dato nuevo.
+R: a
+E: La correcta es la a). lr obtiene el dato y establece una reserva. Solo un sc exitoso escribe y devuelve 0.
+b) Incorrecta. Cero significa éxito, incompatible con el fallo descrito.
+c) Incorrecta. El programa comprueba el fallo y decide si reintenta.
+Fuente: Apuntes de teoría de ArCo, tema 5, RISC-V, lr/sc.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: ¿Cómo puede test-and-test-and-set ahorrar tráfico mientras el cerrojo sigue ocupado?
+a) Suprime la operación atómica incluso para adquirir el cerrojo.
+b) Sondea con lecturas y reserva la operación de escritura atómica para cuando parezca libre.
+c) Escribe en cada iteración con una operación ordinaria sin comprobar el estado.
+R: b
+E: La correcta es la b). Las lecturas pueden reutilizar una línea válida. Intentar escribir en cada vuelta genera más peticiones exclusivas.
+a) Incorrecta. Varios hilos podrían observarlo libre a la vez. La adquisición requiere el intento atómico.
+c) Incorrecta. Puede romper exclusión mutua y sigue generando escrituras.
+Fuente: Apuntes de teoría de ArCo, tema 5, Cerrojos y tráfico de coherencia.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: ¿Qué distingue una barrera de hilos de una instrucción fence?
+a) Ambas esperan obligatoriamente a todos los núcleos activos.
+b) Una barrera de hilos sirve para reservar en exclusiva un registro físico.
+c) La primera hace esperar a los participantes de una fase. Una fence impone orden a ciertos accesos a memoria.
+R: c
+E: La correcta es la c). Una instrucción de ordenación no cuenta cuántos hilos han llegado. Una barrera de hilos suele usar sincronización sobre estado compartido.
+a) Incorrecta. Una fence por sí sola no reúne a los hilos.
+b) Incorrecta. Coordina el avance de los hilos, no el renombrado.
+Fuente: Apuntes de teoría de ArCo, tema 5, Barrera y barrera de memoria.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: ¿Qué propiedad permite TSO en ciertas condiciones que la consistencia secuencial por sí sola no ofrece como reordenación observable respecto del orden de programa?
+a) Que una lectura a otra dirección adelante a una escritura anterior aún en el buffer.
+b) Que todas las escrituras pierdan su orden y puedan aparecer en cualquier secuencia.
+c) Que un load cualquiera vea valores que ningún hilo escribió.
+R: a
+E: La correcta es la a). La escritura puede quedar pendiente de hacerse visible globalmente mientras el núcleo atiende una lectura independiente.
+b) Incorrecta. TSO conserva orden de escrituras. La relajación indicada es escritura a lectura de otra dirección.
+c) Incorrecta. Relajar orden no autoriza a inventar datos.
+Fuente: Apuntes de teoría de ArCo, tema 5, Consistencia secuencial y TSO.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: ¿Qué caracteriza a una malla 2D frente a un bus compartido y un crossbar completo?
+a) Cada origen alcanza cualquier destino por un enlace directo en un salto.
+b) Tiene enlaces locales y caminos de varios saltos.
+c) Todas sus transferencias comparten un único canal, como en un bus.
+R: b
+E: La correcta es la b). Puede admitir tráfico simultáneo en enlaces distintos. La latencia depende del recorrido y de la congestión, sin coste de conexión cuadrático como un crossbar completo.
+a) Incorrecta. En una malla normalmente se encaminan los mensajes por vecinos.
+c) Incorrecta. Hay varios enlaces y algunas transferencias pueden coexistir.
+Fuente: Apuntes de teoría de ArCo, tema 5, Redes, bus, crossbar, anillo y malla.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: En un modelo T = L + tamaño/ancho de banda, con latencia fija de 100 ns y ancho de banda de 8 GB/s decimales, ¿qué tamaño iguala ambas contribuciones?
+a) 80 bytes.
+b) 8000 bytes.
+c) 800 bytes.
+R: c
+E: La correcta es la c). El producto es 8×10⁹ bytes/s por 100×10⁻⁹ s = 800 bytes.
+a) Incorrecta. Transferir 80 bytes a esa velocidad solo tarda 10 ns.
+b) Incorrecta. Transferir esa cantidad tarda 1 μs, diez veces la latencia dada.
+Fuente: Apuntes de teoría de ArCo, tema 5, Redes, latencia y ancho de banda.
+Verificación: comprobada
