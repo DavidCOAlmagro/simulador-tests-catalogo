@@ -1,0 +1,1600 @@
+@titulo: ISO II (2026-27) — Grupo A03
+@tiempo: 45
+@penalizacion: 3
+@preguntas: 50
+
+T: L11
+P: A03-L11-Q01: Which sequence of steps should be followed to develop software?
+a) Requirements - Coding - Working software.
+b) Requirements - Analysis - Design - Coding - Testing - Working software.
+c) Vibe coding.
+d) Requirements - Coding - Testing - Working software.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q02: Making a mistake during the "Requirements" step of software development..
+a) will negatively affect all of the following steps.
+b) won't be problematic at all.
+c) will positively affect all the following steps.
+d) will negatively affect just a few of the following steps.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q03: What is the difference between a software engineer and an ordinary person when developing software?
+a) The software engineer is a professional.
+b) They are both the same.
+c) The software engineer will follow the software life cycle.
+d) Options A and C are correct.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q04: Which one is not a life cycle model?
+a) Waterfall model.
+b) Incremental model.
+c) Aspirational model.
+d) Spiral model.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q05: Which life cycle model would be the best choice for developing a video game?
+a) Waterfall.
+b) Incremental.
+c) Spiral.
+d) None of them stands out as the best choice.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q06: In which UDP phase are the most critical risks identified, and the project cost estimated for the first time?
+a) Transition.
+b) Construction.
+c) Inception.
+d) Elaboration.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q07: What is the main result of the Elaboration phase, whose analogy compares the architecture to a skeleton?
+a) The baseline of the architecture.
+b) The final product delivered to the customers.
+c) The simplified use case model.
+d) The beta version of the product.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q08: The version produced at the end of the Construction phase may still contain defects. When will these defects be fixed?
+a) During the Inception phase.
+b) Before the Construction phase starts.
+c) They will not be fixed.
+d) During the Transition phase.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q09: Which of the following activities belongs to the Transition phase of the UDP?
+a) Sketching the candidate architecture.
+b) Training the customer and providing a helpline and support.
+c) Identifying the most critical risks and estimating the project cost.
+d) Detailing most of the use cases and designing the system architecture.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q10: In the Transition phase, a defect found after delivery has a low impact on the operation of the system. How should it be handled?
+a) It should be corrected in the next normal version.
+b) It should be corrected by releasing an increased version immediately.
+c) The whole cycle should be restarted from the Inception phase.
+d) It should be ignored, because the product is already delivered.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q11: What is not an advantage of the spiral model?
+a) It enables the accommodation of other models.
+b) It considers risk management and Quality requirements.
+c) It always produces better results than the waterfall model.
+d) It drops undesired choices from the very beginning.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q12: What is the spiral model?
+a) It is the method in which the enterprises organize around a service.
+b) It is a model of life cycle that structures in different phases that we do in a cyclic model, and we assess the risks before doing the next cycle.
+c) It is a type of iterative model where we repeat each phase until we eliminate the risks before passing the next phase.
+d) It is a phase in the development of software where we make the same software many times in a cyclic mode and we choose, from all the versions, the resulting product that best fits in our software requirements.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q13: What is a disadvantage of the spiral model?
+a) It is very difficult to establish milestones to determine if it is possible to go into the next cycle.
+b) It is always slower than the waterfall model.
+c) It is useless for delicate systems like sensors in a nuclear power plant.
+d) It is easy to lose clients when we use the spiral model because the development of the software will be very slow.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q14: What is the difference between a spiral model and other models?
+a) In the other models, the phases are not usually repeated when the risk that we are trying to solve still exists.
+b) The spiral model cannot be adapted to any type of activity, including some that do not exist in other models that are very useful for achieving the objectives of a project.
+c) A model based on cycles like the spiral model does not allow us to make changes to complete the project.
+d) There is an explicit recognition of alternative differences in achieving the objectives of a project.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q15: What is a process reference model?
+a) It is a model that you can use as a reference of what you must not do in a process.
+b) It is a collection of practices that are designed for an only specific situation.
+c) It is a catalogue or structured collection of best practices describing the characteristics of an effective process.
+d) It is a collection of practices that can help a team in defining the priorities and objectives of improvement, but it does not tell the team how to achieve them.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q16: In which type of project is the Spiral model especially appropriate?
+a) Projects where the requirements are completely fixed and there is no significant uncertainty.
+b) Projects were identifying and managing risks is particularly important.
+c) Projects where the software must always be developed in a single sequence without iterations.
+d) Projects where the users cannot participate in the development process.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q17: How could we define the benefit?
+a) The benefit is the income achieved minus the cost.
+b) The benefit is the income minus the cost multiplied by the number of products sold.
+c) The benefit is the total income divided by the number of years since the product started to be sold in the market.
+d) The benefit is the price minus the real cost of the product.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q18: What is the main difference between the Structured and Object-Oriented methodologies?
+a) Structured methodologies deal with data and processes separately, while Object-Oriented methodologies deal with them jointly.
+b) Structured methodologies deal with data and processes jointly while Object-Oriented methodologies deal with them separately.
+c) Structured methodology keeps a structured design but not a structured analysis.
+d) Object-Oriented methodologies evolve directly from Conventional techniques, whereas Structured does not.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q19: With regards to Agentic SE, what is the main difference between an AI Assistant and an AI Agent?
+a) An AI Agent always requires human input at every step, while an AI assistant does not.
+b) An AI Agent only translates natural language into code when asked to.
+c) An AI Agent can execute work autonomously, while an AI Assistant is mostly limited to text answers.
+d) An AI Assistant can execute work autonomously, while an AI Agent is mostly limited to text answers.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q20: Which of the following is a desirable characteristic for a Methodology?
+a) Minimize the documentation of the project.
+b) Contain activities aimed at improving the development process.
+c) Focus only on new projects instead of maintaining existing ones.
+d) Prioritize writing new software instead of reusing existing software.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q21: What is the definition of an Artefact?
+a) Set of cohesive tasks of a process.
+b) Stated way in which activities must be followed.
+c) Set of interrelated or interacting activities which transform inputs into outputs.
+d) Product used as input or generated as an output.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q22: What is the definition of an Activity?
+a) Set of cohesive tasks of a process.
+b) Product used as input or generated as an output.
+c) Set of interrelated or interacting activities which transform inputs into outputs.
+d) Stated way in which activities must be followed.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q23: Which one of these is an advantage of the Waterfall model?
+a) Results are usually very positive and valuable.
+b) It enables the accommodation of other models.
+c) It is very useful in software migration projects from legacy environments.
+d) It involves a large involvement of the end users.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q24: Which of these isn’t an advantage of the Incremental model?
+a) It attempts to improve the classic Lifecyle and prototypes.
+b) It involves a large involvement of the end users.
+c) Long time projects are avoided, and it is possible to release valuable intermediate results to the end user more frequently.
+d) Final results are usually very positive and valuable.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q25: Which of these is NOT a disadvantage of the Waterfall model?
+a) It does not really reflect the development of the software.
+b) It is very bad to enable communication between the development team and the final user.
+c) Reviewing complex projects is really difficult.
+d) Each phase has well-defined deliverables, which makes the project easy to plan and manage.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q26: Which of these is an disadvantage of the Incremental model?
+a) It is not recommended for low-risk Project due to the high cost.
+b) It is very difficult to use transactional systems, which tend to be integrated to Work as a whole.
+c) It is not very flexible.
+d) Valuable Results are obtained only by the end of the project.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q27: Which of these projects would work better with Waterfall model?
+a) A payroll system.
+b) A social media application.
+c) A startup website.
+d) A music streaming app.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q28: What is the main difference between the Vibe Coding and AI-DLC methodologies?
+a) AI-DLC depends on the AI’s context, while Vibe Coding does not.
+b) Vibe Coding is more reliable than AI-DLC.
+c) While Vibe Coding simply uses AI to develop software, AI-DLC uses AI as a collaborator throughout the entire software lifecycle.
+d) There is no difference, they are both the same methodology.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q29: What is the core idea of Spec Driven Development?
+a) Structuring development around explicit, persistent and verifiable specifications.
+b) Using unstructured prompts without context.
+c) Eliminating human involvement and oversight from development.
+d) Reusing old code to avoid writing new code.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+P: A03-L11-Q30: What is a Stakeholder, as defined in the Life Cycle concepts?
+a) Any member of the development team who is responsible for writing, reviewing, and testing the source code before it is integrated into the final product.
+b) Individual or organization having a right, share, claim or interest in a system or in its possession of characteristics that meet their needs and expectations.
+c) A certified professional appointed by the organization to approve the final release of a software product before it is deployed to production.
+d) The end user who operates the system once it has been delivered.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/6
+Verificación: sin revisar
+---
+T: L12
+P: A03-L12-Q01: Which is not a step to address a UP problem?
+a) Identify the functional and architectural significant requirements that the system must meet.
+b) Map functional requirements to use cases.
+c) Estimate the degree of satisfaction that the customer will have towards the finished project.
+d) Plan iteration sequences, considering constraints and starting assumptions.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q02: The agile methodologies...
+a) provide more flexibility and adaptability than the traditional methodologies.
+b) divide the tasks of the software project in increments with a minimum planning.
+c) Options A and B are correct.
+d) All options are incorrect.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q03: The Agile Manifesto values...
+a) individuals and tools over interactions and processes.
+b) documentation over working software.
+c) customer collaboration over contract negotiation.
+d) sticking to a plan over being responsive to changes.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q04: Which is a misinterpretation of the Agile manifesto:
+a) Total absence of documentation.
+b) Total absence of planning.
+c) The customer being the head of the project.
+d) All options are correct.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q05: What does RADIT stand for?
+a) Realization, Analysis, Designation, Implementation, Testing.
+b) Requirements, Analysis, Design, Implementation, Testing.
+c) Research, Analogy, Design, Implementation, Testing.
+d) Requirements, Analysis, Design, Impact, Task.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q06: What does an iterative and incremental development process involve?
+a) Developing the entire system in a single phase.
+b) Combining iterations with increments to progressively develop the system.
+c) Performing testing only after the complete system is finished.
+d) Avoiding the use of mini projects.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q07: What is an iteration in UDP?
+a) A complete project that produces the final software version.
+b) A mini-project that generates an increment.
+c) A phase that only contains testing activities
+d) A document describing the system architecture.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q08: Which criteria are used to choose the iterations in UDP?
+a) The size of the development team and the project budget.
+b) The programming language and database technology.
+c) The use cases to extend functionality and the most critical risks.
+d) The number of customers and the number of developers.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q09: What is one advantage of a controlled iterative process?
+a) It eliminates all project risks.
+b) It prevents requirements from changing.
+c) It reduces the impact of risks on the project to only one increment.
+d) It guarantees that the project will never be delayed.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q10: How is the work organized in UDP?
+a) Into cycles, with each cycle containing several phases and each phase potentially containing iterations.
+b) Into a single phase with no iterations.
+c) Into independent tasks that are never grouped into cycles.
+d) Into four unrelated projects that are developed simultaneously.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q11: Why do organizations need Software Development Methodologies?
+a) To conduct the Software Development Business Process.
+b) To avoid using software processes.
+c) To replace all developers with tools.
+d) To remove the need for requirements.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q12: What is the Unified Development Process (UDP)?
+a) A programming language used to create software.
+b) A set of required activities to transform users’ requirements into a software system.
+c) A testing method used only at the end of a project.
+d) A tool used to design databases.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q14: In UDP, what is the set of all use cases called?
+a) Requirement List.
+b) Use Case Model.
+c) Architecture Model.
+d) Development Plan.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q15: How should architecture and use cases be developed in UDP?
+a) Architecture should be completed before starting the use cases.
+b) Use cases should be completed before designing the architecture.
+c) Architecture and use cases should be developed in parallel.
+d) They do not have any relationship.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q16: What is the inception?
+a) It is the phase of development in which we analyse the important functions that the system will have, we identify the most critical risks and we estimated the function and the cost of the development of the project.
+b) It is the time between different phases in which we are planning the next step.
+c) It is the phase in which we assign the resources to every person working in the project with the objective of improving the efficiency of the workers.
+d) None of the other options are correct.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q17: What is the elaboration phase?
+a) It is the phase in which we elaborate the final software.
+b) It is the phase in which we organise the material and human resources in order to create the software.
+c) It is the phase in which we develop most of the use cases and the system architecture.
+d) A, B and C are correct.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q18: What is the construction phase?
+a) It is the phase in which we build the physical place where we are going to produce the software product.
+b) It is the phase in which we produce the software product containing all agreed use cases.
+c) It is the phase in which we create the interface of the software product.
+d) It is the phase in which we make a survey to the testers to obtain feedback and improve the qualities of the program.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q19: What is the transition phase?
+a) It is the phase between the phases of inception and elaboration.
+b) It is the phase that involves the transition between the finalisation of a project with its final release and the beginning of the next project.
+c) It is the phase where the developers can take a rest between two other phases.
+d) It is the phase that involves final integration and deployment, customer training, providing a helpline and support, and correcting defects found after delivery.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q20: Which questions do we need to resolve when we are planning a project?
+a) How much will the project cost? How much food will we need? How many employees will work in the project?
+b) How long will the project last? When will the project be finished? How much will the project cost?
+c) How much computer will we use? What software products and services will we use in the project? Will we need a coordinator in the project?
+d) When will the project begin? Will we participate in the project? Are we brave enough to face the possible problems that could take place in the project?
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q21: Which of the following is NOT a quality of the Product Backlog?
+a) Emergent.
+b) Prioritized.
+c) Adequate level of detail.
+d) Completely static.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q22: Which of the following is NOT an Agile methodology?
+a) Crystal Clear.
+b) Unified Development Process.
+c) Essential Unified Process.
+d) Scrum.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q23: Which way to assign value has the possible values MUST, SHOULD, COULD, WON’T?
+a) ToKio classification.
+b) BeRLiN classification.
+c) PaRis classification.
+d) MoSCoW classification.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q24: Who orders the User Stories in the Product Backlog?
+a) Scrum Master.
+b) Developer team.
+c) Product Owner.
+d) Client.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q25: Which estimation unit represents the effort required to develop a user story?
+a) Ideal time.
+b) Story points.
+c) Real time.
+d) Ideal points.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q26: What is the typical duration of a sprint in a Scrum-based project?
+a) 1 to 4 days.
+b) 1 to 4 weeks.
+c) 1 to 6 weeks.
+d) 4 weeks.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q27: What are the four phases of UDP in order?
+a) Inception - Elaboration - Construction - Transition.
+b) Requirements - Analysis - Design - Testing.
+c) Planning - Sprints - Review - Retrospective.
+d) Alpha - Beta - Release - Maintenance.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q28: What are the three primary components of a User Story?
+a) Title, Code, and Tests.
+b) Actor, Objective, and Sprint.
+c) Description, Conversation, and Agreement.
+d) Value, Estimation, and Backlog.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q29: What are the three primary roles in Scrum?
+a) Manager, Developer, Tester.
+b) Product Owner, Project Manager, Developer.
+c) Stakeholder, Scrum Master, Analyst.
+d) Product Owner, Scrum Master, Development Team.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+P: A03-L12-Q30: What is the primary milestone achieved during the Elaboration phase of UDP?
+a) The initial working capability.
+b) The product delivery.
+c) The baseline of the architecture.
+d) The simplified use case model.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
+Verificación: sin revisar
+---
+T: L21
+P: A03-L21-Q01: Regarding changes during the software life cycle, what is required according to Configuration Management?
+a) To avoid making any changes to the initial documentation.
+b) To formally identify every change, plan it if possible, and trace its state from its request to its inclusion.
+c) To allow developers to implement changes without tracking them.
+d) To delete old versions of the software immediately.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q02: How many basic activities of Configuration Management are identified by Sommerville (2011)?
+a) Two.
+b) Three.
+c) Four.
+d) Six.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q03: Which basic activity ensures that changes made by different developers to the system components do not interfere with each other?
+a) Version Management.
+b) Change Management.
+c) Release Management.
+d) Configuration Auditing.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q04: What is the main goal of Software System Construction?
+a) Preparing the software for external delivery to customers.
+b) Assembling program components, data, and libraries and then compiling and linking them to create an executable system.
+c) Estimating the cost of a change request.
+d) Performing configuration audits.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q05: Which of the following documents is part of the set of work products of Configuration Management?
+a) Employee Payroll Report.
+b) Configuration Management Plan.
+c) Hardware Sales Invoice.
+d) Marketing Campaign Plan.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q06: Which of these options is not an element of the configuration management plan?
+a) Purpose of the plan.
+b) Commercial strategy.
+c) Configuration management agenda.
+d) Project management.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q07: What is a codeline in configuration management?
+a) A line of code.
+b) A collection of component versions that build a system.
+c) An approved version of a configuration item that is formally designated and fixed at a time during the life cycle of the configuration item.
+d) A set of versions of a software component and other configuration elements on which that component depends.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q08: What is branching in configuration management?
+a) The division of a complex phase of the developing process in simpler phases with the purpose of managing the process in a more efficient way.
+b) The accidental segmentation of the project due to the delay of several employees who work on it.
+c) The creation of a new baseline from an existing version.
+d) A, B and C are not correct.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q09: What is a configuration item?
+a) It is the aggregation of work products that are designed to be integrated into the configuration control and are treated as simple entities in the associated processes.
+b) It is a generic name to refer to the different phases of configuration management.
+c) It is a property planned in the development process to be modified by the client in the final software product. There can be one or various configuration items, allowing the final user to modify them in a configuration menu.
+d) It is a module of the software product constantly observed by the configuration control board during its development due to its critical importance to make the program running as it is expected.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q10: What is a minimum viable product?
+a) An agenda that stablishes how the configuration management process will be done.
+b) The order of the different activities to do during the configuration management make by the head of the project and it can never be broken.
+c) A version of a product with the minimum but sufficient characteristics that allows to determine if the most important customer requirements are satisfied and obtain feedback.
+d) None of the options are correct.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q11: The Alpha phase of the release cycle is...
+a) the phase on which all code features are complete.
+b) the first phase to begin software testing.
+c) the secondary phase to begin software testing.
+d) such phase does not exist.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q12: The Beta phase of the release cycle...
+a) is subsequent to the Alpha phase.
+b) is the secondary phase to begin software testing.
+c) is prior to the Gamma phase.
+d) Options A and B are correct.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q13: What is the versioning format?
+a) Major.Minor.Patch (M.m.p).
+b) Mayor.Minor.Patch (m.M.p).
+c) Minor.Major.Patch (M.m.p).
+d) Minor.Major.Patch (m.M.p).
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q14: Bug fixes are represented by increasing the..
+a) major.
+b) minor.
+c) patch.
+d) All options are incorrect.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q15: Changes and additions that break the compability increase the...
+a) major.
+b) minor.
+c) patch.
+d) All options are incorrect.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q16: According to the glossary, which authority is responsible for ensuring that Configuration Management activities are properly planned and executed?
+a) The Software Development Team.
+b) The Configuration Management Plan.
+c) The Configuration Management Authority.
+d) The Release Engineering Group.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q17: In the context of versioning, which process assigns a unique versión identifier to specific states of software configuration items?
+a) Release Packaging.
+b) Versioning.
+c) Baseline Creation.
+d) Change Request Evaluation.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q18: What does a Configuration Management Plan establish within the CM process?
+a) The programming style rules for all developers.
+b) The necessary elements to perform configuration management.
+c) The marketing strategy for software releases.
+d) The hardware requirements for deployment.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q19: What is a baseline according to Configuration Management principles?
+a) A temporary version that can be freely modified.
+b) A formally reviewed and agreed-upon specification or product that can only change through formal procedures.
+c) A prototype used only during early development.
+d) A version created exclusively for testing environments.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q20: What does the term “Release” refer to in the glossary?
+a) A random snapshot of the code taken during development.
+b) A software package formally made available to users or the community.
+c) A deprecated version that is no longer supported.
+d) A private internal build used only by developers.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q21: What do version control systems usually store to optimize storage space and support version management?
+a) Complete copies of every file in every version.
+b) Only deltas.
+c) Only the final executable file.
+d) Uncompressed system images.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q22: What is the main purpose of the branching process in software configuration management?
+a) To prevent the work of several programmers from conflicting.
+b) To increase the overall storage size of the repository.
+c) To automate the execution of unit tests directly in production.
+d) To eliminate the need for version numbers.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q23: Which branch is used as a branch containing revisions in development or maintenance, and serves as a basis for new functionalities?
+a) Master branch.
+b) Release branch.
+c) Develop branch.
+d) Hotfix branch.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q24: When do you transition to a pre-production branch in Git Flow?
+a) When you want to start a brand new project from scratch.
+b) When serious defects are found in production requiring an emergency patch.
+c) Right after writing the very first line of code.
+d) When the defects have been corrected and desired features have been implemented.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q25: Which branch in Git Flow always has code ready to be deployed in the production environment?
+a) Feature branches.
+b) Develop branch.
+c) Master branch.
+d) Release branch.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q26: Why should hotfix changes also be merged into the development branch?
+a) To delete previous versions of the software.
+b) To ensure the same fixes are included in future releases.
+c) To create a new feature branch.
+d) To stop further development.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q27: What could happen if required external libraries are missing during software system construction?
+a) The software will automatically download them.
+b) The software will become faster.
+c) The system may fail to build or run correctly.
+d) The software will create new libraries.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q28: What is the main benefit of running automatic unit tests during software construction?
+a) To detect errors early and verify that components work correctly.
+b) To replace all developers.
+c) To remove the need for version management.
+d) To increase the size of the executable.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q29: Why is it important to keep separate configurations for different clients in customized software?
+a) To prevent clients from updating their software.
+b) To make all clients use identical settings.
+c) To avoid maintaining different software versions.
+d) To ensure each client’s specific requirements can be maintained and reproduced.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+P: A03-L21-Q30: What could happen if a software release contains executable code but lacks the required configuration and data files?
+a) The software will always work normally.
+b) The system may fail to operate correctly.
+c) The installation process will become unnecessary.
+d) The system will automatically generate all missing files.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/10
+Verificación: sin revisar
+---
+T: L31
+P: A03-L31-Q01: Which of the following is one of the meanings of quality?
+a) Condition or requirement stated in a contract.
+b) Total absence of any cost.
+c) The speed of a product.
+d) The number of users of a product.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q02: According to the lesson, what is considered a defect?
+a) Any value inside the range of acceptable values.
+b) Any value outside the range of acceptable values.
+c) Any value equal to the mean.
+d) Any value that the consumer does not like.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q03: Which statement about quality is correct?
+a) Quality is a large list of technical specifications.
+b) Quality only depends on the manufacturer.
+c) Quality is fitness for use, not a large list of technical specifications.
+d) Quality only depends on the price of the product.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q05: Which dictionary meaning of quality refers to the conditions a person must meet for a position?
+a) Importance of a person, age, and any other conditions for a position.
+b) Condition or requirement stated in a contract.
+c) Condition of a person, nature and age.
+d) State of a person, nature, age, and any other conditions required for a position.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q06: When measuring the quality of a product, it must be considered that...
+a) all users value all product characteristics equally.
+b) each user might value each product characteristic differently.
+c) all users will use the product to fulfill the same purpose.
+d) the users' perception is not important.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q07: Manufacturing a car that can reach a huge speed...
+a) will satisfy all the users.
+b) won't satisfy any user at all.
+c) will satisfy the users that highly value a car's speed.
+d) won't satisfy the users that highly value a car's speed.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q08: Which is not a concept related to quality?
+a) Conformance.
+b) Non-Conformance.
+c) Preventive Action.
+d) Subsequent Action.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q09: A defect consists of...
+a) a failure to fulfill a requirement associated with an intended use.
+b) a non-desirable imperfection.
+c) options A and B are correct.
+d) all options are incorrect.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q10: What is the part of the Quality Management aimed at assuring trustworthiness or confidence that quality requirements will be met?
+a) Quality control.
+b) Quality assurance.
+c) Quality improvement.
+d) Such part does not exist.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q11: Which phases are included in the Continuous Improvement Cycle?
+a) Plan, Follow, Get, Repeat.
+b) Plan, Do, Check, Act.
+c) Plan, Min, Max, Heap.
+d) Plan, Max, Min, Heap.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q12: What is not a division of the family of standards SoftEng25000?
+a) Quality model division.
+b) Quality measurement division.
+c) Quality requirements division.
+d) Quality rules division.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q13: Which of these concepts is related with reliability?
+a) Lack of a global clock.
+b) Total lack of errors.
+c) Recovery capacity.
+d) A, B and C are related with reliability.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q14: Which of the following are listed under Security in the ISO 25010 product quality model shown in the lesson? Select all that apply.
+a) Absence of danger.
+b) Integrity.
+c) Responsibility.
+d) Authenticity.
+R: b, c, d
+E: Las correctas son la b), la c) y la d). La integridad protege los datos de cambios no autorizados. La responsabilidad permite atribuir las acciones a quien las realizó. La autenticidad permite comprobar que una identidad es la que dice ser.
+a) Incorrecta. La ausencia de peligro no figura como subcaracterística de Security en el modelo de la lección.
+Fuente: Ingeniería del Software II, T.03.01 Software Product Quality, diapositiva 36. Pregunta original: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: comprobada
+---
+P: A03-L31-Q15: Which is not a phase of Quality Assessment?
+a) Start assessment.
+b) Specify assessment.
+c) Conduct the assessment.
+d) End assessment.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q16: What is the intuitive slogan provided for the concept of Maturity?
+a) Eliminate all documentation.
+b) Do well the good software.
+c) Deliver fast at all costs.
+d) Test early.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q17: According to the ISO 33000 process capability scale in the lesson, which sequence lists all six levels from 0 to 5?
+a) 0. Incomplete, 1. Performed, 2. Managed, 3. Established, 4. Predictable, 5. Optimizing.
+b) 0. Incomplete, 1. Performed, 2. Managed, 3. Defined, 4. Quantitatively Managed, 5. Optimizing.
+c) 0. Basic, 1. Initial, 2. Managed, 3. Standard, 4. Controlled, 5. Continuous.
+d) 0. None, 1. Ad-hoc, 2. Repeatable, 3. Defined, 4. Managed, 5. Optimized.
+R: a
+E: La correcta es la a). La capacidad se evalúa por proceso. La escala va desde un proceso incompleto, que no cumple sus objetivos, hasta uno que se mejora continuamente.
+b) Incorrecta. En esta escala los niveles 3 y 4 son Established y Predictable.
+c) Incorrecta. Los dos primeros niveles son Incomplete y Performed, y el último es Optimizing.
+d) Incorrecta. El nivel 2 se llama Managed y el nivel 4 se llama Predictable.
+Fuente: Ingeniería del Software II, T.03.02 Software Process, diapositiva 19. Pregunta original: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: comprobada
+---
+P: A03-L31-Q18: How is the overall maturity level determined from the evaluated processes?
+a) It is the average capability level with the ceiling function applied.
+b) It is the capability reached by the best performing process.
+c) It is the highest level reached by ALL processes.
+d) It is determined solely by the capability of the testing process.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q19: What must be satisfied for an organization to achieve a specific level of maturity?
+a) At least 50% of the associated processes must reach the target capability.
+b) The capability level of each process associated with that maturity level must be satisfied.
+c) The organization must develop an entirely new software product line.
+d) Only technical management processes need to reach the target level.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q20: What is the scope of assessment when evaluating “Maturity”?
+a) A single isolated process.
+b) The overall organization (department, project…).
+c) The individual source code files.
+d) Only third-party vendor contracts.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q21: To achieve adequate levels of quality, it is necessary that:
+a) the process produces the expected results.
+b) the process is grounded on a sound definition.
+c) the process can be improved according to the business goals.
+d) A, B and C are correct.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q22: What is a principle of the goals of process improvement?
+a) Accelerate the process.
+b) Measure the process.
+c) Reaching the process.
+d) Following the process.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q23: Why a Process Reference Model is useful to control and manage the process?
+a) It gives us an agenda with the dates in which we must realise the different phases.
+b) It is a standard which is always adapted to the qualities of the process.
+c) It provides a framework of best practices for the various processes.
+d) None of the other options is correct.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q24: An Assessment Model...
+a) enables assessing and benchmarking process capability and the maturity of the organization.
+b) gives the different components of the system to be integrated.
+c) aims to grow the speed of the developing process.
+d) None of the other options is correct.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q25: A Process Improvement Model...
+a) gives information about the desired tests to do during the test phases of the different iterations.
+b) selects the different developers of the team to improve the developed system.
+c) is a way to do a massive number of tests of the developed product.
+d) establishes mechanisms to continuously enhance process capability beyond baseline performance.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q27: In ISO 33000, a process at capability level 3 (Established) is a process that:
+a) Is managed, with work products established, controlled and maintained.
+b) Is defined according to a standard model.
+c) Is continuously improved to fulfill key business goals.
+d) Is implemented and achieves its goals.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q28: What is ISO/IEC 12207:2017 used for in process assessment?
+a) As the process reference model.
+b) As the scale of capability levels from 0 to 5.
+c) As the model certifying small organizations only.
+d) As the model that defines product quality characteristics.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q29: Which of the following is a characteristic of the MMIS 2.0 AENOR-AQCLab model?
+a) It is oriented to large multinational corporations with strict, formal processes.
+b) It only evaluates the final software product, not the processes.
+c) It is oriented to SMEs and small development groups, with less bureaucracy and a shorter-term return on investment.
+d) It requires a higher investment of money, time and resources than other models.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+P: A03-L31-Q30: In ISO 33000, a process with capability level 0 (Incomplete) is a process that:.
+a) Is not well implemented or fails when it is executed.
+b) Is implemented and achieves its goals.
+c) Is managed but its work products are not controlled.
+d) Is executed under preestablished limits.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: sin revisar
+---
+T: L41
+P: A03-L41-Q01: Which of these isn't something that comprehensive tests require checking?
+a) All valid and invalid combinations.
+b) Every possible state of the program.
+c) All starting and running points of the program.
+d) Only the most frequently used functions.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q02: What is it called when a software engineer makes a mistake while coding?
+a) Oracle.
+b) Defect.
+c) Error.
+d) Failure.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q03: According to the MINIMAX function, what does maximizing test effectiveness mean?
+a) A higher number of defects found.
+b) A lower number of test cases executed.
+c) Less time invested in testing.
+d) More testers.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q04: Who is considered a successful tester?
+a) The one who confirms the program has no failures.
+b) The one who finds more failures than anyone else.
+c) The one who runs the most test cases.
+d) The one who finishes testing first.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q05: Which of these is NOT a characteristic of black box tests?
+a) Inputs and outputs are known.
+b) The elements under test are run with a set of input data.
+c) The output is compared with the expected data.
+d) The internal structure of the program is known.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q06: What do we do during an integration test?
+a) Checking that test units (once passed successfully unit tests) work well after integrating the tested classes and other classes.
+b) Combining all the results of the test (in a single document) which the team has done during the development process.
+c) Combining all the developed components in a same system with the purpose of testing the system later.
+d) None of these options is correct.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q07: In which type of tests do we realise the integration tests?
+a) Always white box tests, black box tests are useless because we need to know the communication flows between system modules.
+b) White box tests and black box tests are used with the same frequency.
+c) Usually black box tests, sometimes white box tests are designed to check communication flows between systems modules.
+d) We need to realise white box tests in the initial phases of the developing process, but we will need to realise black box tests in the next phases.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q08: What do we do during a system test?
+a) Learning from other similar systems to know which types of test we will have to do to the final product.
+b) Checking whether the system (which passed integration tests) behaves appropriately with its environment (other machines, hardware, net, data sources, etc).
+c) Create different copies of the system with small changes to see which version satisfies the functional requirements in the best way.
+d) A, B and C are correct.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q09: Which is not a subtype of system test?
+a) Recovering test.
+b) Security test.
+c) Powering test.
+d) Stress test.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q10: The acceptance tests are symilar to system tests but...
+a) they are executed by the customer who contracted the software production.
+b) they are black box tests instead of white box tests.
+c) they are realised after the integration tests.
+d) they are realised with the system isolated from the environment.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q11: Statement coverage is verified when:
+a) Every decision of the program is evaluated to true and false at least once.
+b) Every statement of the program is analysed.
+c) Every condition of every decision is evaluated to true and false at least once.
+d) Every possible path of the program is executed.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q12: Which of the following best describes decision coverage (all branches / all edges)?
+a) Every statement is executed and every condition takes a different value.
+b) The whole truth table of each decision is exercised.
+c) Each decision is evaluated to true and to false at least once.
+d) Each condition independently determines the output of the decisión.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q13: Consider the decision “A xor B” and the test cases (A=T, B=T -> F) and (A=F, B=F -> F). Which criterion is satisfied?
+a) Condition coverage, but not decision coverage.
+b) Decision coverage, but not condition coverage.
+c) Both condition coverage and decision coverage.
+d) Neither condition coverage nor decision coverage.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q14: What does MC/DC (Modified condition/decision coverage) require?
+a) That the whole truth table of the decision is tested, with all its rows.
+b) That every statement and every branch is executed once
+c) That every condition is evaluated to true and false, regardless of the decision output.
+d) That every possible value of a condition determines the output of the decision at least once, using the minimum number of test cases.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q15: How many test cases (rows of the truth table) does multiple condition coverage require for the decision “A and (B or C)”?
+a) 2
+b) 4
+c) 8
+d) 6
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q16: In Mutation Testing, when is a mutant considered “killed”?
+a) When the mutated program fails to compile due to a syntax or parsing error during the build.
+b) When the results for the original and mutant programs are different.
+c) When the mutant program produces the exact output as the original program for all test cases.
+d) When the execution time of the mutant exceeds the timeout threshold defined for the original program.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q17: According to the mutant generation classification, which of the following operations belongs to the Statement level?
+a) Modifying input parameter values passed to a function or method call.
+b) Changing control flow statements such as loops or conditional branches.
+c) Changing conditional operators inside complex Boolean operations.
+d) Removing statements.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q18: Which of the following statements is an ADVANTAGE of Mutation Testing?
+a) It is a fast and inexpensive process in terms of computation and execution time.
+b) It leads to higher testing levels.
+c) It is applicable to any black box project without needing to access or modify source code.
+d) It generates a very small number of mutants, making manual verification easy.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q19: What is the correct order of phases in Test-Driven Development (TDD)?
+a) Make the test pass, write a failing test, refactor.
+b) Refactor, write a failing test, make the test pass.
+c) Write a failing test, refactor, make the test pass.
+d) Write a failing test, make the test pass, refactor.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q20: What main characteristic distinguishes Behaviour-Driven Development (BDD) from Test-Driven Development (TDD)?
+a) BDD works at a higher abstraction level.
+b) In BDD, all production code is written first, and tests are defined at the very end of the sprint.
+c) BDD does not require writing a failing feature test before developing the actual code.
+d) BDD cannot be easily automated because features are written in natural language.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q21: What would be a correct equivalence partitioning of a numerical value?
+a) (-∞, 0), [0, 1), [1, +∞).
+b) [-∞, 0), [0, 1), [1, +∞].
+c) (-∞, 0), (0, 1), (1, +∞).
+d) [-∞, 0], [0, 1], [1, +∞].
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q22: The error-guessing technique consists of...
+a) the engineer randomly selecting a set of testing values.
+b) the engineer selecting specific testing values where failure is suspected.
+c) the client selecting specific testing values where failure is suspected.
+d) skipping the testing process due to the engineer fixing all the errors beforehand.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q23: Test cases should be built to generate values for every...
+a) equivalence class.
+b) boundary value.
+c) error-guessing value.
+d) All answers are correct.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q24: For integer inputs partitioned into x < 0, 0 ≤ x < 3, and x ≥ 3, which values does the lightweight boundary-value variant select?
+a) -1, 0, 2, 3.
+b) -1, 4.
+c) -1, 0, 1, 2, 3, 4.
+d) -1, 1, 2, 4.
+R: a
+E: La correcta es la a). Se prueba el entero de cada lado de cada frontera. Al pasar al tramo central se pasa de -1 a 0 y al salir de él se pasa de 2 a 3.
+b) Incorrecta. Falta un lado de cada frontera y 4 está dentro del último tramo.
+c) Incorrecta. Incluye los cuatro valores límite, pero también 1 y 4, que no son los enteros inmediatamente a ambos lados de los cambios de tramo.
+d) Incorrecta. Omite 0 y 3, que son los primeros enteros de sus tramos.
+Fuente: Ingeniería del Software II, T.04 Testing, diapositiva 31. Pregunta original: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: comprobada
+---
+P: A03-L41-Q25: For integer inputs partitioned into x < 0, 0 ≤ x < 4, and x ≥ 4, start with the two integers on either side of each transition and extend each pair by one integer at each end. Which set does this heavy boundary-value check produce?
+a) 0, 4.
+b) -1, 0, 3, 4.
+c) -2, -1, 0, 1, 2, 3, 4, 5.
+d) -1, 0, 1, 2, 3, 4.
+R: c
+E: La correcta es la c). Los pares límite son -1 y 0 en el primer cambio de tramo, y 3 y 4 en el segundo. Al extender cada par un entero por cada extremo se añaden -2 y 1 al primero, y 2 y 5 al segundo.
+a) Incorrecta. Solo da los primeros valores de los tramos central y final.
+b) Incorrecta. Contiene los dos pares límite, pero no los cuatro enteros adicionales.
+d) Incorrecta. Añade 1 y 2 dentro del tramo central, pero omite -2 y 5 en los tramos exteriores.
+Fuente: Ingeniería del Software II, T.04 Testing, diapositiva 31. Pregunta original: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: comprobada
+---
+P: A03-L41-Q26: When does a test suite satisfy Each Choice coverage?
+a) When it covers every pair of values from two different parameters.
+b) When it uses every selected value at least once.
+c) When it tests all possible combinations.
+d) When it uses the same number of values for each parameter.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q27: One parameter has 3 possible values, and two other parameters have 2 each. How many test cases do we get if we test all combinations?
+a) 7
+b) 6
+c) 8
+d) 12
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q28: We’re testing a website on Chrome and Firefox, with English and Spanish as the language options. The tests cover Chrome in both languages and Firefox in English. Which test case do we need to add for pairwise coverage?
+a) Firefox in Spanish.
+b) Chrome in Spanish.
+c) Firefox in English.
+d) Chrome in English.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q29: Some pairs of input values are incompatible. Which strategy lets us account for those restrictions?
+a) Random.
+b) Each Choice.
+c) PROW.
+d) Anti-random.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+P: A03-L41-Q30: How does Anti-random testing measure the difference between two test cases?
+a) By comparing how long they take to run.
+b) By counting the bit positions where their binary representations differ.
+c) By comparing how many bugs they find.
+d) By counting how many times each test case has been run.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: sin revisar
+---
+T: L51
+P: A03-L51-Q01: Maintenance consists of...
+a) modifying a software product after it was released in order to fix defects, improve performance or adapting to new circumstances.
+b) modifying a software product before its release in order to fix defects, improve performance or adapting to new circumstances.
+c) developing a new software product in order to replace an old one.
+d) a task whose only purpose is to annoy junior software developers.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q02: Which is not a type of maintenance?
+a) Corrective maintenance.
+b) Adaptive maintenance.
+c) Imperfective maintenance.
+d) Preventive maintenance.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q03: The corrective maintenance...
+a) locates and adds defects that may cause failures.
+b) locates and removes defects that may cause failures.
+c) improves the system's performance.
+d) such type of maintenance does not exist.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q04: How does the perfective maintenance improve systems?
+a) it improves the system's performance.
+b) it adds new functionalities to the system.
+c) Options A and B are correct.
+d) All options are incorrect.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q05: What is the main difference between the adaptive and preventive maintenance?
+a) While the adaptive maintenance removes defects, the preventive maintenance creates them.
+b) While the adaptive maintenance adds new functionalities to the system, the preventive maintenance improves the system's performance..
+c) There is no difference between them.
+d) While the adaptive maintenance adapts the system to environmental changes, the preventive maintenance improves certain properties of the system in order to prevent problems in the future.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q07: What is not a maintenance activity?
+a) Impact and Benefit/cost analysis.
+b) Change Comprehension.
+c) Change design.
+d) Destructive tests.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q08: What is integration testing?
+a) This activity inspects changes and checks designs, inspection meetings, and so on.
+b) Coding of modified components and its unitary tests.
+c) Checks modified components can be integrated with other parts of the system.
+d) All the other options are not correct.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q09: What is not a maintenance activity?
+a) Regression testing.
+b) Arbitrary shutdown.
+c) Acceptance testing.
+d) System documentation.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q10: What is the challenge of the legacy code?
+a) Throwing away that code and rewriting in a modern technology sometimes is not adequate.
+b) All the final users must be concerned about the properties of the legacy code, increasing the difficulty of learning to use the system.
+c) It is very strange (near to 0.01% of the times) that the new members of the developer team could be ready for working with an older version of the code of the system.
+d) A, B and C are correct.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q11: Which of the following is a reason why maintenance is NOT carried out systematically?
+a) The end user is too involved in the maintenance process.
+b) There is a lack of maintenance methodology and processes are ad hoc.
+c) Too few defects are found after the software is released.
+d) Maintenance is always assigned to the most experienced engineers.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q12: Because the work is seen as unattractive, maintenance is usually given to recently hired staff. What is a consequence of this?
+a) Defects are fixed faster because new staff are more motivated.
+b) Business knowledge of the system improves right away.
+c) Inexperienced staff with poor skills rarely find and fix defects, and even more rarely complete modifications.
+d) There is no longer any need for a separate maintenance team.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q13: According to the slides on Quality Management, what is the long-term solution to maintenance problems?
+a) Assigning more economic and human resources to maintenance.
+b) Outsourcing all maintenance activities.
+c) Adopting a quality assurance strategy: quality metrics, standard documentation, structured code and interfaces defined before detailed design.
+d) Rewriting the software from scratch whenever a defect is found.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q15: Which of the following is part of the "Change description" in the documentation for changes?
+a) The estimated and dedicated effort.
+b) The time the team has spent working in the application domain.
+c) The change size: number of source lines and modules added, removed and modified.
+d) The relationships with the new documentation generated by the change.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q16: Which of these is NOT part of the "Problem description" in the documentation for changes?
+a) Wasted time.
+b) Lessons learned and how the modification might be done in a better way.
+c) The point in the process at which the error is reproduced.
+d) The affected input/output.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q17: Are reverse engineering and reengineering the same?
+a) Yes, they are synonyms.
+b) Yes, but only for legacy systems.
+c) No, reverse engineering is only a stage of reengineering.
+d) No, reengineering is only a stage of reverse engineering.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q18: What are the stages of reengineering?
+a) Analysis, design and implementation.
+b) Reverse engineering, restructuring and forward engineering.
+c) Corrective, adaptive and perfective engineering.
+d) Coding, unit  engineering and integration engineering.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q19: Which of the following is an example of reverse engineering?
+a) Obtaining UML diagrams from Java code.
+b) Extracting a common method during refactoring.
+c) Adding comments to the code.
+d) Generating Java code from a UML class diagram.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q20: Which factors belong to the "Operation" group?
+a) Existing and New.
+b) Processes and Documentation.
+c) Source Code and Human Resources.
+d) Maturity attributes and Processes.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q21: What does Modularity refer to?
+a) Modifying a system easily without adding defects.
+b) Composing a system of discrete components with minimal change impact.
+c) Diagnosing product failures efficiently.
+d) Reusing existing software assets across systems.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q22: What happens if the Don’t Repeat Yourself (DRY) principle is ignored?
+a) Manual test runs become mandatory.
+b) Classes become closed for modification.
+c) Changes repeat in n places, causing inconsistencies.
+d) Function names stop matching behaviour.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q23: Which Clean Code principle states that we should leave code cleaner than we found it?
+a) Least Surprise principle.
+b) Boy Scout principle.
+c) DRY principle.
+d) Open Closed principle.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q24: Which principle encourages simple solutions over artificially complex ones?
+a) KISS.
+b) YAGNI.
+c) Single Responsibility.
+d) Boy Scout.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q25: In F.I.R.S.T., what does the I stand for?
+a) Iterative.
+b) Integrated.
+c) Instant.
+d) Independent.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q26: According to the slides, roughly how much of the total project cost can maintenance account for?
+a) 5–15%.
+b) 20–35%.
+c) 65–85%.
+d) 90–100%.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q27: Why can fixing a defect late in development cost more?
+a) The change may also require updating documents from earlier phases.
+b) Late changes always require replacing the hardware.
+c) Testing is no longer possible after implementation.
+d) The original requirements must all be discarded.
+R: a
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q28: How can outdated requirements or design documents affect maintenance?
+a) They reduce the number of changes needed.
+b) They make regression testing unnecessary.
+c) They guarantee that the implementation is correct.
+d) They can leave defects hidden.
+R: d
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q29: In the cost-of-quality graph, what does the lowest point of the total cost curve represent?
+a) Spending nothing on quality.
+b) A balance between the cost of implementing quality and fixing defects.
+c) Removing all maintenance activities.
+d) Achieving the highest quality regardless of cost.
+R: b
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
+P: A03-L51-Q30: A system has the same maintenance cost every year. What happens to its cumulative maintenance cost?
+a) It stays the same.
+b) It decreases as the system gets older.
+c) It keeps increasing over time.
+d) It returns to zero after each release.
+R: c
+E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
+Verificación: sin revisar
+---
