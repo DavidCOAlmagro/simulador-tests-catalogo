@@ -102,14 +102,18 @@ R: c
 E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/blob/c4c2c83/preguntas/2025-26/otros.txt
 Verificación: sin revisar
 ---
-P: 3C8-L11-Q19: ¿Cuál es un inconveniente del modelo incremental?:
+P: 3C8-L11-Q19: ¿Cuál es un inconveniente del modelo incremental?
 a) Los errores de requisitos se detectan tarde.
 b) No es necesario realizar pruebas.
 c) El usuario no participa en el desarrollo.
 d) El resultado suele ser muy positivo.
-R: d
-E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/blob/c4c2c83/preguntas/2025-26/otros.txt
-Verificación: sin revisar
+R: a
+E: La correcta es la a). Una revisión tardía de los requisitos puede obligar a rehacer incrementos ya entregados.
+b) Incorrecta. Cada incremento necesita pruebas para verificar lo que añade y cómo encaja con lo anterior.
+c) Incorrecta. Las entregas parciales permiten que el usuario participe y dé su opinión durante el desarrollo.
+d) Incorrecta. Obtener resultados útiles es una ventaja del modelo.
+Fuente: Ingeniería del Software II, T.01.01 Software Process, diapositiva 24. Pregunta original: https://github.com/MarcosLorCar/iso2-shooting/blob/c4c2c83/preguntas/2025-26/otros.txt
+Verificación: comprobada
 ---
 T: L12
 P: 3C8-L12-Q01: ¿Qué significa que el PUD sea dirigido por casos de uso?:

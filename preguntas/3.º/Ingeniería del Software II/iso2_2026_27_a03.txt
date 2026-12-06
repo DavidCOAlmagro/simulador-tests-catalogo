@@ -383,15 +383,6 @@ R: b
 E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
 Verificación: sin revisar
 ---
-P: A03-L12-Q13: Which of the following is NOT one of the main characteristics of UDP?
-a) Use Case Driven.
-b) Architecture Centric.
-c) Iterative and Incremental.
-d) Documentation Driven.
-R: d
-E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/8
-Verificación: sin revisar
----
 P: A03-L12-Q14: In UDP, what is the set of all use cases called?
 a) Requirement List.
 b) Use Case Model.
@@ -925,14 +916,16 @@ R: c
 E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
 Verificación: sin revisar
 ---
-P: A03-L31-Q14: Which of these concepts is related with security?
+P: A03-L31-Q14: Which of the following are listed under Security in the ISO 25010 product quality model shown in the lesson? Select all that apply.
 a) Absence of danger.
 b) Integrity.
 c) Responsibility.
 d) Authenticity.
-R: a
-E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
-Verificación: sin revisar
+R: b, c, d
+E: Las correctas son la b), la c) y la d). La integridad protege los datos de cambios no autorizados. La responsabilidad permite atribuir las acciones a quien las realizó. La autenticidad permite comprobar que una identidad es la que dice ser.
+a) Incorrecta. La ausencia de peligro no figura como subcaracterística de Security en el modelo de la lección.
+Fuente: Ingeniería del Software II, T.03.01 Software Product Quality, diapositiva 36. Pregunta original: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: comprobada
 ---
 P: A03-L31-Q15: Which is not a phase of Quality Assessment?
 a) Start assessment.
@@ -952,14 +945,18 @@ R: b
 E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
 Verificación: sin revisar
 ---
-P: A03-L31-Q17: Which of the following correctly lists the maturity levels in order from level 0 to 5?
-a) 0. Immature, 1. Basic, 2. Managed, 3. Established, 4. Predictable, 5. Optimizing.
+P: A03-L31-Q17: According to the ISO 33000 process capability scale in the lesson, which sequence lists all six levels from 0 to 5?
+a) 0. Incomplete, 1. Performed, 2. Managed, 3. Established, 4. Predictable, 5. Optimizing.
 b) 0. Incomplete, 1. Performed, 2. Managed, 3. Defined, 4. Quantitatively Managed, 5. Optimizing.
 c) 0. Basic, 1. Initial, 2. Managed, 3. Standard, 4. Controlled, 5. Continuous.
 d) 0. None, 1. Ad-hoc, 2. Repeatable, 3. Defined, 4. Managed, 5. Optimized.
 R: a
-E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
-Verificación: sin revisar
+E: La correcta es la a). La capacidad se evalúa por proceso. La escala va desde un proceso incompleto, que no cumple sus objetivos, hasta uno que se mejora continuamente.
+b) Incorrecta. En esta escala los niveles 3 y 4 son Established y Predictable.
+c) Incorrecta. Los dos primeros niveles son Incomplete y Performed, y el último es Optimizing.
+d) Incorrecta. El nivel 2 se llama Managed y el nivel 4 se llama Predictable.
+Fuente: Ingeniería del Software II, T.03.02 Software Process, diapositiva 19. Pregunta original: https://github.com/MarcosLorCar/iso2-shooting/issues/12
+Verificación: comprobada
 ---
 P: A03-L31-Q18: How is the overall maturity level determined from the evaluated processes?
 a) It is the average capability level with the ceiling function applied.
@@ -1029,15 +1026,6 @@ a) gives information about the desired tests to do during the test phases of the
 b) selects the different developers of the team to improve the developed system.
 c) is a way to do a massive number of tests of the developed product.
 d) establishes mechanisms to continuously enhance process capability beyond baseline performance.
-R: d
-E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
-Verificación: sin revisar
----
-P: A03-L31-Q26: According to the ISO 33000 process assessment, which capability level corresponds to a process that is executed under preestablished limits?
-a) Level 5 - Optimizing.
-b) Level 3 - Established.
-c) Level 2 - Managed.
-d) Level 4 - Predictable.
 R: d
 E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/12
 Verificación: sin revisar
@@ -1286,23 +1274,31 @@ R: d
 E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
 Verificación: sin revisar
 ---
-P: A03-L41-Q24: Let the equivalence partitioning (-∞, 0), [0, 3), [3, +∞), what testing values should be obtained by applying the lightweight variant of boundary values?
-a) 0, 3.
+P: A03-L41-Q24: For integer inputs partitioned into x < 0, 0 ≤ x < 3, and x ≥ 3, which values does the lightweight boundary-value variant select?
+a) -1, 0, 2, 3.
 b) -1, 4.
-c) -1, 2, 0, 3, 1, 4.
-d) -1, 2, 1, 4.
+c) -1, 0, 1, 2, 3, 4.
+d) -1, 1, 2, 4.
 R: a
-E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
-Verificación: sin revisar
+E: La correcta es la a). Se prueba el entero de cada lado de cada frontera. Al pasar al tramo central se pasa de -1 a 0 y al salir de él se pasa de 2 a 3.
+b) Incorrecta. Falta un lado de cada frontera y 4 está dentro del último tramo.
+c) Incorrecta. Incluye los cuatro valores límite, pero también 1 y 4, que no son los enteros inmediatamente a ambos lados de los cambios de tramo.
+d) Incorrecta. Omite 0 y 3, que son los primeros enteros de sus tramos.
+Fuente: Ingeniería del Software II, T.04 Testing, diapositiva 31. Pregunta original: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: comprobada
 ---
-P: A03-L41-Q25: Let the equivalence partitioning (-∞, 0), [0, 4), [4, +∞), what testing values should be obtained by applying the heavy variant of boundary values?
+P: A03-L41-Q25: For integer inputs partitioned into x < 0, 0 ≤ x < 4, and x ≥ 4, start with the two integers on either side of each transition and extend each pair by one integer at each end. Which set does this heavy boundary-value check produce?
 a) 0, 4.
-b) -1, 5.
-c) -1, 3, 0, 4, 1, 5.
-d) -1, 3, 1, 5.
+b) -1, 0, 3, 4.
+c) -2, -1, 0, 1, 2, 3, 4, 5.
+d) -1, 0, 1, 2, 3, 4.
 R: c
-E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/14
-Verificación: sin revisar
+E: La correcta es la c). Los pares límite son -1 y 0 en el primer cambio de tramo, y 3 y 4 en el segundo. Al extender cada par un entero por cada extremo se añaden -2 y 1 al primero, y 2 y 5 al segundo.
+a) Incorrecta. Solo da los primeros valores de los tramos central y final.
+b) Incorrecta. Contiene los dos pares límite, pero no los cuatro enteros adicionales.
+d) Incorrecta. Añade 1 y 2 dentro del tramo central, pero omite -2 y 5 en los tramos exteriores.
+Fuente: Ingeniería del Software II, T.04 Testing, diapositiva 31. Pregunta original: https://github.com/MarcosLorCar/iso2-shooting/issues/14
+Verificación: comprobada
 ---
 P: A03-L41-Q26: When does a test suite satisfy Each Choice coverage?
 a) When it covers every pair of values from two different parameters.
@@ -1395,15 +1391,6 @@ R: d
 E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
 Verificación: sin revisar
 ---
-P: A03-L51-Q06: Which of these four types of maintenance have the biggest relative cose?
-a) Perfective.
-b) Adaptive.
-c) Corrective.
-d) Preventive.
-R: a
-E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
-Verificación: sin revisar
----
 P: A03-L51-Q07: What is not a maintenance activity?
 a) Impact and Benefit/cost analysis.
 b) Change Comprehension.
@@ -1464,15 +1451,6 @@ b) Outsourcing all maintenance activities.
 c) Adopting a quality assurance strategy: quality metrics, standard documentation, structured code and interfaces defined before detailed design.
 d) Rewriting the software from scratch whenever a defect is found.
 R: c
-E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
-Verificación: sin revisar
----
-P: A03-L51-Q14: In the maintenance organization, which role accepts or rejects change requests and decides which type of maintenance to perform?
-a) Planner
-b) Claim manager
-c) Requester (Change Initiator)
-d) Maintenance Manager
-R: b
 E: Fuente: https://github.com/MarcosLorCar/iso2-shooting/issues/16
 Verificación: sin revisar
 ---
