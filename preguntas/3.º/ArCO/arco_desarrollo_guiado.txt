@@ -243,3 +243,195 @@ a) Incorrecta. El grano grueso cambia de hilo ante una espera larga. La emisión
 c) Incorrecta. Su ventaja consiste precisamente en compartir recursos de un núcleo cuando distintos hilos pueden aprovecharlos.
 Fuente: Apuntes de teoría de ArCo, tema 5, Multihilo y SMT.
 Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: Distingue ISA, organización y hardware. Pon un ejemplo de dos procesadores compatibles con distinta organización. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Contrato visible, forma de ejecutarlo e implementación física.
+b) La ISA define el número de vías y la forma de retirarlas.
+c) Cambiar la tecnología de fabricación obliga a cambiar el juego de instrucciones.
+R: a
+E: La correcta es la a). La ISA fija instrucciones, registros y comportamiento que ve el software. La organización decide cómo los ejecuta, por ejemplo con una tubería en orden o con ROB y ejecución fuera de orden. El hardware concreta circuitos y tecnología. Dos núcleos RISC-V con la misma ISA pueden ejecutar el mismo binario y tardar tiempos distintos.
+b) Incorrecta. Esas decisiones pertenecen a la organización. La ISA no exige una implementación concreta de la tubería.
+c) Incorrecta. Se puede preservar la interfaz de la ISA aunque cambien los circuitos y su fabricación.
+Fuente: Apuntes de teoría de ArCo, tema 1, ISA, organización y hardware.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: Explica los cuatro grupos de Flynn y pon un ejemplo de SISD, SIMD y MIMD. ¿Cómo encajaría un sistema con varias instrucciones sobre el mismo flujo de datos? Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Clasificar por el número de etapas del pipeline.
+b) Clasificar según si hay uno o varios flujos de instrucciones y de datos.
+c) Clasificar por el número de núcleos físicos.
+R: b
+E: La correcta es la b). SISD tiene uno de cada tipo, como un procesador escalar sobre un flujo. SIMD aplica un flujo de instrucciones sobre varios datos, como una suma vectorial. MIMD combina varios flujos de instrucciones y de datos, como núcleos ejecutando hilos distintos. El caso de instrucciones distintas sobre un solo flujo se clasifica como MISD.
+a) Incorrecta. Solapar etapas de instrucciones no es el criterio de Flynn.
+c) Incorrecta. Flynn observa los flujos. Un núcleo vectorial puede hacer SIMD y múltiples unidades internas no cambian por sí solas la clasificación.
+Fuente: Apuntes de teoría de ArCo, tema 1, Taxonomía de Flynn.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Explica cómo comparar dos procesadores con distinto número de núcleos, frecuencia y potencia para una tarea parcialmente paralela con plazo. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Elegir el de menor potencia media independientemente del tiempo.
+b) Elegir el de más núcleos porque toda la tarea se divide por n.
+c) Estimar el tiempo de cada uno, descartar los que incumplan el plazo y comparar energía entre los demás.
+R: c
+E: La correcta es la c). Si los núcleos requieren los mismos ciclos por trabajo, estima el tiempo con CC·((1−F)+F/n)/f. Añade el coste de comunicación si se indica. Con la potencia media calculas E=P·t. Si la potencia cambia entre fases, suma las energías de cada fase. Entre las opciones a tiempo, elige la de menos julios.
+a) Incorrecta. Un modo con pocos vatios puede gastar más julios o incumplir el plazo.
+b) Incorrecta. El tramo serial no gana por añadir núcleos y pueden aparecer sobrecostes.
+Fuente: Apuntes de teoría de ArCo, tema 2, Amdahl, frecuencia y modos de potencia.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Explica por qué, a voltaje constante, duplicar la frecuencia puede dejar igual la energía dinámica de una tarea y reducir su energía estática. Indica un supuesto importante. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Con ciclos fijos, la potencia dinámica se duplica y el tiempo se reduce a la mitad.
+b) Ambas energías se duplican porque el reloj va al doble.
+c) La fuga se hace cero al aumentar la frecuencia.
+R: a
+E: La correcta es la a). Al multiplicar potencia por tiempo se cancela la frecuencia para la parte dinámica. Si la potencia de fuga se mantiene, actúa la mitad de tiempo y su energía también se reduce. Supone frecuencia como único cambio relevante y ciclos y actividad comparables. Al subir también el voltaje, el factor V² cambia la energía dinámica.
+b) Incorrecta. Eso confunde potencia con energía y omite que la tarea acaba antes.
+c) Incorrecta. La fuga puede seguir presente. El ahorro del ejemplo se debe a la menor duración.
+Fuente: Apuntes de teoría de ArCo, tema 2, Energía dinámica y estática.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Compara desenrollado y software pipelining. Define el intervalo de iniciación y explica qué lo limita. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) El intervalo de iniciación es todo lo que tarda la primera iteración en completarse.
+b) Copiar el cuerpo frente a solapar etapas de iteraciones, con límites por recursos y dependencias.
+c) Ambos métodos garantizan que no habrá dependencias entre iteraciones.
+R: b
+E: La correcta es la b). El desenrollado agranda el bloque copiando varias iteraciones y amortiza parte del control. El software pipelining prepara el solapamiento con prólogo, repite el patrón en el kernel y lo vacía en el epílogo. El intervalo de iniciación es la separación entre inicios de iteraciones en régimen estable. Tiene que respetar tanto recursos como recurrencias.
+a) Incorrecta. Es la separación entre inicios, que puede ser menor que la latencia de una iteración.
+c) Incorrecta. Una recurrencia verdadera sigue imponiendo el orden entre el productor y el consumidor.
+Fuente: Apuntes de teoría de ArCo, tema 3, Software pipelining, intervalo y desenrollado.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Compara trace scheduling y predicación. Explica qué trabajo extra puede introducir cada técnica. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Las dos técnicas requieren que el ROB añada código al binario mientras se ejecuta.
+b) Predicar significa que las instrucciones de ambos caminos escriben siempre sus resultados.
+c) Optimizar una ruta frecuente con compensación frente a condicionar los efectos de operaciones.
+R: c
+E: La correcta es la c). La planificación por trazas junta la ruta probable y puede insertar código de compensación para preservar resultados al desviarse. La predicación expresa operaciones con una condición y puede evitar saltos cortos. Puede ocupar huecos con operaciones cuyo resultado se descartará.
+a) Incorrecta. Son transformaciones del compilador con mecanismos distintos.
+b) Incorrecta. El predicado decide cuáles pueden tener efecto.
+Fuente: Apuntes de teoría de ArCo, tema 3, Planificación por trazas y predicación.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Explica cómo medir ocupación, operaciones útiles por ciclo y ciclos por elemento de un VLIW. ¿Qué debes comparar si el bucle se desenrolla? Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Separar uso de huecos, rendimiento de emisión y tiempo por unidad de trabajo.
+b) Comparar los ciclos totales de una iteración original con una iteración desenrollada sin normalizar.
+c) Contar los NOP como operaciones útiles.
+R: a
+E: La correcta es la a). Divide operaciones útiles por ciclos y por ciclos×huecos por palabra para el IPC de operaciones y la ocupación, respectivamente. Divide ciclos por elementos procesados para medir el coste por elemento. Para el speedup, compara los ciclos necesarios para producir el mismo número de elementos antes y después.
+b) Incorrecta. Una iteración del cuerpo nuevo puede procesar varios elementos, así que no compara el mismo trabajo.
+c) Incorrecta. Inflaría la ocupación pese a que esos huecos no hacen trabajo.
+Fuente: Apuntes de teoría de ArCo, tema 3, Métricas VLIW y comparación justa.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: Explica las tres piezas de Tomasulo clásico, qué limitación tiene y cómo la aborda el ROB. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) El Tomasulo clásico ya guarda siempre sus resultados en un ROB circular.
+b) Estaciones, etiquetas y difusión, con separación posterior entre fin y retirada.
+c) El ROB elimina cualquier RAW y hace innecesarias las estaciones.
+R: b
+E: La correcta es la b). Las estaciones guardan operaciones con valores o etiquetas. El renombrado distingue versiones de registros. El bus común difunde un valor con su etiqueta para despertar consumidoras. El clásico puede actualizar registros fuera de orden. Con ROB, el resultado se conserva hasta que la instrucción puede retirarse en orden, lo que permite gestionar excepciones precisas.
+a) Incorrecta. Se añade el ROB para distinguir el resultado provisional de la actualización visible en orden.
+c) Incorrecta. La dependencia real de datos permanece y las estaciones pueden seguir alojando operaciones pendientes.
+Fuente: Apuntes de teoría de ArCo, tema 4, Tomasulo clásico frente a ROB.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: Explica qué dicen rb, op1/ok1 y op2/ok2 en una ventana de instrucciones, y cómo usarlos junto al ROB para explicar por qué una instrucción espera. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Interpretar todos los números de op como valores de registros.
+b) Mirar solo el orden en que terminaron las operaciones para deducir commit.
+c) Distinguir destino en el ROB, valor listo o etiqueta pendiente, y orden de retirada.
+R: c
+E: La correcta es la c). rb identifica la entrada propia. Con ok=1, op es un valor disponible. Con ok=0, es la etiqueta de la entrada que debe producirlo. La ejecución espera los datos y la unidad. Si la instrucción ya terminó y espera el commit, busca la entrada anterior pendiente en la cabeza del ROB.
+a) Incorrecta. Los indicadores determinan si se trata de un valor o una etiqueta.
+b) Incorrecta. El ROB retira en orden de programa aunque una operación posterior haya terminado antes.
+Fuente: Apuntes de teoría de ArCo, tema 4, WinSuperDLX y retirada.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: Compara historia local y global. Explica qué combina gshare y para qué se usa la pila de retorno. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Separar patrones de una rama, correlaciones entre ramas y predicción de destino.
+b) Usar la pila de retorno para decidir tomado/no tomado de todos los condicionales.
+c) Concluir que gshare guarda un destino fijo para cada salto.
+R: a
+E: La correcta es la a). La historia local describe lo que hizo esa rama. La global registra resultados recientes de varias ramas. gshare combina PC e historia global mediante XOR para indexar una tabla. La pila de retorno guarda la dirección a la que volver de cada llamada. Eso predice el destino del retorno aunque el PC de la instrucción de retorno sea siempre el mismo.
+b) Incorrecta. La pila predice destinos de retorno. Ese es un problema distinto de la dirección de un salto condicional.
+c) Incorrecta. gshare selecciona información de predicción de dirección, no el destino.
+Fuente: Apuntes de teoría de ArCo, tema 4, Predictores locales, globales e indirectos.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Compara UMA, NUMA y paso de mensajes. Explica cómo reducir el coste de una carga remota en NUMA. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Definir UMA como acceso rápido a toda memoria caché de cualquier núcleo.
+b) Distinguir latencia uniforme, memoria compartida no uniforme y comunicación explícita.
+c) Tratar NUMA como un sistema en el que cada load remoto se programa con un envío explícito.
+R: b
+E: La correcta es la b). En UMA, el acceso a memoria compartida se modela con latencia uniforme. En NUMA, un load ordinario puede dirigirse a otro nodo y suele costar más que uno local. En paso de mensajes el programa comunica explícitamente entre procesos. En NUMA se puede mejorar la localidad colocando páginas cerca de los hilos y manteniendo afinidad.
+a) Incorrecta. La distinción se refiere a la memoria compartida y a si su localización cambia la latencia.
+c) Incorrecta. NUMA mantiene memoria direccionable compartida.
+Fuente: Apuntes de teoría de ArCo, tema 5, UMA, NUMA y paso de mensajes.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Explica cómo adquirir un cerrojo inicialmente a cero con lr/sc. ¿Qué pasa si dos hilos ven el cero? Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Entrar en la sección crítica al leer el cero, aunque el sc falle.
+b) Interpretar 0 devuelto por sc como fallo.
+c) Leer y reservar, intentar guardar 1 y reintentar si la operación condicional falla.
+R: c
+E: La correcta es la c). lr obtiene el valor y establece la reserva. Si está ocupado se vuelve a esperar. Si está libre, sc intenta guardar 1. Un éxito devuelve 0 y permite entrar. Si dos hilos compiten, la actualización exitosa invalida la reserva pertinente del otro, que debe volver a intentarlo. El desbloqueo restaura 0 con el orden de memoria requerido.
+a) Incorrecta. Una lectura de cero solo indica que estaba libre antes del intento atómico.
+b) Incorrecta. RISC-V devuelve 0 cuando el store condicional tiene éxito.
+Fuente: Apuntes de teoría de ArCo, tema 5, Adquisición de cerrojo con lr/sc.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Explica por qué dos incrementos ordinarios pueden perder una actualización y cómo se usan un contador y una bandera en una barrera reutilizable. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Hacer atómico el incremento y distinguir una ronda de la siguiente.
+b) Marcar que cada hilo llegó con una lectura ordinaria del contador y continuar inmediatamente.
+c) Dejar la bandera activada para siempre tras la primera fase.
+R: a
+E: La correcta es la a). Dos hilos pueden leer el mismo valor y escribir el mismo siguiente. Un incremento atómico asigna a cada llegada un lugar distinto. El último reinicia el contador y publica el cambio de fase en una bandera, respetando la ordenación. Los demás esperan dicho cambio antes de continuar.
+b) Incorrecta. Leer no registra una llegada ni espera al resto.
+c) Incorrecta. En la fase siguiente los hilos no podrían distinguir la liberación anterior de la actual.
+Fuente: Apuntes de teoría de ArCo, tema 5, Primitivas atómicas y barreras.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Explica la diferencia entre leer desde I, escribir desde I, escribir desde S y escribir desde E en MESI. Indica qué pasa si otro núcleo tiene M. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Leer siempre desde memoria principal aunque otro núcleo tenga M.
+b) Separar petición de datos, adquisición de exclusividad y escritura local exclusiva.
+c) Enviar la misma petición de bus para cualquier acceso, incluso escribir en E.
+R: b
+E: La correcta es la b). Leer desde I pide el bloque. Escribir desde I pide datos y propiedad con una petición exclusiva. En S ya hay datos, pero se necesita invalidar copias antes de modificar. En E la copia es única y limpia, así que se puede pasar localmente a M. Si otro núcleo tiene M, debe proporcionar el valor actualizado y cambiar de estado según la solicitud.
+a) Incorrecta. La memoria puede estar desactualizada y hay que conseguir el dato del propietario.
+c) Incorrecta. MESI introduce E precisamente para evitar esa transacción cuando ya se tiene exclusividad.
+Fuente: Apuntes de teoría de ArCo, tema 5, Transacciones MSI y MESI.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Describe cómo publicar datos X con una bandera listo Y. ¿Por qué la coherencia de cada variable no basta por sí sola? Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Leer X antes de comprobar Y y usarlo siempre aunque el modelo permita reordenar.
+b) Usar dos flags en la misma línea para hacer atómica la secuencia completa.
+c) Ordenar la escritura de X antes de publicar Y y la lectura de X después de observar Y.
+R: c
+E: La correcta es la c). El productor escribe X y publica Y con release. El consumidor lee Y con acquire y, al observar la publicación, puede leer X con el orden exigido por ese modelo. La coherencia por dirección no conecta automáticamente el orden de ambas variables.
+a) Incorrecta. Esa lectura puede adelantarse a la publicación y obtener un valor viejo.
+b) Incorrecta. Compartir línea no crea una relación de sincronización entre operaciones ordinarias.
+Fuente: Apuntes de teoría de ArCo, tema 5, Modelos de memoria, acquire y release.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Compara bus, crossbar, anillo y malla. Explica cuándo domina la latencia en una transferencia. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Contrastar grado de compartición, coste y saltos, y separar latencia fija de tiempo de transmisión.
+b) Elegir crossbar siempre porque el coste de conexiones no crece con N.
+c) Suponer que un enlace de alto ancho de banda elimina la latencia para mensajes diminutos.
+R: a
+E: La correcta es la a). Un bus comparte un canal. Un crossbar permite varias conexiones independientes con coste que crece aproximadamente como N². Un anillo recorre vecinos y una malla ofrece caminos locales en dos dimensiones con varios saltos. En T=L+tamaño/B, los tamaños muy inferiores a L·B están dominados por L, mientras que para grandes transferencias pesa más el ancho de banda.
+b) Incorrecta. Su coste es justo uno de sus límites a gran escala.
+c) Incorrecta. El coste fijo del inicio puede dominar aunque se transmitan muy pocos bytes.
+Fuente: Apuntes de teoría de ArCo, tema 5, Topologías y coste de transferencias.
+Verificación: comprobada
