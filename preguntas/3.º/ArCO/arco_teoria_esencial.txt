@@ -1,0 +1,769 @@
+% Preguntas originales para estudiar los temas 1–5. Práctica sin penalización.
+% La configuración de este banco es de estudio y no representa la del examen.
+@titulo: ArCo - Teoría esencial
+@preguntas: 10
+@penalizacion: 0
+
+T: 1 · Rendimiento y paralelismo
+P: Si un programa ejecuta la misma cantidad de instrucciones y tarda los mismos ciclos por instrucción, ¿qué ocurre al duplicar la frecuencia?
+a) Tarda la mitad.
+b) Tarda lo mismo.
+c) Tarda el doble.
+d) Necesita la mitad de ciclos.
+R: a
+E: La correcta es la a). El tiempo es instrucciones × ciclos por instrucción ÷ frecuencia. Con el doble de ciclos por segundo, el mismo trabajo acaba en la mitad de segundos.
+b) Incorrecta. La frecuencia cambia la duración de cada ciclo.
+c) Incorrecta. Al subir la frecuencia, hay más ciclos por segundo.
+d) Incorrecta. El número de instrucciones y el CPI fijan el total de ciclos.
+Fuente: Apuntes de teoría de ArCo, Tema 1, métricas de rendimiento.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: ¿Qué mide el IPC?
+a) Ciclos medios por instrucción.
+b) Instrucciones ejecutadas por segundo.
+c) Operaciones que admite cada instrucción vectorial.
+d) Instrucciones completadas por ciclo, en promedio.
+R: d
+E: La correcta es la d). IPC significa instrucciones por ciclo. Por ejemplo, completar 200 instrucciones en 100 ciclos da un IPC de 2.
+a) Incorrecta. Los ciclos por instrucción son el CPI.
+b) Incorrecta. Para pasar de instrucciones por ciclo a instrucciones por segundo hace falta la frecuencia.
+c) Incorrecta. La anchura vectorial mide cuántos datos puede procesar una instrucción vectorial.
+Fuente: Apuntes de teoría de ArCo, Tema 1, métricas de rendimiento.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: Un programa pasa el 25 % de su tiempo en una parte que seguirá tardando lo mismo. ¿Cuál es la aceleración máxima aunque el resto se vuelva instantáneo?
+a) 1,33×.
+b) Sin límite.
+c) 4×.
+d) 3×.
+R: c
+E: La correcta es la c). Por la ley de Amdahl, queda una cuarta parte del tiempo inicial. Si antes eran 100 segundos y ahora quedan 25, la aceleración es 100/25 = 4.
+a) Incorrecta. 1/0,75 correspondería a dejar intacto el 75 %.
+b) Incorrecta. El tiempo de la parte que sigue igual impone un límite.
+d) Incorrecta. El 75 % es la parte mejorable y el tiempo que queda es el 25 %.
+Fuente: Apuntes de teoría de ArCo, Tema 1, ley de Amdahl.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: ¿Cuál es un ejemplo de paralelismo a nivel de instrucciones (ILP)?
+a) Dos programas se turnan en un núcleo sin ejecutar nada a la vez.
+b) Un núcleo ejecuta dos sumas escalares independientes a la vez.
+c) Dos hilos distintos atienden dos peticiones.
+d) Una suma vectorial aplica la misma operación a ocho pares de números.
+R: b
+E: La correcta es la b). En ILP se solapan instrucciones independientes de un mismo flujo de ejecución.
+a) Incorrecta. Alternar programas sin solapar su ejecución es concurrencia sin ejecución paralela.
+c) Incorrecta. Ejecutar dos hilos corresponde a paralelismo a nivel de hilos, o TLP.
+d) Incorrecta. Repetir la misma operación en varios datos corresponde a paralelismo de datos, o DLP.
+Fuente: Apuntes de teoría de ArCo, Tema 1, clases de paralelismo.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: ¿Cuál de estas ideas describe la ley de Moore?
+a) El tiempo de cualquier programa se reduce a la mitad con cada generación.
+b) El número de transistores integrables en un chip crece aproximadamente de forma exponencial con el tiempo.
+c) La frecuencia de reloj se duplica automáticamente cada generación.
+d) La potencia por unidad de área permanece constante al reducir el tamaño de los transistores.
+R: b
+E: La correcta es la b). Moore describe una tendencia histórica del número de transistores. Más transistores pueden servir para más núcleos o más caché, entre otros usos.
+a) Incorrecta. El rendimiento de cada programa depende de la arquitectura y de la carga de trabajo.
+c) Incorrecta. La frecuencia depende de decisiones de diseño y límites de potencia y temperatura.
+d) Incorrecta. La densidad de potencia constante corresponde al escalado ideal de Dennard.
+Fuente: Apuntes de teoría de ArCo, Tema 1, Moore y escalado de Dennard.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: ¿Qué expresa el término dark silicon?
+a) Que el presupuesto de potencia impide activar simultáneamente parte del chip a pleno rendimiento.
+b) Que los transistores más pequeños dejan de conducir electricidad.
+c) Que la CPU no puede arrancar si la caché está vacía.
+d) Que la memoria principal tiene más latencia que los registros.
+R: a
+E: La correcta es la a). Con muchos transistores disponibles, mantener todos los bloques activos a la vez puede superar el límite de potencia o temperatura. Parte del chip queda apagada o infrautilizada.
+b) Incorrecta. Los transistores pequeños siguen funcionando dentro de su rango de diseño.
+c) Incorrecta. Una caché vacía se llena al acceder a memoria.
+d) Incorrecta. La diferencia de latencia entre memoria y registros es otro problema.
+Fuente: Apuntes de teoría de ArCo, Tema 1, power wall y dark silicon.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Un chip consume una potencia media de 40 W durante 3 segundos. ¿Cuánta energía emplea?
+a) 40 J.
+b) 13,3 J.
+c) 120 W.
+d) 120 J.
+R: d
+E: La correcta es la d). Un vatio equivale a un julio por segundo. La energía es potencia media × tiempo: 40 × 3 = 120 julios.
+a) Incorrecta. 40 es la potencia en vatios.
+b) Incorrecta. Dividir entre el tiempo no da la energía consumida.
+c) Incorrecta. El vatio mide potencia, mientras que la energía se expresa en julios.
+Fuente: Apuntes de teoría de ArCo, Tema 2, potencia frente a energía.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Si se duplica el voltaje y se mantienen fijas frecuencia, capacitancia y actividad, ¿cómo cambia la potencia dinámica en el modelo CMOS habitual?
+a) Se divide por 2.
+b) Permanece igual.
+c) Se multiplica por 4.
+d) Se multiplica por 2.
+R: c
+E: La correcta es la c). La potencia dinámica lleva un factor V². Al pasar de V a 2V, ese factor se multiplica por 2² = 4.
+a) Incorrecta. Aumentar el voltaje aumenta V².
+b) Incorrecta. Aunque la frecuencia siga igual, el voltaje sí ha cambiado.
+d) Incorrecta. Duplicar la frecuencia a voltaje constante sí duplicaría la potencia dinámica en ese modelo.
+Fuente: Apuntes de teoría de ArCo, Tema 2, potencia dinámica CMOS.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: ¿Qué origina la potencia estática de un circuito CMOS en el modelo del tema?
+a) El recuento de instrucciones completadas en cada ciclo.
+b) La energía acumulada durante toda la ejecución.
+c) Las corrientes de fuga aunque no haya conmutación.
+d) La carga y descarga de capacitancias al cambiar de estado.
+R: c
+E: La correcta es la c). Una corriente de fuga es una pequeña corriente que puede circular aun cuando el transistor debería bloquearla. Esa corriente contribuye al consumo estático mientras el circuito está alimentado.
+a) Incorrecta. Un recuento de instrucciones es una medida de actividad o rendimiento.
+b) Incorrecta. La energía acumulada depende de la potencia y del tiempo.
+d) Incorrecta. Cargar y descargar capacitancias durante los cambios de estado contribuye a la potencia dinámica.
+Fuente: Apuntes de teoría de ArCo, Tema 2, potencia estática y dinámica.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: El modo turbo usa 60 W durante 2 s. El modo base usa 35 W durante 4 s. ¿Cuál gasta menos energía en esa tarea?
+a) Base, porque usa menos vatios por segundo.
+b) Turbo, con 120 J frente a 140 J.
+c) Base, porque 35 W es menor que 60 W.
+d) Ambos gastan la misma energía.
+R: b
+E: La correcta es la b). Energía = potencia media × tiempo. Turbo gasta 60 × 2 = 120 J y base gasta 35 × 4 = 140 J.
+a) Incorrecta. La comparación de energía requiere julios, obtenidos multiplicando vatios por segundos.
+c) Incorrecta. El modo base tiene menor potencia, pero permanece activo el doble de tiempo.
+d) Incorrecta. Los productos potencia × tiempo son distintos.
+Fuente: Apuntes de teoría de ArCo, Tema 2, energía por tarea.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: ¿Para qué se usa el TDP de un procesador en el diseño del equipo?
+a) Para dimensionar la refrigeración según las condiciones que especifica el fabricante.
+b) Para conocer la energía exacta de cualquier programa.
+c) Para deducir cuántas instrucciones completa por ciclo.
+d) Para fijar el voltaje de cada transistor a partir de la frecuencia.
+R: a
+E: La correcta es la a). El TDP es una especificación de diseño térmico expresada en vatios. Sirve de referencia para elegir una solución de refrigeración.
+b) Incorrecta. La energía de un programa depende de su potencia durante la ejecución y de cuánto tarda.
+c) Incorrecta. Las instrucciones por ciclo dependen de la arquitectura y el programa.
+d) Incorrecta. El TDP por sí solo no permite calcular el voltaje.
+Fuente: Apuntes de teoría de ArCo, Tema 2, diseño térmico y TDP.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: La instrucción A escribe r1 y la instrucción B posterior lee ese valor de r1. ¿Qué dependencia hay?
+a) WAR, antidependencia.
+b) WAW, de salida.
+c) De control.
+d) RAW, de flujo de datos.
+R: d
+E: La correcta es la d). RAW significa lectura después de escritura. B necesita el valor que produce A para poder usar r1.
+a) Incorrecta. WAR es una escritura posterior que debe respetar una lectura anterior.
+b) Incorrecta. WAW aparece cuando las dos instrucciones escriben en el mismo destino.
+c) Incorrecta. Una dependencia de control indica si una instrucción se ejecuta según el resultado de un salto.
+Fuente: Apuntes de teoría de ArCo, Tema 3, dependencias RAW, WAR y WAW.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: ¿Quién decide durante la planificación estática qué operaciones ocupan los huecos de una palabra VLIW?
+a) El ROB, al retirar instrucciones.
+b) El predictor de saltos, después de cada salto.
+c) Las estaciones de reserva, cuando llegan los operandos.
+d) El compilador, antes de ejecutar el programa.
+R: d
+E: La correcta es la d). Una palabra VLIW agrupa operaciones que pueden ejecutarse en paralelo. El compilador elige el grupo respetando dependencias y recursos.
+a) Incorrecta. El ROB se encarga de conservar el orden de retirada en la ejecución dinámica.
+b) Incorrecta. El predictor anticipa el resultado o destino de un salto.
+c) Incorrecta. Las estaciones de reserva esperan operandos durante la ejecución dinámica.
+Fuente: Apuntes de teoría de ArCo, Tema 3, VLIW y planificación estática.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: En un grafo de Warren, A arranca en el ciclo 1 y A → C pesa 3. B arranca en el ciclo 3 y B → C pesa 2. Si hay una unidad libre, ¿cuándo puede empezar C como pronto?
+a) En el ciclo 4.
+b) En el ciclo 9.
+c) En el ciclo 5.
+d) En el ciclo 3.
+R: c
+E: La correcta es la c). El peso marca cuántos ciclos separan los comienzos. A deja listo su dato en 1+3 = 4 y B en 3+2 = 5. C necesita ambos y espera al máximo de los dos.
+a) Incorrecta. En el ciclo 4 solo está listo el dato de A.
+b) Incorrecta. Las esperas pueden solaparse, así que no se suman 4 y 5.
+d) Incorrecta. En el ciclo 3 siguen pendientes los dos requisitos.
+Fuente: Apuntes de teoría de ArCo, Tema 3, Warren, latencias y EET.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: En la planificación de Warren, dos operaciones listas compiten por un solo hueco y el criterio es priorizar el camino restante más largo. A tiene camino restante de 6 ciclos y B de 2. ¿Cuál se elige?
+a) Ninguna, hasta que tengan el mismo camino restante.
+b) A, porque dejarla esperando puede retrasar más el final del bloque.
+c) B, porque tiene menos trabajo por delante.
+d) Las dos, porque ya están listas.
+R: b
+E: La correcta es la b). Con este criterio se planifica primero la operación lista cuya cadena de sucesoras tarda más en terminar.
+a) Incorrecta. El algoritmo puede seleccionar una sin esperar a que sus prioridades coincidan.
+c) Incorrecta. Elegir el camino más corto aplica el criterio contrario al especificado.
+d) Incorrecta. Estar listas permite competir por el hueco, pero solo hay uno disponible.
+Fuente: Apuntes de teoría de ArCo, Tema 3, Warren y prioridades.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: ¿Cuál es un ejemplo de dependencia arrastrada por un bucle (loop-carried)?
+a) En a[i] = a[i-1] + 1, cada iteración usa el valor calculado por la anterior.
+b) En b[i] = a[i] + 1, con a y b separados, todas las iteraciones leen a sin escribirlo.
+c) Una operación lee dos registros constantes en todas las iteraciones.
+d) Un bucle tiene varias instrucciones aun cuando sus iteraciones son independientes.
+R: a
+E: La correcta es la a). Para obtener a[i], hace falta a[i-1]. A partir de la segunda iteración, ese valor lo produjo una iteración anterior.
+b) Incorrecta. Cada iteración escribe una posición de b distinta y toma sus datos de un array independiente.
+c) Incorrecta. Varias lecturas de valores que no cambian no generan una dependencia de datos entre iteraciones.
+d) Incorrecta. La cantidad de instrucciones no determina si una iteración necesita datos de otra.
+Fuente: Apuntes de teoría de ArCo, Tema 3, dependencias entre iteraciones.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: En un procesador que ejecuta fuera de orden con ROB, una instrucción joven termina antes que una antigua. ¿Cuál puede retirarse primero si la antigua sigue pendiente?
+a) La antigua se retira primero cuando esté lista.
+b) La joven se retira primero porque ya terminó.
+c) La de menor latencia se retira siempre primero.
+d) Se retiran por orden del número de registro destino.
+R: a
+E: La correcta es la a). El ROB guarda las instrucciones en orden de programa. Una joven puede completar la ejecución antes, pero espera para hacer commit, es decir, para retirar su resultado en el orden previsto.
+b) Incorrecta. Terminar la ejecución y hacer commit son pasos distintos.
+c) Incorrecta. La latencia influye en cuándo acaba, pero la posición en el ROB decide el orden de retirada.
+d) Incorrecta. El registro destino no determina la edad de la instrucción.
+Fuente: Apuntes de teoría de ArCo, Tema 4, ROB y commit.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: ¿Qué dependencia sigue existiendo aunque se renombren los registros?
+a) WAR, porque siempre se usa el mismo registro físico.
+b) WAW, porque dos escrituras nunca pueden usar destinos físicos distintos.
+c) Ninguna entre instrucciones reales.
+d) RAW, porque el consumidor necesita el valor producido.
+R: d
+E: La correcta es la d). Renombrar asigna registros físicos distintos a versiones de un nombre. La instrucción consumidora sigue necesitando el resultado de la instrucción productora.
+a) Incorrecta. Asignar un destino nuevo evita sobrescribir la versión que otra instrucción aún debe leer.
+b) Incorrecta. Las dos escrituras pueden recibir destinos físicos distintos.
+c) Incorrecta. El renombrado elimina dependencias por reutilizar nombres, pero conserva las de datos.
+Fuente: Apuntes de teoría de ArCo, Tema 4, renombrado de registros.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: ¿Para qué sirve una estación de reserva en Tomasulo?
+a) Para decidir el orden de retirada del programa.
+b) Para almacenar en memoria principal el resultado de todos los saltos.
+c) Para guardar operaciones pendientes hasta que tengan sus operandos y puedan ejecutarse.
+d) Para fijar las agrupaciones VLIW en el binario.
+R: c
+E: La correcta es la c). Una estación de reserva conserva la operación y los valores o etiquetas de los datos que espera. Cuando dispone de ellos, la operación puede competir por una unidad funcional.
+a) Incorrecta. En un diseño especulativo, el ROB gestiona la retirada en orden.
+b) Incorrecta. La predicción de saltos emplea estructuras de hardware dedicadas.
+d) Incorrecta. Agrupar operaciones VLIW es planificación estática del compilador.
+Fuente: Apuntes de teoría de ArCo, Tema 4, Tomasulo y estaciones de reserva.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: ¿Qué pasa con las instrucciones jóvenes ejecutadas por el camino incorrecto cuando se detecta un fallo de predicción?
+a) Se descartan también todas las instrucciones anteriores al salto.
+b) Se descartan y se reanuda la búsqueda de instrucciones por el camino correcto.
+c) Se retiran todas porque ya se ejecutaron.
+d) Se cambia el orden del programa para hacer correcta la predicción.
+R: b
+E: La correcta es la b). La especulación permite empezar trabajo antes de saber si hará falta. Al resolver mal un salto, se elimina el trabajo del camino incorrecto y se continúa desde la dirección correcta.
+a) Incorrecta. Las instrucciones anteriores al salto siguen siendo válidas en el caso descrito.
+c) Incorrecta. Un resultado del camino incorrecto no debe pasar al estado visible del programa.
+d) Incorrecta. El procesador conserva la semántica del programa.
+Fuente: Apuntes de teoría de ArCo, Tema 4, especulación y recuperación.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: ¿Puede un superescalar de dos vías tener un CPI medio de 1,5 en un programa real?
+a) Solo cuando se desactiva el ROB.
+b) Sí. Las esperas y dependencias pueden dejar huecos o ciclos sin completar instrucciones.
+c) No. Dos vías garantizan CPI = 0,5 siempre.
+d) No. El CPI nunca supera 1 en una CPU segmentada.
+R: b
+E: La correcta es la b). Dos vías indican una capacidad máxima. El CPI es ciclos totales divididos entre instrucciones completadas. Si hay muchas esperas, ese promedio puede superar 1.
+a) Incorrecta. Un ROB no elimina todos los ciclos improductivos.
+c) Incorrecta. 0,5 sería posible manteniendo dos instrucciones completadas por ciclo.
+d) Incorrecta. La segmentación no elimina fallos de caché ni pausas por dependencias.
+Fuente: Apuntes de teoría de ArCo, Tema 4, rendimiento superescalar.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: En MSI, ¿qué significa que una línea de caché se encuentre en M?
+a) Está modificada y esa caché tiene la única copia válida.
+b) Está limpia y puede haber copias en otras cachés.
+c) Está invalidada y no puede leerse.
+d) Tiene una copia exclusiva limpia.
+R: a
+E: La correcta es la a). M significa modificada. Esa caché conserva el dato actualizado y la memoria puede contener el anterior.
+b) Incorrecta. La copia limpia que puede compartirse es S.
+c) Incorrecta. I indica que la copia no es válida.
+d) Incorrecta. La copia exclusiva limpia tiene estado E en MESI.
+Fuente: Apuntes de teoría de ArCo, Tema 5, estados MSI y MESI.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Dos núcleos tienen la misma línea en S. Uno escribe en ella. ¿Cómo quedan después de la escritura con MSI por invalidación?
+a) Ambos quedan en M.
+b) El que escribe queda en I y el otro sigue en S.
+c) Ambos conservan S y actualizan sus copias.
+d) El que escribe queda en M y el otro queda en I.
+R: d
+E: La correcta es la d). Antes de escribir, el núcleo consigue permiso exclusivo invalidando las demás copias. Su copia modificada queda en M y la del otro núcleo pasa a I.
+a) Incorrecta. M exige una única copia válida.
+b) Incorrecta. El escritor conserva el bloque porque ahí realiza la escritura.
+c) Incorrecta. Mantener copias actualizadas en los demás núcleos sería otro tipo de protocolo.
+Fuente: Apuntes de teoría de ArCo, Tema 5, MSI por invalidación.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Dos hilos escriben variables diferentes que están en la misma línea de caché. ¿Por qué pueden invalidarse las copias mutuamente?
+a) Porque cada escritura obliga a vaciar la caché completa.
+b) Porque la caché nunca puede guardar dos variables juntas.
+c) Porque la coherencia se aplica por línea completa y causa falsa compartición.
+d) Porque los dos hilos están escribiendo la misma variable.
+R: c
+E: La correcta es la c). Una línea es el bloque de datos que controla el protocolo. Aunque cada hilo use una variable diferente, pedir permiso para escribir invalida la copia de toda la línea.
+a) Incorrecta. Se invalida la línea afectada, no todas las líneas de la caché.
+b) Incorrecta. Una línea suele contener varios datos contiguos.
+d) Incorrecta. Escribir y usar el mismo dato sería compartición verdadera.
+Fuente: Apuntes de teoría de ArCo, Tema 5, falsa compartición.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: ¿Qué distingue a SMT del multihilo que alterna hilos completos por ciclo?
+a) SMT solo cambia al otro hilo al resolver un salto.
+b) SMT obliga a que los hilos ejecuten la misma instrucción.
+c) SMT puede emitir instrucciones de distintos hilos en el mismo ciclo.
+d) SMT requiere un núcleo distinto para cada hilo.
+R: c
+E: La correcta es la c). SMT significa multihilo simultáneo. Un mismo núcleo con varias vías puede repartir las oportunidades de emisión del ciclo entre varios hilos.
+a) Incorrecta. El reparto de oportunidades no depende solo de los saltos.
+b) Incorrecta. Las instrucciones pueden proceder de flujos diferentes.
+d) Incorrecta. Varios hilos pueden compartir un núcleo SMT.
+Fuente: Apuntes de teoría de ArCo, Tema 5, multihilo y SMT.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: ¿Qué pregunta responde la coherencia de caché?
+a) Cómo se decide qué hilo recibe la CPU en el sistema operativo.
+b) Qué valores pueden observar los núcleos para una misma dirección y en qué orden ven sus escrituras.
+c) Qué orden puede observarse entre operaciones de direcciones distintas en todo el programa.
+d) Cuántos ciclos tarda una instrucción en jubilarse.
+R: b
+E: La correcta es la b). La coherencia trata cada dirección y hace que sus escrituras tengan un orden común para los núcleos.
+a) Incorrecta. La selección de hilos del sistema operativo es planificación.
+c) Incorrecta. El orden observable de las operaciones entre direcciones distintas corresponde al modelo de consistencia.
+d) Incorrecta. El tiempo de retirada depende de la ejecución y sus recursos.
+Fuente: Apuntes de teoría de ArCo, Tema 5, coherencia frente a consistencia.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: Verdadero o falso. Dos programas con el mismo IPC tienen necesariamente el mismo tiempo de ejecución.
+a) Verdadero
+b) Falso
+R: b
+E: La correcta es la b). El tiempo es instrucciones ÷ (IPC × frecuencia). Pueden ejecutar cantidades distintas de instrucciones o usar frecuencias distintas.
+a) Incorrecta. El IPC solo expresa instrucciones por ciclo. También influyen cuántas instrucciones hay y la frecuencia.
+Fuente: Apuntes de teoría de ArCo, tema 1, IPC, CPI y tiempo.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: Verdadero o falso. Si el 80 % del tiempo inicial se acelera 4 veces, el programa entero se acelera 2,5 veces.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). El tiempo nuevo relativo es 0,20 + 0,80/4 = 0,40. Dividir el tiempo inicial entre ese valor da 1/0,40 = 2,5.
+b) Incorrecta. Para negar el resultado habría que cambiar la fracción afectada o el factor 4. Con los datos dados, el tiempo nuevo es el 40 %.
+Fuente: Apuntes de teoría de ArCo, tema 1, Ley de Amdahl.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: Verdadero o falso. Si una ejecución tarda 20 s y otra 15 s, la segunda consigue una aceleración de 1,33× respecto a la primera.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). La aceleración se calcula como tiempo anterior dividido por tiempo nuevo: 20/15 ≈ 1,33. La reducción de tiempo es del 25 %, que es otra magnitud.
+b) Incorrecta. El 25 % de reducción describe tiempo ahorrado. El factor de aceleración se calcula como 20/15.
+Fuente: Apuntes de teoría de ArCo, tema 1, Métricas de rendimiento.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: Verdadero o falso. Una máquina MIMD obliga a todos los núcleos a ejecutar la misma instrucción en cada ciclo.
+a) Verdadero
+b) Falso
+R: b
+E: La correcta es la b). MIMD admite varios flujos de instrucciones y de datos. Aplicar una misma instrucción a varios datos corresponde a SIMD.
+a) Incorrecta. Ejecutar la misma instrucción sobre datos distintos corresponde a SIMD.
+Fuente: Apuntes de teoría de ArCo, tema 1, Taxonomía de Flynn.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: Verdadero o falso. Comparar procesadores solo por frecuencia puede dar un orden distinto al que da medir el tiempo del mismo programa.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). Un reloj más alto acorta los ciclos, pero la otra máquina puede necesitar menos ciclos por instrucción o ejecutar menos instrucciones.
+b) Incorrecta. La frecuencia solo determina la duración del ciclo. El tiempo total también cuenta los ciclos necesarios.
+Fuente: Apuntes de teoría de ArCo, tema 1, Métricas de rendimiento.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: Verdadero o falso. Según el escalado ideal de Dennard, reducir dimensiones y voltaje permitía elevar la densidad de transistores sin elevar la densidad de potencia.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). El consumo por transistor bajaba al reducir su tamaño y voltaje. En el modelo ideal, eso compensaba el mayor número de transistores por área.
+b) Incorrecta. El escalado ideal reduce el consumo por transistor. Eso permite aumentar su densidad sin subir la densidad de potencia.
+Fuente: Apuntes de teoría de ArCo, tema 1, Escalado de Dennard.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: Verdadero o falso. Si un núcleo pasa del 90 % al 95 % de aciertos de caché, todos los programas tardarán exactamente la mitad.
+a) Verdadero
+b) Falso
+R: b
+E: La correcta es la b). La tasa de fallos baja del 10 % al 5 %, pero solo cambia la parte del tiempo causada por estos fallos. El resto del programa sigue consumiendo ciclos.
+a) Incorrecta. Reducir a la mitad la tasa de fallos no reduce a la mitad el tiempo de las instrucciones ajenas a esos fallos.
+Fuente: Apuntes de teoría de ArCo, tema 1, Memory wall y tiempo de ejecución.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: Verdadero o falso. Una segmentación que aumenta el ritmo de finalización tiene que reducir también la latencia de cada instrucción.
+a) Verdadero
+b) Falso
+R: b
+E: La correcta es la b). Solapar etapas de varias instrucciones mejora cuántas acaban por unidad de tiempo. Una instrucción individual puede seguir tardando lo mismo, o más si hay sobrecostes de las etapas.
+a) Incorrecta. Acabar instrucciones más a menudo no implica que cada una tarde menos en atravesar todas las etapas.
+Fuente: Apuntes de teoría de ArCo, tema 1, Segmentación y rendimiento.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Verdadero o falso. Si el voltaje baja a 0,9 veces el original, la potencia dinámica baja un 19 %, manteniendo fijas las demás variables.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). El factor de potencia dinámica es 0,9² = 0,81. Queda el 81 % del valor inicial y se reduce un 19 %.
+b) Incorrecta. El 10 % de reducción del voltaje se aplica dos veces, porque el término es V².
+Fuente: Apuntes de teoría de ArCo, tema 2, Potencia dinámica CMOS.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Verdadero o falso. El clock gating, que corta el reloj de un bloque inactivo, elimina necesariamente su corriente de fuga.
+a) Verdadero
+b) Falso
+R: b
+E: La correcta es la b). Dejar de enviar el reloj reduce la conmutación y parte del consumo dinámico. Un bloque que sigue alimentado puede conservar corrientes de fuga.
+a) Incorrecta. Detener la conmutación del reloj deja el bloque alimentado. Las fugas pueden continuar.
+Fuente: Apuntes de teoría de ArCo, tema 2, Clock gating y power gating.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Verdadero o falso. Para una tarea idéntica, pasar de 50 W durante 4 s a 30 W durante 7 s reduce la energía.
+a) Verdadero
+b) Falso
+R: b
+E: La correcta es la b). La primera ejecución gasta 50 × 4 = 200 J y la segunda 30 × 7 = 210 J. La segunda tiene menor potencia media, pero consume más energía en total.
+a) Incorrecta. La ejecución larga da 210 J pese a usar solo 30 W. El caso de 50 W da 200 J.
+Fuente: Apuntes de teoría de ArCo, tema 2, Energía por tarea.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Verdadero o falso. Si voltaje y frecuencia se reducen ambos a la mitad con igual actividad y capacitancia, la potencia dinámica queda en un octavo.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). El voltaje aporta un factor (1/2)² y la frecuencia otro 1/2. Al multiplicarlos se obtiene 1/8.
+b) Incorrecta. El factor de voltaje es un cuarto y el de frecuencia un medio. Hay que aplicar ambos factores.
+Fuente: Apuntes de teoría de ArCo, tema 2, Potencia dinámica CMOS.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Verdadero o falso. Si todo tarda el doble al reducir la frecuencia a la mitad a voltaje constante, la energía dinámica de la tarea se conserva en el modelo ideal.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). Con igual actividad y capacitancia, la potencia dinámica se divide por dos y el tiempo se duplica. El producto P × t conserva su valor. El componente estático puede cambiar la energía total.
+b) Incorrecta. El ahorro de potencia dinámica se compensa con la duración doble bajo los supuestos dados.
+Fuente: Apuntes de teoría de ArCo, tema 2, Potencia y energía dinámica.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Verdadero o falso. El TDP es una medida en julios de lo que gasta una CPU en una hora.
+a) Verdadero
+b) Falso
+R: b
+E: La correcta es la b). El TDP se expresa en vatios y orienta el diseño de la refrigeración. La energía de una hora se calcula a partir de la potencia real a lo largo de esa hora.
+a) Incorrecta. Los julios miden energía. El TDP es una especificación térmica expresada en vatios.
+Fuente: Apuntes de teoría de ArCo, tema 2, TDP y unidades.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Verdadero o falso. Un procesador puede tener potencia estática aunque no esté ejecutando instrucciones.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). Mientras esté alimentado puede haber corrientes de fuga. La conmutación de transistores explica el componente dinámico del modelo.
+b) Incorrecta. Hay corrientes de fuga mientras el circuito está alimentado, aunque no esté conmutando por instrucciones.
+Fuente: Apuntes de teoría de ArCo, tema 2, Potencia estática.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Verdadero o falso. Reducir los accesos a DRAM puede ahorrar energía incluso cuando se ejecuta el mismo número de operaciones aritméticas.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). Mover datos desde memoria consume energía. Reutilizarlos en almacenamiento cercano puede reducir ese movimiento sin cambiar el trabajo aritmético.
+b) Incorrecta. El coste total también incluye transferencias de datos. No depende solo del número de cálculos.
+Fuente: Apuntes de teoría de ArCo, tema 2, Energía de cómputo y movimiento de datos.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Verdadero o falso. Cuando A lee un registro y B posterior lo escribe, aparece una dependencia WAW entre esas dos operaciones sobre ese registro.
+a) Verdadero
+b) Falso
+R: b
+E: La correcta es la b). Es WAR: una escritura posterior debe respetar una lectura anterior. WAW requiere dos escrituras al mismo destino.
+a) Incorrecta. La primera operación lee. Para que hubiera WAW, la primera también tendría que escribir.
+Fuente: Apuntes de teoría de ArCo, tema 3, Dependencias de datos.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Verdadero o falso. Si A y B escriben el mismo nombre de registro, renombrarlas hacia destinos físicos distintos puede eliminar el conflicto WAW durante la ejecución.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). WAW es escritura seguida de escritura al mismo nombre. Versiones físicas distintas permiten mantener ambos resultados y retirar en orden los cambios visibles.
+b) Incorrecta. Separar las dos escrituras evita que se estorben por usar el mismo destino físico.
+Fuente: Apuntes de teoría de ArCo, tema 3, Dependencias de nombre.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Verdadero o falso. Si A comienza en el ciclo 4 y una arista A → B impone 2 ciclos entre comienzos, B puede empezar en el ciclo 5.
+a) Verdadero
+b) Falso
+R: b
+E: La correcta es la b). Debe cumplirse comienzo(B) ≥ comienzo(A) + 2. El primer ciclo permitido por esa arista es el 6.
+a) Incorrecta. Del ciclo 4 al 5 solo pasa un ciclo. La arista exige dos.
+Fuente: Apuntes de teoría de ArCo, tema 3, Grafos de dependencias y latencias.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Verdadero o falso. Un arco A → C de peso 2 es redundante si el mismo grafo obliga además a A → B con peso 2 y B → C con peso 3.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). El camino a través de B ya obliga a separar A y C al menos 2+3 = 5 ciclos. Cumplir esa separación garantiza también la de 2.
+b) Incorrecta. El camino alternativo ya impone más separación que la arista directa.
+Fuente: Apuntes de teoría de ArCo, tema 3, Preparación del grafo de Warren.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Verdadero o falso. Si dos operaciones están listas, se pueden colocar juntas en el mismo ciclo aunque ambas necesiten la única unidad de memoria disponible.
+a) Verdadero
+b) Falso
+R: b
+E: La correcta es la b). Estar lista significa que la operación puede respetar sus dependencias. También debe quedar un recurso que la pueda ejecutar en ese ciclo.
+a) Incorrecta. Tener listos los datos no crea otra unidad de memoria en ese ciclo.
+Fuente: Apuntes de teoría de ArCo, tema 3, Planificación por listas, recursos.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Verdadero o falso. En un calendario ASAP/ALAP calculado con el mismo plazo, un nodo con ASAP = 2 y ALAP = 5 tiene una holgura de 3 ciclos.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). ASAP es el ciclo más temprano y ALAP el más tardío en ese cálculo. La holgura es ALAP − ASAP = 3.
+b) Incorrecta. De 2 a 5 hay tres ciclos de margen. No se cuentan ambos extremos como cuatro retrasos.
+Fuente: Apuntes de teoría de ArCo, tema 3, ASAP, ALAP y holgura.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Verdadero o falso. Desenrollar un bucle elimina todas las dependencias entre sus iteraciones.
+a) Verdadero
+b) Falso
+R: b
+E: La correcta es la b). Desenrollar pone varias iteraciones en un bloque mayor. Eso da más instrucciones para planificar, pero una iteración que necesita el resultado de otra sigue teniendo esa dependencia.
+a) Incorrecta. Si una iteración consume un resultado de la anterior, repetir el cuerpo no suprime ese consumo.
+Fuente: Apuntes de teoría de ArCo, tema 3, Desenrollado y dependencias.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Verdadero o falso. Si se adelanta una actualización incondicional del registro base de p a p+8 por delante de una carga que usaba 0(p), el desplazamiento debe ser −8 para conservar la dirección, suponiendo que el movimiento sea legal.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). La carga pasa a usar la nueva base p+8. Sumando −8 sigue accediendo a p, que era la dirección original.
+b) Incorrecta. Con la base adelantada, mantener el desplazamiento cero movería el acceso ocho bytes.
+Fuente: Apuntes de teoría de ArCo, tema 3, Warren, ajuste de desplazamientos.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: Verdadero o falso. Si todas las estaciones de reserva útiles para una operación están ocupadas, un diseño que exige reservar una en issue puede detener esa emisión.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). Issue asigna espacio a la operación. Si el recurso requerido no está disponible, hay una parada estructural aunque la instrucción ya se haya decodificado.
+b) Incorrecta. No tener datos pendientes no basta en issue. También hace falta espacio para alojar la operación.
+Fuente: Apuntes de teoría de ArCo, tema 4, Etapas, recursos y estaciones de reserva.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: Verdadero o falso. Al recibir el resultado de una instrucción en Tomasulo, una dependiente puede reconocerlo por la etiqueta sin esperar necesariamente al commit de la productora.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). El resultado se reenvía con su etiqueta a las estaciones que lo esperan. Commit es la retirada en orden, que puede suceder más tarde.
+b) Incorrecta. La etiqueta permite entregar el dato en la fase de resultado. Commit cumple otra función.
+Fuente: Apuntes de teoría de ArCo, tema 4, Tomasulo, difusión de resultados y ROB.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: Verdadero o falso. Si una instrucción tiene una excepción anotada en un ROB con excepciones precisas, la excepción se atiende en cuanto acaba su ejecución, aunque queden instrucciones anteriores pendientes.
+a) Verdadero
+b) Falso
+R: b
+E: La correcta es la b). Se atiende cuando alcanza la cabeza del ROB. Así las anteriores han quedado confirmadas y las posteriores no han cambiado el estado arquitectónico.
+a) Incorrecta. Atenderla al terminar podría dejar efectos anteriores todavía pendientes y romper la precisión.
+Fuente: Apuntes de teoría de ArCo, tema 4, ROB, excepciones precisas.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: Verdadero o falso. Si hay un salto en el 20 % de las instrucciones, falla el 10 % de esos saltos y cada fallo cuesta 10 ciclos, la penalización media es de 0,2 ciclos por instrucción.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). Por cada instrucción se esperan 0,20 × 0,10 = 0,02 fallos. Multiplicar por 10 ciclos por fallo da 0,2 ciclos por instrucción.
+b) Incorrecta. La frecuencia de saltos pondera la tasa de fallos. El producto por 10 da 0,2.
+Fuente: Apuntes de teoría de ArCo, tema 4, Predicción, coste medio en CPI.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: Verdadero o falso. El BTB sirve principalmente para recordar qué resultado tendrá una suma cuando se ejecute.
+a) Verdadero
+b) Falso
+R: b
+E: La correcta es la b). El Branch Target Buffer guarda destinos de saltos asociados a sus direcciones. Ayuda a determinar qué instrucción buscar a continuación.
+a) Incorrecta. Los resultados aritméticos se gestionan con registros y mecanismos de reenvío. El BTB guarda destinos.
+Fuente: Apuntes de teoría de ArCo, tema 4, Branch Target Buffer.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: Verdadero o falso. Un contador saturado de dos bits en el estado fuertemente tomado cambia su predicción a no tomado tras una única salida del bucle.
+a) Verdadero
+b) Falso
+R: b
+E: La correcta es la b). Una salida lo mueve a débilmente tomado. Su predicción sigue siendo tomado hasta que otro resultado consecutivo contrario lo lleve al grupo no tomado.
+a) Incorrecta. El contador sigue prediciendo tomado en el estado débilmente tomado.
+Fuente: Apuntes de teoría de ArCo, tema 4, Predictor de dos bits.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: Verdadero o falso. Una carga posterior puede adelantarse sin comprobaciones a una escritura anterior cuya dirección todavía es desconocida.
+a) Verdadero
+b) Falso
+R: b
+E: La correcta es la b). Las dos podrían referirse a la misma dirección. El hardware necesita esperar o especular con un mecanismo que detecte y recupere una lectura incorrecta.
+a) Incorrecta. Sin conocer la dirección, no se puede descartar que la lectura necesite el dato escrito.
+Fuente: Apuntes de teoría de ArCo, tema 4, Desambiguación de memoria.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: Verdadero o falso. Un superescalar fuera de orden puede ejecutar una operación independiente mientras otra espera un dato lento, si hay recursos libres.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). La planificación dinámica selecciona operaciones cuyos operandos están listos. El orden de ejecución puede cambiar y la retirada puede conservar el orden del programa.
+b) Incorrecta. La operación independiente puede empezar cuando sus datos y unidad están disponibles, aunque tenga por delante otra pendiente.
+Fuente: Apuntes de teoría de ArCo, tema 4, Planificación dinámica.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Verdadero o falso. Un sistema NUMA con memoria compartida permite acceder a memoria remota aunque ese acceso suela tardar más que uno local.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). Los procesadores ven un espacio de direcciones compartido. La latencia depende del nodo donde resida el dato, de ahí el nombre de acceso no uniforme.
+b) Incorrecta. NUMA significa acceso con tiempos no uniformes, no memoria inaccesible desde otros nodos.
+Fuente: Apuntes de teoría de ArCo, tema 5, UMA y NUMA.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Verdadero o falso. Una línea MSI en estado S debe escribirse a memoria al expulsarse porque siempre contiene modificaciones pendientes.
+a) Verdadero
+b) Falso
+R: b
+E: La correcta es la b). S es una copia limpia. La memoria conserva el mismo dato, por lo que desechar esa copia no requiere escribir el bloque de vuelta.
+a) Incorrecta. S es limpia. La memoria ya tiene el mismo contenido y no requiere escritura de vuelta.
+Fuente: Apuntes de teoría de ArCo, tema 5, MSI, expulsión de líneas.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Verdadero o falso. En MSI, si un núcleo lee una línea que otra caché tiene en M, el valor que debe recibir es el actualizado de la caché propietaria.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). M indica que la caché tiene la copia modificada. La memoria puede contener el valor anterior, de modo que la caché propietaria debe suministrar el dato actualizado según el protocolo.
+b) Incorrecta. La copia en M es la vigente. Leer de una memoria desactualizada devolvería el valor anterior.
+Fuente: Apuntes de teoría de ArCo, tema 5, MSI, lectura de una línea modificada.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Verdadero o falso. MESI permite que una caché pase de E a M en una escritura local sin invalidar otras copias, porque E indica que no las hay.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). E significa exclusivo y limpio. Como solo esa caché tiene una copia válida, puede modificarla y pasar a M sin pedir que otras copias se invaliden.
+b) Incorrecta. En E no hay a quién invalidar, y por eso la transición local a M evita ese tráfico.
+Fuente: Apuntes de teoría de ArCo, tema 5, MESI, estado exclusivo.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Verdadero o falso. El snooping de un bus compartido escala sin aumentar la presión sobre el medio conforme se añaden núcleos que generan tráfico.
+a) Verdadero
+b) Falso
+R: b
+E: La correcta es la b). Las transacciones compiten por un medio común y las cachés deben observar las que les conciernen. Un directorio puede enviar mensajes a quienes tienen copia.
+a) Incorrecta. Añadir emisores al medio compartido puede aumentar la contención del bus.
+Fuente: Apuntes de teoría de ArCo, tema 5, Snooping y directorios.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Verdadero o falso. Si dos variables sufren falsa compartición, colocarlas en líneas de caché distintas puede eliminar esas invalidaciones cruzadas.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). Las dos variables dejan de pertenecer a la misma unidad de coherencia. Escribir una ya no obliga a invalidar por esa causa la línea que contiene la otra.
+b) Incorrecta. Con dos líneas distintas, la invalidación de una deja de afectar a la otra por ese motivo.
+Fuente: Apuntes de teoría de ArCo, tema 5, Falsa compartición.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Verdadero o falso. Con una caché coherente, un contador compartido se puede incrementar sin perder actualizaciones mediante una lectura y una escritura ordinarias por hilo.
+a) Verdadero
+b) Falso
+R: b
+E: La correcta es la b). Dos hilos pueden leer el mismo valor y escribir ambos el mismo incremento. La coherencia no hace atómica la secuencia completa, que requiere sincronización.
+a) Incorrecta. La coherencia ordena escrituras, pero no impide que dos hilos lean el mismo valor antes de incrementar.
+Fuente: Apuntes de teoría de ArCo, tema 5, Coherencia y operaciones atómicas.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Verdadero o falso. En el multihilo de grano fino clásico se cambia con frecuencia de hilo entre ciclos para cubrir esperas, incluso cuando un hilo podría seguir emitiendo.
+a) Verdadero
+b) Falso
+R: a
+E: La correcta es la a). El modelo intercala instrucciones de distintos hilos ciclo a ciclo, habitualmente eligiendo uno que esté listo. El grano grueso cambia ante esperas largas.
+b) Incorrecta. Esperar a una parada larga para cambiar de hilo describe el grano grueso, no el fino.
+Fuente: Apuntes de teoría de ArCo, tema 5, Multihilo de grano fino y grueso.
+Verificación: comprobada
