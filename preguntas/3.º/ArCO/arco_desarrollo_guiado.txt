@@ -1,0 +1,245 @@
+% Preguntas originales. Redacta primero y usa la explicación como respuesta modelo.
+% La aplicación puntúa la elección del enfoque. La redacción se autocorrige.
+@titulo: ArCo - Desarrollo guiado
+@preguntas: 2
+@penalizacion: 0
+
+T: 1 · Rendimiento y paralelismo
+P: Compara ILP, DLP y TLP. Da una arquitectura y una aplicación de ejemplo para cada uno. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Operaciones de un hilo, datos de una misma operación y varios hilos, respectivamente.
+b) ILP y TLP son equivalentes si ambos usan más de una unidad funcional.
+c) Un multicore solo explota DLP porque tiene varios núcleos.
+R: a
+E: La correcta es la a). ILP permite solapar instrucciones independientes de un hilo, como dos sumas escalares en un superescalar. DLP aplica la misma operación a varios datos, como un procesador vectorial al ajustar varios píxeles de una imagen. TLP ejecuta varios hilos, por ejemplo un multicore que atiende peticiones web concurrentes.
+b) Incorrecta. El criterio es si las instrucciones proceden de uno o de varios hilos, aunque compartan unidades.
+c) Incorrecta. Los núcleos pueden ejecutar flujos distintos. Si corren varios hilos de una aplicación están explotando TLP.
+Fuente: Apuntes de teoría de ArCo, tema 1, Tipos de paralelismo.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: Explica la ley de Amdahl. Ilústrala con un programa del que se puede acelerar el 75 % por un factor 3. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Multiplicar el tiempo de ambas partes por 1/3.
+b) Separar el tiempo inicial en las partes afectada y no afectada y calcular ambas contribuciones.
+c) Promediar linealmente los factores de aceleración ponderando cada parte.
+R: b
+E: La correcta es la b). Si una fracción F se acelera S veces, la aceleración total es 1/((1−F)+F/S). Aquí el tiempo relativo queda en 0,25 + 0,75/3 = 0,50, así que se acelera 2 veces. Incluso con aceleración infinita de esa parte, el 25 % restante limita la mejora a 4 veces.
+a) Incorrecta. El factor 3 se aplica solo al 75 % del tiempo original.
+c) Incorrecta. Se suman tiempos, no factores. Un promedio 0,25×1 + 0,75×3 daría un resultado erróneo.
+Fuente: Apuntes de teoría de ArCo, tema 1, Ley de Amdahl.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: Explica por qué el power wall impulsó el uso de varios núcleos e indica cuándo no se aprovecha bien esa elección. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Duplicar núcleos siempre reduce a la mitad el tiempo incluso en código secuencial.
+b) El límite térmico significa que se agotó el número de transistores fabricables.
+c) Subir voltaje y frecuencia encarece la refrigeración, y varios núcleos ayudan si hay trabajo paralelo.
+R: c
+E: La correcta es la c). Con más frecuencia se conmuta más a menudo, y aumentar el voltaje eleva la potencia dinámica con V². La disipación limita ese camino. Repartir trabajo entre núcleos permite aumentar la productividad sin depender solo de subir el reloj. Un tramo estrictamente secuencial apenas aprovecha los núcleos extra, y la comunicación añade coste.
+a) Incorrecta. Un solo hilo con trabajo dependiente no se reparte automáticamente entre núcleos.
+b) Incorrecta. La limitación es cuántos recursos se pueden alimentar y refrigerar bajo ciertas condiciones, no cuántos se pueden fabricar.
+Fuente: Apuntes de teoría de ArCo, tema 1, Power wall, multicore y Amdahl.
+Verificación: comprobada
+---
+T: 1 · Rendimiento y paralelismo
+P: Compara latencia y productividad usando como ejemplo una tubería de cinco etapas que acepta una instrucción por ciclo. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) La latencia es el tiempo de una instrucción. La productividad es cuántas finalizan por unidad de tiempo.
+b) Si finaliza una por ciclo, cada instrucción tiene latencia de un ciclo.
+c) La productividad es siempre una instrucción cada cinco ciclos.
+R: a
+E: La correcta es la a). Con cinco etapas de un ciclo, una instrucción que no se detiene tarda cinco ciclos en recorrerlas. Tras llenar la tubería, puede terminar una por ciclo porque varias instrucciones ocupan etapas distintas. Los conflictos pueden reducir esa productividad.
+b) Incorrecta. Confunde la separación entre finalizaciones consecutivas con el tiempo que una instrucción pasa dentro de la tubería.
+c) Incorrecta. Las etapas pueden trabajar simultáneamente sobre instrucciones distintas.
+Fuente: Apuntes de teoría de ArCo, tema 1, Segmentación y rendimiento.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Distingue potencia de energía y explica cómo dos modos con distinta potencia pueden gastar la misma energía. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) El modo de menos vatios siempre gasta menos energía.
+b) La potencia mide ritmo de consumo y la energía integra ese consumo durante la ejecución.
+c) La energía se calcula dividiendo la potencia por la duración.
+R: b
+E: La correcta es la b). La potencia se mide en W, equivalentes a J/s. La energía se mide en J y, con potencia media, vale P×t. Un modo a 60 W durante 2 s y otro a 30 W durante 4 s gastan 120 J los dos. La potencia sigue importando para dimensionar la refrigeración.
+a) Incorrecta. Puede tardar más y compensar el ahorro de potencia, como en el ejemplo.
+c) Incorrecta. El análisis de unidades da J/s². Hay que multiplicar vatios por segundos para obtener julios.
+Fuente: Apuntes de teoría de ArCo, tema 2, Potencia, energía y refrigeración.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Explica potencia dinámica y estática en CMOS y qué efecto tiene reducir el voltaje a igual frecuencia en el modelo dinámico. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Ambas potencias desaparecen cuando los transistores dejan de conmutar.
+b) La potencia dinámica baja un 20 % porque es proporcional directamente al voltaje.
+c) Capacitancias que conmutan frente a corrientes de fuga, con dependencia cuadrática de la potencia dinámica respecto a V.
+R: c
+E: La correcta es la c). La dinámica procede de cargar y descargar capacitancias y se aproxima por αCV²f. α mide actividad, C capacitancia y f frecuencia. La estática se asocia a fugas y se aproxima por VI de fuga. Con las demás variables dinámicas fijas, bajar V al 80 % deja la potencia dinámica al 64 %.
+a) Incorrecta. Las fugas pueden seguir existiendo con el circuito alimentado.
+b) Incorrecta. A igual actividad, capacitancia y frecuencia, es proporcional a V².
+Fuente: Apuntes de teoría de ArCo, tema 2, Modelo de potencia CMOS.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: Compara DVFS, clock gating y power gating. Da un caso de uso para cada técnica. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Ajustar tensión y frecuencia, parar el reloj, y cortar la alimentación, respectivamente.
+b) Clock gating y power gating son dos nombres del mismo mecanismo.
+c) DVFS siempre reduce el tiempo de ejecución al bajar frecuencia.
+R: a
+E: La correcta es la a). DVFS adapta frecuencia y voltaje a la demanda, por ejemplo con poca carga. Clock gating detiene el reloj de una unidad momentáneamente ociosa para reducir conmutación. Power gating corta alimentación a un bloque inactivo para reducir también fugas, pero hay un coste de reactivación y puede ser necesario preservar estado.
+b) Incorrecta. Parar el reloj y cortar la alimentación actúan sobre causas diferentes del consumo.
+c) Incorrecta. Una frecuencia menor alarga los ciclos y puede hacer que la tarea tarde más.
+Fuente: Apuntes de teoría de ArCo, tema 2, Técnicas de reducción de potencia.
+Verificación: comprobada
+---
+T: 2 · Potencia y energía
+P: ¿Por qué importa la localidad de datos para ahorrar energía? Da un ejemplo de cambio que mantenga los cálculos. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Mover los datos una y otra vez a DRAM mejora la localidad temporal.
+b) Reutilizar datos cercanos reduce movimientos hacia memorias más lejanas.
+c) La localidad solo ahorra energía si elimina operaciones aritméticas.
+R: b
+E: La correcta es la b). Leer de DRAM necesita transferir datos y suele costar más energía que reutilizar datos en caché o registros. Procesar una matriz por bloques puede mantener cada parte activa en caché y evitar recargas. El número de operaciones aritméticas puede ser el mismo aunque cambie la energía.
+a) Incorrecta. La localidad temporal consiste en reutilizar pronto un dato, lo que permite conservarlo en un nivel cercano.
+c) Incorrecta. Mover datos también consume energía. Mejorar su reutilización reduce ese coste aunque se hagan las mismas operaciones.
+Fuente: Apuntes de teoría de ArCo, tema 2, Energía del movimiento de datos y localidad.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Compara un VLIW con un superescalar fuera de orden y explica qué ocurre ante una latencia inesperada. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) El ROB de un VLIW clásico decide qué operaciones se empaquetan al ejecutar el binario.
+b) El superescalar fuera de orden ejecuta siempre las instrucciones en orden y solo cambia cómo se escribe el código.
+c) El compilador fija grupos en VLIW. El superescalar fuera de orden selecciona operaciones listas durante la ejecución.
+R: c
+E: La correcta es la c). En VLIW el compilador agrupa operaciones independientes respetando recursos y latencias previstas. El superescalar fuera de orden usa hardware para detectar qué operaciones pueden avanzar. Si una carga tarda más por un fallo de caché, este puede avanzar con trabajo independiente cuando hay recursos. El VLIW depende del calendario estático y de los mecanismos que el diseño concreto tenga para gestionar esperas.
+a) Incorrecta. Los grupos de operaciones ya están definidos en el código generado por el compilador.
+b) Incorrecta. Ese diseño puede ejecutar fuera de orden y luego retirar en orden.
+Fuente: Apuntes de teoría de ArCo, tema 3, VLIW frente a superescalar.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Explica RAW, WAR y WAW usando pares de accesos a un mismo registro e indica cuáles se resuelven renombrando. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Escribir→leer, leer→escribir y escribir→escribir, en ese orden. El renombrado resuelve WAR y WAW de registros.
+b) Renombrar elimina RAW porque cada instrucción tiene un registro distinto.
+c) WAR es el caso en que ambas instrucciones escriben.
+R: a
+E: La correcta es la a). RAW ocurre si A escribe r1 y B lee el valor de A. B necesita ese resultado. En WAR, A lee r1 y B quiere sobrescribirlo. En WAW, ambas escriben r1 y debe prevalecer la segunda. Asignar nombres físicos distintos mantiene las versiones en WAR y WAW, y la consumidora RAW conserva el vínculo con su productora.
+b) Incorrecta. Cambiar el lugar donde se guarda el resultado no lo crea antes de que su productora termine.
+c) Incorrecta. Dos escrituras sobre el mismo destino forman WAW. WAR empieza por una lectura.
+Fuente: Apuntes de teoría de ArCo, tema 3, Dependencias de datos y de nombre.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Explica cómo construir y usar la tabla ciclo a ciclo de Warren a partir del grafo de un bloque. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Sumar todos los tiempos de llegada para calcular el primer ciclo posible.
+b) Respetar latencias y recursos, calcular cuándo está lista cada instrucción y elegir según prioridad.
+c) Elegir primero el camino más largo aunque su operando todavía no esté listo.
+R: b
+E: La correcta es la b). Las instrucciones son nodos y los arcos fijan separaciones mínimas. Tras preparar el grafo, se calcula para cada candidata el máximo entre los ciclos de sus predecesoras ya asignadas más sus latencias. Entre las listas se elige con el criterio de camino más largo del ejercicio y solo si hay recurso libre. Si ninguna cabe, se avanza a otro ciclo.
+a) Incorrecta. Los predecesores pueden avanzar en paralelo. Se espera al último dato requerido, es decir, al máximo.
+c) Incorrecta. La prioridad ordena candidatos elegibles. No permite violar una dependencia.
+Fuente: Apuntes de teoría de ArCo, tema 3, Algoritmo de Warren y EET.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: Explica para qué se desenrolla un bucle y por qué puede seguir siendo difícil paralelizarlo. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Desenrollar sustituye todas las dependencias RAW por WAR.
+b) Desenrollar ahorra código porque siempre reemplaza varias instrucciones por una.
+c) El bloque gana instrucciones para reordenar, pero puede conservar dependencias entre iteraciones.
+R: c
+E: La correcta es la c). Desenrollar reproduce el cuerpo varias veces en una misma iteración del bucle nuevo. Reduce saltos de control por operación y expone trabajo independiente. Si cada iteración produce un valor que usa la siguiente, la cadena permanece. Además aumenta el tamaño del código y puede aumentar la presión sobre registros.
+a) Incorrecta. La relación entre productor y consumidor permanece si el valor sigue siendo necesario.
+b) Incorrecta. Se duplican cuerpos y pueden reducirse saltos ejecutados, aunque el código estático sea mayor.
+Fuente: Apuntes de teoría de ArCo, tema 3, Desenrollado y dependencias entre iteraciones.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: Describe el recorrido de una instrucción con Tomasulo y ROB desde issue hasta commit. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Reserva recursos, espera operandos, ejecuta, difunde el resultado y se retira en orden.
+b) Issue y commit son el mismo evento porque ambos asignan una etiqueta.
+c) El resultado solo puede alimentar una instrucción dependiente después de commit.
+R: a
+E: La correcta es la a). En issue se reserva una estación y una entrada del ROB. La operación espera valores o etiquetas. Cuando los datos y la unidad están listos, ejecuta. El resultado actualiza su entrada y puede reenviarse. Al llegar a la cabeza del ROB y estar lista, hace commit y se hace visible en el estado arquitectónico.
+b) Incorrecta. Issue admite la instrucción y reserva recursos. Commit confirma el resultado cuando corresponde en orden de programa.
+c) Incorrecta. El reenvío del resultado puede despertar a una consumidora antes de que la productora se retire.
+Fuente: Apuntes de teoría de ArCo, tema 4, Tomasulo con ROB y etapas.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: Explica cómo logra el ROB que una excepción sea precisa aunque otras instrucciones jóvenes hayan terminado. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Retirar antes todas las instrucciones posteriores que ya terminaron.
+b) Atender la excepción en orden y descartar el trabajo posterior que todavía no se ha retirado.
+c) Interrumpir inmediatamente en cuanto se detecta la excepción, aunque haya operaciones anteriores pendientes.
+R: b
+E: La correcta es la b). La entrada del ROB guarda la excepción detectada. Se atiende cuando esa instrucción llega a la cabeza. Las más antiguas ya se han retirado, y las jóvenes pueden haber ejecutado, pero sus efectos arquitectónicos aún no se han confirmado. Así el estado corresponde a un punto bien definido del programa.
+a) Incorrecta. Confirmar resultados posteriores haría que el estado ya contuviera efectos que no deberían verse en el punto de la excepción.
+c) Incorrecta. El estado podría quedar a medio actualizar y no corresponder al prefijo de instrucciones anterior a la excepción.
+Fuente: Apuntes de teoría de ArCo, tema 4, ROB y excepciones precisas.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: Distingue un BTB, un predictor de dirección de salto de dos bits y la recuperación cuando falla una predicción. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) El BTB guarda el valor calculado por cada instrucción dependiente del salto.
+b) El contador de dos bits indica en qué dirección de memoria está el destino.
+c) Destino previsto, decisión tomado/no tomado y descarte del camino incorrecto.
+R: c
+E: La correcta es la c). El BTB asocia a la dirección del salto un destino previsto para poder buscar pronto la siguiente instrucción. El contador de dos bits predice si se tomará y cambia gradualmente de estado según los resultados. Cuando se resuelve mal una predicción, se descarta la ejecución del camino incorrecto y se redirige la búsqueda.
+a) Incorrecta. El BTB guarda información de destinos, no resultados aritméticos ni etiquetas de operandos.
+b) Incorrecta. El contador decide tomado o no tomado. Para anticipar la dirección del destino se usa otra información, como el BTB.
+Fuente: Apuntes de teoría de ArCo, tema 4, Predicción de saltos.
+Verificación: comprobada
+---
+T: 4 · Superescalares y saltos
+P: Explica cuándo puede adelantarse una carga a una escritura anterior y qué hace falta si todavía no se conoce su dirección. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Comprobar el posible conflicto de dirección o especular con recuperación.
+b) Las cargas se adelantan siempre, incluso si hay una escritura previa al mismo dato sin completar.
+c) Las cargas deben leer de caché aunque exista una escritura pendiente al mismo dato con su valor listo.
+R: a
+E: La correcta es la a). Si se sabe que tocan direcciones distintas, la carga puede adelantarse si el modelo y los recursos lo permiten. Si coinciden y la escritura tiene listo el dato, puede reenviarse a la carga. Si se desconoce una dirección, se espera o se especula y se verifica después. Si leyó un valor incorrecto hay que recuperar la ejecución.
+b) Incorrecta. La carga podría ver un valor obsoleto y violar el orden exigido por el programa.
+c) Incorrecta. El reenvío desde la cola de escrituras puede aportar el dato más reciente en ese caso.
+Fuente: Apuntes de teoría de ArCo, tema 4, Desambiguación de memoria y reenvío.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Explica MSI con esta secuencia. Ambas cachés empiezan en I. A lee X, B lee X y finalmente A escribe X. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Tras la escritura ambas cachés conservan el estado S con el nuevo valor.
+b) Tras las lecturas hay dos copias S. Tras la escritura, A tiene M y B tiene I.
+c) La primera lectura pone a A en M porque es el primer núcleo que accede.
+R: b
+E: La correcta es la b). La primera lectura trae una copia limpia, que queda en S. Al leer B, las dos cachés conservan copias limpias S. Cuando A quiere escribir, obtiene propiedad exclusiva invalidando la copia de B. El valor escrito queda en A en M y B ya no tiene copia válida. En un ejercicio importa justificar la propiedad aunque cambie la notación de la transacción.
+a) Incorrecta. MSI con invalidación invalida las demás copias al conceder permiso de escritura exclusiva.
+c) Incorrecta. M implica que la copia está modificada. La primera operación descrita es de lectura.
+Fuente: Apuntes de teoría de ArCo, tema 5, MSI y secuencias de accesos.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Distingue coherencia de consistencia. Usa dos variables para explicar por qué una no garantiza la otra. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Si X e Y son coherentes, todos los hilos siempre observan sus escrituras en el orden del programa.
+b) La consistencia solo define qué caché entrega una línea en M.
+c) Orden y valor por dirección frente al orden observable de accesos entre direcciones distintas.
+R: c
+E: La correcta es la c). La coherencia hace que las escrituras sobre X tengan un orden común y que una lectura obtenga un valor compatible con el protocolo. La consistencia define qué órdenes son observables entre X e Y. Si un hilo escribe datos en X y señala listo en Y, el orden que observa otro hilo depende del modelo de memoria y de la sincronización usada.
+a) Incorrecta. Un modelo que permite reordenar accesos a direcciones distintas puede exigir barreras o sincronización.
+b) Incorrecta. El suministro de la línea corresponde al protocolo de coherencia. La consistencia impone reglas de orden observable.
+Fuente: Apuntes de teoría de ArCo, tema 5, Coherencia y consistencia.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Compara snooping y directorio. Explica por qué el segundo puede escalar mejor y qué coste añade. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Observar transacciones difundidas frente a registrar las cachés que tienen copia para enviar mensajes dirigidos.
+b) Un directorio hace innecesaria la invalidación cuando existen varias copias.
+c) Snooping requiere una tabla central que liste en todo momento cada copia.
+R: a
+E: La correcta es la a). Con snooping, las cachés vigilan las transacciones de un medio compartido. Con directorio se registra dónde hay copias de una línea y se envían peticiones e invalidaciones a las cachés pertinentes. Esto limita difusiones a gran escala y añade almacenamiento para el directorio y posibles pasos extra de comunicación.
+b) Incorrecta. El directorio permite localizar qué copias hay que invalidar antes de una escritura exclusiva.
+c) Incorrecta. El enfoque se basa en que las cachés observen las transacciones, sin que haga falta esa lista central de copias.
+Fuente: Apuntes de teoría de ArCo, tema 5, Protocolos snooping y de directorio.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: Compara el multihilo de grano fino, el de grano grueso y SMT. Explica qué comparten dos hilos SMT. Escribe tu respuesta en 4–6 líneas antes de elegir el enfoque que mejor la cubre.
+a) Grano grueso significa emitir instrucciones de todos los hilos en cada ciclo.
+b) Alternancia entre ciclos, cambio ante esperas largas y emisión de varios hilos en el mismo ciclo.
+c) SMT duplica todas las unidades funcionales tal como haría añadir un segundo núcleo.
+R: b
+E: La correcta es la b). El grano fino intercala hilos entre ciclos para cubrir esperas. El grano grueso mantiene un hilo hasta una parada larga. SMT puede llenar huecos de emisión con instrucciones de varios hilos en un ciclo. Cada hilo necesita su estado arquitectónico y comparte recursos del núcleo como unidades funcionales y cachés. Esa compartición puede causar competencia.
+a) Incorrecta. El grano grueso cambia de hilo ante una espera larga. La emisión simultánea de varios hilos caracteriza SMT.
+c) Incorrecta. Su ventaja consiste precisamente en compartir recursos de un núcleo cuando distintos hilos pueden aprovecharlos.
+Fuente: Apuntes de teoría de ArCo, tema 5, Multihilo y SMT.
+Verificación: comprobada
