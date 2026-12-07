@@ -6,18 +6,18 @@
 @titulo: ARCO Lab - CUDA
 @tiempo: 60
 @penalizacion: 0
-@preguntas: 56
+@preguntas: 76
 
 % ======================================================================
 % LAB 8 - Conceptos básicos de CUDA
 % ======================================================================
 ---
-T: Lab 8 - Host, device y kernel
-P: ¿Qué es un kernel en CUDA?
-a) Una función marcada con __global__ que se llama desde el host y se ejecuta en la GPU, con muchos hilos ejecutando el mismo código.
-b) Una función de la CPU que reparte los datos entre los núcleos del procesador.
-c) La parte del sistema operativo que controla la tarjeta gráfica.
-d) Un tipo de memoria de la GPU que comparten todos los hilos.
+T: Lab 8 - Host, device and kernel
+P: What is a kernel in CUDA?
+a) A function marked __global__ that is called from the host and runs on the GPU, with many threads executing the same code.
+b) A CPU function that distributes the data among the processor cores.
+c) The part of the operating system that controls the graphics card.
+d) A type of GPU memory shared by all the threads.
 R: a
 E: La correcta es la a). Un kernel es una función que se escribe una vez con __global__ pero se ejecuta en la GPU por muchísimos hilos a la vez, cada uno sobre un dato distinto. Se lanza desde el código de la CPU (el host) y no devuelve valores (es void).
 b) Incorrecta. Repartir datos entre núcleos de la CPU es el trabajo de herramientas como OpenMP, no de un kernel de CUDA.
@@ -26,12 +26,12 @@ d) Incorrecta. Un kernel es código que se ejecuta, no un tipo de memoria.
 Fuente: Lab 8, diapositiva 4 (Un kernel: una función, muchos hilos).
 Verificación: comprobada
 ---
-T: Lab 8 - Host, device y kernel
-P: En CUDA, ¿qué significa que el host y el device tienen memorias separadas?
-a) Que la GPU no puede ver las variables de la CPU y los datos hay que copiarlos de forma explícita entre una memoria y otra.
-b) Que la CPU y la GPU comparten automáticamente la misma memoria, por lo que no hace falta copiar nada.
-c) Que la GPU solo puede usar memoria de disco y la CPU solo memoria RAM.
-d) Que un puntero de la GPU se puede usar sin problema en el código de la CPU.
+T: Lab 8 - Host, device and kernel
+P: In CUDA, what does it mean that the host and the device have separate memories?
+a) The GPU cannot see CPU variables, so data must be copied explicitly from one memory to the other.
+b) The CPU and the GPU automatically share the same memory, so nothing needs to be copied.
+c) The GPU can only use disk storage and the CPU can only use RAM.
+d) A GPU pointer can be used without any problem in CPU code.
 R: a
 E: La correcta es la a). El host es la CPU con su memoria y el device es la GPU con la suya. Una no ve las variables de la otra: por eso un programa CUDA reserva memoria en la GPU y copia los datos de ida y de vuelta con cudaMemcpy.
 b) Incorrecta. Es justo lo contrario: no se comparten automáticamente y la copia es necesaria (y tiene un coste de tiempo).
@@ -40,8 +40,8 @@ d) Incorrecta. Un puntero de device solo se puede desreferenciar dentro de un ke
 Fuente: Lab 8, diapositiva 3 (Host y device: dos memorias separadas).
 Verificación: comprobada
 ---
-T: Lab 8 - Hilos, bloques y malla
-P: ¿Cuántos hilos puede tener como máximo un bloque en CUDA?
+T: Lab 8 - Threads, blocks and grid
+P: What is the maximum number of threads in a CUDA block?
 a) 256
 b) 512
 c) 1024
@@ -54,8 +54,8 @@ d) Incorrecta. 2048 supera el límite; un bloque de 64 x 32 hilos tiene 2048 y d
 Fuente: Lab 8, diapositiva 5 (Hilos, bloques y malla); comprobado en el Lab 9 con un bloque de 64 x 32.
 Verificación: comprobada
 ---
-T: Lab 8 - Hilos, bloques y malla
-P: Un kernel se lanza con kernel<<<8, 128>>>(...). ¿Cuántos hilos se ejecutan en total?
+T: Lab 8 - Threads, blocks and grid
+P: A kernel is launched with kernel<<<8, 128>>>(...). How many threads run in total?
 a) 136
 b) 128
 c) 8
@@ -68,8 +68,8 @@ c) Incorrecta. 8 es el número de bloques, no de hilos.
 Fuente: Lab 8, diapositiva 5 y cuaderno Lab8_CUDA_Basic_Concepts.
 Verificación: comprobada
 ---
-T: Lab 8 - Índice global
-P: En un kernel 1D, ¿qué expresión da el índice global del hilo?
+T: Lab 8 - Global index
+P: In a 1D kernel, which expression gives the global index of a thread?
 a) blockIdx.x * blockDim.x + threadIdx.x
 b) blockIdx.x + blockDim.x + threadIdx.x
 c) threadIdx.x * gridDim.x + blockIdx.x
@@ -82,8 +82,8 @@ d) Incorrecta. blockDim.x * gridDim.x es el número total de hilos de la malla, 
 Fuente: Lab 8, diapositiva 6 (¿Qué elemento es el mío? El índice global).
 Verificación: comprobada
 ---
-T: Lab 8 - Hilos, bloques y malla
-P: ¿Cuáles de estas variables integradas existen en CUDA? (Elige todas las correctas)
+T: Lab 8 - Threads, blocks and grid
+P: Which of these built-in variables exist in CUDA? (Choose all that apply)
 a) threadIdx
 b) blockIdx
 c) gridIdx
@@ -94,12 +94,12 @@ c) Incorrecta. gridIdx no existe: la malla es una sola y lo que existe es gridDi
 Fuente: Lab 8, diapositiva 5 (variables integradas threadIdx, blockIdx, blockDim, gridDim).
 Verificación: comprobada
 ---
-T: Lab 8 - Número de bloques
-P: Hay N = 1000 elementos y se lanzan bloques de T = 256 hilos con la fórmula de división con techo (N + T - 1) / T. ¿Cuántos bloques salen y cuántos hilos sobran?
-a) 3 bloques y 0 hilos sobran
-b) 4 bloques y 24 hilos sobran
-c) 4 bloques y 0 hilos sobran
-d) 3 bloques y 232 hilos sobran
+T: Lab 8 - Number of blocks
+P: There are N = 1000 elements and blocks of T = 256 threads, using the ceiling division (N + T - 1) / T. How many blocks are launched and how many threads are left over?
+a) 3 blocks and 0 threads left over
+b) 4 blocks and 24 threads left over
+c) 4 blocks and 0 threads left over
+d) 3 blocks and 232 threads left over
 R: b
 E: La correcta es la b). (1000 + 256 - 1) / 256 = 1255 / 256 = 4 (división entera). Con 4 bloques hay 4 x 256 = 1024 hilos para 1000 elementos, así que sobran 24 y por eso el kernel necesita una guarda (if (i < n)).
 a) Incorrecta. 3 bloques serían 768 hilos, que no cubren los 1000 elementos: es lo que pasa si se divide N / T sin techo.
@@ -108,12 +108,12 @@ d) Incorrecta. Con 3 bloques faltarían hilos (768 < 1000), no sobrarían.
 Fuente: Lab 8, diapositiva 6 y cuaderno Lab8_CUDA_Basic_Concepts (división con techo).
 Verificación: comprobada
 ---
-T: Lab 8 - Número de bloques
-P: ¿Por qué un kernel 1D suele empezar con if (i < n)?
-a) Porque al redondear hacia arriba el número de bloques sobran hilos, y esos hilos no deben leer ni escribir fuera del array.
-b) Porque CUDA obliga a poner esa condición en todos los kernels.
-c) Porque así el kernel se ejecuta más rápido.
-d) Porque sincroniza los hilos del bloque antes de seguir.
+T: Lab 8 - Number of blocks
+P: Why does a 1D kernel usually start with if (i < n)?
+a) Rounding up the number of blocks leaves extra threads, which must not read or write outside the array.
+b) CUDA requires that condition in every kernel.
+c) It makes the kernel run faster.
+d) It synchronizes the threads of the block before continuing.
 R: a
 E: La correcta es la a). El número de bloques se redondea hacia arriba para cubrir todos los datos, de modo que el último bloque suele tener hilos de más. Sin la guarda, esos hilos accederían más allá del final del array, lo que da errores o corrompe memoria.
 b) Incorrecta. CUDA no obliga a nada: la condición la pone el programador cuando hace falta.
@@ -122,12 +122,12 @@ d) Incorrecta. La sincronización de hilos se hace con otras funciones (como __s
 Fuente: Lab 8, diapositivas 6 y 7 (patrón del kernel).
 Verificación: comprobada
 ---
-T: Lab 8 - Patrón de 5 pasos
-P: ¿Cuál es el orden correcto del patrón de 5 pasos de un programa CUDA?
-a) Reservar en device, copiar de host a device, lanzar el kernel, copiar de device a host, liberar.
-b) Lanzar el kernel, reservar en device, copiar de host a device, liberar, copiar de device a host.
-c) Copiar de host a device, reservar en device, lanzar el kernel, liberar, copiar de device a host.
-d) Reservar en device, lanzar el kernel, copiar de host a device, copiar de device a host, liberar.
+T: Lab 8 - 5-step pattern
+P: What is the correct order of the 5-step pattern of a CUDA program?
+a) Allocate on device, copy host to device, launch the kernel, copy device to host, free.
+b) Launch the kernel, allocate on device, copy host to device, free, copy device to host.
+c) Copy host to device, allocate on device, launch the kernel, free, copy device to host.
+d) Allocate on device, launch the kernel, copy host to device, copy device to host, free.
 R: a
 E: La correcta es la a). Primero se reserva memoria en la GPU (cudaMalloc), después se copian a ella los datos de entrada (cudaMemcpy de host a device), se lanza el kernel, se traen los resultados a la CPU (cudaMemcpy de device a host) y por último se libera la memoria (cudaFree).
 b) Incorrecta. El kernel no puede lanzarse antes de tener memoria reservada y datos copiados.
@@ -136,8 +136,8 @@ d) Incorrecta. Lanzar el kernel antes de copiar las entradas haría que trabajas
 Fuente: Lab 8, diapositiva 7 (El patrón de 5 pasos).
 Verificación: comprobada
 ---
-T: Lab 8 - API de memoria
-P: ¿Qué línea copia el resultado desde la memoria de la GPU (d_c) a la memoria de la CPU (h_c)?
+T: Lab 8 - Memory API
+P: Which line copies the result from GPU memory (d_c) to CPU memory (h_c)?
 a) cudaMemcpy(h_c, d_c, bytes, cudaMemcpyDeviceToHost);
 b) cudaMemcpy(d_c, h_c, bytes, cudaMemcpyDeviceToHost);
 c) cudaMemcpy(d_c, h_c, bytes, cudaMemcpyHostToDevice);
@@ -150,8 +150,8 @@ d) Incorrecta. Los punteros están en el orden bueno, pero la dirección HostToD
 Fuente: Lab 8, diapositiva 7 y cuaderno Lab8_CUDA_Basic_Concepts.
 Verificación: comprobada
 ---
-T: Lab 8 - API de memoria
-P: Para reservar en la GPU espacio para N números float, ¿qué es correcto?
+T: Lab 8 - Memory API
+P: Which is the correct way to allocate GPU space for N float numbers?
 a) cudaMalloc(&d_a, N * sizeof(float));
 b) cudaMalloc(&d_a, N);
 c) cudaMalloc(d_a, N);
@@ -164,12 +164,12 @@ d) Incorrecta. malloc reserva memoria en la CPU y no admite ese formato; para la
 Fuente: Lab 8, diapositiva 7 y cuaderno Lab8_CUDA_Basic_Concepts.
 Verificación: comprobada
 ---
-T: Lab 8 - Lanzamientos y errores
-P: ¿Qué ocurre si se mide el tiempo de un kernel justo después de lanzarlo, sin llamar a cudaDeviceSynchronize()?
-a) Se mide solo lo que tarda en lanzarse, no lo que tarda en ejecutarse, porque el lanzamiento es asíncrono.
-b) Se produce un error de compilación.
-c) Se mide el tiempo exacto del kernel, porque la CPU espera siempre a la GPU.
-d) Se mide el doble del tiempo real.
+T: Lab 8 - Launches and errors
+P: What happens if you time a kernel right after launching it, without calling cudaDeviceSynchronize()?
+a) Only the launch time is measured, not the execution time, because the launch is asynchronous.
+b) A compilation error is produced.
+c) The exact kernel time is measured, because the CPU always waits for the GPU.
+d) Twice the real time is measured.
 R: a
 E: La correcta es la a). Cuando la CPU lanza un kernel no espera: sigue con la siguiente línea mientras la GPU trabaja (lanzamiento asíncrono). Si se para el reloj sin sincronizar, se obtiene un tiempo muy pequeño que no es el del kernel. cudaDeviceSynchronize() hace que la CPU espere a que acabe.
 b) Incorrecta. El código compila y se ejecuta sin quejarse; simplemente da una medida equivocada.
@@ -178,12 +178,12 @@ d) Incorrecta. El error no es de factor 2: se mide mucho menos de lo real.
 Fuente: Lab 8, cuaderno Lab8_CUDA_Basic_Concepts (sección de medida del tiempo) y Lab 9, diapositiva 7.
 Verificación: comprobada
 ---
-T: Lab 8 - Lanzamientos y errores
-P: Un kernel se lanza con una configuración inválida. ¿Qué pasa si el programa no comprueba errores?
-a) Los errores de CUDA son silenciosos: el programa sigue y puede dar resultados incorrectos sin avisar.
-b) El sistema operativo detiene el programa con un mensaje claro.
-c) La CPU repite el cálculo automáticamente para corregirlo.
-d) El compilador no deja generar el ejecutable.
+T: Lab 8 - Launches and errors
+P: A kernel is launched with an invalid configuration. What happens if the program does not check for errors?
+a) CUDA errors are silent: the program continues and may give wrong results without warning.
+b) The operating system stops the program with a clear message.
+c) The CPU automatically repeats the computation to fix it.
+d) The compiler refuses to generate the executable.
 R: a
 E: La correcta es la a). Las llamadas de CUDA no detienen el programa cuando fallan: devuelven un código de error que hay que mirar. Por eso se usa una macro de comprobación (CHECK) y cudaGetLastError() justo después de lanzar un kernel.
 b) Incorrecta. No hay ningún aviso automático del sistema operativo si el programa no lo pide.
@@ -192,12 +192,12 @@ d) Incorrecta. El error aparece al ejecutar, no al compilar, así que el compila
 Fuente: Lab 8, cuaderno Lab8_CUDA_Basic_Concepts (macro CHECK) y Lab 9 (error «invalid argument» con 64 x 32).
 Verificación: comprobada
 ---
-T: Lab 8 - Cuándo compensa la GPU
-P: En el benchmark SAXPY del Lab 8, ¿qué resultado se obtuvo al comparar la GPU con la CPU en Kaggle?
-a) Midiendo solo el kernel, la GPU gana desde unos 1.000.000 de elementos; contando las copias, no gana en ningún tamaño probado.
-b) La GPU gana siempre, con cualquier tamaño y contando las copias.
-c) La CPU gana siempre, incluso midiendo solo el kernel.
-d) La GPU gana con tamaños pequeños, pero pierde con tamaños grandes.
+T: Lab 8 - When the GPU pays off
+P: In the SAXPY benchmark of Lab 8, what result was obtained when comparing the GPU with the CPU on Kaggle?
+a) Timing only the kernel, the GPU wins from about 1,000,000 elements; counting the copies, it never wins at any tested size.
+b) The GPU always wins, at any size and counting the copies.
+c) The CPU always wins, even when timing only the kernel.
+d) The GPU wins with small sizes but loses with large ones.
 R: a
 E: La correcta es la a). SAXPY multiplica cada elemento de un vector por un escalar y le suma el elemento correspondiente de otro vector. Midiendo solo el kernel, la GPU fue unas 4 veces más rápida que la CPU con N = 1.000.000. Con 100.000 elementos todavía era más lenta. Si se cuentan las copias por el bus entre CPU y GPU, el speedup máximo fue de unos 0,4, es decir, la GPU nunca ganó.
 b) Incorrecta. Con copias la GPU no ganó en ningún tamaño: el tiempo de copiar supera al del cálculo.
@@ -209,8 +209,8 @@ Verificación: comprobada
 % LAB 9 - Kernels 2D, imágenes y rendimiento
 % ======================================================================
 ---
-T: Lab 9 - Bloques y mallas 2D
-P: Una imagen de 512 x 384 píxeles (ancho x alto) se procesa con bloques de dim3 block(16, 16). ¿Qué malla (grid) hay que lanzar?
+T: Lab 9 - 2D blocks and grids
+P: A 512 x 384 image (width x height) is processed with blocks of dim3 block(16, 16). Which grid must be launched?
 a) dim3 grid(32, 24)
 b) dim3 grid(24, 32)
 c) dim3 grid(512, 384)
@@ -223,8 +223,8 @@ d) Incorrecta. 16 x 16 es el tamaño del bloque, no el número de bloques de la 
 Fuente: Lab 9, diapositiva 4 (Bloques y mallas con dim3) y cuaderno, sección 1 (imagen de 512 x 384).
 Verificación: comprobada
 ---
-T: Lab 9 - Datos 2D en memoria lineal
-P: Una imagen de ancho width se guarda fila a fila en un array 1D. ¿En qué posición está el píxel de la columna x y la fila y?
+T: Lab 9 - 2D data in linear memory
+P: An image of width width is stored row by row in a 1D array. At which position is the pixel in column x and row y?
 a) y * width + x
 b) x * width + y
 c) x + y
@@ -237,12 +237,12 @@ d) Incorrecta. Multiplicar por height (el alto) no vale; el salto entre filas es
 Fuente: Lab 9, diapositiva 3 (Los datos 2D viven en memoria lineal) y cuaderno, sección 1.
 Verificación: comprobada
 ---
-T: Lab 9 - Guardas y bordes
-P: Los bloques cubren la imagen como baldosas y sobran hilos en el borde derecho e inferior. ¿Qué guarda descarta correctamente a los hilos que quedan fuera de la imagen?
+T: Lab 9 - Guards and edges
+P: The blocks cover the image like tiles and some threads are left over on the right and bottom edges. Which guard correctly discards the threads outside the image?
 a) if (x >= width || y >= height) return;
 b) if (x < width || y < height) return;
 c) if (x >= width && y >= height) return;
-d) No hace falta guarda si se usan bloques de 16 x 16.
+d) No guard is needed if 16 x 16 blocks are used.
 R: a
 E: La correcta es la a). Un hilo está fuera de la imagen si se sale en cualquiera de los dos ejes: por la derecha (x >= width) o por abajo (y >= height). Por eso se unen con «o» (||) y se sale con return.
 b) Incorrecta. Esa condición es verdadera para casi todos los hilos de dentro, así que los descartaría a ellos, y deja pasar a algunos de fuera.
@@ -251,12 +251,12 @@ d) Incorrecta. Si el ancho o el alto no son múltiplos del bloque, sobran hilos 
 Fuente: Lab 9, diapositiva 5 (Bordes: guardas y vecinos) y cuaderno, sección 1.
 Verificación: comprobada
 ---
-T: Lab 9 - Operaciones punto a punto y stencil
-P: ¿Cuáles de estas operaciones son de tipo stencil (cada píxel de salida depende de sus vecinos)? (Elige todas las correctas)
-a) Desenfoque (blur) con una ventana de 3 x 3.
-b) Pasar una imagen a escala de grises.
-c) Suavizado con una ventana de 11 x 11.
-d) Invertir los colores de la imagen.
+T: Lab 9 - Point-wise and stencil operations
+P: Which of these operations are stencil operations (each output pixel depends on its neighbors)? (Choose all that apply)
+a) A blur with a 3 x 3 window.
+b) Converting an image to grayscale.
+c) Smoothing with an 11 x 11 window.
+d) Inverting the colors of the image.
 R: a, c
 E: Las correctas son la a) y la c). En un stencil, para calcular un píxel de salida hay que leer también los píxeles de alrededor: el desenfoque promedia la ventana completa, sea de 3 x 3 o de 11 x 11.
 b) Incorrecta. El gris se calcula solo con los tres colores del propio píxel: es una operación punto a punto (point-wise).
@@ -264,12 +264,12 @@ d) Incorrecta. Invertir los colores solo usa el valor de cada píxel, sin mirar 
 Fuente: Lab 9, diapositiva 6 (Operaciones punto a punto y stencil).
 Verificación: comprobada
 ---
-T: Lab 9 - Operaciones punto a punto y stencil
-P: ¿Por qué un stencil como el desenfoque necesita un buffer de entrada y otro de salida distintos?
-a) Porque si se escribe sobre la misma imagen, otros hilos leerían píxeles que ya han sido modificados y el resultado sería incorrecto.
-b) Porque la GPU no permite escribir en el mismo array del que lee.
-c) Porque así se usa menos memoria.
-d) Porque el kernel solo puede tener dos argumentos.
+T: Lab 9 - Point-wise and stencil operations
+P: Why does a stencil such as the blur need separate input and output buffers?
+a) If you write over the same image, other threads would read already modified pixels and the result would be wrong.
+b) The GPU does not allow writing to the same array it reads from.
+c) It uses less memory that way.
+d) A kernel can only have two arguments.
 R: a
 E: La correcta es la a). Cada hilo lee varios píxeles vecinos de la entrada. Como no hay orden de ejecución garantizado, si otro hilo ya ha escrito su resultado en esa misma imagen, el primero leería un valor nuevo en vez del original y el resultado dependería del azar.
 b) Incorrecta. La GPU sí permite leer y escribir en el mismo array; el problema no es técnico sino de resultados incorrectos.
@@ -278,12 +278,17 @@ d) Incorrecta. Un kernel puede tener todos los argumentos que haga falta.
 Fuente: Lab 9, diapositiva 6 y cuaderno, sección 2 (desenfoque).
 Verificación: comprobada
 ---
-T: Lab 9 - Bordes y vecinos
-P: En el desenfoque, cuando la ventana se sale de la imagen, el cuaderno usa clamp_val(v, 0, max). ¿Qué hace?
-a) Limita la coordenada al intervalo [0, max], de modo que un vecino fuera de la imagen se sustituye por el píxel del borde más cercano.
-b) Pone a cero los píxeles que están fuera de la imagen.
-c) Descarta el hilo si el vecino está fuera.
-d) Repite la imagen como un mosaico al llegar al borde.
+T: Lab 9 - Edges and neighbors
+P: In the blur, when the window goes outside the image, the notebook uses clamp_val(v, 0, max). What does it do?
+```
+__host__ __device__ inline int clamp_val(int v, int min_val, int max_val) {
+    return v < min_val ? min_val : (v > max_val ? max_val : v);
+}
+```
+a) It limits the coordinate to [0, max], so a neighbor outside the image is replaced by the closest edge pixel.
+b) It sets the pixels outside the image to zero.
+c) It discards the thread if the neighbor is outside.
+d) It repeats the image as a mosaic when reaching the edge.
 R: a
 E: La correcta es la a). clamp_val devuelve v si está entre 0 y max, 0 si es menor y max si es mayor. Así, un vecino que cae fuera se convierte en el píxel del borde de la imagen, y el promedio se calcula siempre con una ventana completa.
 b) Incorrecta. No se usan ceros: se repite el valor del borde.
@@ -292,12 +297,17 @@ d) Incorrecta. Repetir como mosaico sería un envoltorio circular (wrap); clamp 
 Fuente: Lab 9, diapositiva 5 y cuaderno, sección 2 (kernel de desenfoque con clamp_val).
 Verificación: comprobada
 ---
-T: Lab 9 - Bordes y vecinos
-P: ¿Para qué sirve declarar clamp_val como __host__ __device__?
-a) Para poder usar la misma función en el código de la CPU y dentro de un kernel de la GPU.
-b) Para que la función se ejecute de forma asíncrona.
-c) Para reservar memoria en el host y en el device a la vez.
-d) Para que el compilador la ejecute en la GPU y la CPU a la vez cada vez que se llama.
+T: Lab 9 - Edges and neighbors
+P: Why is clamp_val declared as __host__ __device__?
+```
+__host__ __device__ inline int clamp_val(int v, int min_val, int max_val) {
+    return v < min_val ? min_val : (v > max_val ? max_val : v);
+}
+```
+a) So the same function can be used in CPU code and inside a GPU kernel.
+b) So the function runs asynchronously.
+c) To allocate memory on the host and the device at the same time.
+d) So it runs on the GPU and the CPU at the same time on every call.
 R: a
 E: La correcta es la a). __host__ __device__ hace que el compilador genere dos versiones de la función, una para la CPU y otra para la GPU, y así se puede llamar tanto desde el código normal (la versión de CPU del desenfoque) como desde un kernel.
 b) Incorrecta. Esa etiqueta no tiene que ver con la asincronía; solo dice dónde se puede usar la función.
@@ -306,24 +316,24 @@ d) Incorrecta. No se ejecuta en los dos sitios a la vez: en cada llamada se usa 
 Fuente: Lab 9, cuaderno, sección 2 (common.h, función clamp_val).
 Verificación: comprobada
 ---
-T: Lab 9 - Medir el rendimiento
-P: ¿Qué pasos forman parte de medir bien el tiempo de un kernel? (Elige todas las correctas)
-a) Hacer una llamada de calentamiento (warm-up) que no se cuenta.
-b) Llamar a cudaDeviceSynchronize() antes de parar el reloj.
-c) Medir una sola vez, incluyendo la primera llamada a CUDA.
-d) Repetir la medida y quedarse con la mejor o la media.
+T: Lab 9 - Measuring performance
+P: Which steps are part of timing a kernel properly? (Choose all that apply)
+a) Doing a warm-up call that is not counted.
+b) Calling cudaDeviceSynchronize() before stopping the clock.
+c) Measuring only once, including the first CUDA call.
+d) Repeating the measurement and keeping the best or the average.
 R: a, b, d
 E: Las correctas son la a), la b) y la d). La primera llamada a CUDA tarda más porque inicializa el contexto, así que se hace una de calentamiento que no se cuenta. Como el lanzamiento es asíncrono, hay que sincronizar antes de parar el reloj. Y como el tiempo varía, se repite la medida y se toma la mejor o la media.
 c) Incorrecta. Medir una vez y con la primera llamada incluye el tiempo de inicialización y el ruido de una sola medida: el resultado no es fiable.
 Fuente: Lab 9, diapositiva 7 (Medir el rendimiento correctamente) y cuaderno, sección 3.
 Verificación: comprobada
 ---
-T: Lab 9 - Medir el rendimiento
-P: En el benchmark del desenfoque (R = 1, imagen de 8192 x 8192) en Kaggle, la versión secuencial tardó unos 3131 ms y el kernel de la GPU unos 12,3 ms. ¿Cuál es el speedup del kernel respecto a la versión secuencial?
-a) Unas 254 veces
-b) Unas 3,3 veces
-c) Unas 76 veces
-d) Unas 0,004 veces
+T: Lab 9 - Measuring performance
+P: In the blur benchmark on Kaggle (R = 1, 8192 x 8192 image), the sequential version took about 3131 ms and the GPU kernel about 12.3 ms. What is the speedup of the kernel over the sequential version?
+a) About 254 times
+b) About 3.3 times
+c) About 76 times
+d) About 0.004 times
 R: a
 E: La correcta es la a). El speedup es T_CPU / T_GPU = 3131,4 / 12,307, que da aproximadamente 254. Es decir, el kernel es unas 254 veces más rápido que el código secuencial (solo kernel, sin contar las copias).
 b) Incorrecta. 3,3 es el speedup de OpenMP con 4 núcleos frente al secuencial (3131 / 954), no el de la GPU.
@@ -332,12 +342,12 @@ d) Incorrecta. Es la división al revés (T_GPU / T_CPU): daría el inverso, y u
 Fuente: Ejecución propia en Kaggle (2 x Tesla T4) del cuaderno Lab9_CUDA_2D_Kernels_Images_and_Performance, benchmark.csv con R = 1. Valores aproximados.
 Verificación: comprobada
 ---
-T: Lab 9 - Medir el rendimiento
-P: Al pasar de R = 1 a R = 5 en el desenfoque (más cálculo por píxel), con 8192 x 8192 el speedup de la GPU contando las copias subió de unas 76 a unas 207 veces. ¿Cómo se explica?
-a) Hay más cálculo por cada byte copiado, así que el coste de las copias pesa menos en el total.
-b) Porque con R = 5 se copian menos datos.
-c) Porque con R = 5 la CPU pasa a ser más lenta por las copias.
-d) Porque la GPU se vuelve más rápida al aumentar R.
+T: Lab 9 - Measuring performance
+P: Going from R = 1 to R = 5 in the blur (more computation per pixel), with 8192 x 8192 the GPU speedup including copies rose from about 76 to about 207. How is this explained?
+a) There is more computation per copied byte, so the cost of the copies weighs less in the total.
+b) With R = 5 less data is copied.
+c) With R = 5 the CPU becomes slower because of the copies.
+d) The GPU gets faster when R increases.
 R: a
 E: La correcta es la a). Los datos que se copian son los mismos (la imagen), pero el cálculo es mucho mayor (ventana de 11 x 11 en vez de 3 x 3). El tiempo de copia se reparte entre más trabajo útil y la GPU compensa mejor. La regla: la GPU rinde más cuando hay mucho cálculo por dato.
 b) Incorrecta. La imagen es del mismo tamaño en los dos casos; se copian los mismos bytes.
@@ -346,12 +356,12 @@ d) Incorrecta. La GPU no se acelera por usar un R mayor; su tiempo de kernel tam
 Fuente: Ejecución propia en Kaggle (2 x Tesla T4), benchmark con R = 1 y R = 5 (./benchmark 5). Valores aproximados.
 Verificación: comprobada
 ---
-T: Lab 9 - Línea base con OpenMP
-P: En la versión de CPU del desenfoque, ¿dónde se coloca #pragma omp parallel for para repartir el trabajo entre los núcleos?
-a) Sobre el bucle exterior (el de las filas y), de modo que cada hilo procesa filas distintas.
-b) Dentro del bucle más interior, sobre la suma de la ventana.
-c) Dentro del kernel de la GPU.
-d) Solo en la función main, fuera de cualquier bucle.
+T: Lab 9 - OpenMP baseline
+P: In the CPU version of the blur, where is #pragma omp parallel for placed to share the work among the cores?
+a) On the outer loop (rows y), so each thread processes different rows.
+b) Inside the innermost loop, on the window sum.
+c) Inside the GPU kernel.
+d) Only in the main function, outside any loop.
 R: a
 E: La correcta es la a). OpenMP reparte las iteraciones del bucle que sigue a la directiva; paralelizar el exterior da a cada hilo un buen trozo de trabajo (filas completas) con poca sobrecarga. Se compila con -Xcompiler -fopenmp cuando se usa nvcc.
 b) Incorrecta. Paralelizar el bucle interior crearía y sincronizaría muchos grupos de hilos para trozos de trabajo diminutos: sería mucho más lento y complicaría la suma.
@@ -360,12 +370,12 @@ d) Incorrecta. Una directiva solo afecta al bucle que tiene justo debajo, no al 
 Fuente: Lab 9, cuaderno, sección 3 (benchmark.cu, TODO 6).
 Verificación: comprobada
 ---
-T: Lab 9 - Forma del bloque
-P: En el desenfoque en Kaggle, el bloque de 256 x 1 tardó unos 1,89 ms y el de 1 x 256 unos 20,8 ms. ¿A qué se debe la diferencia?
-a) En un bloque ancho los hilos vecinos en x leen posiciones contiguas de la misma fila, y la imagen se guarda por filas, por lo que los accesos a memoria son más eficientes.
-b) A que 256 x 1 tiene más hilos que 1 x 256.
-c) A que el resultado de 1 x 256 es distinto.
-d) A que 1 x 256 supera el límite de 1024 hilos.
+T: Lab 9 - Block shape
+P: In the blur on Kaggle, the 256 x 1 block took about 1.89 ms and the 1 x 256 block about 20.8 ms. What causes the difference?
+a) In a wide block, neighboring threads in x read contiguous positions of the same row, and the image is stored by rows, so memory accesses are more efficient.
+b) 256 x 1 has more threads than 1 x 256.
+c) The result of 1 x 256 is different.
+d) 1 x 256 exceeds the limit of 1024 threads.
 R: a
 E: La correcta es la a). Los hilos de un bloque se agrupan de 32 en 32 (warps) y con un bloque ancho hilos consecutivos tocan píxeles consecutivos de una fila, que están juntos en memoria (acceso coalescido). Con un bloque alto cada hilo de un warp pertenece a una fila distinta y los accesos quedan dispersos, lo que da unas 11 veces más de tiempo.
 b) Incorrecta. Ambos bloques tienen 256 hilos; la diferencia está en su forma, no en su número.
@@ -374,12 +384,12 @@ d) Incorrecta. 256 hilos está muy por debajo del límite de 1024.
 Fuente: Ejecución propia en Kaggle (2 x Tesla T4), medida de formas de bloque del Lab 9; Lab 9, diapositiva 7. Valores aproximados.
 Verificación: comprobada
 ---
-T: Lab 9 - Forma del bloque
-P: Un kernel 2D se lanza con dim3 block(64, 32). ¿Qué ocurre?
-a) Falla con el error «invalid argument», porque 64 x 32 = 2048 hilos y el máximo por bloque es 1024.
-b) Funciona y es más rápido que con 16 x 16.
-c) Funciona, pero CUDA reduce el bloque automáticamente a 1024 hilos.
-d) Falla al compilar con nvcc.
+T: Lab 9 - Block shape
+P: A 2D kernel is launched with dim3 block(64, 32). What happens?
+a) It fails with "invalid argument", because 64 x 32 = 2048 threads and the maximum per block is 1024.
+b) It works and is faster than 16 x 16.
+c) It works, but CUDA automatically reduces the block to 1024 threads.
+d) It fails to compile with nvcc.
 R: a
 E: La correcta es la a). El número de hilos de un bloque es el producto de sus dimensiones: 64 x 32 = 2048, mayor que el máximo de 1024. El lanzamiento falla en tiempo de ejecución; en el benchmark apareció «CUDA error at blur.cu:32: invalid argument».
 b) Incorrecta. Ni siquiera llega a ejecutarse: la configuración es inválida.
@@ -388,12 +398,12 @@ d) Incorrecta. El compilador no ve el problema: se detecta al ejecutar, y solo s
 Fuente: Ejecución propia en Kaggle (2 x Tesla T4), medida measure(64, 32) del Lab 9; Lab 8, diapositiva 5.
 Verificación: comprobada
 ---
-T: Lab 9 - Interpretar el speedup
-P: Un compañero dice «mi GPU es 50 veces más rápida». ¿Qué falta para que ese dato sea útil?
-a) Decir contra qué se compara (CPU secuencial u OpenMP) y qué tiempos se midieron (solo el kernel o con las copias).
-b) Nada: un speedup siempre es comparable.
-c) Decir cuántos hilos usa cada bloque, y nada más.
-d) Dar solo el tiempo de la CPU.
+T: Lab 9 - Interpreting speedup
+P: A classmate says "my GPU is 50 times faster". What is missing for that figure to be useful?
+a) What it is compared against (sequential CPU or OpenMP) and what was timed (kernel only or including copies).
+b) Nothing: a speedup is always comparable.
+c) How many threads each block uses, and nothing else.
+d) Only the CPU time.
 R: a
 E: La correcta es la a). Un speedup depende de la línea base y de lo medido. Por ejemplo, en el Lab 9 con 8192 x 8192 la GPU puede ser 254 veces más rápida que el secuencial (solo kernel), 76 veces con copias, y mucho menos frente a OpenMP. Sin esos datos, la cifra no se puede interpretar.
 b) Incorrecta. No es comparable: el mismo kernel da cifras muy distintas según se cuenten las copias o se compare con OpenMP.
@@ -404,12 +414,12 @@ Verificación: comprobada
 
 % Preguntas de práctica adicionales para los Labs 8 y 9
 ---
-T: Lab 8 - Host, device y kernel
-P: ¿Para qué se usa nvcc en el laboratorio?
-a) Para activar el acelerador GPU de Kaggle.
-b) Para compilar el archivo .cu y obtener el ejecutable.
-c) Para ejecutar un binario CUDA ya compilado.
-d) Para medir cuánto dura un kernel.
+T: Lab 8 - Host, device and kernel
+P: What is nvcc used for in the lab?
+a) To enable the Kaggle GPU accelerator.
+b) To compile the .cu file and obtain the executable.
+c) To run an already compiled CUDA binary.
+d) To measure how long a kernel takes.
 R: b
 E: La correcta es la b). nvcc es el compilador de CUDA y prepara el código de CPU y de GPU que contiene el archivo.
 a) Incorrecta. El acelerador se elige en los ajustes del cuaderno.
@@ -418,12 +428,12 @@ d) Incorrecta. La medida se hace en el programa con un reloj y la sincronizació
 Fuente: Lab8_CUDA_Basic_Concepts, sección 0 (entorno y compilación).
 Verificación: comprobada
 ---
-T: Lab 8 - Hilos, bloques y malla
-P: Si un kernel imprime desde los bloques 0 y 1, ¿qué orden se puede dar por garantizado?
-a) Siempre imprime primero todo el bloque 0.
-b) Siempre imprime primero todo el bloque 1.
-c) Los dos bloques imprimen por turnos, un hilo de cada uno.
-d) No hay un orden garantizado entre las impresiones de los bloques.
+T: Lab 8 - Threads, blocks and grid
+P: If a kernel prints from blocks 0 and 1, which order is guaranteed?
+a) The whole of block 0 is always printed first.
+b) The whole of block 1 is always printed first.
+c) The two blocks print in turns, one thread from each.
+d) No order is guaranteed between the outputs of the blocks.
 R: d
 E: La correcta es la d). Los bloques pueden avanzar en un orden que depende de cómo los programe la GPU.
 a) Incorrecta. El número del bloque identifica el trabajo asignado y no indica cuándo se ejecutará.
@@ -432,12 +442,12 @@ c) Incorrecta. CUDA no impone que las salidas se alternen.
 Fuente: Lab8_CUDA_basic_concepts.pdf, diapositiva 5 (hilos, bloques y malla).
 Verificación: comprobada
 ---
-T: Lab 8 - Hilos, bloques y malla
-P: Con kernel<<<12, 64>>>(...), ¿qué par de valores tienen gridDim.x y blockDim.x, en ese orden?
-a) 64 y 12.
-b) 11 y 63.
-c) 12 y 64.
-d) 768 y 64.
+T: Lab 8 - Threads, blocks and grid
+P: With kernel<<<12, 64>>>(...), what are the values of gridDim.x and blockDim.x, in that order?
+a) 64 and 12.
+b) 11 and 63.
+c) 12 and 64.
+d) 768 and 64.
 R: c
 E: La correcta es la c). gridDim.x cuenta los bloques de la malla y blockDim.x cuenta los hilos de cada bloque. La configuración fija 12 bloques de 64 hilos.
 a) Incorrecta. Ese par tiene las dos dimensiones intercambiadas.
@@ -446,12 +456,12 @@ d) Incorrecta. 768 es el total de hilos en la malla, obtenido al multiplicar 12 
 Fuente: Lab8_CUDA_basic_concepts.pdf, diapositiva 5 (variables integradas).
 Verificación: comprobada
 ---
-T: Lab 8 - Índice global
-P: Un kernel usa solo threadIdx.x para escribir en el vector de salida. Lanza 3 bloques de 32 hilos. ¿Qué índices puede escribir?
-a) Del 0 al 31, con varios hilos intentando escribir cada posición.
-b) Del 0 al 95, cada índice una vez.
-c) Solo 0, 32 y 64.
-d) Del 1 al 32, cada índice tres veces.
+T: Lab 8 - Global index
+P: A kernel uses only threadIdx.x to write into the output vector. It launches 3 blocks of 32 threads. Which indices can it write?
+a) 0 to 31, with several threads trying to write each position.
+b) 0 to 95, each index once.
+c) Only 0, 32 and 64.
+d) 1 to 32, each index three times.
 R: a
 E: La correcta es la a). threadIdx.x es el número del hilo dentro del bloque y vuelve a empezar en cero en cada bloque.
 b) Incorrecta. Eso se consigue añadiendo el desplazamiento blockIdx.x * blockDim.x.
@@ -460,12 +470,12 @@ d) Incorrecta. Los índices empiezan en cero y el último es 31.
 Fuente: Lab8_CUDA_basic_concepts.pdf, diapositiva 6 (índice global).
 Verificación: comprobada
 ---
-T: Lab 8 - Índice global
-P: Se procesan 257 elementos en bloques de 128 hilos. ¿Qué hilo debe procesar el elemento i = 256 con índices desde cero?
-a) Bloque 1, hilo 128.
-b) Bloque 1, hilo 0.
-c) Bloque 2, hilo 0.
-d) Bloque 2, hilo 1.
+T: Lab 8 - Global index
+P: 257 elements are processed in blocks of 128 threads. Which thread must process element i = 256 (zero-based indices)?
+a) Block 1, thread 128.
+b) Block 1, thread 0.
+c) Block 2, thread 0.
+d) Block 2, thread 1.
 R: c
 E: La correcta es la c). Los primeros dos bloques cubren los índices 0 a 255. El primer hilo del tercer bloque calcula 2 * 128 + 0 = 256.
 a) Incorrecta. Los hilos del bloque llegan hasta el índice local 127.
@@ -474,9 +484,9 @@ d) Incorrecta. Ese hilo calcula 257 y la guarda i < 257 lo descarta.
 Fuente: Lab8_CUDA_basic_concepts.pdf, diapositiva 6 (índice global y guardas).
 Verificación: comprobada
 ---
-T: Lab 8 - Número de bloques
-P: Si N = 1 000 000 y T = 256, ¿cuántos elementos quedan sin sumar usando N / T con división entera?
-a) Ninguno.
+T: Lab 8 - Number of blocks
+P: If N = 1,000,000 and T = 256, how many elements are left unprocessed when using the integer division N / T?
+a) None.
 b) 64.
 c) 192.
 d) 256.
@@ -488,12 +498,12 @@ d) Incorrecta. Es el tamaño de un bloque completo. Del último bloque solo har�
 Fuente: Lab8_CUDA_Basic_Concepts, sección 3, pregunta Q3.2.
 Verificación: comprobada
 ---
-T: Lab 8 - Número de bloques
-P: Para N = 1024 y T = 256, ¿qué ocurre si se calcula el número de bloques con N / T + 1?
-a) Se lanzan 4 bloques y no sobra ningún hilo.
-b) Se lanzan 4 bloques y sobran 256 hilos.
-c) Se lanzan 5 bloques y faltan 256 elementos por procesar.
-d) Se lanzan 5 bloques y todos los hilos del último sobran.
+T: Lab 8 - Number of blocks
+P: For N = 1024 and T = 256, what happens if the number of blocks is computed as N / T + 1?
+a) 4 blocks are launched and no thread is left over.
+b) 4 blocks are launched and 256 threads are left over.
+c) 5 blocks are launched and 256 elements remain unprocessed.
+d) 5 blocks are launched and all the threads of the last one are left over.
 R: d
 E: La correcta es la d). Como 1024 es múltiplo de 256, cuatro bloques cubren el vector. El quinto empieza en i = 1024 y la guarda descarta sus 256 hilos.
 a) Incorrecta. El cociente es 4 pero la suma añade otro bloque.
@@ -502,8 +512,8 @@ c) Incorrecta. Cinco bloques proporcionan 1280 hilos, más de los necesarios.
 Fuente: Lab8_CUDA_basic_concepts.pdf, diapositiva 6 (división con techo).
 Verificación: comprobada
 ---
-T: Lab 8 - API de memoria
-P: Ya se ha reservado d_v con cudaMalloc. ¿Qué llamada inicializa d_v copiando bytes desde el vector h_v de la CPU?
+T: Lab 8 - Memory API
+P: d_v has already been allocated with cudaMalloc. Which call initializes d_v by copying bytes from the CPU vector h_v?
 a) cudaMemcpy(d_v, h_v, bytes, cudaMemcpyHostToDevice)
 b) cudaMemcpy(h_v, d_v, bytes, cudaMemcpyHostToDevice)
 c) cudaMemcpy(d_v, h_v, bytes, cudaMemcpyDeviceToHost)
@@ -516,12 +526,12 @@ d) Incorrecta. Esa llamada libera la reserva de GPU y deja d_v sin memoria asign
 Fuente: Lab8_CUDA_Basic_Concepts, sección 2 (memoria de CPU y GPU).
 Verificación: comprobada
 ---
-T: Lab 8 - API de memoria
-P: Para duplicar un vector, cada hilo hace d_v[i] = 2 * d_v[i] sobre su propio elemento. ¿Hace falta otro vector en la GPU para guardar el resultado?
-a) Sí, porque cudaMemcpy exige que haya dos vectores en la GPU.
-b) No, cada hilo lee y escribe su propia posición, sin consultar las de otros hilos.
-c) Sí, porque un kernel solo puede leer su entrada.
-d) No, porque todos los hilos actualizan el vector siguiendo el orden de los índices.
+T: Lab 8 - Memory API
+P: To double a vector, each thread does d_v[i] = 2 * d_v[i] on its own element. Is another GPU vector needed to store the result?
+a) Yes, because cudaMemcpy requires two vectors on the GPU.
+b) No, each thread reads and writes its own position, without looking at those of other threads.
+c) Yes, because a kernel can only read its input.
+d) No, because all the threads update the vector following the index order.
 R: b
 E: La correcta es la b). La transformación se puede hacer sobre el vector original. Cada posición tiene un único hilo responsable.
 a) Incorrecta. Para copiar el resultado basta el vector en GPU y su destino en CPU.
@@ -530,8 +540,8 @@ d) Incorrecta. El orden entre hilos no se garantiza. La razón es que las posici
 Fuente: Lab8_CUDA_Basic_Concepts, sección 2, ejercicio de duplicar un vector.
 Verificación: comprobada
 ---
-T: Lab 8 - Lanzamientos y errores
-P: ¿Qué campo devuelve el límite de hilos por bloque al consultar las propiedades de la GPU mediante cudaGetDeviceProperties?
+T: Lab 8 - Launches and errors
+P: When querying the GPU properties with cudaGetDeviceProperties, which field gives the limit of threads per block?
 a) threadIdx.x.
 b) blockDim.x.
 c) maxThreadsPerBlock.
@@ -544,12 +554,12 @@ d) Incorrecta. Cuenta los bloques del lanzamiento en el eje x.
 Fuente: Lab8_CUDA_Basic_Concepts, sección 4 (consulta de propiedades).
 Verificación: comprobada
 ---
-T: Lab 8 - Lanzamientos y errores
-P: Se quiere distinguir un error de configuración al lanzar un kernel de un fallo posterior durante su ejecución. ¿Qué se comprueba?
-a) Solo el tiempo transcurrido tras el lanzamiento.
-b) Solo cudaMalloc antes del lanzamiento.
-c) Solo cudaGetLastError inmediatamente después de lanzar.
-d) cudaGetLastError después del lanzamiento y el resultado de cudaDeviceSynchronize al esperar su finalización.
+T: Lab 8 - Launches and errors
+P: You want to distinguish a configuration error at kernel launch from a later failure during its execution. What do you check?
+a) Only the time elapsed after the launch.
+b) Only cudaMalloc before the launch.
+c) Only cudaGetLastError immediately after launching.
+d) cudaGetLastError after the launch and the result of cudaDeviceSynchronize when waiting for it to finish.
 R: d
 E: La correcta es la d). La primera comprobación detecta errores de lanzamiento y la sincronización permite observar fallos durante la ejecución.
 a) Incorrecta. Una medida de tiempo no informa de qué error ocurrió.
@@ -558,12 +568,12 @@ c) Incorrecta. Esa consulta puede detectar un error de lanzamiento. El kernel es
 Fuente: Lab8_CUDA_Basic_Concepts, sección 4 (comprobación de errores).
 Verificación: comprobada
 ---
-T: Lab 8 - Cuándo compensa la GPU
-P: En el benchmark SAXPY del Lab 8, ¿qué cálculo hace cada hilo con su elemento?
-a) Multiplica x[i] por el escalar a y suma el y[i] que ya había.
-b) Suma x[i] e y[i] y después multiplica la suma por a.
-c) Multiplica x[i] por y[i] y suma a.
-d) Suma x[i] con x[i + 1] y guarda la media en y[i].
+T: Lab 8 - When the GPU pays off
+P: In the SAXPY benchmark of Lab 8, what computation does each thread do with its element?
+a) It multiplies x[i] by the scalar a and adds the existing y[i].
+b) It adds x[i] and y[i] and then multiplies the sum by a.
+c) It multiplies x[i] by y[i] and adds a.
+d) It adds x[i] and x[i + 1] and stores the mean in y[i].
 R: a
 E: La correcta es la a). SAXPY aplica y[i] = a * x[i] + y[i]. El valor a se comparte como factor y cada hilo usa su propio índice.
 b) Incorrecta. Eso también multiplica por a el término y[i], que SAXPY deja con coeficiente 1.
@@ -572,12 +582,12 @@ d) Incorrecta. Ese cálculo usaría un vecino. SAXPY opera con x e y en la misma
 Fuente: Lab8_CUDA_Basic_Concepts, sección 5 (medida de SAXPY).
 Verificación: comprobada
 ---
-T: Lab 8 - Cuándo compensa la GPU
-P: Una etapa recibe sus datos en la GPU y entrega su resultado a otro kernel en la misma GPU. ¿Qué tiempo del benchmark aproxima el coste de ejecutar esa etapa aislada?
-a) El tiempo total que incluye una copia de entrada y otra de salida.
-b) El tiempo del kernel.
-c) El tiempo de la CPU secuencial.
-d) La diferencia gpu_total_ms - gpu_kernel_ms.
+T: Lab 8 - When the GPU pays off
+P: A stage receives its data on the GPU and passes its result to another kernel on the same GPU. Which benchmark time approximates the cost of that stage alone?
+a) The total time including one input copy and one output copy.
+b) The kernel time.
+c) The sequential CPU time.
+d) The difference gpu_total_ms - gpu_kernel_ms.
 R: b
 E: La correcta es la b). Los datos ya están en la memoria del dispositivo y el paso siguiente los consume allí. La medida del kernel aproxima el coste de esta etapa.
 a) Incorrecta. Esa medida corresponde a una tarea que empieza y termina con los datos en CPU.
@@ -586,12 +596,12 @@ d) Incorrecta. Esa diferencia estima el coste adicional de las transferencias y 
 Fuente: Lab8_CUDA_Basic_Concepts, sección 5, pregunta Q5.4 (qué tiempo comparar).
 Verificación: comprobada
 ---
-T: Lab 8 - Cuándo compensa la GPU
-P: La comprobación de SAXPY acepta un elemento si fabs(y[i] - z[i]) < 0,0001. Si la diferencia absoluta es 0,00005, ¿qué pasa?
-a) Falla porque los resultados son distintos.
-b) Falla porque la diferencia supera la tolerancia.
-c) Pasa porque la diferencia es menor que la tolerancia.
-d) Depende de cuál de los resultados sea mayor.
+T: Lab 8 - When the GPU pays off
+P: The SAXPY check accepts an element if fabs(y[i] - z[i]) < 0.0001. If the absolute difference is 0.00005, what happens?
+a) It fails because the results are different.
+b) It fails because the difference exceeds the tolerance.
+c) It passes because the difference is smaller than the tolerance.
+d) It depends on which of the results is larger.
 R: c
 E: La correcta es la c). fabs calcula el valor absoluto para que importe el tamaño de la diferencia. En este caso cumple la desigualdad estricta.
 a) Incorrecta. La comparación permite diferencias pequeñas entre los valores float.
@@ -600,8 +610,8 @@ d) Incorrecta. El valor absoluto elimina el signo y la tolerancia se aplica igua
 Fuente: Lab8_CUDA_completado, sección 5 (comprobación numérica de SAXPY).
 Verificación: comprobada
 ---
-T: Lab 9 - Bloques y mallas 2D
-P: La imagen mide 641 × 479 y el bloque tiene 32 columnas por 8 filas. ¿Cuántos bloques debe tener la malla en x e y?
+T: Lab 9 - 2D blocks and grids
+P: The image is 641 × 479 and the block has 32 columns by 8 rows. How many blocks must the grid have in x and y?
 a) 20 × 59.
 b) 60 × 21.
 c) 20 × 60.
@@ -614,8 +624,8 @@ c) Incorrecta. Redondea hacia arriba en y pero se queda corto en x.
 Fuente: Lab9_CUDA_2D_Kernels_Images_and_Performance, sección 1 (bloques y mallas 2D).
 Verificación: comprobada
 ---
-T: Lab 9 - Bloques y mallas 2D
-P: Con bloques de 16 × 8, un hilo está en el bloque (2, 3) y su posición local es (5, 6). ¿Qué píxel (x, y) le corresponde?
+T: Lab 9 - 2D blocks and grids
+P: With 16 × 8 blocks, a thread is in block (2, 3) and its local position is (5, 6). Which pixel (x, y) corresponds to it?
 a) (37, 30).
 b) (7, 9).
 c) (37, 54).
@@ -628,12 +638,12 @@ d) Incorrecta. Usa el alto como ancho y el ancho como alto al desplazar cada coo
 Fuente: Lab9_CUDA_2D_Kernels_Images_and_Performance, sección 1 (coordenadas globales).
 Verificación: comprobada
 ---
-T: Lab 9 - Guardas y bordes
-P: Una imagen mide 641 × 479 y se lanza la malla mínima con bloques de 32 × 8. ¿Cuántos hilos salta la guarda en toda la malla?
+T: Lab 9 - Guards and edges
+P: An image is 641 × 479 and the minimum grid with 32 × 8 blocks is launched. How many threads does the guard skip in the whole grid?
 a) 32.
-b) 15 521.
+b) 15,521.
 c) 31.
-d) 15 552.
+d) 15,552.
 R: b
 E: La correcta es la b). La malla de 21 × 60 bloques cubre 672 × 480 posiciones, es decir, 322 560 hilos. Solo 641 × 479 = 307 039 corresponden a píxeles válidos.
 a) Incorrecta. 31 columnas sobran a la derecha y una fila abajo. Cada una contiene varios hilos.
@@ -642,8 +652,8 @@ d) Incorrecta. Cuenta 31 columnas de 480 hilos más una fila de 672 hilos. Así 
 Fuente: Lab9_CUDA_2D_Kernels_Images_and_Performance, sección 1 (guardas y redondeo por eje).
 Verificación: comprobada
 ---
-T: Lab 9 - Datos 2D en memoria lineal
-P: En una imagen RGB de ancho 10, con tres bytes consecutivos por píxel, ¿en qué posición empieza el píxel (2, 3) contando desde cero?
+T: Lab 9 - 2D data in linear memory
+P: In an RGB image of width 10, with three consecutive bytes per pixel, at which position does pixel (2, 3) start (zero-based)?
 a) 32.
 b) 99.
 c) 96.
@@ -656,12 +666,12 @@ d) Incorrecta. Es el tercer canal del mismo píxel. El primero está dos bytes a
 Fuente: Lab9_CUDA_2D_Kernels_Images_and_Performance, sección 1 (RGB intercalado).
 Verificación: comprobada
 ---
-T: Lab 9 - Datos 2D en memoria lineal
-P: La imagen de entrada es RGB de 512 × 384 y la salida es gris de un byte por píxel. ¿Qué tamaños se reservan en la GPU para entrada y salida?
-a) 196 608 y 196 608 bytes.
-b) 589 824 y 589 824 bytes.
-c) 196 608 y 589 824 bytes.
-d) 589 824 y 196 608 bytes.
+T: Lab 9 - 2D data in linear memory
+P: The input is a 512 × 384 RGB image and the output is grayscale with one byte per pixel. What sizes are allocated on the GPU for input and output?
+a) 196,608 and 196,608 bytes.
+b) 589,824 and 589,824 bytes.
+c) 196,608 and 589,824 bytes.
+d) 589,824 and 196,608 bytes.
 R: d
 E: La correcta es la d). Hay 196 608 píxeles. La entrada ocupa tres bytes por píxel y la salida uno.
 a) Incorrecta. La salida sí ocupa un byte por píxel. La entrada guarda tres canales.
@@ -670,8 +680,8 @@ c) Incorrecta. Los tamaños están invertidos entre entrada RGB y salida gris.
 Fuente: Lab9_CUDA_2D_Kernels_Images_and_Performance, sección 1 (memoria lineal y reservas de gray.cu).
 Verificación: comprobada
 ---
-T: Lab 9 - Operaciones punto a punto y stencil
-P: El kernel usa (77*r + 150*g + 29*b) / 256 con división entera. ¿Qué tono de gris obtiene para RGB = (0, 255, 0)?
+T: Lab 9 - Point-wise and stencil operations
+P: The kernel uses (77*r + 150*g + 29*b) / 256 with integer division. Which gray level does it give for RGB = (0, 255, 0)?
 a) 149.
 b) 150.
 c) 85.
@@ -684,8 +694,18 @@ d) Incorrecta. Sería copiar todo el canal verde al gris. La fórmula da al verd
 Fuente: Lab9_CUDA_completado, sección 1 (kernel de escala de grises).
 Verificación: comprobada
 ---
-T: Lab 9 - Operaciones punto a punto y stencil
-P: ¿Cuántas lecturas del buffer de entrada hace el bucle de un hilo para calcular un píxel interior con radio R = 3 en el desenfoque?
+T: Lab 9 - Point-wise and stencil operations
+P: How many reads of the input buffer does the loop of one thread make to compute an interior pixel with radius R = 3 in the blur?
+```
+for (int dy = -R; dy <= R; dy++)
+    for (int dx = -R; dx <= R; dx++) {
+        int xx = clamp_val(x + dx, 0, width - 1);
+        int yy = clamp_val(y + dy, 0, height - 1);
+        sum += in[yy * width + xx];
+    }
+int n = (2 * R + 1) * (2 * R + 1);
+out[y * width + x] = (unsigned char)(sum / n);
+```
 a) 9.
 b) 49.
 c) 36.
@@ -698,12 +718,12 @@ d) Incorrecta. Es la longitud de un lado de la ventana. El bucle también recorr
 Fuente: Lab9_CUDA_2D_Kernels_Images_and_Performance, sección 2 (box blur).
 Verificación: comprobada
 ---
-T: Lab 9 - Bordes y vecinos
-P: En una imagen de al menos 2 × 2, ¿cuántas veces aparece el píxel (0, 0) en la ventana de radio 1 centrada en esa esquina al recortar coordenadas con clamp_val?
-a) Una.
-b) Dos.
-c) Cuatro.
-d) Nueve.
+T: Lab 9 - Edges and neighbors
+P: In an image of at least 2 × 2, how many times does pixel (0, 0) appear in the radius-1 window centered on that corner when coordinates are clamped with clamp_val?
+a) Once.
+b) Twice.
+c) Four times.
+d) Nine times.
 R: c
 E: La correcta es la c). En ambos ejes las posiciones -1 y 0 se leen en la coordenada 0. Las cuatro combinaciones apuntan al mismo píxel.
 a) Incorrecta. Solo saldría una vez si se descartasen todas las muestras de fuera de la imagen.
@@ -712,12 +732,22 @@ d) Incorrecta. Son todas las muestras de la ventana. Las posiciones con coordena
 Fuente: Lab9_CUDA_completado, sección 2 (desenfoque con clamp_val).
 Verificación: comprobada
 ---
-T: Lab 9 - Operaciones punto a punto y stencil
-P: Si se lanza el kernel de desenfoque con R = 0, ¿qué imagen produce?
-a) Una imagen en negro.
-b) Una imagen de un píxel.
-c) Una imagen cuyos bordes se copian y cuyo interior se desenfoca.
-d) Una copia de la imagen de entrada.
+T: Lab 9 - Point-wise and stencil operations
+P: If the blur kernel is launched with R = 0, what image does it produce?
+```
+for (int dy = -R; dy <= R; dy++)
+    for (int dx = -R; dx <= R; dx++) {
+        int xx = clamp_val(x + dx, 0, width - 1);
+        int yy = clamp_val(y + dy, 0, height - 1);
+        sum += in[yy * width + xx];
+    }
+int n = (2 * R + 1) * (2 * R + 1);
+out[y * width + x] = (unsigned char)(sum / n);
+```
+a) A black image.
+b) A one-pixel image.
+c) An image whose edges are copied and whose interior is blurred.
+d) A copy of the input image.
 R: d
 E: La correcta es la d). Con radio cero la ventana es de 1 × 1. Cada hilo suma su propio píxel y divide por uno.
 a) Incorrecta. El acumulador empieza en cero, pero añade el valor del píxel central.
@@ -726,12 +756,15 @@ c) Incorrecta. El interior también usa una ventana de un solo píxel.
 Fuente: Lab9_CUDA_completado, sección 2 (bucle de desenfoque).
 Verificación: comprobada
 ---
-T: Lab 9 - Medir el rendimiento
-P: Un benchmark obtiene un tiempo bajo y el CSV indica ok = 0. ¿Qué interpretación tiene?
-a) La salida de OpenMP o la de GPU difiere de la referencia secuencial.
-b) La GPU tardó 0 ms.
-c) Ha fallado la versión OpenMP, aunque la GPU coincide con la secuencial.
-d) Las copias de memoria están fuera de la medida.
+T: Lab 9 - Measuring performance
+P: A benchmark obtains a low time and the CSV shows ok = 0. What does it mean?
+```
+bool ok = count_differences(out_omp, ref) == 0 && count_differences(out_gpu, ref) == 0;
+```
+a) The OpenMP or the GPU output differs from the sequential reference.
+b) The GPU took 0 ms.
+c) The OpenMP version failed, although the GPU matches the sequential one.
+d) The memory copies are outside the measurement.
 R: a
 E: La correcta es la a). El benchmark compara el resultado de cada versión con la referencia secuencial. Basta con que una de las dos comparaciones falle para que ok sea 0.
 b) Incorrecta. La duración se recoge en columnas de tiempo. ok indica el resultado de la comprobación.
@@ -740,12 +773,12 @@ d) Incorrecta. Eso se distingue consultando gpu_kernel_ms y gpu_total_ms.
 Fuente: Lab9_CUDA_completado, sección 3 (referencia secuencial y columna ok).
 Verificación: comprobada
 ---
-T: Lab 9 - Línea base con OpenMP
-P: Para R = 1 y 8192 × 8192, OpenMP tardó aproximadamente 954 ms y la GPU con copias 41,2 ms. ¿Qué speedup total obtuvo la GPU respecto a OpenMP?
-a) 3,3 veces.
-b) 23,2 veces.
-c) 76 veces.
-d) 0,043 veces.
+T: Lab 9 - OpenMP baseline
+P: For R = 1 and 8192 × 8192, OpenMP took about 954 ms and the GPU with copies 41.2 ms. What total speedup did the GPU get over OpenMP?
+a) 3.3 times.
+b) 23.2 times.
+c) 76 times.
+d) 0.043 times.
 R: b
 E: La correcta es la b). Se toma el tiempo de la versión de referencia, 954 ms, y se divide por el tiempo total de GPU, 41,2 ms.
 a) Incorrecta. Es aproximadamente el speedup de OpenMP respecto a la CPU secuencial en esa fila.
@@ -754,12 +787,12 @@ d) Incorrecta. Sale de dividir 41,2 por 954, invirtiendo el orden de la comparac
 Fuente: resultados_lab9_kaggle.md, benchmark R = 1, fila 8192.
 Verificación: comprobada
 ---
-T: Lab 9 - Interpretar el speedup
-P: Al pasar de R = 1 a R = 5 en 8192 × 8192, el tiempo total de GPU pasa de 41,2 a 72,8 ms y el speedup frente a CPU secuencial sube de 76 a 207 veces. ¿Cómo encajan esos datos?
-a) La GPU bajó su tiempo al aumentar el radio.
-b) El speedup subió porque dejaron de medirse las copias.
-c) La CPU secuencial se ralentizó proporcionalmente más que la GPU.
-d) Un speedup más alto implica que el nuevo programa tardó menos milisegundos.
+T: Lab 9 - Interpreting speedup
+P: Going from R = 1 to R = 5 at 8192 × 8192, the total GPU time goes from 41.2 to 72.8 ms and the speedup over the sequential CPU rises from 76 to 207. How do these figures fit?
+a) The GPU lowered its time when the radius increased.
+b) The speedup rose because the copies were no longer measured.
+c) The sequential CPU slowed down proportionally more than the GPU.
+d) A higher speedup implies that the new program took fewer milliseconds.
 R: c
 E: La correcta es la c). La CPU pasó de unos 3131 a 15 100 ms, casi 4,8 veces más. El tiempo total de GPU creció unas 1,8 veces y por eso el cociente CPU/GPU subió.
 a) Incorrecta. 72,8 ms es mayor que 41,2 ms.
@@ -768,12 +801,12 @@ d) Incorrecta. El speedup depende del tiempo de la versión de referencia para c
 Fuente: resultados_lab9_kaggle.md, benchmarks R = 1 y R = 5, filas 8192.
 Verificación: comprobada
 ---
-T: Lab 9 - Medir el rendimiento
-P: Para R = 1 y 8192 × 8192 se midieron 12,307 ms de kernel y 41,228 ms de tiempo total de GPU. ¿Cuánto añade aproximadamente medir el recorrido completo?
-a) 12,3 ms.
-b) 41,2 ms.
-c) 53,5 ms.
-d) 28,9 ms.
+T: Lab 9 - Measuring performance
+P: For R = 1 and 8192 × 8192, 12.307 ms of kernel and 41.228 ms of total GPU time were measured. About how much does timing the whole path add?
+a) 12.3 ms.
+b) 41.2 ms.
+c) 53.5 ms.
+d) 28.9 ms.
 R: d
 E: La correcta es la d). La estimación es 41,228 − 12,307 = 28,921 ms. Es el sobrecoste observado al contar también las transferencias y la medición del recorrido completo.
 a) Incorrecta. Es el tiempo del kernel que ya está incluido en el tiempo total.
@@ -782,16 +815,433 @@ c) Incorrecta. Suma el tiempo del kernel otra vez al total.
 Fuente: resultados_lab9_kaggle.md, benchmark R = 1, fila 8192.
 Verificación: comprobada
 ---
-T: Lab 9 - Forma del bloque
-P: En Kaggle, 16 × 16 tardó 1,75 ms y 32 × 16 tardó 1,74 ms. ¿Qué conclusión permiten esas dos medidas?
-a) Sus tiempos fueron muy parecidos en esa prueba. Para compararlos con más precisión conviene repetir la medida.
-b) 32 × 16 tarda la mitad porque tiene el doble de hilos por bloque.
-c) 16 × 16 es más rápido porque usa menos hilos por bloque.
-d) Los dos bloques son inválidos porque superan 1024 hilos.
+T: Lab 9 - Block shape
+P: On Kaggle, 16 × 16 took 1.75 ms and 32 × 16 took 1.74 ms. What conclusion do these two measurements allow?
+a) Their times were very similar in that test. To compare them more precisely, the measurement should be repeated.
+b) 32 × 16 takes half the time because it has twice as many threads per block.
+c) 16 × 16 is faster because it uses fewer threads per block.
+d) Both blocks are invalid because they exceed 1024 threads.
 R: a
 E: La correcta es la a). La diferencia observada es de 0,01 ms, aproximadamente un 0,6 %. Dos medidas tan cercanas no establecen una ventaja general.
 b) Incorrecta. El número de hilos sí se duplica, pero los tiempos son 1,74 y 1,75 ms.
 c) Incorrecta. En los datos, 16 × 16 tuvo un tiempo ligeramente mayor.
 d) Incorrecta. 16 × 16 tiene 256 hilos y 32 × 16 tiene 512, dentro del límite del laboratorio.
 Fuente: resultados_lab9_kaggle.md, apartado Forma de bloque.
+Verificación: comprobada
+
+% ======================================================================
+% Exam-style questions: code fragments from the notebooks
+% ======================================================================
+---
+T: Lab 8 - Code reading
+P: How many of the printed lines end with "<-- OUT OF BOUNDS"?
+```
+__global__ void who_am_i(int n) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    printf("block %d, thread %d -> index %2d %s\n",
+           blockIdx.x, threadIdx.x, i, (i < n) ? "" : "<-- OUT OF BOUNDS");
+}
+// in main:
+int n = 10, threads = 4;
+int blocks = (n + threads - 1) / threads;
+who_am_i<<<blocks, threads>>>(n);
+```
+a) 0
+b) 2
+c) 4
+d) 6
+R: b
+E: La correcta es la b). Salen (10 + 4 - 1) / 4 = 3 bloques de 4 hilos, es decir, 12 hilos. Los índices van de 0 a 11 y solo 10 y 11 quedan fuera (no cumplen i < 10).
+a) Incorrecta. Solo sería 0 si el número de elementos fuera múltiplo de 4.
+c) Incorrecta. 4 son los hilos de un bloque; en el último bloque dos sí están dentro (8 y 9).
+d) Incorrecta. Se lanzan 12 hilos para 10 elementos, así que solo sobran 2.
+Fuente: Lab8_CUDA_completado, sección 3 (threads.cu).
+Verificación: comprobada
+---
+T: Lab 8 - Code reading
+P: h_v starts as 0 1 2 ... 15. What is printed if the second cudaMemcpy is deleted?
+```
+cudaMalloc((void **)&d_v, bytes);
+cudaMemcpy(d_v, h_v, bytes, cudaMemcpyHostToDevice);
+double_elements<<<1, N>>>(d_v);                       // v[i] = 2.0f * v[i]
+cudaMemcpy(h_v, d_v, bytes, cudaMemcpyDeviceToHost);  // <- deleted
+cudaFree(d_v);
+for (int i = 0; i < N; i++) printf("%.0f ", h_v[i]);
+```
+a) 0 2 4 ... 30
+b) 0 1 2 ... 15
+c) 0 0 0 ... 0
+d) Nothing: it fails to compile
+R: b
+E: La correcta es la b). El kernel duplica la copia que está en la memoria de la GPU (d_v). Si no se copia de vuelta, el vector h_v de la CPU no cambia y se imprimen los valores originales.
+a) Incorrecta. Eso es lo que se imprimiría con la copia de vuelta.
+c) Incorrecta. Nadie escribe ceros en h_v.
+d) Incorrecta. El programa compila igual: borrar una copia no es un error de sintaxis.
+Fuente: Lab8_CUDA_completado, sección 2 (double_vec.cu).
+Verificación: deducida por IA
+---
+T: Lab 8 - Code reading
+P: What happens if the guard is written as i <= n instead of i < n?
+```
+__global__ void add_vectors(const float *a, const float *b, float *c, int n) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i <= n) c[i] = a[i] + b[i];
+}
+// N = 1000000, 3907 blocks of 256 threads
+```
+a) One thread (i = n) reads and writes one position past the end of the arrays.
+b) The last element of the arrays is no longer added.
+c) All the excess threads write past the end of the arrays.
+d) Nothing changes, because the excess threads never run.
+R: a
+E: La correcta es la a). Las posiciones válidas van de 0 a n - 1. Con <= también entra el hilo cuyo i vale n, que accede una posición más allá del final.
+b) Incorrecta. El último elemento (n - 1) sigue cumpliendo la condición.
+c) Incorrecta. Los hilos con i mayor que n siguen sin entrar en el if; solo se cuela uno.
+d) Incorrecta. Los hilos sobrantes sí se ejecutan; es la guarda la que impide que accedan a memoria.
+Fuente: Lab8_CUDA_completado, sección 3 (vec_add.cu).
+Verificación: deducida por IA
+---
+T: Lab 8 - Code reading
+P: N = 16 and bytes = N * sizeof(float). What happens if the first copy uses N instead of bytes?
+```
+cudaMalloc((void **)&d_v, bytes);
+cudaMemcpy(d_v, h_v, N, cudaMemcpyHostToDevice);      // N, not bytes
+double_elements<<<1, N>>>(d_v);                       // v[i] = 2.0f * v[i]
+cudaMemcpy(h_v, d_v, bytes, cudaMemcpyDeviceToHost);
+```
+a) Only the first 4 floats are copied to the GPU, so the other 12 results are garbage or undefined.
+b) The 16 floats are copied anyway, because cudaMemcpy counts elements.
+c) The program does not compile, because the size must be a multiple of 4.
+d) Only the first 4 threads of the kernel are executed.
+R: a
+E: La correcta es la a). cudaMemcpy cuenta bytes, no elementos. 16 bytes son solo 4 floats; el resto de d_v queda sin inicializar y el kernel duplica valores sin sentido.
+b) Incorrecta. El tercer argumento siempre se mide en bytes.
+c) Incorrecta. El compilador no comprueba el tamaño de la copia.
+d) Incorrecta. El kernel se lanza con 16 hilos independientemente de cuánto se haya copiado.
+Fuente: Lab8_CUDA_completado, sección 2 (double_vec.cu).
+Verificación: deducida por IA
+---
+T: Lab 8 - Code reading
+P: N = 1000000 and blocks = 3907. What happens if the launch is written with its two numbers swapped, and errors are not checked?
+```
+const int THREADS = 256;
+int blocks = (N + THREADS - 1) / THREADS;
+add_vectors<<<THREADS, blocks>>>(d_a, d_b, d_c, N);   // swapped
+cudaMemcpy(h_c.data(), d_c, bytes, cudaMemcpyDeviceToHost);
+// the CPU then verifies h_c
+```
+a) The launch fails silently (3907 threads per block) and the verification reports INCORRECT.
+b) It works the same, because the total number of threads does not change.
+c) It works, but it is slower because there are fewer blocks.
+d) The program stops at the launch line with an error message.
+R: a
+E: La correcta es la a). El segundo número son los hilos por bloque, y 3907 supera el máximo de 1024. El kernel no se ejecuta, el programa sigue sin avisar y la verificación encuentra resultados mal.
+b) Incorrecta. El total es el mismo, pero cada bloque tiene un límite propio de 1024 hilos.
+c) Incorrecta. No llega a ejecutarse.
+d) Incorrecta. Sin comprobar errores (cudaGetLastError) CUDA no detiene el programa.
+Fuente: Lab8_CUDA_completado, secciones 3 y 4 (vec_add.cu y errores silenciosos).
+Verificación: deducida por IA
+---
+T: Lab 8 - Code reading
+P: What happens if THREADS is changed to 2048 in this program?
+```
+set_to_one<<<(N + THREADS - 1) / THREADS, THREADS>>>(d_v, N);
+CHECK(cudaGetLastError());
+CHECK(cudaMemcpy(h_v, d_v, bytes, cudaMemcpyDeviceToHost));
+printf("First elements: %d %d %d %d\n", h_v[0], h_v[1], h_v[2], h_v[3]);
+```
+a) CHECK(cudaGetLastError()) prints the launch error and the program exits.
+b) It prints "First elements: 1 1 1 1" as before.
+c) It prints "First elements: 0 0 0 0" and ends normally.
+d) The error is only reported by the final printf.
+R: a
+E: La correcta es la a). 2048 hilos por bloque es inválido. cudaGetLastError() devuelve el error del lanzamiento y la macro CHECK lo imprime y llama a exit(1).
+b) Incorrecta. El kernel no se ejecuta, así que no puede poner unos.
+c) Incorrecta. Eso pasaría sin el CHECK; con él el programa termina antes de llegar al printf.
+d) Incorrecta. printf no sabe nada de errores de CUDA.
+Fuente: Lab8_CUDA_completado, sección 4 (errors.cu).
+Verificación: comprobada
+---
+T: Lab 8 - Code reading
+P: Why is this warm-up launch safe even though it passes null pointers?
+```
+__global__ void saxpy_kernel(int n, float a, const float *x, float *y) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < n) y[i] = a * x[i] + y[i];
+}
+saxpy_kernel<<<1, 1>>>(0, a, nullptr, nullptr);
+```
+a) With n = 0 the guard is false, so the pointers are never accessed.
+b) CUDA replaces null pointers with temporary GPU memory.
+c) The kernel is never sent to the GPU when a pointer is null.
+d) Writing to a null pointer is allowed inside a kernel.
+R: a
+E: La correcta es la a). El único hilo tiene i = 0 y la condición 0 < 0 es falsa. El lanzamiento sirve para pagar el coste de inicializar CUDA antes de empezar a medir.
+b) Incorrecta. CUDA no reserva memoria por su cuenta.
+c) Incorrecta. El kernel sí se lanza; si no, no serviría de calentamiento.
+d) Incorrecta. Acceder a un puntero nulo es un error también en la GPU.
+Fuente: Lab8_CUDA_completado, sección 5 (saxpy.cu, warm-up).
+Verificación: comprobada
+---
+T: Lab 8 - Code reading
+P: What does this program print when N = 1000000?
+```
+const int THREADS = 256;
+int blocks = (N + THREADS - 1) / THREADS;
+printf("%d blocks, %d threads\n", blocks, blocks * THREADS);
+```
+a) 3906 blocks, 999936 threads
+b) 3907 blocks, 1000192 threads
+c) 3907 blocks, 1000000 threads
+d) 3908 blocks, 1000448 threads
+R: b
+E: La correcta es la b). (1000000 + 255) / 256 = 3907 con división entera, y 3907 x 256 = 1 000 192 hilos; sobran 192.
+a) Incorrecta. Es el resultado sin redondear hacia arriba: faltarían 64 elementos.
+c) Incorrecta. El número de hilos es siempre múltiplo de 256.
+d) Incorrecta. Sobraría un bloque entero.
+Fuente: Lab8_CUDA_completado, sección 3 (vec_add.cu).
+Verificación: comprobada
+---
+T: Lab 9 - Grayscale code
+P: width = 512 and the block is 16 x 16. For the thread with blockIdx = (31, 23) and threadIdx = (15, 15), what is idx?
+```
+int x = blockIdx.x * blockDim.x + threadIdx.x;
+int y = blockIdx.y * blockDim.y + threadIdx.y;
+if (x >= width || y >= height) return;
+int idx = y * width + x;
+```
+a) 196607
+b) 196096
+c) 196608
+d) 262015
+R: a
+E: La correcta es la a). x = 31 x 16 + 15 = 511 e y = 23 x 16 + 15 = 383. idx = 383 x 512 + 511 = 196 607, el último píxel de una imagen de 512 x 384.
+b) Incorrecta. Es 383 x 512, el principio de la última fila: falta sumar x.
+c) Incorrecta. Es el número total de píxeles; el último índice es uno menos.
+d) Incorrecta. Sale de intercambiar x e y en la fórmula.
+Fuente: Lab9_CUDA_completado, sección 1 (gray.cu).
+Verificación: comprobada
+---
+T: Lab 9 - Grayscale code
+P: width = 512. For the pixel x = 1, y = 1, which position of rgb is read into b?
+```
+int idx = y * width + x;
+int r = rgb[3 * idx], g = rgb[3 * idx + 1], b = rgb[3 * idx + 2];
+```
+a) 515
+b) 1539
+c) 1541
+d) 5
+R: c
+E: La correcta es la c). idx = 1 x 512 + 1 = 513. El azul es el tercer byte del píxel: 3 x 513 + 2 = 1541.
+a) Incorrecta. Es idx + 2, sin multiplicar por los tres bytes de cada píxel.
+b) Incorrecta. Es 3 x idx, la posición del rojo.
+d) Incorrecta. Sale de olvidar el salto de fila (width).
+Fuente: Lab9_CUDA_completado, sección 1 (gray.cu).
+Verificación: comprobada
+---
+T: Lab 9 - Grayscale code
+P: The image is 500 x 300. Which grid does this code create?
+```
+dim3 block(16, 16);
+dim3 grid((width + block.x - 1) / block.x, (height + block.y - 1) / block.y);
+```
+a) 31 x 18
+b) 32 x 19
+c) 32 x 18
+d) 19 x 32
+R: b
+E: La correcta es la b). En x: (500 + 15) / 16 = 32. En y: (300 + 15) / 16 = 19. La división con techo garantiza que se cubre toda la imagen.
+a) Incorrecta. Es la división sin redondear hacia arriba: quedan píxeles sin procesar.
+c) Incorrecta. 18 filas de bloques solo cubren 288 de las 300 filas.
+d) Incorrecta. Tiene los ejes intercambiados.
+Fuente: Lab9_CUDA_completado, sección 1 (gray.cu).
+Verificación: comprobada
+---
+T: Lab 9 - Blur code
+P: The image is 512 x 384 and the block is 16 x 16. How many threads return at this guard?
+```
+dim3 grid((width + 15) / 16, (height + 15) / 16);
+// inside blur_kernel:
+if (x >= width || y >= height) return;     // guard first
+```
+a) None
+b) 896
+c) 256
+d) 15
+R: a
+E: La correcta es la a). 512 y 384 son múltiplos de 16, así que la malla de 32 x 24 bloques tiene exactamente un hilo por píxel y ninguno queda fuera.
+b) Incorrecta. Sería contar los píxeles de un borde (512 + 384), que están dentro de la imagen.
+c) Incorrecta. Es el número de hilos de un bloque; no sobra ningún bloque.
+d) Incorrecta. No hay columnas extra porque la división es exacta.
+Fuente: Lab9_CUDA_completado, sección 2 (blur_kernel.h).
+Verificación: comprobada
+---
+T: Lab 9 - Blur code
+P: width = 512. For a pixel in column x = 511, what value does xx take when dx = 2?
+```
+for (int dx = -R; dx <= R; dx++) {
+    int xx = clamp_val(x + dx, 0, width - 1);
+```
+a) 513
+b) 1
+c) 511
+d) 0
+R: c
+E: La correcta es la c). x + dx = 513 se sale por la derecha, y clamp_val lo recorta al máximo, width - 1 = 511 (la última columna).
+a) Incorrecta. Sería el valor sin recortar, fuera de la imagen.
+b) Incorrecta. Sería dar la vuelta a la imagen (wrap), que clamp no hace.
+d) Incorrecta. 0 es el límite inferior; solo se usa si la coordenada es negativa.
+Fuente: Lab9_CUDA_completado, sección 2 (blur_kernel.h y common.h).
+Verificación: comprobada
+---
+T: Lab 9 - Blur code
+P: What happens if the kernel is launched with d_in also as the output buffer?
+```
+blur_kernel<<<grid, block>>>(d_in, d_in, width, height, R);
+```
+a) Some threads read neighbors that were already blurred, so the output can be wrong and vary between runs.
+b) The launch fails with "invalid argument".
+c) The result is the same, but computed twice as fast.
+d) The image is blurred in order from left to right, giving a stronger but repeatable blur.
+R: a
+E: La correcta es la a). Cada hilo escribe su píxel mientras otros aún lo están leyendo como vecino. Como no hay orden garantizado, el resultado depende de quién llegue antes.
+b) Incorrecta. CUDA no comprueba que dos punteros sean iguales.
+c) Incorrecta. No cambia el trabajo que hace cada hilo.
+d) Incorrecta. Los hilos de la GPU no siguen un orden fijo.
+Fuente: Lab9_CUDA_completado, sección 2 (blur_kernel.h).
+Verificación: deducida por IA
+---
+T: Lab 9 - Performance code
+P: What changes if the cudaDeviceSynchronize() line is removed?
+```
+double tb = now_ms();
+blur_kernel<<<grid, block>>>(d_in, d_out, side, side, R);
+CHECK(cudaDeviceSynchronize());
+double tc = now_ms();
+CHECK(cudaMemcpy(out_gpu.data(), d_out, pixels, cudaMemcpyDeviceToHost));
+double td = now_ms();
+```
+a) tc - tb only measures the launch, while the wait for the kernel moves into the copy that follows.
+b) The copy reads d_out before the kernel finishes, so the image is always wrong.
+c) tc - tb stays the same, because kernel launches block the CPU.
+d) Both the kernel time and the total time become almost zero.
+R: a
+E: La correcta es la a). El lanzamiento es asíncrono: sin sincronizar, el reloj tc se toma enseguida. El cudaMemcpy siguiente espera a que el kernel termine, así que ese tiempo aparece en td - tc.
+b) Incorrecta. cudaMemcpy se ejecuta después del kernel; el resultado sigue siendo correcto.
+c) Incorrecta. Los lanzamientos no bloquean a la CPU.
+d) Incorrecta. El tiempo total sigue incluyendo el kernel porque la copia lo espera.
+Fuente: Lab9_CUDA_completado, sección 3 (benchmark.cu, TODO 7).
+Verificación: comprobada
+---
+T: Lab 9 - Performance code
+P: Why does this loop ignore the time of the first repetition?
+```
+for (int rep = 0; rep < 6; rep++) {
+    double t0 = now_ms();
+    blur_kernel<<<grid, block>>>(d_in, d_out, width, height, R);
+    CHECK(cudaDeviceSynchronize());
+    double t = now_ms() - t0;
+    if (rep > 0 && t < best) best = t;
+}
+```
+a) The first run is a warm-up that can include one-time startup costs.
+b) The first run produces a wrong image.
+c) The first run includes the copy of the input to the GPU.
+d) now_ms() returns zero the first time it is called.
+R: a
+E: La correcta es la a). La primera ejecución puede pagar costes que solo ocurren una vez (preparar la GPU y el kernel), así que se usa como calentamiento y no se mide.
+b) Incorrecta. El resultado de la primera ejecución es igual de correcto.
+c) Incorrecta. La copia de entrada se hace antes del bucle.
+d) Incorrecta. El reloj funciona igual desde la primera llamada.
+Fuente: Lab9_CUDA_completado, sección 2 (blur.cu).
+Verificación: comprobada
+---
+T: Lab 9 - Performance code
+P: This row was obtained with R = 5. About how much faster is the GPU kernel than OpenMP?
+```
+side,seq_ms,omp_ms,gpu_kernel_ms,gpu_total_ms,ok
+8192,15099.904,4276.477,44.6854,72.793,1
+```
+a) 3.5 times
+b) 59 times
+c) 96 times
+d) 338 times
+R: c
+E: La correcta es la c). Se divide el tiempo de OpenMP entre el del kernel: 4276,5 / 44,7 = 96 aproximadamente.
+a) Incorrecta. Es el speedup de OpenMP frente a la versión secuencial.
+b) Incorrecta. Usa el tiempo total de GPU, con copias, en vez del kernel.
+d) Incorrecta. Compara el kernel con la versión secuencial, no con OpenMP.
+Fuente: resultados_lab9_kaggle.md, benchmark R = 5, fila 8192.
+Verificación: comprobada
+---
+T: Development - Explain the code
+P: Explain what this kernel does and why it needs the index and the if. Write your answer in 4-6 lines before choosing the option that best covers it.
+```
+__global__ void add_vectors(const float *a, const float *b, float *c, int n) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < n) {
+        c[i] = a[i] + b[i];
+    }
+}
+```
+a) Each thread adds one pair of elements, chosen by its global index; the if stops the excess threads of the last block.
+b) Each thread adds the whole vectors in a loop; the if stops the loop when it reaches the last element.
+c) Each block adds one pair of elements using all its threads; the if chooses which thread writes the result.
+d) Each thread adds one pair chosen by its local index; the if makes the blocks run one after another.
+R: a
+E: La correcta es la a). Una buena respuesta dice: es una suma de vectores en paralelo; cada hilo calcula su índice global (bloques anteriores más su posición en el bloque), suma un solo elemento y la guarda evita que los hilos sobrantes salgan del array.
+b) Incorrecta. No hay ningún bucle: el reparto lo hacen los hilos.
+c) Incorrecta. Cada hilo, no cada bloque, se ocupa de un elemento.
+d) Incorrecta. El índice usado es el global y el if no ordena los bloques.
+Fuente: Lab8_CUDA_completado, sección 3 (vec_add.cu).
+Verificación: comprobada
+---
+T: Development - Explain the code
+P: Explain what this kernel does, step by step. Write your answer in 4-6 lines before choosing the option that best covers it.
+```
+__global__ void gray_kernel(const unsigned char *rgb, unsigned char *gray, int width, int height) {
+    int x = blockIdx.x * blockDim.x + threadIdx.x;
+    int y = blockIdx.y * blockDim.y + threadIdx.y;
+    if (x >= width || y >= height) return;
+    int idx = y * width + x;
+    int r = rgb[3 * idx], g = rgb[3 * idx + 1], b = rgb[3 * idx + 2];
+    gray[idx] = (unsigned char)((77 * r + 150 * g + 29 * b) >> 8);
+}
+```
+a) Each thread takes one pixel (x, y), skips it if outside, and writes a weighted average of its three colors as gray.
+b) Each thread takes one row y, loops over its columns x, and writes the plain average of the three colors.
+c) Each thread takes one color channel of a pixel, and the block combines the three channels into one gray value.
+d) Each thread takes one pixel and averages it with its neighbors, writing the result over the input image.
+R: a
+E: La correcta es la a). Una buena respuesta dice: cada hilo calcula su columna y su fila; la guarda descarta los de fuera; idx pasa de 2D a la posición en memoria; lee R, G y B y escribe la media ponderada (>> 8 equivale a dividir entre 256).
+b) Incorrecta. No hay bucle sobre las columnas y la media no es simple: cada color tiene un peso.
+c) Incorrecta. Un mismo hilo lee los tres canales.
+d) Incorrecta. No lee vecinos (no es un stencil) y escribe en otro array.
+Fuente: Lab9_CUDA_completado, sección 1 (gray.cu).
+Verificación: comprobada
+---
+T: Development - Explain the code
+P: Explain what this fragment of the kernel computes and what clamp_val is for. Write your answer in 4-6 lines before choosing the option that best covers it.
+```
+int sum = 0;
+for (int dy = -R; dy <= R; dy++)
+    for (int dx = -R; dx <= R; dx++) {
+        int xx = clamp_val(x + dx, 0, width - 1);
+        int yy = clamp_val(y + dy, 0, height - 1);
+        sum += in[yy * width + xx];
+    }
+int n = (2 * R + 1) * (2 * R + 1);
+out[y * width + x] = (unsigned char)(sum / n);
+```
+a) The mean of the window of side 2R + 1 around the pixel; clamp_val reuses edge pixels for neighbors outside the image.
+b) The sum of the whole row and column of the pixel; clamp_val limits the gray value to the range 0 to 255.
+c) The mean of the window of side R around the pixel; clamp_val discards the threads that fall outside the image.
+d) The mean of the whole image; clamp_val shares the loop iterations among the threads of the block.
+R: a
+E: La correcta es la a). Una buena respuesta dice: es un desenfoque de caja (stencil); cada hilo suma los (2R + 1) x (2R + 1) vecinos de su píxel y divide entre ese número; clamp_val evita leer fuera usando el píxel del borde; se lee de in y se escribe en out.
+b) Incorrecta. Solo recorre una ventana, y clamp_val actúa sobre coordenadas, no sobre el color.
+c) Incorrecta. El lado es 2R + 1 y los hilos de fuera los descarta la guarda, no clamp_val.
+d) Incorrecta. Cada hilo mira solo su ventana y el bucle no se reparte entre hilos.
+Fuente: Lab9_CUDA_completado, sección 2 (blur_kernel.h).
 Verificación: comprobada
