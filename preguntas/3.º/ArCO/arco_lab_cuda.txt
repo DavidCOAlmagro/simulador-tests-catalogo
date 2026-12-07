@@ -224,7 +224,7 @@ Fuente: Lab 9, diapositiva 4 (Bloques y mallas con dim3) y cuaderno, sección 1 
 Verificación: comprobada
 ---
 T: Lab 9 - 2D data in linear memory
-P: An image of width `width` is stored row by row in a 1D array. At which position is the pixel in column x and row y?
+P: An image of width width is stored row by row in a 1D array. At which position is the pixel in column x and row y?
 a) y * width + x
 b) x * width + y
 c) x + y
@@ -878,7 +878,7 @@ a) Incorrecta. Eso es lo que se imprimiría con la copia de vuelta.
 c) Incorrecta. Nadie escribe ceros en h_v.
 d) Incorrecta. El programa compila igual: borrar una copia no es un error de sintaxis.
 Fuente: Lab8_CUDA_completado, sección 2 (double_vec.cu).
-Verificación: comprobada
+Verificación: deducida por IA
 ---
 T: Lab 8 - Code reading
 P: What happens if the guard is written as i <= n instead of i < n?
@@ -899,7 +899,7 @@ b) Incorrecta. El último elemento (n - 1) sigue cumpliendo la condición.
 c) Incorrecta. Los hilos con i mayor que n siguen sin entrar en el if; solo se cuela uno.
 d) Incorrecta. Los hilos sobrantes sí se ejecutan; es la guarda la que impide que accedan a memoria.
 Fuente: Lab8_CUDA_completado, sección 3 (vec_add.cu).
-Verificación: comprobada
+Verificación: deducida por IA
 ---
 T: Lab 8 - Code reading
 P: N = 16 and bytes = N * sizeof(float). What happens if the first copy uses N instead of bytes?
@@ -919,7 +919,7 @@ b) Incorrecta. El tercer argumento siempre se mide en bytes.
 c) Incorrecta. El compilador no comprueba el tamaño de la copia.
 d) Incorrecta. El kernel se lanza con 16 hilos independientemente de cuánto se haya copiado.
 Fuente: Lab8_CUDA_completado, sección 2 (double_vec.cu).
-Verificación: comprobada
+Verificación: deducida por IA
 ---
 T: Lab 8 - Code reading
 P: N = 1000000 and blocks = 3907. What happens if the launch is written with its two numbers swapped, and errors are not checked?
@@ -940,7 +940,7 @@ b) Incorrecta. El total es el mismo, pero cada bloque tiene un límite propio de
 c) Incorrecta. No llega a ejecutarse.
 d) Incorrecta. Sin comprobar errores (cudaGetLastError) CUDA no detiene el programa.
 Fuente: Lab8_CUDA_completado, secciones 3 y 4 (vec_add.cu y errores silenciosos).
-Verificación: comprobada
+Verificación: deducida por IA
 ---
 T: Lab 8 - Code reading
 P: What happens if THREADS is changed to 2048 in this program?
@@ -1013,7 +1013,7 @@ int idx = y * width + x;
 a) 196607
 b) 196096
 c) 196608
-d) 261631
+d) 262015
 R: a
 E: La correcta es la a). x = 31 x 16 + 15 = 511 e y = 23 x 16 + 15 = 383. idx = 383 x 512 + 511 = 196 607, el último píxel de una imagen de 512 x 384.
 b) Incorrecta. Es 383 x 512, el principio de la última fila: falta sumar x.
@@ -1110,7 +1110,7 @@ b) Incorrecta. CUDA no comprueba que dos punteros sean iguales.
 c) Incorrecta. No cambia el trabajo que hace cada hilo.
 d) Incorrecta. Los hilos de la GPU no siguen un orden fijo.
 Fuente: Lab9_CUDA_completado, sección 2 (blur_kernel.h).
-Verificación: comprobada
+Verificación: deducida por IA
 ---
 T: Lab 9 - Performance code
 P: What changes if the cudaDeviceSynchronize() line is removed?
