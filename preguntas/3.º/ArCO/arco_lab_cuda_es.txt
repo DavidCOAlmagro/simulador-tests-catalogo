@@ -1,0 +1,753 @@
+% Banco de preguntas del laboratorio de Arquitectura de Computadores: CUDA, en español.
+% Basado en los cuadernos del Campus "Lab 8: CUDA - Basic Concepts" y "Lab 9: CUDA - 2D Kernels,
+% Images and Performance". Hay una pregunta por cada cuestión «Qx.y» de los cuadernos y algunas más.
+% Las cuestiones de los cuadernos no traen solución oficial: esas respuestas están razonadas a partir
+% del texto del cuaderno y marcadas como «deducida por IA». Las cuentas usan la división por exceso.
+% Complementa al banco en inglés arco_lab_cuda.txt.
+
+@titulo: ARCO Lab - CUDA (español)
+@tiempo: 30
+@penalizacion: 0
+@preguntas: 20
+
+% ======================================================================
+% LAB 8 - Conceptos básicos
+% ======================================================================
+---
+T: Lab 8 - Kernels, hilos y bloques
+P: ¿Qué indica el calificador `__global__` delante de una función?
+a) Que es un kernel: se llama desde la CPU, se ejecuta en la GPU y devuelve siempre void.
+b) Que es una función auxiliar que solo puede llamarse desde otro código que ya corre en la GPU.
+c) Que la función se puede llamar tanto desde la CPU como desde dentro de un kernel.
+d) Que la variable o función se guarda en la memoria global de la GPU y la ve la CPU.
+R: a
+E: La correcta es la a). `__global__` marca un kernel: una función que lanza el programa de la CPU (el host) y que ejecuta la GPU (el device), una vez por cada hilo. Un kernel siempre devuelve void, porque los resultados se dejan en la memoria de la GPU.
+b) Incorrecta. Eso es `__device__`: funciones que solo se pueden llamar desde código que ya se ejecuta en la GPU.
+c) Incorrecta. Eso es `__host__ __device__`, que compila la función para los dos lados. En el Lab 9 se usa así `clamp_val`.
+d) Incorrecta. `__global__` no tiene que ver con dónde se guarda un dato: indica qué tipo de función es.
+Fuente: Lab 8, sección 1 (Your first kernel) y Lab 9, apartado «Common code».
+Verificación: comprobada
+---
+P: ¿Cuántos hilos se crean en total con `hello<<<2, 4>>>()`?
+a) 2
+b) 4
+c) 6
+d) 8
+R: d
+E: La correcta es la d). La configuración de lanzamiento es `<<<bloques, hilos por bloque>>>`: 2 bloques de 4 hilos dan 2 × 4 = 8 hilos, y todos ejecutan la misma función. Con `<<<4, 2>>>` y con `<<<1, 8>>>` también salen 8.
+a) Incorrecta. 2 es el número de bloques, no el de hilos.
+b) Incorrecta. 4 son los hilos de cada bloque, no el total.
+c) Incorrecta. Los dos números se multiplican, no se suman.
+Fuente: Lab 8, sección 1 y cuestión Q1.1.
+Verificación: comprobada
+---
+P: Se ejecuta varias veces el programa `hello<<<2, 4>>>()`, que imprime el bloque y el hilo. ¿Qué se observa en el orden de las líneas?
+a) Siempre sale primero el bloque 0 completo y después el bloque 1, en orden de threadIdx.
+b) Siempre sale en orden inverso, porque el último bloque lanzado es el primero que se ejecuta.
+c) No se puede suponer ningún orden: CUDA no garantiza en qué orden se ejecutan los hilos.
+d) El orden lo fija la CPU, que reparte los hilos uno a uno según el valor de blockIdx.x.
+R: c
+E: La correcta es la c). La GPU reparte los bloques entre sus multiprocesadores (SM) como le conviene en cada momento, y los hilos avanzan en paralelo. Aunque alguna vez salga ordenado, el programa no puede depender de ello.
+a) Incorrecta. Puede salir así por casualidad, pero no está garantizado.
+b) Incorrecta. Tampoco hay un orden inverso fijo: no hay ningún orden fijo.
+d) Incorrecta. La CPU solo lanza el kernel; el reparto de bloques e hilos lo hace el hardware de la GPU.
+Fuente: Lab 8, diapositiva 5 («No guaranteed execution order») y cuestión Q1.2.
+Verificación: comprobada
+---
+P: En el programa hello se comenta la línea `cudaDeviceSynchronize();` del main. ¿Qué pasa?
+a) No compila, porque todo lanzamiento de kernel debe ir seguido de una sincronización.
+b) Los printf del kernel pueden no aparecer: la CPU no espera a la GPU y el programa termina antes.
+c) Las líneas salen igual pero desordenadas, mientras que con la sincronización salen en orden.
+d) El kernel se ejecuta en la CPU en lugar de en la GPU, porque no hay punto de espera.
+R: b
+E: La correcta es la b). Lanzar un kernel es asíncrono: la CPU lo encarga y sigue con la siguiente línea sin esperar. Sin `cudaDeviceSynchronize()`, el main imprime su mensaje y termina antes de que la GPU vuelque sus printf. Se deduce que la CPU y la GPU trabajan a la vez.
+a) Incorrecta. Compila sin problema: sincronizar es opcional y depende de lo que necesites.
+c) Incorrecta. La sincronización no ordena la salida; lo que hace es esperar a que la GPU termine.
+d) Incorrecta. Un kernel siempre se ejecuta en la GPU; quitar la sincronización no cambia eso.
+Fuente: Lab 8, experimento 3 de la sección 1 y cuestión Q1.3.
+Verificación: deducida por IA
+---
+P: ¿Cuál es el máximo de hilos por bloque en las GPU del laboratorio?
+a) 32
+b) 256
+c) 1024
+d) 65535
+R: c
+E: La correcta es la c). Un bloque admite como mucho 1024 hilos en total. En 2D, eso significa que bx · by ≤ 1024.
+a) Incorrecta. 32 es el tamaño de un warp, el grupo de hilos que la GPU ejecuta a la vez, no el límite del bloque.
+b) Incorrecta. 256 es el tamaño de bloque que usan los ejemplos del lab, no el máximo.
+d) Incorrecta. 65535 es el límite del número de bloques del grid en los ejes y y z, no el de hilos por bloque.
+Fuente: Lab 8, diapositiva 5 («At most 1024 threads per block») y sección 3.
+Verificación: comprobada
+---
+P: ¿Cuál es el índice global de un hilo en un kernel 1D?
+a) `threadIdx.x * blockDim.x + blockIdx.x`
+b) `blockIdx.x * blockDim.x + threadIdx.x`
+c) `blockIdx.x * gridDim.x + threadIdx.x`
+d) `blockIdx.x + threadIdx.x`
+R: b
+E: La correcta es la b). Primero te saltas los bloques anteriores completos (blockIdx.x bloques de blockDim.x hilos cada uno) y luego sumas tu posición dentro del bloque (threadIdx.x). Con bloques de 4 hilos, el hilo 3 del bloque 1 es el 1 · 4 + 3 = 7.
+a) Incorrecta. Intercambia los papeles del bloque y del hilo, y daría índices repetidos.
+c) Incorrecta. gridDim.x es el número de bloques del grid, no el tamaño de cada bloque.
+d) Incorrecta. Sin multiplicar por blockDim.x, el hilo 1 del bloque 0 y el hilo 0 del bloque 1 tendrían el mismo índice.
+Fuente: Lab 8, sección 3 (fórmula del índice global).
+Verificación: comprobada
+---
+P: Con bloques de 4 hilos, ¿qué índice global tiene el hilo `threadIdx.x = 2` del bloque `blockIdx.x = 2`?
+a) 6
+b) 8
+c) 10
+d) 4
+R: c
+E: La correcta es la c). blockIdx.x · blockDim.x + threadIdx.x = 2 · 4 + 2 = 10. En la tabla del lab, el bloque 2 cubre los índices 8, 9, 10 y 11.
+a) Incorrecta. Sale de usar blockDim.x = 2 en vez de 4, o de sumar 4 + 2 sin multiplicar.
+b) Incorrecta. 8 es el primer índice del bloque 2, el de su hilo 0.
+d) Incorrecta. 4 es solo el tamaño del bloque.
+Fuente: Lab 8, sección 3 (tabla de índices con bloques de 4 hilos).
+Verificación: comprobada
+---
+T: Lab 8 - Memoria y patrón de 5 pasos
+P: ¿Cuál es el orden correcto del patrón de 5 pasos de un programa CUDA?
+a) cudaMemcpy H→D, cudaMalloc, kernel, cudaFree, cudaMemcpy D→H
+b) cudaMalloc, kernel, cudaMemcpy H→D, cudaMemcpy D→H, cudaFree
+c) cudaMalloc, cudaMemcpy H→D, kernel, cudaMemcpy D→H, cudaFree
+d) cudaMalloc, cudaMemcpy H→D, kernel, cudaFree, cudaMemcpy D→H
+R: c
+E: La correcta es la c). Se reserva memoria en la GPU, se copian las entradas de la CPU a la GPU (H→D, host to device), se lanza el kernel, se copian los resultados de vuelta (D→H) y se libera la memoria de la GPU.
+a) Incorrecta. No se puede copiar a la GPU antes de reservar la memoria de destino.
+b) Incorrecta. El kernel trabajaría sobre memoria vacía, porque los datos aún no se han copiado.
+d) Incorrecta. Si liberas antes de copiar de vuelta, el resultado ya no existe.
+Fuente: Lab 8, sección 2 (tabla del patrón de 5 pasos).
+Verificación: comprobada
+---
+P: ¿Cuál es la llamada correcta para enviar el vector `h_v` a la GPU, al puntero `d_v`?
+a) `cudaMemcpy(h_v, d_v, bytes, cudaMemcpyHostToDevice);`
+b) `cudaMemcpy(d_v, h_v, bytes, cudaMemcpyHostToDevice);`
+c) `cudaMemcpy(d_v, h_v, bytes, cudaMemcpyDeviceToHost);`
+d) `cudaMemcpy(h_v, d_v, bytes, cudaMemcpyDeviceToHost);`
+R: b
+E: La correcta es la b). cudaMemcpy sigue el orden de memcpy: primero el DESTINO, luego el ORIGEN, los bytes y la dirección. Para enviar a la GPU, el destino es d_v (memoria del device), el origen es h_v (memoria del host) y la dirección es cudaMemcpyHostToDevice.
+a) Incorrecta. Destino y origen están al revés respecto a la dirección indicada.
+c) Incorrecta. Los punteros están bien, pero la dirección dice «de GPU a CPU».
+d) Incorrecta. Es la copia de vuelta (paso 4), no la de ida.
+Fuente: Lab 8, sección 2 y pista 1.
+Verificación: comprobada
+---
+P: En `double_vec.cu` se olvida la copia de vuelta D→H (TODO 2), pero lo demás está bien. ¿Qué se imprime?
+a) `0 2 4 6 ... 30`, porque el kernel modifica directamente el vector de la CPU.
+b) `0 1 2 3 ... 15`: el resultado se queda en la GPU y h_v conserva los valores iniciales.
+c) Ceros, porque cudaMalloc pone a cero el vector de la CPU.
+d) Un error de compilación, porque nvcc exige una copia de vuelta por cada copia de ida.
+R: b
+E: La correcta es la b). La GPU tiene su propia memoria: el kernel dobla los valores en d_v, pero si no se copian de vuelta, h_v sigue con 0, 1, 2… El propio lab avisa: si ves `0 1 2 3 ...`, el resultado no volvió de la GPU.
+a) Incorrecta. El kernel no puede tocar la memoria de la CPU; trabaja sobre d_v.
+c) Incorrecta. cudaMalloc reserva memoria en la GPU y no toca h_v.
+d) Incorrecta. nvcc no comprueba qué copias haces: compila y el fallo solo se ve en la salida.
+Fuente: Lab 8, sección 2 (salida esperada y aviso).
+Verificación: comprobada
+---
+P: `double_vec.cu` no llama a `cudaDeviceSynchronize()` y aun así el resultado es correcto. ¿Por qué?
+a) Porque los kernels de un solo bloque son síncronos.
+b) Porque la `cudaMemcpy` de vuelta espera a que termine el kernel anterior antes de copiar.
+c) Porque `cudaFree` sincroniza y se ejecuta antes de imprimir.
+d) Porque con 16 elementos la GPU termina antes de que la CPU llegue a la siguiente línea.
+R: b
+E: La correcta es la b). cudaMemcpy es bloqueante y va en la misma cola de trabajo (stream) que el kernel: no empieza a copiar hasta que el kernel acaba, y la CPU no sigue hasta que la copia termina. Por eso la sincronización explícita hace falta sobre todo para medir tiempos o cuando no hay una copia detrás.
+a) Incorrecta. Todos los lanzamientos son asíncronos, tengan un bloque o mil.
+c) Incorrecta. Cuando se llega a cudaFree, la copia de vuelta ya ha esperado al kernel; no es cudaFree quien lo garantiza.
+d) Incorrecta. Sería depender de la suerte. El resultado es correcto por la copia, no por la velocidad.
+Fuente: Lab 8, cuestión Q2.1 (razonada con el comportamiento síncrono de cudaMemcpy).
+Verificación: deducida por IA
+---
+P: ¿Qué pasa si en el `main` (en la CPU) se escribe `d_v[0] = 5;` siendo `d_v` un puntero obtenido con `cudaMalloc`?
+a) Se escribe el 5 en la GPU, pero más despacio que con cudaMemcpy.
+b) El compilador lo convierte automáticamente en una cudaMemcpy de un elemento.
+c) Error en ejecución (normalmente un segmentation fault): la CPU no puede desreferenciar un puntero de la GPU.
+d) Se escribe en una copia de la CPU que se sincroniza en el siguiente lanzamiento.
+R: c
+E: La correcta es la c). Un puntero del device apunta a memoria de la GPU, que la CPU no puede leer ni escribir directamente. Solo se puede desreferenciar dentro de un kernel. Por eso se usan los prefijos h_ (host) y d_ (device): para no confundirlos.
+a) Incorrecta. No se escribe en ningún sitio: el acceso falla.
+b) Incorrecta. nvcc no hace esa conversión; para escribir en la GPU desde la CPU hay que usar cudaMemcpy.
+d) Incorrecta. No existe esa copia automática con memoria reservada por cudaMalloc.
+Fuente: Lab 8, diapositiva 3 («Device pointers can only be dereferenced inside a kernel») y cuestión Q2.2.
+Verificación: deducida por IA
+---
+T: Lab 8 - Muchos bloques y guarda
+P: Hay que procesar `n` elementos con `THREADS` hilos por bloque. ¿Cuántos bloques se lanzan?
+a) `n / THREADS`
+b) `(n + THREADS - 1) / THREADS`
+c) `n / THREADS - 1`
+d) `(n - 1) / THREADS`
+R: b
+E: La correcta es la b). Es la división entera redondeada hacia arriba (por exceso): si n no es múltiplo de THREADS, añade un bloque más para el trozo final. Con n = 10 y bloques de 4: (10 + 3) / 4 = 3 bloques.
+a) Incorrecta. La división entera trunca: con n = 10 y bloques de 4 da 2 bloques y deja 2 elementos sin procesar.
+c) Incorrecta. Se queda todavía más corta que la a).
+d) Incorrecta. Con n = 10 y bloques de 4 da 2, otra vez corto.
+Fuente: Lab 8, sección 3 (demostración de los hilos sobrantes) y pista 6.
+Verificación: comprobada
+---
+P: Con N = 1.000.000 y bloques de 256 hilos, con la división por exceso, ¿cuántos hilos sobran?
+a) 0
+b) 64
+c) 192
+d) 256
+R: c
+E: La correcta es la c). Bloques = (1.000.000 + 255) / 256 = 3907, así que se lanzan 3907 · 256 = 1.000.192 hilos. Sobran 1.000.192 − 1.000.000 = 192. Esos hilos también ejecutan el kernel, y por eso hace falta la guarda `if (i < n)`.
+a) Incorrecta. 1.000.000 no es múltiplo de 256, así que siempre sobra algo.
+b) Incorrecta. 64 son los elementos que quedarían SIN procesar si se truncara la división (3906 bloques).
+d) Incorrecta. Nunca sobra un bloque entero: como mucho sobran 255 hilos.
+Fuente: Lab 8, cuestión Q3.1 (cálculo con la fórmula de la sección 3).
+Verificación: deducida por IA
+---
+P: En vec_add se calcula `blocks = N / THREADS`, sin redondear hacia arriba, con N = 1.000.000 y THREADS = 256. ¿Qué pasa?
+a) Todo correcto, porque igualmente sobran hilos.
+b) Quedan sin sumar los últimos 64 elementos, y la verificación cuenta 64 errores.
+c) Quedan sin sumar los últimos 192 elementos.
+d) Falla el lanzamiento con «invalid configuration argument».
+R: b
+E: La correcta es la b). 1.000.000 / 256 = 3906 bloques (truncando) = 999.936 hilos. Faltan 1.000.000 − 999.936 = 64 elementos, los del final del vector, que se quedan sin sumar.
+a) Incorrecta. Al truncar ya no sobran hilos: faltan.
+c) Incorrecta. 192 son los hilos que sobran con la división por exceso, no los elementos que faltan al truncar.
+d) Incorrecta. 3906 bloques de 256 hilos es una configuración válida: el programa corre, pero el resultado está incompleto.
+Fuente: Lab 8, cuestión Q3.2.
+Verificación: deducida por IA
+---
+P: Se quita la guarda `if (i < n)` de `add_vectors` y el programa sigue imprimiendo CORRECT. ¿Qué se puede concluir?
+a) Que la guarda no era necesaria con N = 1.000.000.
+b) Nada bueno: los hilos sobrantes leen y escriben fuera de los vectores (comportamiento indefinido); que no falle es suerte.
+c) Que CUDA comprueba los límites automáticamente y descarta las escrituras fuera de rango.
+d) Que los hilos sobrantes no llegan a ejecutarse, porque la GPU detecta que i ≥ n.
+R: b
+E: La correcta es la b). Los 192 hilos sobrantes existen y ejecutan el kernel. Sin guarda, acceden más allá del final de a, b y c. Eso puede corromper otros datos sin dar ningún error. Que la verificación salga bien no demuestra que el kernel sea correcto.
+a) Incorrecta. La guarda hace falta siempre que n no sea múltiplo del tamaño de bloque, y aquí no lo es.
+c) Incorrecta. CUDA no comprueba los límites de los vectores: eso es responsabilidad del programador.
+d) Incorrecta. La GPU no sabe nada de n: es un parámetro más del kernel. Solo la guarda los detiene.
+Fuente: Lab 8, sección 3 («Excess threads exist and execute the kernel») y cuestión Q3.3.
+Verificación: deducida por IA
+---
+P: ¿Cuál es el cuerpo correcto de `add_vectors(const float *a, const float *b, float *c, int n)`?
+a) `int i = threadIdx.x; c[i] = a[i] + b[i];`
+b) `int i = blockIdx.x * blockDim.x + threadIdx.x; c[i] = a[i] + b[i];`
+c) `int i = blockIdx.x * blockDim.x + threadIdx.x; if (i < n) c[i] = a[i] + b[i];`
+d) `for (int i = 0; i < n; i++) c[i] = a[i] + b[i];`
+R: c
+E: La correcta es la c). Cada hilo calcula su índice global y, si está dentro del vector, suma su elemento. Son los TODO 4 y 5 del lab.
+a) Incorrecta. threadIdx.x solo vale con un único bloque: en el bloque 1 se repetirían los índices del bloque 0.
+b) Incorrecta. Le falta la guarda: los hilos sobrantes escribirían fuera del vector.
+d) Incorrecta. Cada hilo recorrería el vector entero: el resultado sería correcto, pero todos los hilos repetirían el mismo trabajo y se perdería el paralelismo.
+Fuente: Lab 8, sección 3 (TODO 4 y 5, pistas 4 y 5).
+Verificación: comprobada
+---
+T: Lab 8 - Errores y límites
+P: Se lanza un kernel con bloques de 2048 hilos y NO se comprueban los errores. ¿Qué pasa?
+a) El programa aborta con un mensaje de error de CUDA.
+b) CUDA divide automáticamente cada bloque en dos de 1024.
+c) El kernel no se ejecuta, pero el programa sigue como si nada y da resultados erróneos (en el lab, ceros).
+d) No compila, porque nvcc detecta que 2048 > 1024.
+R: c
+E: La correcta es la c). Las funciones de CUDA no lanzan excepciones ni detienen el programa: devuelven un código de error (cudaError_t) que hay que mirar. El lanzamiento falla en silencio, el kernel no llega a ejecutarse y la copia de vuelta trae el vector como estaba (con ceros). Con la macro CHECK aparece «invalid configuration argument».
+a) Incorrecta. Sin comprobación no se imprime nada: el error pasa desapercibido.
+b) Incorrecta. CUDA no corrige la configuración; simplemente no lanza el kernel.
+d) Incorrecta. El tamaño del bloque es un valor que se usa al ejecutar; el error aparece en la ejecución, no al compilar.
+Fuente: Lab 8, sección 4 (ejercicio del error silencioso, pista 7) y cuestión Q4.1.
+Verificación: comprobada
+---
+P: ¿Cómo se comprueba si el lanzamiento de un kernel ha fallado?
+a) Con `CHECK(kernel<<<g, b>>>(...));`
+b) Lanzando el kernel y escribiendo justo después `CHECK(cudaGetLastError());`
+c) Mirando si el kernel devuelve -1.
+d) No se puede: los errores de lanzamiento solo se ven con nvidia-smi.
+R: b
+E: La correcta es la b). Un kernel devuelve void, así que su error no se puede recoger directamente: CUDA lo guarda y cudaGetLastError() lo devuelve. Los errores que ocurren mientras el kernel se ejecuta aparecen al sincronizar, con CHECK(cudaDeviceSynchronize()).
+a) Incorrecta. El lanzamiento no devuelve ningún valor que CHECK pueda comprobar.
+c) Incorrecta. Un kernel siempre devuelve void: no devuelve -1 ni ningún otro valor.
+d) Incorrecta. nvidia-smi muestra el estado de la GPU, no los errores de tu programa.
+Fuente: Lab 8, sección 4 (TODO 7 y pista 7).
+Verificación: comprobada
+---
+P: Con N = 4096, ¿cuántos bloques se lanzan con THREADS = 1024? ¿Y con THREADS = 32?
+a) 4 y 128
+b) 4 y 32
+c) 2 y 128
+d) 1 y 4096
+R: a
+E: La correcta es la a). (4096 + 1023) / 1024 = 4 bloques y (4096 + 31) / 32 = 128 bloques. Las dos divisiones son exactas, así que no sobra ningún hilo.
+b) Incorrecta. Con bloques de 32 hilos hacen falta 4096 / 32 = 128 bloques, no 32.
+c) Incorrecta. Con bloques de 1024 hilos, 2 bloques solo cubren 2048 elementos.
+d) Incorrecta. Un solo bloque no puede tener 4096 hilos (el máximo es 1024), y 4096 bloques sería con bloques de un hilo.
+Fuente: Lab 8, cuestión Q4.2.
+Verificación: deducida por IA
+---
+P: ¿Qué dato NO imprime el programa `info.cu` del lab, que usa `cudaGetDeviceProperties`?
+a) El número de multiprocesadores (SM).
+b) El máximo de hilos por bloque.
+c) Las dimensiones máximas del bloque y del grid.
+d) El speedup de la GPU respecto a la CPU.
+R: d
+E: La correcta es la d). cudaGetDeviceProperties describe el hardware: nombre, memoria, número de SM y límites de bloque y de grid. El speedup no es una propiedad de la GPU: hay que medirlo con un programa concreto.
+a) Incorrecta. info.cu lo imprime como «Multiprocessors (SM)».
+b) Incorrecta. info.cu lo imprime como «Max threads per block».
+c) Incorrecta. info.cu imprime las dos («Max block dimensions» y «Max grid dimensions»).
+Fuente: Lab 8, sección 4 (programa info.cu).
+Verificación: comprobada
+---
+T: Lab 8 - Rendimiento (SAXPY)
+P: En `saxpy.cu`, la columna «GPU kernel» tarda casi lo mismo con 1.000 elementos que con 100 millones. ¿Qué línea falta?
+```
+saxpy_kernel<<<blocks, THREADS>>>(n, a, d_x, d_y);
+CHECK(cudaGetLastError());
+// TODO 8
+double t2 = now_ms();
+```
+a) `CHECK(cudaDeviceSynchronize());` antes de leer t2.
+b) `CHECK(cudaFree(d_x));` antes de leer t2.
+c) Repetir el kernel 3 veces y quedarse con el mínimo.
+d) Compilar con -O3.
+R: a
+E: La correcta es la a). El lanzamiento es asíncrono: sin esperar a la GPU, t2 − t1 mide solo lo que tarda la CPU en encargar el kernel, no lo que tarda la GPU en ejecutarlo. Es la primera regla del lab: sincroniza antes de medir. En el Lab 9 se repite el mismo fallo (TODO 7).
+b) Incorrecta. Liberar memoria no sirve para medir el kernel, y además d_x hace falta para la verificación.
+c) Incorrecta. Repetir ayuda con el ruido, pero cada repetición seguiría midiendo solo el lanzamiento.
+d) Incorrecta. -O3 optimiza el código de la CPU, pero no cambia que el reloj se lea antes de que la GPU termine.
+Fuente: Lab 8, sección 5 (TODO 8 y pista 8).
+Verificación: comprobada
+---
+P: ¿Por qué `saxpy.cu` lanza `saxpy_kernel<<<1, 1>>>(0, a, nullptr, nullptr)` antes de empezar a medir?
+a) Para comprobar que los punteros nulos dan error.
+b) Es un calentamiento (warm-up): el primer lanzamiento paga la inicialización de CUDA y falsearía la primera medida.
+c) Para reservar de antemano la memoria de la GPU.
+d) Para que la GPU calcule cuántos bloques necesita.
+R: b
+E: La correcta es la b). La primera llamada a la GPU es lenta porque CUDA se inicializa. Al hacerla antes con n = 0, ese coste no se cuela en la tabla. Con n = 0, la guarda `if (i < n)` evita que se toquen los punteros nulos.
+a) Incorrecta. Precisamente se pasa n = 0 para que no se use ningún puntero y no haya error.
+c) Incorrecta. La memoria se reserva más tarde, con cudaMalloc, para cada tamaño.
+d) Incorrecta. El número de bloques lo calcula el programa con la división por exceso, no la GPU.
+Fuente: Lab 8, sección 5 (comentario «Warm-up» de saxpy.cu).
+Verificación: comprobada
+---
+P: Para N pequeño, el tiempo de la GPU casi no depende de N. ¿Qué se está midiendo en realidad?
+a) El tiempo de cálculo, que en la GPU es constante.
+b) Sobre todo costes fijos: la latencia de lanzar el kernel y de cada transferencia, no el cálculo.
+c) El tiempo que tarda en compilarse el kernel.
+d) El tiempo que tarda la CPU en hacer la versión secuencial.
+R: b
+E: La correcta es la b). Con pocos elementos, el trabajo útil dura casi nada, así que el tiempo lo dominan costes que no dependen de N: encargar el kernel, arrancar cada copia, etc. Por eso la GPU solo compensa con N grande.
+a) Incorrecta. El cálculo sí crece con N; con N pequeño es tan poco que no se nota frente a los costes fijos.
+c) Incorrecta. El kernel se compila antes, con nvcc, no mientras se ejecuta el programa.
+d) Incorrecta. La versión de la CPU se mide en otra columna.
+Fuente: Lab 8, cuestión Q5.2.
+Verificación: deducida por IA
+---
+P: Según la conclusión del Lab 8, ¿qué problemas aprovechan mejor la GPU?
+a) Los que hacen poco cálculo por cada byte transferido, como SAXPY.
+b) Los que hacen mucho cálculo por cada byte transferido.
+c) Los que tienen muchas dependencias entre iteraciones.
+d) Los que caben enteros en la caché de la CPU.
+R: b
+E: La correcta es la b). Mover datos entre la CPU y la GPU cuesta tiempo. Si por cada dato copiado se hace mucho cálculo, ese coste se amortiza. A esto se le llama intensidad aritmética alta.
+a) Incorrecta. SAXPY hace solo 2 operaciones por elemento: con las copias incluidas, la GPU apenas gana.
+c) Incorrecta. Las dependencias impiden repartir el trabajo entre miles de hilos.
+d) Incorrecta. Si el problema es pequeño y cabe en la caché, la CPU lo resuelve rápido y no compensa copiarlo.
+Fuente: Lab 8, resumen final (regla 3: «Moving data has a cost») y cuestión Q5.3.
+Verificación: comprobada
+---
+P: ¿Qué speedup es el «justo» para comparar la GPU con la CPU?
+a) El de solo kernel, porque las copias no son cálculo.
+b) El que incluye las copias, salvo que los datos ya estén en la GPU (por ejemplo, porque varios kernels seguidos los reutilizan).
+c) El mayor de los dos.
+d) Ninguno: la GPU y la CPU no se pueden comparar.
+R: b
+E: La correcta es la b). Si los datos tienen que viajar a la GPU para este cálculo, el tiempo de copia forma parte del coste real. Si ya están allí, lo justo es contar solo el kernel. En el Lab 9 se resume así: un speedup no significa nada sin decir contra qué se compara y qué se midió.
+a) Incorrecta. Ignora un coste que el usuario sí paga, salvo que los datos ya estén en la GPU.
+c) Incorrecta. Elegir siempre el mayor infla el resultado y no tiene en cuenta el contexto.
+d) Incorrecta. Se pueden comparar perfectamente si se dice qué se midió.
+Fuente: Lab 8, cuestión Q5.4, y Lab 9, resumen final.
+Verificación: deducida por IA
+---
+
+% ======================================================================
+% LAB 9 - Kernels 2D, imágenes y rendimiento
+% ======================================================================
+T: Lab 9 - Índices 2D
+P: En un kernel 2D sobre una imagen, ¿cómo calcula cada hilo la columna x y la fila y de su píxel?
+a) `x = blockIdx.x * blockDim.x + threadIdx.x;  y = blockIdx.y * blockDim.y + threadIdx.y;`
+b) `x = blockIdx.x * blockDim.y + threadIdx.x;  y = blockIdx.y * blockDim.x + threadIdx.y;`
+c) `x = blockIdx.y * blockDim.y + threadIdx.y;  y = blockIdx.x * blockDim.x + threadIdx.x;`
+d) `x = threadIdx.x;  y = threadIdx.y;`
+R: a
+E: La correcta es la a). Es la fórmula del índice 1D aplicada a cada eje, cada una con sus componentes .x o .y. En el lab, x es la COLUMNA (va con width) e y es la FILA (va con height).
+b) Incorrecta. Mezcla el tamaño de bloque de un eje con el índice del otro: solo funcionaría con bloques cuadrados.
+c) Incorrecta. Intercambia los ejes: x saldría de la componente y.
+d) Incorrecta. Solo vale si hay un único bloque; con varios, todos los bloques procesarían los mismos píxeles.
+Fuente: Lab 9, sección 1 («Two-dimensional blocks and grids»).
+Verificación: comprobada
+---
+P: Una imagen de `width` columnas se guarda fila a fila en un array 1D. ¿En qué posición está el píxel de la columna x y la fila y?
+a) `x * width + y`
+b) `y * width + x`
+c) `y * height + x`
+d) `x * height + y`
+R: b
+E: La correcta es la b). Antes de ese píxel hay y filas completas de width píxeles cada una, y luego x píxeles de su propia fila. En la imagen de 4 × 3 del lab, el píxel (x = 1, y = 2) está en la posición 2 · 4 + 1 = 9.
+a) Incorrecta. Intercambia filas y columnas: es el «error clásico» del lab.
+c) Incorrecta. Cada fila tiene width píxeles, no height.
+d) Incorrecta. Correspondería a una imagen guardada por columnas, y aquí se guarda por filas.
+Fuente: Lab 9, sección 1 («From (x, y) to a memory position»).
+Verificación: comprobada
+---
+P: En el kernel de gris, la imagen RGB ocupa 3 bytes por píxel. Si `idx = y * width + x`, ¿dónde está la componente verde (G) del píxel?
+a) `rgb[idx + 1]`
+b) `rgb[3 * idx + 1]`
+c) `rgb[idx * 3 + 3]`
+d) `rgb[idx + width]`
+R: b
+E: La correcta es la b). Cada píxel ocupa 3 bytes seguidos: R en 3·idx, G en 3·idx + 1 y B en 3·idx + 2. La imagen de salida en gris tiene 1 byte por píxel, y por eso se escribe en gray[idx].
+a) Incorrecta. Olvida que cada píxel ocupa 3 bytes: sería el byte siguiente en una imagen de 1 byte por píxel.
+c) Incorrecta. 3·idx + 3 ya es la componente roja del píxel siguiente.
+d) Incorrecta. idx + width es el píxel de la fila de abajo en una imagen gris, no un canal de color.
+Fuente: Lab 9, sección 1 (código de gray_kernel y de gray_cpu).
+Verificación: comprobada
+---
+P: ¿Cuál es la guarda correcta en un kernel 2D?
+a) `if (x < width || y < height) { ... }`
+b) `if (x >= width || y >= height) return;`
+c) `if (x >= width && y >= height) return;`
+d) `if (x * y < width * height) { ... }`
+R: b
+E: La correcta es la b). Un hilo sobra si se sale de la imagen por CUALQUIERA de los dos ejes, y en ese caso no debe hacer nada. Escrita en positivo sería `if (x < width && y < height) { ... }`. Ojo: el resumen final del Lab 9 escribe `if (x < width || y < height)`, y eso está mal.
+a) Incorrecta. Con ||, un hilo con x fuera de la imagen pero y dentro pasaría la guarda y escribiría fuera. Es la errata del resumen del Lab 9.
+c) Incorrecta. Solo detiene a los hilos que se salen por los dos ejes a la vez; los que se salen solo por la derecha o solo por abajo pasarían.
+d) Incorrecta. Por ejemplo, x = width con y = 0 da 0 < width · height y pasaría, aunque está fuera de la imagen.
+Fuente: Lab 9, pista 2 («the thread is out of bounds if x >= width or y >= height»).
+Verificación: comprobada
+---
+P: Imagen de 512 × 384 (ancho × alto) con bloques de 16 × 16. ¿Cuántos bloques e hilos se lanzan?
+a) Grid de 32 × 24 = 768 bloques y 196.608 hilos, sin hilos sobrantes.
+b) Grid de 24 × 32 = 768 bloques, con 256 hilos sobrantes.
+c) Grid de 32 × 24 = 768 bloques, con 16 hilos sobrantes por fila.
+d) Grid de 16 × 16 = 256 bloques y 65.536 hilos.
+R: a
+E: La correcta es la a). 512 / 16 = 32 bloques a lo ancho y 384 / 16 = 24 a lo alto, las dos exactas. 768 bloques · 256 hilos = 196.608 = 512 · 384, así que no sobra ningún hilo.
+b) Incorrecta. Intercambia los ejes (grid.x va con el ancho) y, además, al ser divisiones exactas no sobra nada.
+c) Incorrecta. 512 es múltiplo de 16: no sobra nada por la derecha.
+d) Incorrecta. 16 × 16 es el tamaño del bloque, no el del grid.
+Fuente: Lab 9, cuestión Q1.1.
+Verificación: deducida por IA
+---
+P: Misma situación con una imagen de 500 × 380 y bloques de 16 × 16. ¿Cuántos hilos caen fuera de la imagen?
+a) 0
+b) 380
+c) 6.608
+d) 196.608
+R: c
+E: La correcta es la c). (500 + 15) / 16 = 32 y (380 + 15) / 16 = 24: sale el mismo grid de 768 bloques, que son 196.608 hilos. La imagen tiene 500 · 380 = 190.000 píxeles, así que sobran 196.608 − 190.000 = 6.608. Sobran por la derecha y por abajo, y por eso hace falta la guarda en los dos ejes.
+a) Incorrecta. Ni 500 ni 380 son múltiplos de 16.
+b) Incorrecta. 380 es la altura de la imagen, no los hilos sobrantes.
+d) Incorrecta. Es el total de hilos lanzados, no los que sobran.
+Fuente: Lab 9, cuestión Q1.2.
+Verificación: deducida por IA
+---
+P: ¿Cómo se calcula el grid para cubrir una imagen de width × height con `dim3 block(bx, by)`?
+a) `dim3 grid((width + bx - 1) / bx, (height + by - 1) / by);`
+b) `dim3 grid((height + by - 1) / by, (width + bx - 1) / bx);`
+c) `dim3 grid(width / bx, height / by);`
+d) `dim3 grid(width * height / (bx * by));`
+R: a
+E: La correcta es la a). Es la división por exceso en cada eje: el eje x va con el ancho (width) y el eje y con el alto (height).
+b) Incorrecta. Intercambia los ejes: pondría a lo ancho tantos bloques como hacen falta a lo alto.
+c) Incorrecta. Trunca, así que los bordes derecho e inferior se quedan sin procesar si no son múltiplos del bloque.
+d) Incorrecta. Es un grid 1D con división truncada; no encaja con un kernel que usa blockIdx.y.
+Fuente: Lab 9, pista 4.
+Verificación: comprobada
+---
+P: Un error clásico es escribir `idx = x * width + y`. ¿Qué pasa con una imagen más ancha que alta?
+a) Nada: la imagen sale igual y solo cambia el orden de los hilos.
+b) La imagen sale traspuesta pero correcta.
+c) La imagen sale desordenada y hay accesos fuera de rango, porque x · width llega mucho más allá del final.
+d) No compila.
+R: c
+E: La correcta es la c). x llega hasta width − 1, así que x · width supera el tamaño de la imagen (width · height) cuando width > height: se lee y se escribe fuera del buffer y los píxeles caen en sitios equivocados. Por eso el lab usa a propósito una imagen más ancha que alta: así el error se nota enseguida.
+a) Incorrecta. Cambia la posición de memoria de cada píxel, no solo el orden de los hilos.
+b) Incorrecta. Para trasponer, B también tendría que tener las dimensiones intercambiadas; aquí solo se desordena la memoria.
+d) Incorrecta. Es una expresión válida: el compilador no sabe qué fórmula es la correcta.
+Fuente: Lab 9, cuestión Q1.3 y apartado «The working image».
+Verificación: deducida por IA
+---
+P: En el kernel de gris, ¿escriben alguna vez dos hilos en la misma posición de `gray`?
+a) Sí, los de bloques vecinos en el borde, y por eso hace falta atomicAdd.
+b) No: cada hilo escribe solo en su píxel, así que no hay condiciones de carrera y no hace falta sincronizar entre hilos.
+c) Sí, pero da igual porque escriben el mismo valor.
+d) Depende del tamaño de bloque.
+R: b
+E: La correcta es la b). Cada hilo corresponde a un único píxel de salida y cada píxel a un único hilo. Como nadie comparte posición, no hay condición de carrera (dos hilos escribiendo en el mismo sitio sin orden). Es como un `parallel for` sin dependencias.
+a) Incorrecta. Los bloques cubren la imagen como baldosas sin solaparse; no hace falta atomicAdd.
+c) Incorrecta. No se da el caso: ningún par de hilos tiene el mismo (x, y).
+d) Incorrecta. Cualquier forma de bloque mantiene la correspondencia de un hilo por píxel.
+Fuente: Lab 9, cuestión Q1.4.
+Verificación: deducida por IA
+---
+T: Lab 9 - Stencil (box blur)
+P: ¿Qué diferencia una operación punto a punto (gris) de un stencil (blur)?
+a) En el stencil, cada píxel de salida depende de un vecindario de píxeles de entrada, no solo del suyo.
+b) El stencil solo funciona con imágenes en color.
+c) La operación punto a punto necesita memoria compartida y el stencil no.
+d) En la GPU no hay diferencia: las dos leen un único píxel.
+R: a
+E: La correcta es la a). En el gris, out[idx] depende solo de in[idx] (punto a punto). En el blur de radio R, cada salida es la media de la ventana de (2R+1) × (2R+1) píxeles centrada en él: eso es un stencil.
+b) Incorrecta. El blur del lab trabaja sobre la imagen en gris.
+c) Incorrecta. En el lab ninguna de las dos usa memoria compartida.
+d) Incorrecta. El blur lee 9 píxeles con R = 1, y más cuanto mayor es R.
+Fuente: Lab 9, sección 2 (introducción) y diapositiva 6.
+Verificación: comprobada
+---
+P: Al pasar `blur_cpu` a la GPU, ¿qué bucles desaparecen?
+```
+for (int y = 0; y < height; y++)
+  for (int x = 0; x < width; x++) {
+    int sum = 0;
+    for (int dy = -R; dy <= R; dy++)
+      for (int dx = -R; dx <= R; dx++) { ... }
+    out[y * width + x] = sum / n;
+  }
+```
+a) Los de dy y dx: el grid recorre la ventana.
+b) Los de y y x: los sustituye la rejilla de hilos, porque cada hilo calcula su (x, y).
+c) Los cuatro: la GPU hace la suma de un solo paso.
+d) Ninguno: el kernel es idéntico al bucle de la CPU.
+R: b
+E: La correcta es la b). Los bucles de y y x recorren todos los píxeles; en la GPU de eso se encarga la rejilla de hilos, y cada hilo hace una sola iteración (su píxel). Los bucles de la ventana (dy, dx) se quedan dentro del kernel, porque cada hilo tiene que sumar sus vecinos.
+a) Incorrecta. Es al revés: la ventana la recorre cada hilo con sus propios bucles.
+c) Incorrecta. Cada hilo sigue necesitando los bucles de dy y dx para sumar la ventana.
+d) Incorrecta. Si se dejaran los cuatro bucles, cada hilo procesaría la imagen entera.
+Fuente: Lab 9, pista 5b y cuestión Q2.1.
+Verificación: comprobada
+---
+P: ¿Cuál es el cuerpo correcto del kernel de blur (TODO 5)?
+a)
+```
+int x = blockIdx.x*blockDim.x + threadIdx.x;
+int y = blockIdx.y*blockDim.y + threadIdx.y;
+if (x >= width || y >= height) return;
+int sum = 0;
+for (int dy = -R; dy <= R; dy++)
+  for (int dx = -R; dx <= R; dx++) {
+    int xx = clamp_val(x + dx, 0, width - 1);
+    int yy = clamp_val(y + dy, 0, height - 1);
+    sum += in[yy * width + xx];
+  }
+out[y * width + x] = sum / ((2*R+1)*(2*R+1));
+```
+b)
+```
+int x = blockIdx.x*blockDim.x + threadIdx.x;
+int y = blockIdx.y*blockDim.y + threadIdx.y;
+if (x >= width || y >= height) return;
+int sum = 0;
+for (int dy = -R; dy <= R; dy++)
+  for (int dx = -R; dx <= R; dx++)
+    sum += in[(y + dy) * width + (x + dx)];
+out[y * width + x] = sum / ((2*R+1)*(2*R+1));
+```
+c)
+```
+int x = blockIdx.x*blockDim.x + threadIdx.x;
+int y = blockIdx.y*blockDim.y + threadIdx.y;
+int sum = 0;
+for (int dy = -R; dy <= R; dy++)
+  for (int dx = -R; dx <= R; dx++) {
+    int xx = clamp_val(x + dx, 0, width - 1);
+    int yy = clamp_val(y + dy, 0, height - 1);
+    sum += in[yy * width + xx];
+  }
+in[y * width + x] = sum / ((2*R+1)*(2*R+1));
+```
+R: a
+E: La correcta es la a). Calcula (x, y), descarta los hilos de fuera, recorre la ventana ajustando (con clamp_val) los vecinos que se salen al borde más cercano, y escribe la media en out. Hace lo mismo que blur_cpu, pero para un solo píxel.
+b) Incorrecta. No ajusta los vecinos: en los bordes, x + dx o y + dy se salen de la imagen y se lee fuera del buffer.
+c) Incorrecta. No tiene guarda y además escribe sobre la entrada in, que otros hilos todavía están leyendo.
+Fuente: Lab 9, sección 2 (plan sugerido y pista 5c) y blur_cpu en cpu.h.
+Verificación: comprobada
+---
+P: ¿Qué pasaría si el blur escribiera el resultado directamente sobre la imagen de entrada?
+a) Nada: ahorra memoria y da el mismo resultado.
+b) Habría una condición de carrera: un hilo podría leer un vecino que otro hilo ya ha sobrescrito, y el resultado sería incorrecto y distinto en cada ejecución.
+c) Iría más rápido, porque aprovecha mejor la caché.
+d) Daría error de compilación porque `in` es const.
+R: b
+E: La correcta es la b). Los hilos no se ejecutan en un orden fijo, así que la ventana de un píxel puede incluir vecinos que ya se han reemplazado por su media. Regla del lab: en un stencil, la entrada y la salida van en buffers separados.
+a) Incorrecta. El resultado cambia, porque se mezclan valores originales con valores ya suavizados.
+c) Incorrecta. Aunque fuera más rápido, el resultado sería erróneo.
+d) Incorrecta. Es cierto que con `const` el compilador no te dejaría, pero eso solo lo impide: la razón de fondo de usar dos buffers es la carrera.
+Fuente: Lab 9, cuestión Q2.2 y resumen final («input and output reside in separate memory buffers»).
+Verificación: comprobada
+---
+P: ¿Cuántas lecturas de memoria hace cada hilo del blur con R = 1? ¿Y con R = 5?
+a) 3 y 11
+b) 9 y 121
+c) 9 y 25
+d) 1 y 5
+R: b
+E: La correcta es la b). La ventana tiene (2R+1) × (2R+1) píxeles: con R = 1 son 3 × 3 = 9 lecturas y con R = 5 son 11 × 11 = 121, unas 13 veces más. El tiempo del kernel crece, normalmente algo menos que × 13 porque muchas lecturas de vecinos las sirve la caché.
+a) Incorrecta. 3 y 11 son los lados de la ventana, no su área.
+c) Incorrecta. 25 son las lecturas con R = 2 (ventana 5 × 5), la que usa el benchmark.
+d) Incorrecta. Leer solo 1 píxel sería una operación punto a punto, no un blur.
+Fuente: Lab 9, cuestión Q2.3.
+Verificación: deducida por IA
+---
+P: ¿Qué significa que `clamp_val` esté declarada como `__host__ __device__`?
+a) Que solo se puede llamar desde la CPU.
+b) Que solo se puede llamar desde un kernel.
+c) Que se compila para los dos lados: la usan blur_cpu, en la CPU, y blur_kernel, en la GPU.
+d) Que se ejecuta a la vez en la CPU y en la GPU.
+R: c
+E: La correcta es la c). Con `__host__ __device__`, nvcc genera dos versiones de la función, una para la CPU y otra para la GPU. Así, la misma función sirve en la versión de referencia y en el kernel.
+a) Incorrecta. Eso es una función normal (o solo `__host__`).
+b) Incorrecta. Eso es `__device__`.
+d) Incorrecta. Cada llamada se ejecuta en un solo sitio: en el lado desde el que se llama.
+Fuente: Lab 9, apartado «Common code».
+Verificación: comprobada
+---
+T: Lab 9 - Rendimiento: secuencial, OpenMP y GPU
+P: ¿Cómo se paraleliza `blur_omp` con OpenMP (TODO 6)?
+a) Con `#pragma omp parallel for` encima del bucle de `y`, el más externo.
+b) Con `#pragma omp parallel for` encima del bucle de `dx`, el más interno.
+c) Con `#pragma omp parallel for reduction(+:sum)` encima del bucle de `y`.
+d) Con `#pragma omp critical` alrededor de la escritura en `out`.
+R: a
+E: La correcta es la a). Basta una directiva en el bucle externo: las variables declaradas dentro (x, sum, dy, dx, xx, yy) son privadas de cada hilo y cada iteración escribe en una posición distinta de out. No hay carreras.
+b) Incorrecta. Crearía y repartiría hilos para cada píxel, con solo 2R+1 iteraciones cada vez: mucha sobrecarga, y además sum se compartiría entre hilos.
+c) Incorrecta. sum se declara dentro del bucle y es de cada píxel: no hay nada que sumar entre hilos.
+d) Incorrecta. Las escrituras no chocan, así que critical solo serializaría el programa sin motivo.
+Fuente: Lab 9, sección 3 (TODO 6 y pista 6).
+Verificación: comprobada
+---
+P: ¿Cómo se compila con nvcc un .cu que también usa OpenMP en el código de la CPU?
+a) `nvcc -fopenmp -o benchmark benchmark.cu`
+b) `nvcc -O3 -Xcompiler -fopenmp -o benchmark benchmark.cu -lgomp`
+c) `gcc -fopenmp benchmark.cu -lcuda`
+d) `nvcc -O3 -omp benchmark.cu`
+R: b
+E: La correcta es la b). nvcc separa el código de la GPU y pasa el de la CPU al compilador de C++ (g++). -Xcompiler reenvía la opción -fopenmp a ese compilador, y -lgomp enlaza la biblioteca de OpenMP de GCC.
+a) Incorrecta. -fopenmp no es una opción de nvcc: hay que pasársela al compilador de la CPU con -Xcompiler.
+c) Incorrecta. gcc no entiende la sintaxis de CUDA (__global__, <<< >>>).
+d) Incorrecta. -omp no existe.
+Fuente: Lab 9, sección 3 (instrucciones de compilación del benchmark).
+Verificación: comprobada
+---
+P: ¿Por qué el speedup de la GPU es menor con imágenes pequeñas?
+a) Porque la GPU calcula peor con pocos datos.
+b) Porque hay pocos hilos para llenar la GPU y pesan más los costes fijos (lanzamiento y transferencias).
+c) Porque OpenMP siempre es más rápido con imágenes pequeñas, por diseño.
+d) Porque un bloque de 16 × 16 no cabe en la imagen.
+R: b
+E: La correcta es la b). Con imágenes grandes hay millones de hilos que mantienen ocupada la GPU, y los costes fijos se reparten entre mucho trabajo. Con imágenes pequeñas pasa como en SAXPY con N pequeño.
+a) Incorrecta. Cada operación tarda lo mismo; lo que falta es trabajo suficiente para aprovechar todos los núcleos.
+c) Incorrecta. OpenMP no tiene ninguna ventaja «por diseño»: depende de los tamaños y de los costes.
+d) Incorrecta. La imagen más pequeña del benchmark es de 512 × 512, y caben muchos bloques de 16 × 16.
+Fuente: Lab 9, cuestión Q3.2.
+Verificación: deducida por IA
+---
+P: Comparado con SAXPY (Lab 8), en el blur las copias pesan menos en el speedup total. ¿Por qué?
+a) Porque las imágenes son de unsigned char y no se copian.
+b) Porque el blur hace mucho más cálculo por byte transferido: (2R+1)² lecturas y sumas por cada píxel de 1 byte.
+c) Porque cudaMemcpy es más rápido con imágenes.
+d) Porque el blur no copia el resultado de vuelta.
+R: b
+E: La correcta es la b). Cada píxel viaja una vez a la GPU y otra de vuelta (1 byte cada vez), pero el kernel hace con él 25 lecturas y sumas con R = 2. SAXPY hace solo 2 operaciones por elemento. Con más cálculo por byte (más intensidad aritmética), las copias son una parte menor del tiempo total.
+a) Incorrecta. Sí se copian: el benchmark mide la copia de ida y la de vuelta.
+c) Incorrecta. La velocidad de copia depende de los bytes, no de lo que representen.
+d) Incorrecta. Sí se copia de vuelta: out_gpu se compara con la referencia.
+Fuente: Lab 9, cuestión Q3.3.
+Verificación: deducida por IA
+---
+P: Si se repite el benchmark con un radio mayor (`./benchmark 5`), ¿qué le pasa a la ventaja de la GPU?
+a) Aumenta: hay más cálculo por píxel con las mismas copias.
+b) Disminuye: con más vecinos, la GPU se satura.
+c) No cambia: el speedup no depende de R.
+d) La GPU deja de dar resultados correctos.
+R: a
+E: La correcta es la a). Las copias no cambian (1 byte por píxel en cada sentido), pero el cálculo crece como (2R+1)²: de 25 a 121 lecturas por píxel. Hay más trabajo para repartir entre miles de hilos, y la CPU secuencial lo nota mucho más.
+b) Incorrecta. Más trabajo independiente por hilo es justo lo que aprovecha bien la GPU.
+c) Incorrecta. R cambia la cantidad de cálculo y, con ella, cuánto pesan las copias.
+d) Incorrecta. El resultado se verifica contra la CPU con cualquier R; solo cambia el tiempo.
+Fuente: Lab 9, cuestión Q3.4.
+Verificación: deducida por IA
+---
+T: Lab 9 - Forma del bloque
+P: Con una imagen de 4096 × 3072 y bloques de 64 × 32, el programa falla. ¿Por qué?
+a) Porque 4096 no es múltiplo de 64.
+b) Porque 64 × 32 = 2048 hilos por bloque, más que el máximo de 1024: «invalid configuration argument».
+c) Porque el grid se pasa del máximo en el eje y.
+d) Porque la imagen no cabe en la memoria de la GPU.
+R: b
+E: La correcta es la b). El límite es el producto bx · by ≤ 1024, no cada dimensión por separado. El fallo lo detecta CHECK(cudaGetLastError()) justo después del lanzamiento; sin esa comprobación, el blur no haría nada y no avisaría.
+a) Incorrecta. 4096 / 64 = 64, exacto; y aunque no lo fuera, la división por exceso lo resolvería.
+c) Incorrecta. Harían falta 3072 / 32 = 96 bloques en y, muy por debajo del límite.
+d) Incorrecta. La imagen ocupa 12 MB por buffer, muy poco para la GPU del lab.
+Fuente: Lab 9, sección 4 (límites del hardware) y cuestión Q4.4.
+Verificación: deducida por IA
+---
+P: En la medida del lab, ¿qué formas de bloque son claramente peores?
+a) Las de 256 hilos o más.
+b) Las diminutas (1 × 1, 2 × 2 y, en menor medida, 8 × 8): pocos hilos por bloque y muchísimos bloques.
+c) Las cuadradas.
+d) Todas tardan lo mismo, porque el resultado es el mismo.
+R: b
+E: La correcta es la b). La GPU ejecuta los hilos en grupos de 32 llamados warps. Un bloque de 1 hilo ocupa un warp entero y desaprovecha 31 de sus 32 hilos. Además, con bloques de 1 × 1 sobre 4096 × 3072 hay 12,6 millones de bloques que gestionar.
+a) Incorrecta. A partir de unos 256 hilos por bloque las diferencias son pequeñas.
+c) Incorrecta. 16 × 16 y 32 × 32 son cuadradas y van bien.
+d) Incorrecta. La forma no cambia el resultado, pero sí el tiempo.
+Fuente: Lab 9, cuestión Q4.1 y resumen final («avoid tiny blocks»); lo de los warps, de la teoría (Session1_DLP_GPU_UCLM.pdf, ejecución SIMT).
+Verificación: deducida por IA
+---
+P: ¿Por qué un bloque «vertical» de 1 × 256 suele ir peor que uno «horizontal» de 256 × 1?
+a) Porque CUDA prohíbe que blockDim.x sea 1.
+b) Porque en 256 × 1 los hilos consecutivos leen píxeles consecutivos de la misma fila (accesos coalescentes), y en 1 × 256 leen píxeles separados por una fila entera.
+c) Porque 1 × 256 lanza más bloques que 256 × 1.
+d) No hay diferencia, porque los dos tienen 256 hilos.
+R: b
+E: La correcta es la b). Los hilos de un warp son consecutivos en x. Si leen direcciones contiguas, la GPU junta sus lecturas en pocas transacciones de memoria (acceso coalescente). La imagen se guarda por filas: en 1 × 256, los hilos del warp están en filas distintas y cada uno pide una zona de memoria diferente.
+a) Incorrecta. Es una configuración válida: funciona, solo que más despacio.
+c) Incorrecta. Las dos lanzan el mismo número de bloques sobre 4096 × 3072: 49.152.
+d) Incorrecta. Tienen los mismos hilos, pero el patrón de acceso a memoria es muy distinto.
+Fuente: Lab 9, cuestión Q4.3; lo de la coalescencia, de la teoría (Session1_DLP_GPU_UCLM.pdf, jerarquía de memoria y patrones de acceso).
+Verificación: deducida por IA
+---
+P: ¿Qué regla práctica para elegir el bloque de un kernel 2D se deduce del lab?
+a) Siempre 1 × 1, para tener el máximo de bloques.
+b) Un tamaño razonable (unos 128–512 hilos), con la dimensión x múltiplo de 32 (16 × 16, 32 × 8…) y sin pasar de 1024. Y medir.
+c) Siempre 32 × 32, porque es el máximo.
+d) Lo más alto posible en y, para recorrer columnas.
+R: b
+E: La correcta es la b). Lo que hunde el rendimiento son los bloques diminutos y los accesos no coalescentes. Por encima de unos 256 hilos, las diferencias son pequeñas. Con x múltiplo de 32, cada warp lee un tramo contiguo de una fila. El lab insiste en medir en vez de suponer.
+a) Incorrecta. Es la peor opción medida.
+c) Incorrecta. 32 × 32 = 1024 es válido, pero no siempre es lo más rápido; el máximo no es el óptimo.
+d) Incorrecta. Los bloques altos y estrechos rompen la coalescencia, porque la imagen se guarda por filas.
+Fuente: Lab 9, cuestión Q4.5 y resumen final.
+Verificación: deducida por IA
+---
+T: Lab 9 - Extensión: traspuesta
+P: Se traspone A (rows × cols) en B (cols × rows) con un hilo por elemento: x es la columna j e y es la fila i. ¿Cuál es la línea correcta?
+a) `B[i * cols + j] = A[j * rows + i];`
+b) `B[j * rows + i] = A[i * cols + j];`
+c) `B[j * cols + i] = A[i * rows + j];`
+d) `B[i * rows + j] = A[i * cols + j];`
+R: b
+E: La correcta es la b). A tiene cols columnas, así que A[i][j] está en i · cols + j. B tiene rows columnas, así que B[j][i] está en j · rows + i. Además hacen falta la guarda `if (i < rows && j < cols)` y un grid de ((cols + bx − 1) / bx, (rows + by − 1) / by).
+a) Incorrecta. Lee A como si tuviera rows columnas y escribe B como si tuviera cols: está al revés.
+c) Incorrecta. Usa el número de columnas equivocado en las dos matrices.
+d) Incorrecta. Copia A[i][j] a B[i][j] (con un ancho equivocado): no traspone.
+Fuente: Lab 9, extensión opcional (pista A).
+Verificación: comprobada
+---
+P: ¿Por qué no se puede trasponer una matriz cuadrada in situ con un hilo por elemento que haga `A[j][i] = A[i][j]`?
+a) Porque CUDA no permite escribir en el mismo buffer que se lee.
+b) Porque el hilo (i, j) y el hilo (j, i) leen y escriben las mismas dos posiciones sin un orden garantizado: hay una carrera y se pierden valores.
+c) Porque una matriz cuadrada no cabe en un solo bloque.
+d) Sí se puede, y es la forma más rápida.
+R: b
+E: La correcta es la b). Si el hilo (i, j) escribe en A[j][i] antes de que el hilo (j, i) lo haya leído, ese valor original se pierde. Para hacerlo in situ, solo los hilos de un triángulo (por ejemplo, j > i) deberían intercambiar (swap) su elemento con el simétrico.
+a) Incorrecta. CUDA lo permite; el problema es el orden entre hilos, no una prohibición.
+c) Incorrecta. El tamaño de bloque no tiene nada que ver: se usan tantos bloques como hagan falta.
+d) Incorrecta. Tal cual está, da resultados erróneos.
+Fuente: Lab 9, extensión opcional («Food for thought»).
+Verificación: deducida por IA
