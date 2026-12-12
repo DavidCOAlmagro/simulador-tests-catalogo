@@ -684,3 +684,333 @@ c) Incorrecta. Con 4 caídos solo quedan 3 de 7, que no es mayoría y el clúste
 d) Incorrecta. Con un solo nodo vivo no hay mayoría; Raft no es válido con un 6 de 7 caídos.
 Fuente: Ongaro y Ousterhout, Raft, §5 (N = 2f + 1).
 Verificación: deducida por IA
+
+% ======================================================================
+% REPLICACIÓN Y CONSISTENCIA
+% ======================================================================
+---
+T: Replicación y consistencia
+P: Un servicio se replica en 3 servidores, cada uno caído un 10 % del tiempo y de forma independiente. El servicio solo funciona si hay al menos 2 servidores vivos (quórum de mayoría). ¿Cuál es su disponibilidad?
+a) 0,999
+b) 0,972
+c) 0,9
+d) 0,99
+R: b
+E: La correcta es la b). Cada servidor está vivo con probabilidad 0,9 y caído con 0,1. Hay al menos 2 vivos si están vivos los 3 (0,9³ = 0,729) o si están vivos exactamente 2 (hay 3 formas: 3 · 0,9² · 0,1 = 0,243). Suma: 0,729 + 0,243 = 0,972.
+a) Incorrecta. 0,999 = 1 − 0,1³ es la disponibilidad si basta con un solo servidor vivo; aquí se exige mayoría, que es más difícil.
+c) Incorrecta. 0,9 sería la disponibilidad de un único servidor; la replicación con quórum mejora ese valor.
+d) Incorrecta. 0,99 no sale de sumar los casos favorables (3 vivos: 0,729 y 2 vivos: 0,243); es una cifra redondeada sin base en el cálculo.
+Fuente: Coulouris, cap. 18.1 (disponibilidad de servicios replicados). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Un servicio se replica en 5 servidores, cada uno caído un 20 % del tiempo y de forma independiente. Basta con que haya al menos uno vivo para que el servicio responda. ¿Qué disponibilidad tiene?
+a) 0,99968
+b) 0,8
+c) 0,99936
+d) 0,9984
+R: a
+E: La correcta es la a). El servicio falla solo si los 5 están caídos a la vez: 0,2⁵ = 0,00032. La disponibilidad es 1 − 0,00032 = 0,99968.
+b) Incorrecta. 0,8 es la disponibilidad de un solo servidor; no aprovecha las réplicas.
+c) Incorrecta. Resultaría de calcular mal la potencia (0,2⁵ no es 0,00064).
+d) Incorrecta. Corresponde a usar 4 réplicas (1 − 0,2⁴ = 0,9984): se ha olvidado una réplica.
+Fuente: Coulouris, cap. 18.1 (disponibilidad de servicios replicados). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Con los mismos 5 servidores (cada uno caído un 20 % del tiempo, independientes), ahora el servicio exige mayoría (al menos 3 vivos). ¿Qué disponibilidad se obtiene?
+a) 0,99968
+b) 0,8
+c) 0,94208
+d) 0,32768
+R: c
+E: La correcta es la c). Hay que sumar la probabilidad de tener exactamente 3, 4 o 5 vivos (con 0,8 de que cada uno esté vivo): 3 vivos: 10 · 0,8³ · 0,2² = 0,2048; 4 vivos: 5 · 0,8⁴ · 0,2 = 0,4096; 5 vivos: 0,8⁵ = 0,32768. Total: 0,2048 + 0,4096 + 0,32768 = 0,94208. Exigir mayoría reduce la disponibilidad respecto a pedir solo un servidor vivo.
+a) Incorrecta. Es la disponibilidad cuando basta con uno vivo; con mayoría es menor.
+b) Incorrecta. Es la de un único servidor; con 5 réplicas y mayoría es algo mayor (0,942).
+d) Incorrecta. Es la probabilidad de que estén vivos los 5; falta sumar los casos de 3 y de 4 vivos.
+Fuente: Coulouris, cap. 18.1 (disponibilidad de servicios replicados). Cálculo propio.
+Verificación: deducida por IA
+---
+P: En un sistema de 6 réplicas con quórums de lectura R y de escritura W, se exige W > N/2 y R + W > N. ¿Qué configuración es válida?
+a) W = 3 y R = 3.
+b) W = 4 y R = 3.
+c) W = 4 y R = 2.
+d) W = 2 y R = 5.
+R: b
+E: La correcta es la b). Con N = 6: W debe ser mayor que 3 (W ≥ 4) y R + W debe ser mayor que 6. W = 4 y R = 3 da 7 > 6: se cumplen las dos. Así dos escrituras siempre coinciden en alguna réplica, y toda lectura coincide con la última escritura.
+a) Incorrecta. W = 3 no es mayor que N/2 = 3, y R + W = 6 no es mayor que 6. Incumple las dos condiciones.
+c) Incorrecta. W = 4 sí cumple la primera, pero R + W = 6 no es mayor que 6: una lectura podría no tocar ninguna réplica con la última escritura.
+d) Incorrecta. R + W = 7 > 6 se cumple, pero W = 2 no es mayor que 3: dos escrituras podrían ir a grupos de réplicas distintos y no verse entre sí.
+Fuente: Coulouris, cap. 18 (replicación basada en quórums). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Con N = 5 réplicas y un quórum de lectura R = 3 y de escritura W = 3, ¿cuántas réplicas pueden estar caídas para que sigan siendo posibles tanto las lecturas como las escrituras?
+a) 1
+b) 2
+c) 3
+d) 4
+R: b
+E: La correcta es la b). Con N − 2 = 3 réplicas vivas todavía se puede reunir un quórum de 3, tanto para leer como para escribir. Si cayeran 3, solo quedarían 2 vivas y no se podría formar ningún quórum de 3. En general se toleran N − W fallos para escribir y N − R para leer: aquí 5 − 3 = 2.
+a) Incorrecta. Aguanta más: con 2 caídas todavía quedan 3 réplicas vivas, justo las del quórum.
+c) Incorrecta. Con 3 caídas solo hay 2 vivas, que no llegan al quórum de 3.
+d) Incorrecta. Con 4 caídas solo queda una réplica viva; no se pueden leer ni escribir quórums de 3.
+Fuente: Coulouris, cap. 18 (quórums y tolerancia a fallos). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Un sistema con N = 5 réplicas usa W = 4 y R = 2 (R + W = 6 > 5 y W > N/2). Caen 2 réplicas. ¿Qué pasa?
+a) Se pueden leer y escribir con normalidad.
+b) No se puede escribir (solo quedan 3 y se necesitan 4), pero sí se puede leer (se necesitan 2).
+c) No se puede leer, pero sí escribir.
+d) No se puede leer ni escribir.
+R: b
+E: La correcta es la b). Quedan 3 réplicas vivas. Para escribir hacen falta W = 4, así que las escrituras se bloquean. Para leer bastan R = 2, que sí se reúnen, y las lecturas siguen funcionando (con el último valor escrito antes de la caída, que es el que se había confirmado en 4 réplicas).
+a) Incorrecta. Con solo 3 vivas no se alcanza el quórum de escritura de 4.
+c) Incorrecta. Es al revés: el quórum de lectura es el pequeño (2) y el de escritura el grande (4).
+d) Incorrecta. La lectura sí puede completarse con 2 de las 3 réplicas vivas.
+Fuente: Coulouris, cap. 18 (quórums). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Con N = 3 réplicas y quórums R = 1 y W = 1, ¿por qué se pueden obtener lecturas obsoletas?
+a) Porque R + W = 2 no supera a N = 3: el quórum de lectura puede no incluir ninguna réplica que tenga la última escritura.
+b) Porque W = 1 es mayor que N/2.
+c) Porque las réplicas leen siempre del disco.
+d) Porque con R = 1 se lee de la réplica que haya escrito el cliente.
+R: a
+E: La correcta es la a). Para asegurar que toda lectura ve la última escritura hace falta que los quórums se solapen: R + W > N. Con R + W = 2 y N = 3, una escritura puede ir a la réplica 1 y la lectura a la réplica 2, que aún no se ha enterado: se obtiene un valor viejo.
+b) Incorrecta. W = 1 no es mayor que N/2 = 1,5; de hecho esa condición tampoco se cumple, y por eso dos escrituras pueden no verse entre sí.
+c) Incorrecta. El origen de los datos (disco o memoria) no es la causa; es la falta de solape entre quórums.
+d) Incorrecta. El cliente no tiene por qué leer de la réplica en la que escribió; con R = 1 se elige una réplica cualquiera.
+Fuente: Coulouris, cap. 18 (quórums). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Se usa ROWA (Read One, Write All) con 5 réplicas: se lee de una y se escribe en las 5. ¿Cuál es su principal inconveniente?
+a) Las lecturas son lentas porque hay que consultar las 5 réplicas.
+b) Una sola réplica caída impide completar cualquier escritura.
+c) Las lecturas pueden devolver valores obsoletos.
+d) Las escrituras no se propagan a ninguna réplica.
+R: b
+E: La correcta es la b). Como la escritura debe llegar a todas las réplicas (W = N), basta con que una esté caída o inalcanzable para que no se pueda escribir (hay que esperar o fallar). A cambio, las lecturas son muy rápidas, porque cualquier réplica tiene el último dato.
+a) Incorrecta. Es lo contrario: se lee de una sola réplica, así que las lecturas son rápidas.
+c) Incorrecta. Todas las réplicas reciben cada escritura, así que cualquiera tiene el valor más reciente: R + W = 1 + 5 > 5.
+d) Incorrecta. Las escrituras llegan a todas las réplicas; ese es justo el significado de «Write All».
+Fuente: Coulouris, cap. 18 (réplicas y quórums, caso ROWA). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Un cliente lee con R = 2 de un sistema con N = 3 réplicas y W = 2. Las réplicas contienen: la 1 la versión 5, la 2 la versión 5 y la 3 la versión 4 (le faltó la última escritura). El cliente consulta las réplicas 2 y 3. ¿Qué devuelve?
+a) La versión 4, porque es la que dice la última réplica que respondió.
+b) La versión 5, porque entre las réplicas consultadas elige la que tiene la versión mayor.
+c) Un error, porque las dos réplicas no coinciden.
+d) La versión 4, porque es la que tiene la mayoría de réplicas.
+R: b
+E: La correcta es la b). En un sistema con quórums la lectura consulta a R réplicas y devuelve el valor de mayor versión. Como R + W = 4 > 3, al menos una de las dos consultadas tiene la última escritura (la 2, con la versión 5). El cliente puede además reparar la réplica 3 (read repair) mandándole la versión 5.
+a) Incorrecta. El orden de respuesta no importa; se compara la versión de los datos, no quién responde último.
+c) Incorrecta. Que no coincidan es normal y se resuelve eligiendo la versión mayor; no es un error.
+d) Incorrecta. No se vota por mayoría de réplicas sino por la versión más reciente; además, de las 3 réplicas, 2 tienen la versión 5.
+Fuente: Coulouris, cap. 18 (lectura con quórum y versiones). Cálculo propio.
+Verificación: deducida por IA
+---
+P: ¿Qué requisito principal tiene la replicación activa (máquina de estados replicada), en la que todas las réplicas ejecutan todas las peticiones?
+a) Que las operaciones sean deterministas y todas las réplicas las reciban en el mismo orden.
+b) Que haya un solo primario y los demás sean copias de seguridad que no ejecutan nada.
+c) Que las réplicas usen relojes físicos distintos para desempatar.
+d) Que cada cliente hable solo con una réplica y no con el grupo.
+R: a
+E: La correcta es la a). En la replicación activa todas las réplicas arrancan en el mismo estado y ejecutan las mismas operaciones. Para que acaben en el mismo estado, las operaciones deben dar el mismo resultado en todas (ser deterministas: nada de números aleatorios o de hora actual sin más) y deben ejecutarse en el mismo orden (por eso se usa multidifusión con ordenación total).
+b) Incorrecta. Eso describe la replicación pasiva (primario y respaldos): solo el primario ejecuta y los respaldos reciben el estado.
+c) Incorrecta. Los relojes físicos no sirven para ordenar las peticiones; se usa un orden total en la entrega.
+d) Incorrecta. Al contrario: el cliente envía la petición a todas las réplicas (o a un sistema que la difunde a todas).
+Fuente: Coulouris, cap. 18.3 (replicación activa y pasiva).
+Verificación: deducida por IA
+---
+P: Se tiene este historial de operaciones sobre una variable x (inicialmente vacía). P1 escribe x = 1. P2 lee x = 1 y después escribe x = 2. P3 lee x = 2 y después lee x = 1.
+```
+P1: W(x)1
+P2:         R(x)1  W(x)2
+P3:                        R(x)2  R(x)1
+```
+¿Cumple la consistencia causal?
+a) Sí: las dos escrituras vienen de procesos distintos.
+b) No: W(x)1 precede causalmente a W(x)2 (P2 lo leyó antes de escribir), pero P3 las ve en orden inverso.
+c) Sí: P3 lee valores que existen.
+d) No: P2 no puede leer x antes de que P3 lo lea.
+R: b
+E: La correcta es la b). La consistencia causal exige que las escrituras relacionadas causalmente se vean en el mismo orden en todos los procesos. P2 leyó x = 1 antes de escribir x = 2, así que W(x)1 → W(x)2. P3 ve primero 2 y luego 1, es decir, el orden inverso: la consistencia causal se incumple (y la secuencial también).
+a) Incorrecta. Que sean procesos distintos no las hace independientes: la lectura de P2 las relaciona.
+c) Incorrecta. Leer valores que existen no basta; hay que respetar el orden de las escrituras relacionadas.
+d) Incorrecta. No hay ninguna restricción entre cuándo leen P2 y P3; el fallo está en el orden en que P3 ve las dos escrituras.
+Fuente: Tanenbaum y van Steen, «Distributed Systems», cap. 7 (consistencia causal). Escenario propio.
+Verificación: deducida por IA
+---
+P: Historial sobre x: P1 escribe W(x)1 y P2 escribe W(x)2 (independientes, sin leer nada antes). P3 lee x = 1 y luego x = 2. P4 lee x = 2 y luego x = 1.
+```
+P1: W(x)1
+P2: W(x)2
+P3:        R(x)1  R(x)2
+P4:        R(x)2  R(x)1
+```
+¿Qué se puede decir?
+a) Cumple la consistencia causal pero no la secuencial.
+b) Cumple la secuencial pero no la causal.
+c) No cumple ninguna de las dos.
+d) Cumple las dos.
+R: a
+E: La correcta es la a). W(x)1 y W(x)2 son concurrentes (nadie leyó una antes de escribir la otra), así que la consistencia causal no exige un orden concreto y cada proceso puede verlas en uno distinto: se cumple. La consistencia secuencial, en cambio, exige un único orden global que todos vean: P3 necesita (1, 2) y P4 necesita (2, 1). Ningún orden único sirve para los dos: no se cumple.
+b) Incorrecta. La secuencial es más fuerte que la causal: lo que cumple la secuencial cumple también la causal; no puede ser al revés.
+c) Incorrecta. La causal sí se cumple, porque las escrituras no están relacionadas.
+d) Incorrecta. La secuencial se incumple porque P3 y P4 ven las dos escrituras en órdenes distintos.
+Fuente: Tanenbaum y van Steen, «Distributed Systems», cap. 7 (consistencia secuencial y causal). Escenario propio.
+Verificación: deducida por IA
+---
+P: P1 escribe x = 1 y termina la escritura en el instante 1 (tiempo real). P2 lee x en el instante 2 y obtiene 0; en el instante 3 vuelve a leer y obtiene 1. ¿Qué consistencia cumple?
+a) Cumple la consistencia secuencial pero no la estricta.
+b) Cumple la estricta pero no la secuencial.
+c) No cumple ninguna de las dos.
+d) Cumple las dos.
+R: a
+E: La correcta es la a). La consistencia estricta exige que cualquier lectura devuelva el valor de la escritura más reciente en tiempo real; en el instante 2 la escritura ya había terminado, así que debía leerse 1, no 0. Se incumple. La secuencial solo exige un orden global que respete el orden de cada proceso: R(x)0, W(x)1, R(x)1 sirve (P2 lee 0 y luego 1; P1 escribe una vez). Se cumple.
+b) Incorrecta. Al revés: la estricta es la más fuerte y es la que se incumple.
+c) Incorrecta. La secuencial sí se cumple, porque existe un orden válido aunque no coincida con el tiempo real.
+d) Incorrecta. La estricta no se cumple: la segunda lectura devuelve 0 cuando la escritura ya había acabado.
+Fuente: Tanenbaum y van Steen, «Distributed Systems», cap. 7 (consistencia estricta y secuencial). Escenario propio.
+Verificación: deducida por IA
+---
+P: Un usuario cambia su foto de perfil y, al recargar la página justo después, ve la foto antigua porque la lectura la atendió otra réplica aún sin actualizar. ¿Qué garantía del cliente se ha incumplido?
+a) Lecturas monótonas (monotonic reads).
+b) Escrituras monótonas (monotonic writes).
+c) Leer lo que se ha escrito (read your writes).
+d) Las escrituras siguen a las lecturas (writes follow reads).
+R: c
+E: La correcta es la c). «Read your writes» garantiza que, después de que un cliente escriba, sus lecturas posteriores vean esa escritura (o algo más reciente). Aquí el usuario escribe la foto y su lectura siguiente muestra la vieja. Una solución típica es leer de la misma réplica donde se escribió.
+a) Incorrecta. Lecturas monótonas garantiza que, si un cliente ya leyó un valor, no vea después uno más antiguo en lecturas posteriores; aquí no hay una lectura previa que se retroceda.
+b) Incorrecta. Escrituras monótonas habla del orden en que se aplican las escrituras del mismo cliente, no de lo que se lee tras escribir.
+d) Incorrecta. Esa garantía asegura que una escritura se aplique después de las escrituras que el cliente había leído; aquí no se trata de eso.
+Fuente: Tanenbaum y van Steen, «Distributed Systems», cap. 7 (consistencia centrada en el cliente).
+Verificación: deducida por IA
+---
+P: Un cliente envía dos actualizaciones seguidas: primero «saldo = 100» y después «saldo = 150». Una réplica aplica la segunda y luego la primera, y se queda con 100. ¿Qué garantía del cliente se incumple?
+a) Escrituras monótonas (monotonic writes).
+b) Lecturas monótonas (monotonic reads).
+c) Leer lo que se ha escrito (read your writes).
+d) Ninguna: invertir el orden de las escrituras es un comportamiento normal en un sistema replicado.
+R: a
+E: La correcta es la a). Escrituras monótonas garantiza que las escrituras de un mismo cliente se apliquen en el orden en que las hizo en todas las réplicas. Aquí una réplica invierte el orden y deja el valor viejo (100) en lugar del último (150).
+b) Incorrecta. Es una garantía sobre lecturas; el problema aquí es el orden de aplicación de las escrituras.
+c) Incorrecta. «Read your writes» habla de lo que el cliente ve al leer después de escribir, no del orden en que se aplican sus escrituras en la réplica.
+d) Incorrecta. No es normal ni aceptable: las escrituras de un mismo cliente deben aplicarse en su orden, y la garantía de escrituras monótonas existe justo para exigirlo.
+Fuente: Tanenbaum y van Steen, «Distributed Systems», cap. 7 (escrituras monótonas).
+Verificación: deducida por IA
+---
+P: En un foro replicado, Ana escribe un mensaje y Beto, que lo ha leído, responde. Una réplica muestra la respuesta de Beto sin el mensaje de Ana. ¿Qué garantía se rompe?
+a) Escrituras monótonas.
+b) Las escrituras siguen a las lecturas (writes follow reads).
+c) Lecturas monótonas.
+d) Leer lo que se ha escrito.
+R: b
+E: La correcta es la b). «Writes follow reads» asegura que una escritura hecha después de leer un valor se aplique en las réplicas después de las escrituras que dieron ese valor. La respuesta de Beto (escritura) sigue a su lectura del mensaje de Ana, así que en toda réplica el mensaje de Ana debe estar antes que la respuesta.
+a) Incorrecta. Escrituras monótonas afecta a las escrituras de un mismo cliente entre sí; Ana y Beto son clientes distintos.
+c) Incorrecta. Lecturas monótonas habla de no ver versiones más viejas en lecturas sucesivas de un mismo cliente.
+d) Incorrecta. «Read your writes» se refiere a que un cliente vea sus propias escrituras; no a que se vea el mensaje al que responde otra persona.
+Fuente: Tanenbaum y van Steen, «Distributed Systems», cap. 7 (writes follow reads).
+Verificación: deducida por IA
+---
+P: Un sistema replicado resuelve los conflictos con «gana la última escritura» (last write wins) según la hora de cada cliente. El cliente A escribe primero (en tiempo real), pero su reloj va adelantado y estampa la hora 100. Después escribe el cliente B, cuyo reloj va atrasado y estampa 90. ¿Qué valor se conserva?
+a) El de B, que fue el último en tiempo real.
+b) El de A, porque tiene la marca de tiempo mayor, aunque se escribió antes.
+c) Los dos valores, siempre.
+d) Ninguno de los dos: se descartan.
+R: b
+E: La correcta es la b). Last write wins compara las marcas de tiempo, no el orden real. Como el reloj de A está adelantado (100) y el de B atrasado (90), la escritura de A parece «posterior» y se conserva, perdiendo la de B que fue la más reciente. Es un riesgo de usar relojes físicos sin sincronizar bien.
+a) Incorrecta. Sería lo correcto si los relojes estuvieran sincronizados, pero el sistema solo ve las marcas 100 y 90.
+c) Incorrecta. Con esa política solo se queda uno; guardar todos los valores en conflicto es lo que hacen otros sistemas con relojes vectoriales.
+d) Incorrecta. No se descarta ninguno: gana el de la marca mayor.
+Fuente: Coulouris, cap. 14 y 18 (sincronización de relojes y replicación). Escenario propio.
+Verificación: deducida por IA
+---
+P: En un sistema tipo Dynamo, una clave tiene dos versiones con relojes vectoriales D1 = [(A,2)] y D2 = [(A,1),(B,1)]. ¿Qué relación hay entre ellas?
+a) D1 es posterior a D2 y puede descartarla.
+b) D2 es posterior a D1 y puede descartarla.
+c) Son concurrentes: hay un conflicto que debe resolverse (por el sistema o por el cliente).
+d) Son idénticas.
+R: c
+E: La correcta es la c). D1 tiene más en A (2 > 1) y D2 tiene algo que D1 no conoce (B:1). Ninguna es ≥ que la otra en todas las posiciones, así que son concurrentes (ramas divergentes de una misma clave). El sistema no puede descartar ninguna sin perder información, y se devuelven ambas para que alguien las fusione.
+a) Incorrecta. Para descartar D2 haría falta que D1 fuera mayor o igual en todos sus componentes; D1 no conoce lo que B escribió.
+b) Incorrecta. Para descartar D1 haría falta que D2 fuera mayor o igual en todo; pero D2 tiene A = 1, menos que el 2 de D1.
+d) Incorrecta. Los vectores son distintos y no son equivalentes.
+Fuente: DeCandia et al., «Dynamo: Amazon's Highly Available Key-value Store» (SOSP 2007), §4.4 (versionado con relojes vectoriales).
+Verificación: deducida por IA
+---
+P: Dos centros de datos con réplicas de una base de datos se quedan incomunicados (partición de red), pero cada uno sigue aceptando lecturas y escrituras de sus clientes. Según el teorema CAP, ¿qué propiedad se está sacrificando?
+a) La tolerancia a particiones.
+b) La disponibilidad.
+c) La consistencia (las dos mitades pueden divergir).
+d) Ninguna: CAP permite tener las tres a la vez.
+R: c
+E: La correcta es la c). El teorema CAP dice que, cuando hay una partición, hay que elegir entre consistencia y disponibilidad. Si los dos centros siguen atendiendo escrituras sin poder hablar entre sí, mantienen la disponibilidad (AP), pero las réplicas pueden quedar con datos distintos: se sacrifica la consistencia.
+a) Incorrecta. La partición ya existe; la tolerancia a particiones se mantiene porque el sistema sigue funcionando a pesar de ella.
+b) Incorrecta. La disponibilidad se mantiene: ambos centros responden.
+d) Incorrecta. El teorema afirma precisamente que, en presencia de una partición, no se pueden tener a la vez consistencia y disponibilidad.
+Fuente: Gilbert y Lynch, «Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services» (2002).
+Verificación: deducida por IA
+---
+P: Un líder con 2 seguidores replica una escritura. El seguidor 1 confirma en 10 ms y el seguidor 2 en 80 ms. ¿Cuánto espera el líder antes de responder al cliente si espera la confirmación de la mayoría (él mismo y un seguidor), frente a si espera a todos (replicación síncrona)?
+a) Mayoría: 10 ms; todos: 80 ms.
+b) Mayoría: 80 ms; todos: 10 ms.
+c) Mayoría: 0 ms; todos: 10 ms.
+d) Mayoría y todos: 80 ms.
+R: a
+E: La correcta es la a). Con 3 nodos, la mayoría son 2: el líder más un seguidor. Responde en cuanto contesta el más rápido (10 ms). Si espera a todos, tiene que esperar al más lento (80 ms). La replicación asíncrona respondería casi al instante (0 ms de espera de réplicas), a costa de poder perder la escritura si el líder cae antes de replicarla.
+b) Incorrecta. Está invertido: esperar a menos réplicas es más rápido, no más lento.
+c) Incorrecta. Esperar la mayoría sí exige al menos una confirmación de un seguidor, así que la espera no es nula (0 ms sería la asíncrona).
+d) Incorrecta. Si siempre esperase 80 ms no habría ventaja en usar mayoría; la mayoría evita esperar al más lento.
+Fuente: Coulouris, cap. 18 (replicación síncrona frente a asíncrona; quórums). Cálculo propio.
+Verificación: deducida por IA
+---
+P: En una replicación con primario y respaldos, una partición de red hace que el respaldo crea que el primario ha caído y se proclame primario, mientras el primario original sigue vivo para sus clientes. ¿Qué problema aparece?
+a) Cerebro dividido (split brain): hay dos primarios aceptando escrituras que luego divergen.
+b) Ventana de inconsistencia: nada más que un retardo en propagarse.
+c) Lectura obsoleta.
+d) Ninguno: el sistema se autocorrige.
+R: a
+E: La correcta es la a). El split brain ocurre cuando dos nodos creen ser el primario a la vez y cada uno acepta escrituras. Al curarse la partición, los datos han divergido y no hay una forma automática de unirlos. Para evitarlo se exige mayoría para ser primario (quórum), como hacen Raft o Paxos.
+b) Incorrecta. La ventana de inconsistencia es el tiempo en que una réplica tarda en ponerse al día; no implica dos primarios.
+c) Incorrecta. Una lectura obsoleta es un efecto de una réplica retrasada, no el resultado de que haya dos líderes.
+d) Incorrecta. Nada lo corrige solo: hay que prevenirlo con una mayoría o resolver los conflictos después.
+Fuente: Coulouris, cap. 18 (replicación pasiva y fallos de red).
+Verificación: deducida por IA
+---
+P: Un sistema con réplicas eventualmente consistentes lee de varias réplicas, detecta que una tiene un valor antiguo y se lo actualiza al terminar la lectura. ¿Cómo se llama esta técnica?
+a) Reparación de lectura (read repair).
+b) Conmutación por error (failover).
+c) Escritura bizantina.
+d) Sincronización de relojes.
+R: a
+E: La correcta es la a). Read repair significa aprovechar una lectura que contacta con varias réplicas para detectar las que están atrasadas y corregirlas en el momento, con el valor más reciente. Así las réplicas convergen sin esperar a un proceso aparte.
+b) Incorrecta. El failover es pasar a otra réplica cuando falla la principal; no actualiza datos atrasados.
+c) Incorrecta. «Escritura bizantina» no es una técnica de reparación; los fallos bizantinos son un tipo de fallo.
+d) Incorrecta. Sincronizar relojes no actualiza datos; es otro problema (Tema 5).
+Fuente: DeCandia et al., Dynamo (SOSP 2007), §4.7 (anti-entropía y reparación).
+Verificación: deducida por IA
+---
+P: ¿Por qué los algoritmos como Raft o Paxos necesitan 2f + 1 réplicas para tolerar f fallos por parada, y no solo f + 1 como la replicación pasiva con detector perfecto?
+a) Porque no se puede distinguir un nodo caído de uno lento: hay que decidir con una mayoría para que dos grupos separados no tomen decisiones contradictorias.
+b) Porque cada réplica necesita una copia de seguridad.
+c) Porque los relojes físicos de las réplicas deben ser pares.
+d) Porque cada fallo necesita dos mensajes.
+R: a
+E: La correcta es la a). En un sistema asíncrono no hay un detector de fallos perfecto: un nodo que no contesta puede estar caído o solo lento. Si se decidiera con f + 1, dos mitades aisladas podrían decidir cosas distintas. Con una mayoría (f + 1 de 2f + 1) cualquier par de grupos comparte un nodo y no pueden decidir cosas contradictorias; además siguen funcionando con f nodos caídos.
+b) Incorrecta. No se trata de copias de seguridad, sino de poder formar una mayoría.
+c) Incorrecta. Los relojes no intervienen en esta cuenta; Raft y Paxos no dependen de relojes sincronizados.
+d) Incorrecta. El número de mensajes no determina el número de réplicas.
+Fuente: Ongaro y Ousterhout, Raft, §2 y §5; Lamport, «Paxos Made Simple».
+Verificación: deducida por IA
+---
+P: En un sistema líder/seguidores con replicación asíncrona, un cliente escribe en el líder y a continuación lee de un seguidor. ¿Qué puede ocurrir?
+a) La lectura puede devolver el valor anterior, porque el seguidor todavía no ha recibido la escritura (lectura obsoleta).
+b) La lectura siempre devuelve el valor nuevo, porque el líder espera a los seguidores.
+c) La escritura se pierde siempre.
+d) El seguidor rechaza todas las lecturas.
+R: a
+E: La correcta es la a). Con replicación asíncrona, el líder confirma la escritura al cliente sin esperar a los seguidores, que reciben el cambio un poco más tarde (ventana de inconsistencia). Si el cliente lee de un seguidor en ese intervalo, ve el valor viejo. Una forma de evitarlo es leer del líder (o exigir quórum de lectura).
+b) Incorrecta. Eso sería la replicación síncrona: el líder esperaría a los seguidores antes de contestar. Aquí es asíncrona, por lo que no espera.
+c) Incorrecta. La escritura no se pierde, solo se retrasa en llegar al seguidor (aunque podría perderse si el líder cae antes de replicarla).
+d) Incorrecta. Los seguidores atienden lecturas normalmente, aunque con datos algo atrasados.
+Fuente: Coulouris, cap. 18 (replicación y consistencia); apuntes de replicación del Tema 7.
+Verificación: deducida por IA
