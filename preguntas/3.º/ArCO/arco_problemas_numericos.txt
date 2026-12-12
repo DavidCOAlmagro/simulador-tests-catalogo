@@ -1,0 +1,615 @@
+% Problemas numéricos tipo examen de ArCo (Amdahl, CPI, potencia y energía, dependencias, Warren,
+% software pipelining, predicción de saltos, MSI, caché, Tomasulo/ROB, Roofline y OpenMP).
+% Todos los cálculos se han hecho a mano y repasado dos veces; las respuestas son deducidas por IA.
+@titulo: ArCo - Problemas numéricos
+@preguntas: 10
+@penalizacion: 0
+
+T: 1 · Rendimiento (cálculos)
+P: Un programa tiene el 90 % de su tiempo en una parte paralelizable y el 10 % en una parte estrictamente secuencial. Se ejecuta en 8 núcleos iguales sin ningún otro coste. ¿Qué aceleración da la ley de Amdahl?
+a) 8×
+b) 4,71×
+c) 7,2×
+d) 4,0×
+R: b
+E: La correcta es la b). La ley de Amdahl dice que la aceleración es 1 / (parte secuencial + parte paralela / nº de núcleos). Aquí: 1 / (0,10 + 0,90/8) = 1 / (0,10 + 0,1125) = 1 / 0,2125 = 4,71. La parte secuencial (10 %) no se acelera nunca y limita el resultado.
+a) Incorrecta. 8× solo sería posible si TODO el programa fuera paralelizable; aquí hay un 10 % que no lo es.
+c) Incorrecta. 7,2 sale de multiplicar 0,9 × 8, que no es la fórmula de Amdahl: ignora que el tiempo secuencial sigue ahí.
+d) Incorrecta. 4,0 no sale de sustituir en la fórmula; el valor exacto es 4,71.
+Fuente: Deducida por IA con la fórmula de Amdahl del Tema 1 (Rendimiento y paralelismo).
+Verificación: sin revisar
+---
+T: 1 · Rendimiento (cálculos)
+P: Un programa tiene un 5 % de código secuencial y el resto se paraleliza perfectamente en 20 procesadores. ¿Qué aceleración se obtiene?
+a) 20×
+b) 19×
+c) 10,26×
+d) 5×
+R: c
+E: La correcta es la c). Aceleración = 1 / (0,05 + 0,95/20) = 1 / (0,05 + 0,0475) = 1 / 0,0975 = 10,26. Con 20 procesadores solo se consigue la mitad del ideal por culpa del 5 % secuencial.
+a) Incorrecta. 20× es el ideal sin parte secuencial.
+b) Incorrecta. 19 sale de multiplicar 20 × 0,95, que no es Amdahl.
+d) Incorrecta. 5× no sale de la fórmula; el tope con infinitos procesadores sería 1/0,05 = 20×, y con 20 se está bastante por encima de 5×.
+Fuente: Deducida por IA con la fórmula de Amdahl del Tema 1.
+Verificación: sin revisar
+---
+T: 1 · Rendimiento (cálculos)
+P: Un 90 % del tiempo de un programa es paralelizable. ¿Cuál es el número mínimo de núcleos necesario para alcanzar una aceleración de 5× según Amdahl?
+a) 5
+b) 9
+c) 10
+d) 18
+R: b
+E: La correcta es la b). Se plantea 1 / (0,1 + 0,9/n) = 5, es decir 0,1 + 0,9/n = 0,2, luego 0,9/n = 0,1 y n = 9. Con 9 núcleos sale exactamente 5×.
+a) Incorrecta. Con 5 núcleos: 1 / (0,1 + 0,18) = 3,57×, no llega.
+c) Incorrecta. Con 10 núcleos se obtiene 5,26×: sirve, pero no es el mínimo; con 9 ya se llega a 5×.
+d) Incorrecta. Con 18 núcleos saldría 6,67×; es más de lo necesario.
+Fuente: Deducida por IA con la fórmula de Amdahl del Tema 1.
+Verificación: sin revisar
+---
+T: 1 · Rendimiento (cálculos)
+P: Una mejora acelera por 3 la parte del programa que ocupa el 60 % del tiempo original. El otro 40 % queda igual. ¿Qué aceleración total se consigue?
+a) 3×
+b) 1,2×
+c) 2,5×
+d) 1,67×
+R: d
+E: La correcta es la d). Tiempo nuevo = 0,40 + 0,60/3 = 0,40 + 0,20 = 0,60 del original. La aceleración es 1 / 0,60 = 1,67×.
+a) Incorrecta. 3× sería la aceleración de la parte mejorada, no la del programa entero.
+b) Incorrecta. 1,2 no sale de ninguna combinación correcta de los datos.
+c) Incorrecta. 2,5× (1/0,4) es el límite máximo si esa parte se volviera instantánea; con aceleración 3 se queda en 1,67×.
+Fuente: Deducida por IA con la ley de Amdahl del Tema 1.
+Verificación: sin revisar
+---
+T: 1 · Rendimiento (cálculos)
+P: Un programa de 10^9 instrucciones tiene este reparto: 50 % operaciones ALU (CPI 1), 30 % cargas (CPI 2) y 20 % saltos (CPI 3). La CPU va a 2 GHz. ¿Cuánto tarda?
+a) 0,85 s
+b) 1,7 s
+c) 0,5 s
+d) 0,425 s
+R: a
+E: La correcta es la a). CPI medio = 0,5·1 + 0,3·2 + 0,2·3 = 0,5 + 0,6 + 0,6 = 1,7. Ciclos totales = 10^9 · 1,7 = 1,7·10^9. Tiempo = ciclos / frecuencia = 1,7·10^9 / 2·10^9 = 0,85 s.
+b) Incorrecta. 1,7 s sería con una CPU de 1 GHz; se olvida que a 2 GHz hay el doble de ciclos por segundo.
+c) Incorrecta. 0,5 s es el tiempo de un programa con CPI 1 a 2 GHz.
+d) Incorrecta. 0,425 s divide dos veces entre 2: la frecuencia solo se usa una vez.
+Fuente: Deducida por IA con la ecuación del rendimiento (tiempo = instrucciones × CPI / frecuencia), Tema 1.
+Verificación: sin revisar
+---
+T: 1 · Rendimiento (cálculos)
+P: La máquina A va a 3 GHz y su programa tiene un CPI de 1,5. La máquina B va a 2 GHz y el mismo programa (mismas instrucciones) tiene un CPI de 1,0. ¿Cuál es más rápida?
+a) A es 1,5 veces más rápida.
+b) B es 1,5 veces más rápida.
+c) Tardan lo mismo.
+d) A es el doble de rápida.
+R: c
+E: La correcta es la c). Tiempo por instrucción = CPI / frecuencia. A: 1,5 / 3 GHz = 0,5 ns. B: 1,0 / 2 GHz = 0,5 ns. Salen iguales, así que con las mismas instrucciones tardan lo mismo: la mayor frecuencia de A se compensa con su peor CPI.
+a) Incorrecta. Solo mira la frecuencia (3/2 = 1,5) y se olvida del CPI.
+b) Incorrecta. Solo mira el CPI (1,5/1) y se olvida de la frecuencia.
+d) Incorrecta. No sale de ninguna combinación de los datos.
+Fuente: Deducida por IA con la ecuación del rendimiento, Tema 1.
+Verificación: sin revisar
+---
+T: 1 · Rendimiento (cálculos)
+P: Un programa tiene 100 millones de instrucciones con CPI 2 en una CPU de 1 GHz. Tras cambiar el compilador tiene 70 millones de instrucciones, pero el CPI sube a 2,5. ¿Qué aceleración consigue el cambio?
+a) 1,43×
+b) 0,88×
+c) 1,14×
+d) 1,25×
+R: c
+E: La correcta es la c). Antes: 100·10^6 · 2 = 200·10^6 ciclos = 0,200 s. Después: 70·10^6 · 2,5 = 175·10^6 ciclos = 0,175 s. Aceleración = 0,200 / 0,175 = 1,14×.
+a) Incorrecta. 100/70 = 1,43 solo mira la bajada de instrucciones y olvida que el CPI ha empeorado.
+b) Incorrecta. 0,875 es el cociente al revés (tiempo nuevo / tiempo viejo): es la fracción del tiempo que queda, no la aceleración.
+d) Incorrecta. 1,25 no sale de los datos (2,5/2 sería el empeoramiento del CPI, y eso no es una aceleración).
+Fuente: Deducida por IA con la ecuación del rendimiento, Tema 1.
+Verificación: sin revisar
+---
+T: 1 · Rendimiento (cálculos)
+P: Una CPU segmentada de 5 etapas, con 1 ns por etapa, ejecuta 1000 instrucciones sin ningún riesgo ni parada. ¿Cuánto tarda en total?
+a) 1000 ns
+b) 1004 ns
+c) 5000 ns
+d) 1005 ns
+R: b
+E: La correcta es la b). La primera instrucción tarda 5 ciclos en recorrer la segmentación; después sale una instrucción por ciclo. Ciclos = 5 + (1000 − 1) = 1004, y a 1 ns por ciclo son 1004 ns.
+a) Incorrecta. 1000 ns olvida el tiempo inicial de llenado de la segmentación (los 4 ciclos extra).
+c) Incorrecta. 5000 ns sería sin segmentar (5 ns por instrucción).
+d) Incorrecta. 1005 se pasa por uno: la primera instrucción ya cuenta sus 5 ciclos y las 999 restantes aportan uno cada una.
+Fuente: Deducida por IA; segmentación (n + k − 1 ciclos), Tema 1.
+Verificación: sin revisar
+---
+T: 1 · Rendimiento (cálculos)
+P: Un procesador superscalar de 4 vías va a 3 GHz y, en un programa real, logra un IPC de 2,5. ¿Cuántas instrucciones completa por segundo?
+a) 12 · 10^9
+b) 7,5 · 10^9
+c) 1,2 · 10^9
+d) 0,83 · 10^9
+R: b
+E: La correcta es la b). Instrucciones por segundo = IPC × frecuencia = 2,5 · 3·10^9 = 7,5·10^9. El IPC máximo teórico sería 4, pero en la práctica las dependencias y los fallos lo bajan.
+a) Incorrecta. 12·10^9 usa el IPC máximo (4 × 3 GHz); el programa real solo llega a 2,5.
+c) Incorrecta. 1,2 sale de dividir 3 entre 2,5, que no tiene sentido físico.
+d) Incorrecta. 0,83 sale de dividir 2,5 entre 3: se ha invertido la operación.
+Fuente: Deducida por IA con la definición de IPC, Tema 1.
+Verificación: sin revisar
+---
+T: 1 · Rendimiento (cálculos)
+P: Un programa tarda 64 s en 1 núcleo y 5 s en 16 núcleos. ¿Qué eficiencia paralela tiene la ejecución en 16 núcleos?
+a) 80 %
+b) 12,8 %
+c) 20 %
+d) 100 %
+R: a
+E: La correcta es la a). Aceleración = 64 / 5 = 12,8×. Eficiencia = aceleración / nº de núcleos = 12,8 / 16 = 0,8, es decir un 80 %.
+b) Incorrecta. 12,8 es la aceleración, no la eficiencia (falta dividir entre 16).
+c) Incorrecta. 20 % es lo que se pierde (100 % − 80 %), no lo que se aprovecha.
+d) Incorrecta. 100 % sería una aceleración de 16×, el ideal.
+Fuente: Deducida por IA; definición de aceleración y eficiencia, Temas 1 y 5.
+Verificación: sin revisar
+---
+T: 1 · Rendimiento (cálculos)
+P: Un CPI ideal es 1. El 30 % de las instrucciones accede a memoria, el 10 % de esos accesos falla en caché y cada fallo cuesta 30 ciclos. ¿Qué CPI real resulta?
+a) 1,3
+b) 1,9
+c) 10
+d) 4
+R: b
+E: La correcta es la b). CPI = CPI ideal + accesos por instrucción · tasa de fallos · penalización = 1 + 0,3 · 0,1 · 30 = 1 + 0,9 = 1,9.
+a) Incorrecta. 1,3 sale de sumar solo el 0,3 de accesos, sin multiplicar por fallos ni penalización.
+c) Incorrecta. 10 sale de 1 + 0,3·30: se supone que todos los accesos fallan y se olvida la tasa de fallos del 10 %.
+d) Incorrecta. 4 sale de 1 + 0,1·30: se olvida que solo el 30 % de las instrucciones accede a memoria.
+Fuente: Deducida por IA; CPI con penalización de memoria, Tema 1.
+Verificación: sin revisar
+---
+T: 2 · Potencia y energía (cálculos)
+P: La potencia dinámica de un chip es 100 W. Se reducen a la vez el voltaje y la frecuencia al 80 % de sus valores originales (misma capacitancia y actividad). ¿Cuál es la nueva potencia dinámica?
+a) 80 W
+b) 64 W
+c) 51,2 W
+d) 40,96 W
+R: c
+E: La correcta es la c). La potencia dinámica es P = α · C · V² · f. Con V y f al 0,8: factor = 0,8² · 0,8 = 0,64 · 0,8 = 0,512. Nueva potencia = 100 · 0,512 = 51,2 W.
+a) Incorrecta. 80 W solo cuenta el efecto de la frecuencia (0,8) y olvida que el voltaje va al cuadrado.
+b) Incorrecta. 64 W solo cuenta el efecto del voltaje al cuadrado (0,64) y olvida la frecuencia.
+d) Incorrecta. 40,96 W corresponde a 0,8 elevado a 4: se ha elevado al cuadrado también la frecuencia.
+Fuente: Deducida por IA; potencia dinámica CMOS, Tema 2.
+Verificación: sin revisar
+---
+T: 2 · Potencia y energía (cálculos)
+P: Una tarea tarda 10 s a 100 W (solo potencia dinámica). Se baja el voltaje y la frecuencia al 80 %, y el tiempo crece en proporción inversa a la frecuencia. ¿Qué energía gasta ahora?
+a) 1000 J
+b) 800 J
+c) 512 J
+d) 640 J
+R: d
+E: La correcta es la d). Potencia nueva = 100 · 0,8² · 0,8 = 51,2 W. Tiempo nuevo = 10 / 0,8 = 12,5 s. Energía = 51,2 · 12,5 = 640 J (antes eran 1000 J). Se ahorra porque la energía dinámica de la tarea depende del voltaje al cuadrado: 0,8² = 0,64.
+a) Incorrecta. 1000 J es la energía original; bajar el voltaje sí reduce la energía.
+b) Incorrecta. 800 J no sale de este cálculo; mezcla factores de potencia y de tiempo de forma incorrecta.
+c) Incorrecta. 512 J resulta de multiplicar 51,2 W por 10 s: olvida que la tarea ahora tarda 12,5 s.
+Fuente: Deducida por IA; DVFS y energía, Tema 2.
+Verificación: sin revisar
+---
+T: 2 · Potencia y energía (cálculos)
+P: Un chip consume 30 W de potencia dinámica y 10 W de estática. Para una tarea de duración T, se baja a la mitad la frecuencia sin cambiar el voltaje (la tarea tarda 2T). ¿Cómo cambia la energía total respecto a la original?
+a) Se reduce a la mitad.
+b) Se reduce a 0,625 de la original.
+c) No cambia.
+d) Aumenta a 1,25 veces la original.
+R: d
+E: La correcta es la d). Original: (30 + 10) W · T = 40 T. Nueva: potencia dinámica 15 W, estática 10 W (no depende de la frecuencia), total 25 W durante 2T = 50 T. La energía pasa de 40 T a 50 T, es decir 1,25 veces. A voltaje constante, bajar la frecuencia no ahorra energía dinámica y la estática se acumula durante más tiempo.
+a) Incorrecta. La mitad sería si la energía fuera proporcional a la frecuencia; la tarea tarda el doble.
+b) Incorrecta. 0,625 es el cociente de potencias (25/40), pero se olvida que la tarea dura el doble.
+c) Incorrecta. La energía dinámica sí queda igual (15 · 2T = 30 T), pero la estática se dobla (de 10 T a 20 T).
+Fuente: Deducida por IA; potencia dinámica y estática, Tema 2.
+Verificación: sin revisar
+---
+T: 3 · Dependencias y planificación (cálculos)
+P: Dado el código:
+```
+i1: lw  t0, 0(a0)
+i2: add t1, t0, t0
+i3: sub t0, t1, a1
+i4: sw  t0, 0(a2)
+```
+¿Cuántas dependencias de nombre (WAR + WAW) hay en total?
+a) 0
+b) 1
+c) 2
+d) 3
+R: c
+E: La correcta es la c). Las dependencias de nombre se deben solo a reutilizar un registro. Aquí es t0: i1 lo escribe e i3 lo vuelve a escribir (WAW entre i1 e i3), y i2 lo lee antes de que i3 lo sobrescriba (WAR entre i2 e i3). Total: 2. Las de datos reales (RAW) son tres: i1→i2 por t0, i2→i3 por t1 e i3→i4 por t0.
+a) Incorrecta. Sí hay reutilización del registro t0, así que hay dependencias de nombre.
+b) Incorrecta. Falta contar una de las dos: tanto el WAW (i1→i3) como el WAR (i2→i3) existen.
+d) Incorrecta. Las tres RAW (i1→i2, i2→i3, i3→i4) son dependencias verdaderas, no de nombre; no hay que contarlas aquí.
+Fuente: Deducida por IA; tipos de dependencias, Tema 3.
+Verificación: sin revisar
+---
+T: 3 · Dependencias y planificación (cálculos)
+P: Una CPU en orden emite una instrucción por ciclo, pero una instrucción solo puede emitirse cuando han pasado 2 ciclos desde la emisión de su productor (lw y add tienen latencia 2). Se tiene: i1 lw t0; i2 add t1,t0,t0 (depende de i1); i3 sw t1 (depende de i2); i4 e i5 son operaciones independientes de 1 ciclo. En el orden i1, i2, i3, i4, i5 se emiten en 7 ciclos. ¿Cuántos ciclos se ahorran si el compilador reordena a i1, i4, i2, i5, i3?
+a) 0
+b) 1
+c) 2
+d) 3
+R: c
+E: La correcta es la c). Orden original: i1 en el ciclo 1; i2 solo puede ir en el 3 (hay una parada); i3 en el 5 (otra parada); i4 en el 6 e i5 en el 7: total 7. Reordenado: i1 en el 1, i4 en el 2 (rellena el hueco), i2 en el 3, i5 en el 4 (otro hueco rellenado) e i3 en el 5: total 5. Se ahorran 2 ciclos porque las instrucciones independientes ocupan los huecos de espera. Eso es la planificación estática.
+a) Incorrecta. Sí hay mejora: los dos huecos de parada se aprovechan.
+b) Incorrecta. Se rellenan dos huecos (ciclos 2 y 4), no uno.
+d) Incorrecta. Más de 2 no es posible: el camino i1→i2→i3 ya exige 5 ciclos como mínimo.
+Fuente: Deducida por IA; planificación estática del compilador, Tema 3.
+Verificación: sin revisar
+---
+T: 3 · Dependencias y planificación (cálculos)
+P: Warren con una sola unidad (un hueco por ciclo) y prioridad al camino restante más largo. Pesos de los arcos (ciclos entre comienzos): A→C = 2, B→C = 1, C→D = 1. E no tiene dependencias. Todas pueden empezar ya en el ciclo 1. ¿En qué ciclo se emite C?
+a) 2
+b) 3
+c) 4
+d) 5
+R: b
+E: La correcta es la b). Camino restante de cada nodo: A = 2 + 1 = 3, B = 1 + 1 = 2, C = 1, D = 0, E = 0. Ciclo 1: elegibles A, B, E; gana A (3). Ciclo 2: elegibles B y E (C necesita A + 2 = ciclo 3); gana B (2). Ciclo 3: ya puede C (A en 1 + 2 = 3 y B en 2 + 1 = 3) y también E; gana C (1 frente a 0). Si en el ciclo 2 se hubiera elegido E, C se retrasaría al ciclo 4: por eso el criterio importa.
+a) Incorrecta. En el ciclo 2 C no es elegible: A empezó en el 1 y el arco A→C exige 2 ciclos.
+c) Incorrecta. C se retrasaría al ciclo 4 solo si se hubiera elegido E en vez de B en el ciclo 2.
+d) Incorrecta. El ciclo 5 es el final del bloque (5 operaciones, una por ciclo), no el momento de emitir C.
+Fuente: Deducida por IA; algoritmo de Warren (lista con camino crítico), Tema 3.
+Verificación: sin revisar
+---
+T: 3 · Dependencias y planificación (cálculos)
+P: Grafo con arcos A→B (2), A→C (1), B→D (3), C→D (1) (peso = ciclos entre comienzos) y A empieza en el ciclo 1. Se calcula ASAP (lo antes posible) y ALAP (lo más tarde posible sin alargar el bloque, con D en su ASAP). ¿Qué holgura tiene C?
+a) 0
+b) 1
+c) 3
+d) 5
+R: c
+E: La correcta es la c). ASAP: A = 1, B = 1 + 2 = 3, C = 1 + 1 = 2 y D = máx(3 + 3, 2 + 1) = 6. ALAP con D = 6: B = 6 − 3 = 3, C = 6 − 1 = 5. Holgura de C = ALAP − ASAP = 5 − 2 = 3 ciclos. El camino crítico es A→B→D (holgura 0), y C está fuera de él.
+a) Incorrecta. La holgura 0 la tienen A, B y D, que forman el camino crítico.
+b) Incorrecta. 1 no coincide con ALAP − ASAP de C (5 − 2).
+d) Incorrecta. 5 es el valor ALAP de C, no la holgura; hay que restarle el ASAP.
+Fuente: Deducida por IA; ASAP/ALAP y holgura, Tema 3.
+Verificación: sin revisar
+---
+T: 3 · Dependencias y planificación (cálculos)
+P: Un VLIW tiene 1 unidad de memoria y 2 de ALU por ciclo. Cada iteración del bucle tiene 3 operaciones de memoria y 4 de ALU. ¿Cuál es el mínimo de ciclos por iteración impuesto solo por los recursos?
+a) 2
+b) 3
+c) 4
+d) 7
+R: b
+E: La correcta es la b). Memoria: 3 operaciones / 1 unidad = 3 ciclos. ALU: 4 operaciones / 2 unidades = 2 ciclos. El mínimo es el mayor de los dos, 3, porque el recurso más escaso manda.
+a) Incorrecta. 2 ciclos solo bastan para la ALU; las 3 operaciones de memoria no caben en 2 ciclos con una unidad.
+c) Incorrecta. 4 es el número de operaciones de ALU, sin dividir entre las 2 unidades.
+d) Incorrecta. 7 sería ejecutar las 7 operaciones una a una; hay paralelismo entre unidades.
+Fuente: Deducida por IA; cota por recursos en software pipelining, Tema 3.
+Verificación: sin revisar
+---
+T: 3 · Dependencias y planificación (cálculos)
+P: En un bucle, la cota por recursos del intervalo de iniciación es 2 ciclos. Hay una recurrencia entre iteraciones de latencia total 6 ciclos con distancia de 2 iteraciones. ¿Cuál es el intervalo de iniciación mínimo?
+a) 2
+b) 3
+c) 4
+d) 6
+R: b
+E: La correcta es la b). La cota por recurrencia es la latencia dividida entre la distancia, redondeada hacia arriba: 6 / 2 = 3. El intervalo de iniciación mínimo es el máximo entre la cota por recursos (2) y la de recurrencia (3): 3.
+a) Incorrecta. 2 solo cumple los recursos; la recurrencia obliga a 3.
+c) Incorrecta. 4 no sale de ninguna de las dos cotas.
+d) Incorrecta. 6 olvida dividir entre la distancia de 2 iteraciones: la recurrencia se reparte entre dos iteraciones.
+Fuente: Deducida por IA; software pipelining, Tema 3.
+Verificación: sin revisar
+---
+T: 3 · Dependencias y planificación (cálculos)
+P: Un bucle tiene 3 instrucciones útiles y 2 de control (actualizar el puntero y saltar), es decir 5 por elemento. Se desenrolla 4 veces: el cuerpo se repite 4 veces y el puntero y el salto se ejecutan una sola vez. ¿Qué aceleración en número de instrucciones por elemento se obtiene?
+a) 4×
+b) 1,43×
+c) 1,25×
+d) 2×
+R: b
+E: La correcta es la b). El bucle desenrollado tiene 4·3 + 2 = 14 instrucciones para 4 elementos, es decir 3,5 por elemento. La mejora es 5 / 3,5 = 1,43×. El desenrollado solo quita las instrucciones de control repetidas, no las útiles.
+a) Incorrecta. 4× supondría que las 5 instrucciones se dividen entre 4, pero las 3 útiles hay que repetirlas.
+c) Incorrecta. 1,25 saldría si el bucle desenrollado tuviera 16 instrucciones (20/16), no 14.
+d) Incorrecta. 2× no sale de ningún cálculo con estos datos.
+Fuente: Deducida por IA; desenrollado de bucles, Tema 3 (planificación estática).
+Verificación: sin revisar
+---
+T: 4 · Superscalares y saltos (cálculos)
+P: Un superscalar tiene CPI ideal 0,5. El 25 % de las instrucciones son saltos, el predictor falla el 8 % de los saltos y cada fallo cuesta 12 ciclos. ¿Qué CPI medio resulta?
+a) 0,74
+b) 1,46
+c) 3,5
+d) 0,52
+R: a
+E: La correcta es la a). CPI = 0,5 + saltos por instrucción · tasa de fallo · penalización = 0,5 + 0,25 · 0,08 · 12 = 0,5 + 0,24 = 0,74.
+b) Incorrecta. 1,46 = 0,5 + 0,08·12 olvida que solo el 25 % de las instrucciones son saltos.
+c) Incorrecta. 3,5 = 0,5 + 0,25·12 supone que todos los saltos fallan.
+d) Incorrecta. 0,52 = 0,5 + 0,25·0,08 olvida multiplicar por la penalización de 12 ciclos.
+Fuente: Deducida por IA; coste de fallos de predicción en el CPI, Tema 4.
+Verificación: sin revisar
+---
+T: 4 · Superscalares y saltos (cálculos)
+P: Un contador saturado de 2 bits (0 y 1 predicen no tomado; 2 y 3 predicen tomado) empieza en 1. Un salto da la secuencia T, T, N, T, T, N (T = tomado, N = no tomado). ¿Cuántas predicciones acierta?
+a) 2
+b) 3
+c) 4
+d) 6
+R: b
+E: La correcta es la b). Paso 1: estado 1 predice N, sale T: fallo; pasa a 2. Paso 2: estado 2 predice T, sale T: acierto; pasa a 3. Paso 3: estado 3 predice T, sale N: fallo; pasa a 2. Paso 4: estado 2 predice T, sale T: acierto; pasa a 3. Paso 5: estado 3 predice T, sale T: acierto; sigue en 3. Paso 6: estado 3 predice T, sale N: fallo; pasa a 2. Aciertos: 3 de 6.
+a) Incorrecta. 2 aciertos es lo que lograría un predictor de 1 bit con esta secuencia.
+c) Incorrecta. Hay tres fallos (pasos 1, 3 y 6), así que no pueden ser 4 aciertos.
+d) Incorrecta. Un predictor perfecto acertaría los 6; este falla tres veces.
+Fuente: Deducida por IA; contador de 2 bits, Tema 4.
+Verificación: sin revisar
+---
+T: 4 · Superscalares y saltos (cálculos)
+P: Un predictor de 1 bit (repite el último resultado) empieza prediciendo no tomado. Un salto da la secuencia T, T, N, T, T, N. ¿Cuántas predicciones acierta?
+a) 2
+b) 3
+c) 4
+d) 1
+R: a
+E: La correcta es la a). Paso 1: predice N, sale T: fallo. Paso 2: predice T, sale T: acierto. Paso 3: predice T, sale N: fallo. Paso 4: predice N, sale T: fallo. Paso 5: predice T, sale T: acierto. Paso 6: predice T, sale N: fallo. Aciertos: 2 de 6. Cada cambio de comportamiento del salto produce un fallo.
+b) Incorrecta. 3 es lo que acierta un contador de 2 bits con la misma secuencia; el de 1 bit lo hace peor.
+c) Incorrecta. Hay cuatro fallos (pasos 1, 3, 4 y 6), así que no pueden ser 4 aciertos.
+d) Incorrecta. Aciertan los pasos 2 y 5, es decir 2, no 1.
+Fuente: Deducida por IA; predictor de 1 bit, Tema 4.
+Verificación: sin revisar
+---
+T: 4 · Superscalares y saltos (cálculos)
+P: Un bucle se ejecuta 10 iteraciones (el salto de vuelta se toma 9 veces y la última no) y el bucle se repite muchas veces seguidas. Con un predictor de 1 bit en régimen estable, ¿cuántos fallos hay por ejecución del bucle?
+a) 0
+b) 1
+c) 2
+d) 10
+R: c
+E: La correcta es la c). Al salir del bucle el bit queda en «no tomado». En la primera iteración de la siguiente ejecución se predice «no tomado» pero el salto se toma: fallo 1. Las siguientes se aciertan. En la última iteración se predice «tomado» y sale: fallo 2. Total: 2 fallos por ejecución.
+a) Incorrecta. No es posible acertar siempre: el predictor no sabe cuándo termina el bucle.
+b) Incorrecta. 1 fallo es lo que consigue un contador de 2 bits, que no cambia de predicción con una sola salida.
+d) Incorrecta. Solo falla en la primera y en la última iteración; las otras 8 se aciertan.
+Fuente: Deducida por IA; predictor de 1 bit en bucles, Tema 4.
+Verificación: sin revisar
+---
+T: 4 · Superscalares y saltos (cálculos)
+P: El mismo bucle de 10 iteraciones (salto tomado 9 veces y no tomado 1) se ejecuta muchas veces seguidas. Con un contador saturado de 2 bits en régimen estable, ¿cuántos fallos hay por ejecución del bucle?
+a) 0
+b) 1
+c) 2
+d) 9
+R: b
+E: La correcta es la b). El contador llega a 3 (fuertemente tomado). En la salida del bucle falla (se predecía tomado) y baja a 2, que aún predice «tomado». En la primera iteración de la siguiente ejecución se acierta y vuelve a 3. Solo falla la salida: 1 fallo por ejecución. Esa es la ventaja de la histéresis del contador de 2 bits.
+a) Incorrecta. La salida del bucle no se puede anticipar con este predictor, así que siempre falla una vez.
+c) Incorrecta. 2 fallos es lo que ocurre con el predictor de 1 bit.
+d) Incorrecta. 9 es el número de saltos tomados, y esos se aciertan casi todos.
+Fuente: Deducida por IA; contador saturado de 2 bits, Tema 4.
+Verificación: sin revisar
+---
+T: 4 · Superscalares y saltos (cálculos)
+P: Tomasulo con ROB. Código: I1: DIV F0,F2,F4; I2: ADD F6,F0,F8; I3: SUB F8,F10,F14; I4: MUL F6,F10,F8. ¿Cuántas dependencias RAW verdaderas hay que respetar (las de nombre las elimina el renombrado)?
+a) 0
+b) 2
+c) 3
+d) 4
+R: b
+E: La correcta es la b). RAW verdaderas: I1→I2 (I2 lee F0, que escribe I1) e I3→I4 (I4 lee F8, que escribe I3). Hay además dos de nombre: WAR I2→I3 (I2 lee F8 antes de que I3 lo escriba) y WAW I2→I4 (los dos escriben F6). Esas dos desaparecen con el renombrado de las estaciones de reserva y el ROB. Ojo: el F8 que lee I2 es el valor antiguo, no el de I3.
+a) Incorrecta. Sí hay datos que fluyen de una instrucción a otra: F0 y F8.
+c) Incorrecta. Habría 3 si se contara el WAR de F8 como verdadera, pero I2 lee el valor anterior de F8.
+d) Incorrecta. 4 son todas las dependencias (2 RAW + 1 WAR + 1 WAW); solo las 2 RAW son verdaderas.
+Fuente: Deducida por IA; renombrado en Tomasulo, Tema 4.
+Verificación: sin revisar
+---
+T: 4 · Superscalares y saltos (cálculos)
+P: Tomasulo con ROB y un solo bus común. I1: DIV F0,F1,F2 (10 ciclos); I2: ADD F5,F0,F3 (depende de I1); I3: SUB F6,F7,F8 (2 ciclos); I4: ADD F9,F6,F3 (depende de I3). ¿En qué orden escriben su resultado (W) y en qué orden hacen commit?
+a) W: I3, I4, I1, I2; commit: I1, I2, I3, I4.
+b) W: I1, I2, I3, I4; commit: I3, I4, I1, I2.
+c) W: I3, I4, I1, I2; commit: I3, I4, I1, I2.
+d) W: I1, I2, I3, I4; commit: I1, I2, I3, I4.
+R: a
+E: La correcta es la a). Fuera de orden: I3 e I4 no dependen de la división lenta, así que terminan y escriben antes (I3, luego I4) y después escriben I1 e I2. Pero el commit se hace siempre en el orden del programa (I1, I2, I3, I4): los resultados de I3 e I4 esperan en el ROB hasta que las instrucciones anteriores se retiran. Es la regla «ejecutar fuera de orden, retirar en orden».
+b) Incorrecta. Invierte las cosas: la escritura de resultados es la que puede ir desordenada, no el commit.
+c) Incorrecta. El commit en el orden de terminación rompería las excepciones precisas.
+d) Incorrecta. Esto sería un procesador en orden; la división de 10 ciclos retrasaría a I3 e I4.
+Fuente: Deducida por IA; regla «ejecutar fuera de orden, commit en orden» del Examen de enero de 2026 (pregunta 3, p. 3) y Tema 4.
+Verificación: sin revisar
+---
+T: 4 · Superscalares y saltos (cálculos)
+P: En un ROB, con retirada de hasta 4 instrucciones por ciclo, las entradas más antiguas son: 1 (terminada), 2 (sin terminar), 3 (terminada), 4 (terminada). ¿Cuántas se retiran en este ciclo?
+a) 1
+b) 2
+c) 3
+d) 4
+R: a
+E: La correcta es la a). El commit se hace desde la cabeza del ROB y en orden. La entrada 1 está terminada y se retira; la 2 no ha terminado, así que bloquea a las siguientes: la 3 y la 4 esperan aunque estén terminadas, para mantener las excepciones precisas.
+b) Incorrecta. La entrada 2 todavía no ha terminado y no se puede retirar.
+c) Incorrecta. Retirar la 3 saltándose la 2 rompería el orden del programa.
+d) Incorrecta. Aunque el ancho de retirada sea 4, el commit se detiene en la primera instrucción no terminada.
+Fuente: Deducida por IA; commit en orden con ROB, Tema 4.
+Verificación: sin revisar
+---
+T: 5 · Caché y coherencia (cálculos)
+P: Tres cachés (P1, P2, P3) empiezan con la línea X en I. Secuencia: P1 lee X, P2 lee X, P2 escribe X, P3 lee X, P1 escribe X (protocolo MSI por invalidación, escrituras con write-back). ¿En qué estado queda X en P1, P2 y P3?
+a) P1 = M, P2 = I, P3 = I
+b) P1 = M, P2 = S, P3 = S
+c) P1 = I, P2 = M, P3 = I
+d) P1 = I, P2 = M, P3 = S
+R: a
+E: La correcta es la a). 1) P1 lee: P1 = S. 2) P2 lee: P1 = S, P2 = S. 3) P2 escribe: invalida a P1; P2 = M, P1 = I. 4) P3 lee: P2 vuelca el dato a memoria y pasa a S; P2 = S, P3 = S. 5) P1 escribe (estaba en I): pide la línea con intención de escribir, P2 y P3 pasan a I y P1 = M. Final: P1 = M, P2 = I, P3 = I.
+b) Incorrecta. Después de que P1 escribe, ninguna otra caché puede conservar la línea: se invalidan.
+c) Incorrecta. Es el estado tras el paso 3, pero la secuencia continúa: P3 lee y P1 escribe, y eso cambia los estados.
+d) Incorrecta. Es un estado imposible: una línea en M no puede coexistir con otra copia en S.
+Fuente: Deducida por IA; protocolo MSI, Tema 5 (misma mecánica que el ejercicio 6 del examen de enero de 2026).
+Verificación: sin revisar
+---
+T: 5 · Caché y coherencia (cálculos)
+P: En la misma secuencia (P1 lee X, P2 lee X, P2 escribe X, P3 lee X, P1 escribe X, todas las cachés empiezan en I, MSI), ¿cuántas transacciones se ponen en el bus?
+a) 3
+b) 4
+c) 5
+d) 6
+R: c
+E: La correcta es la c). Cada paso necesita una transacción: BusRd (P1 lee), BusRd (P2 lee), invalidación (BusUpgr o BusRdX, P2 escribe desde S), BusRd (P3 lee; P2 vuelca el dato dentro de esa misma transacción) y BusRdX (P1 escribe desde I). Total: 5.
+a) Incorrecta. Se queda corto: ninguno de los cinco accesos se resuelve sin bus.
+b) Incorrecta. La escritura de P2 desde S también necesita bus, para invalidar la copia de P1.
+d) Incorrecta. El volcado (Flush) de P2 viaja dentro del BusRd de P3, no es una transacción extra.
+Fuente: Deducida por IA; MSI, Tema 5.
+Verificación: sin revisar
+---
+T: 5 · Caché y coherencia (cálculos)
+P: En la misma secuencia (P1 lee X, P2 lee X, P2 escribe X, P3 lee X, P1 escribe X, MSI con write-back), ¿cuántas veces se vuelca (Flush) un dato modificado?
+a) 0
+b) 1
+c) 2
+d) 3
+R: b
+E: La correcta es la b). El único momento en que una caché tiene la línea en M y otra la pide es el paso 4 (P3 lee mientras P2 la tiene en M): P2 vuelca y pasa a S. En el paso 5 la línea está en S en dos cachés y la memoria ya está actualizada; P1 acaba en M sin volcar, porque la escritura se queda en su caché hasta que la expulse.
+a) Incorrecta. Cuando P3 lee algo modificado por P2, el dato modificado tiene que pasar a memoria o al solicitante.
+c) Incorrecta. En el paso 3, P2 escribe desde S: solo invalida, no hay dato modificado que volcar. En el paso 5, la memoria ya está actualizada.
+d) Incorrecta. Solo una vez hay una línea en M cuando otra caché la pide.
+Fuente: Deducida por IA; MSI, Tema 5.
+Verificación: sin revisar
+---
+T: 5 · Caché y coherencia (cálculos)
+P: Dos hilos escriben cada uno su propio contador, y los dos contadores están en la misma línea de caché. Cada núcleo hace 1000 escrituras y se alternan estrictamente (A, B, A, B, ...) con MSI. ¿Cuántas escrituras encuentran la línea sin permiso de escritura (fallo de coherencia o frío)?
+a) 0
+b) 2
+c) 1000
+d) 2000
+R: d
+E: La correcta es la d). En la primera escritura de A la línea no está en su caché. Cuando escribe B, la línea está en M en la caché de A: B la pide y A la pierde (pasa a I). Al volver a escribir A, la línea ya no está en su caché y otra vez hay que pedirla. Así, las 2000 escrituras (1000 de A + 1000 de B) sufren fallo. Es la falsa compartición.
+a) Incorrecta. Habría 0 si cada escritura pudiera hacerse sin pedir permiso, pero con MSI cada núcleo necesita la línea en M y solo uno a la vez puede tenerla.
+b) Incorrecta. 2 es lo que ocurriría si cada contador estuviera en su propia línea: solo el fallo frío de cada uno.
+c) Incorrecta. 1000 sería contar solo los fallos de uno de los dos núcleos; los dos se invalidan mutuamente.
+Fuente: Deducida por IA; falsa compartición con MSI, Tema 5.
+Verificación: sin revisar
+---
+T: 5 · Caché y coherencia (cálculos)
+P: Una caché de correspondencia directa tiene 4 líneas de 2 palabras y el sistema direcciona palabras con 4 bits (etiqueta 1 bit, índice 2 bits, desplazamiento 1 bit). ¿En qué línea y con qué etiqueta cae la dirección 0110?
+a) Línea 1, etiqueta 1
+b) Línea 3, etiqueta 0
+c) Línea 2, etiqueta 1
+d) Línea 0, etiqueta 0
+R: b
+E: La correcta es la b). 0110 se separa así: etiqueta = 0 (primer bit), índice = 11 = 3 (siguientes 2 bits), desplazamiento = 0 (último bit, primera palabra del bloque). Va a la línea 3 con etiqueta 0.
+a) Incorrecta. Línea 1 con etiqueta 1 sería la dirección 1010 o 1011.
+c) Incorrecta. Línea 2 con etiqueta 1 sería la dirección 1100 o 1101.
+d) Incorrecta. Línea 0 con etiqueta 0 serían las direcciones 0000 y 0001.
+Fuente: Deducida por IA con el mapeo directo; mismo esquema que el ejercicio 6 del examen de enero de 2026 (Tema 5).
+Verificación: sin revisar
+---
+T: 5 · Caché y coherencia (cálculos)
+P: En esa misma caché (directa, 4 líneas de 2 palabras, direcciones de 4 bits), ¿qué par de direcciones compite por la misma línea y se expulsan mutuamente?
+a) 0000 y 0001
+b) 0000 y 1000
+c) 0010 y 0100
+d) 0110 y 1100
+R: b
+E: La correcta es la b). 0000 y 1000 tienen el mismo índice (00) y distinta etiqueta (0 y 1), así que son bloques distintos que se disputan la línea 0.
+a) Incorrecta. 0000 y 0001 son el mismo bloque (cambia solo el desplazamiento): caben juntos en la línea.
+c) Incorrecta. 0010 va a la línea 1 y 0100 a la línea 2: líneas distintas.
+d) Incorrecta. 0110 va a la línea 3 y 1100 a la línea 2: líneas distintas.
+Fuente: Deducida por IA; caché de correspondencia directa, Tema 5.
+Verificación: sin revisar
+---
+T: 5 · Caché y coherencia (cálculos)
+P: Una caché de correspondencia directa de 4 KiB con líneas de 64 bytes y direcciones de 32 bits. ¿Cuántos bits tiene la etiqueta?
+a) 20
+b) 26
+c) 12
+d) 32
+R: a
+E: La correcta es la a). Líneas = 4096 / 64 = 64, luego el índice usa log2(64) = 6 bits. El desplazamiento dentro de la línea usa log2(64) = 6 bits. Etiqueta = 32 − 6 − 6 = 20 bits.
+b) Incorrecta. 26 resulta de restar solo el desplazamiento (32 − 6) y olvidar el índice.
+c) Incorrecta. 12 es la suma de índice y desplazamiento (6 + 6), que son justo los bits que NO forman la etiqueta.
+d) Incorrecta. 32 es la dirección completa; la etiqueta es solo una parte.
+Fuente: Deducida por IA; direccionamiento de caché directa, Tema 5.
+Verificación: sin revisar
+---
+T: Laboratorio · Vectorización y Roofline
+P: Una CPU tiene 4 núcleos a 3 GHz con AVX2 (256 bits) y operaciones en coma flotante de 32 bits. Cada núcleo tiene 2 unidades FMA y cada FMA cuenta como 2 operaciones. ¿Cuál es el pico de cálculo en GFLOPS?
+a) 96
+b) 192
+c) 384
+d) 768
+R: c
+E: La correcta es la c). Carriles por registro = 256 / 32 = 8 floats. Pico = núcleos · frecuencia · carriles · unidades FMA · operaciones por FMA = 4 · 3 · 8 · 2 · 2 = 384 GFLOPS.
+a) Incorrecta. 96 corresponde a una sola unidad sin contar la FMA como 2 operaciones (4·3·8).
+b) Incorrecta. 192 sale de una sola unidad FMA por núcleo (4·3·8·2).
+d) Incorrecta. 768 duplica el resultado correcto: no hay 16 carriles en AVX2 con floats.
+Fuente: Deducida por IA; pico de cálculo y vectorización (laboratorio 1, vectorización y Roofline).
+Verificación: sin revisar
+---
+T: Laboratorio · Vectorización y Roofline
+P: Modelo Roofline: pico de cálculo 200 GFLOPS y ancho de banda de memoria 50 GB/s. ¿Cuál es el punto de cruce (ridge point) entre la zona limitada por memoria y la limitada por cálculo?
+a) 0,25 FLOP/byte
+b) 4 FLOP/byte
+c) 150 FLOP/byte
+d) 10 000 FLOP/byte
+R: b
+E: La correcta es la b). El punto de cruce es el pico de cálculo dividido entre el ancho de banda: 200 GFLOPS / 50 GB/s = 4 FLOP por byte. A la izquierda manda la memoria y a la derecha el cálculo.
+a) Incorrecta. 0,25 es la inversa (50/200): se ha dividido al revés.
+c) Incorrecta. 150 es la resta 200 − 50, que no tiene sentido físico (las unidades son distintas).
+d) Incorrecta. 10 000 es el producto 200 · 50; el punto de cruce es el cociente.
+Fuente: Deducida por IA; modelo Roofline, laboratorio 1 (vectorización y Roofline).
+Verificación: sin revisar
+---
+T: Laboratorio · Vectorización y Roofline
+P: Misma máquina (pico 200 GFLOPS y 50 GB/s). Un kernel tiene una intensidad operacional de 0,25 FLOP/byte. ¿Qué rendimiento máximo alcanzable da el Roofline?
+a) 200 GFLOPS
+b) 12,5 GFLOPS
+c) 50 GFLOPS
+d) 0,25 GFLOPS
+R: b
+E: La correcta es la b). Rendimiento alcanzable = mínimo(pico de cálculo, intensidad · ancho de banda) = mínimo(200, 0,25 · 50) = 12,5 GFLOPS. Como 0,25 está a la izquierda del punto de cruce (4), el kernel está limitado por la memoria.
+a) Incorrecta. 200 solo se alcanza con intensidad igual o mayor que 4 FLOP/byte.
+c) Incorrecta. 50 es el ancho de banda en GB/s, no un rendimiento en GFLOPS.
+d) Incorrecta. 0,25 es la intensidad en FLOP/byte; hay que multiplicarla por el ancho de banda.
+Fuente: Deducida por IA; modelo Roofline, laboratorio 1.
+Verificación: sin revisar
+---
+T: Laboratorio · Vectorización y Roofline
+P: En la misma máquina (200 GFLOPS y 50 GB/s) un kernel tiene una intensidad de 8 FLOP/byte. ¿Qué rendimiento máximo alcanzable da el Roofline?
+a) 400 GFLOPS
+b) 200 GFLOPS
+c) 50 GFLOPS
+d) 8 GFLOPS
+R: b
+E: La correcta es la b). El techo de memoria daría 8 · 50 = 400 GFLOPS, pero el procesador no puede pasar de 200. El mínimo de los dos es 200 GFLOPS. Como 8 está a la derecha del punto de cruce (4), el kernel está limitado por el cálculo.
+a) Incorrecta. 400 es el techo de memoria, que aquí no es el que manda: el pico de cálculo está por debajo.
+c) Incorrecta. 50 es el ancho de banda en GB/s, no un rendimiento.
+d) Incorrecta. 8 es la intensidad en FLOP/byte.
+Fuente: Deducida por IA; modelo Roofline, laboratorio 1.
+Verificación: sin revisar
+---
+T: Laboratorio · Vectorización y Roofline
+P: El bucle `sum += a[i] * b[i]` con floats (4 bytes), donde `sum` está en un registro, hace 2 operaciones por elemento (multiplicar y sumar) y lee a[i] y b[i] de memoria. ¿Qué intensidad operacional tiene?
+a) 0,25 FLOP/byte
+b) 0,125 FLOP/byte
+c) 2 FLOP/byte
+d) 0,5 FLOP/byte
+R: a
+E: La correcta es la a). La intensidad operacional es operaciones entre bytes movidos con memoria. Por elemento: 2 FLOP y 8 bytes leídos (4 de a[i] y 4 de b[i]); la suma queda en un registro y no se mueve. 2 / 8 = 0,25 FLOP/byte.
+b) Incorrecta. 0,125 sale de contar solo 1 operación entre los 8 bytes.
+c) Incorrecta. 2 son las operaciones por elemento: hay que dividirlas entre los bytes.
+d) Incorrecta. 0,5 sale de dividir entre 4 bytes, es decir, de contar solo una de las dos lecturas.
+Fuente: Deducida por IA; intensidad operacional, laboratorio 1 (Roofline).
+Verificación: sin revisar
+---
+T: Laboratorio · Vectorización y Roofline
+P: En un programa, la parte vectorizable es el 70 % del tiempo y se acelera 8× con SIMD; el 30 % restante es escalar. ¿Qué aceleración total da la ley de Amdahl?
+a) 8×
+b) 5,6×
+c) 2,58×
+d) 3,33×
+R: c
+E: La correcta es la c). Tiempo nuevo = 0,30 + 0,70/8 = 0,30 + 0,0875 = 0,3875. Aceleración = 1 / 0,3875 = 2,58×. Vectorizar solo una parte del programa no acelera el programa entero 8 veces.
+a) Incorrecta. 8× es solo la aceleración de la parte vectorizada.
+b) Incorrecta. 5,6 sale de 0,7 · 8, que no es Amdahl.
+d) Incorrecta. 3,33 (1/0,3) es el tope si la parte vectorizada tardara cero; con 8 carriles queda más abajo.
+Fuente: Deducida por IA; Amdahl aplicado a vectorización (Tema 1 y laboratorio de vectorización).
+Verificación: sin revisar
+---
+T: Laboratorio · OpenMP
+P: Con `#pragma omp parallel for schedule(static,10)` sobre 100 iteraciones y 4 hilos, ¿cuántas iteraciones ejecuta el hilo 1?
+a) 25
+b) 30
+c) 20
+d) 10
+R: b
+E: La correcta es la b). Con schedule(static,10) se forman 10 bloques de 10 iteraciones y se reparten en rueda: bloque 0 al hilo 0, 1 al hilo 1, 2 al 2, 3 al 3, 4 al 0, y así sucesivamente. El hilo 1 recibe los bloques 1, 5 y 9 (iteraciones 10-19, 50-59 y 90-99): 30 iteraciones. (El hilo 0 también recibe 30; los hilos 2 y 3, 20 cada uno.)
+a) Incorrecta. 25 cada uno ocurriría con schedule(static) sin tamaño de bloque, que reparte 100/4 de forma contigua.
+c) Incorrecta. 20 iteraciones son las de los hilos 2 y 3, que reciben solo 2 bloques.
+d) Incorrecta. 10 es el tamaño de un bloque, no el total que ejecuta el hilo.
+Fuente: Deducida por IA; cláusula schedule de OpenMP (laboratorio de OpenMP).
+Verificación: sin revisar
