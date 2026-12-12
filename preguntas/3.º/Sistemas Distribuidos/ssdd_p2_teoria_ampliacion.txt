@@ -360,3 +360,327 @@ b) Incorrecta. Si «definitivamente» fuera cierto, «posiblemente» también lo
 d) Incorrecta. «Definitivamente» no se cumple, porque hay una ejecución que evita S10 pasando por S01.
 Fuente: Coulouris, cap. 14.5 (predicados posiblemente y definitivamente).
 Verificación: deducida por IA
+
+% ======================================================================
+% COORDINACIÓN Y ACUERDO
+% ======================================================================
+---
+T: Coordinación y acuerdo
+P: Un UAV (dron) tiene cuatro rotores, cada uno controlado por un proceso (P2 a P5) que corre en su placa. El proceso P1, en la placa central, calcula la potencia y todos los rotores deben ponerse exactamente en el valor que calcule P1; si no, el dron se vuelve inestable. Las placas se comunican por WiFi. ¿Qué problema de coordinación es este?
+a) Consenso.
+b) Generales bizantinos.
+c) Consistencia.
+R: b
+E: La correcta es la b). El problema de los generales bizantinos es: un comandante (P1) manda un valor a los demás (los rotores) y todos deben acabar actuando con el mismo valor, aunque haya fallos. En el dron, P1 hace de comandante y todos los rotores deben aplicar exactamente la potencia que P1 ordena.
+a) Incorrecta. En el consenso todos los procesos proponen un valor y tienen que ponerse de acuerdo en uno. Aquí solo P1 decide el valor y los demás lo siguen.
+c) Incorrecta. La consistencia es una propiedad de los datos replicados; el enunciado no habla de réplicas, sino de que todos ejecuten la orden del comandante.
+Fuente: Examen SSDD 15/16, Prueba 2, pregunta 3 (solución oficial).
+Verificación: comprobada
+---
+P: En un sistema con 4 procesos y un recurso compartido R, en el instante 0 nadie quiere R y en el instante 1 el proceso P1 pide acceso. Sin fallos y contando mensajes, ¿cuál de estos algoritmos de exclusión mutua es el mejor, según el examen?
+a) Servidor central.
+b) Anillo de testigo (P2→P3→P4→P1→P2, con el testigo en P3).
+c) Ricart y Agrawala (el hardware soporta multicast).
+R: a
+E: La correcta es la a). Con servidor central, P1 manda una petición, el servidor responde con el permiso y al salir P1 manda un aviso de liberación: 3 mensajes, sin importar cuántos procesos haya. Es el que menos mensajes necesita.
+b) Incorrecta. En el anillo el testigo circula todo el rato aunque nadie lo pida (consume mensajes sin necesidad), y P1 tendría que esperar a que le llegue (P3→P4→P1).
+c) Incorrecta. Aunque haya multicast, hay que enviar la petición a todos y esperar la respuesta de los N − 1 demás procesos: 1 multicast + 3 respuestas, más que con el servidor, y siempre dependiendo de todos.
+Fuente: Examen SSDD 15/16, Prueba 2, pregunta 4 (solución oficial). Explicación del recuento: Coulouris, cap. 15.2.
+Verificación: comprobada
+---
+P: La utilización eficiente del ancho de banda en multidifusión (multicast) es máxima cuando está soportada por el hardware.
+a) Verdadero.
+b) Falso.
+c) No hay ninguna relación entre el soporte hardware y la eficiencia del multicast.
+R: a
+E: La correcta es la a). Si la red soporta multicast (por ejemplo, IP multicast sobre Ethernet), el emisor envía un solo paquete y la red lo copia a todos los miembros del grupo. Sin ese soporte hay que enviar una copia por receptor (N mensajes), que gasta más ancho de banda.
+b) Incorrecta. Al revés: sin el hardware el emisor tiene que repetir el envío para cada destinatario.
+c) Incorrecta. Sí hay relación directa: el soporte hardware evita las copias duplicadas en la red.
+Fuente: Examen SSDD 15/16, Prueba 2, pregunta 2 (solución oficial).
+Verificación: comprobada
+---
+P: En un sistema de 7 procesos con Ricart y Agrawala y multicast por hardware, ¿cuántos mensajes hacen falta para que un proceso entre en la sección crítica (sin contar los de salida)?
+a) 6
+b) 7
+c) 12
+d) 14
+R: b
+E: La correcta es la b). El proceso que quiere entrar envía una sola petición por multicast (1 mensaje) y espera la respuesta de los otros N − 1 = 6 procesos: 1 + 6 = 7 mensajes. Sin multicast hardware serían 6 + 6 = 12 (2(N − 1)).
+a) Incorrecta. Serían solo las 6 respuestas; falta contar el mensaje de petición por multicast.
+c) Incorrecta. Es 2(N − 1) = 12, que es el coste sin multicast por hardware (6 peticiones separadas y 6 respuestas).
+d) Incorrecta. 14 = 2N; no sale de ningún caso de este algoritmo.
+Fuente: Coulouris, cap. 15.2 (algoritmo de Ricart y Agrawala, N mensajes con multicast). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Ricart y Agrawala con tres procesos. P1 y P2 quieren entrar a la vez y están en estado WANTED, con marcas de tiempo (T=8, P1) y (T=5, P2). P3 está en RELEASED. ¿Qué ocurre?
+a) P1 entra primero, porque su identificador es menor.
+b) P2 entra primero: P1 responde enseguida a P2 y P2 guarda en cola la petición de P1 hasta salir.
+c) Los dos entran a la vez, porque P3 responde a ambos.
+d) Ninguno entra: se produce un interbloqueo porque los dos están esperando.
+R: b
+E: La correcta es la b). Cuando un proceso en WANTED recibe una petición, compara marcas: si la petición ajena es más antigua (menor marca, y en caso de empate menor identificador), responde ya; si la suya es más antigua, la guarda. P1 recibe (5,P2) frente a su (8,P1): la ajena es más antigua, así que responde. P2 recibe (8,P1) frente a su (5,P2): la suya es más antigua, así que la pone en cola. P3 (RELEASED) responde a ambos. P2 junta las 2 respuestas y entra; al salir contesta a P1, que entonces entra.
+a) Incorrecta. El identificador solo se usa para desempatar cuando las marcas de tiempo son iguales; aquí 5 < 8 decide.
+c) Incorrecta. Eso rompería la exclusión mutua (seguridad). P2 retiene su respuesta a P1 mientras tenga la prioridad.
+d) Incorrecta. No hay interbloqueo: justo la comparación de marcas hace que uno de los dos (el de la petición más antigua) pueda avanzar.
+Fuente: Coulouris, cap. 15.2 (algoritmo de Ricart y Agrawala). Escenario propio.
+Verificación: deducida por IA
+---
+P: Exclusión mutua en anillo con 6 procesos (P1→P2→P3→P4→P5→P6→P1). El testigo está en P4 (que no lo necesita) y P2 quiere entrar en la sección crítica. ¿Cuántos mensajes de testigo se envían hasta que P2 lo recibe?
+a) 2
+b) 3
+c) 4
+d) 6
+R: c
+E: La correcta es la c). El testigo solo circula en un sentido: P4 → P5 → P6 → P1 → P2. Son 4 envíos (P4 a P5, P5 a P6, P6 a P1 y P1 a P2). Como todos los procesos intermedios no lo quieren, se limitan a reenviarlo.
+a) Incorrecta. Serían los envíos si fuese en sentido contrario (P4 → P3 → P2); pero el anillo solo va en un sentido.
+b) Incorrecta. Se queda un salto corto: de P4 a P2 siguiendo el sentido del anillo hay 4 saltos.
+d) Incorrecta. Es dar una vuelta completa (N); el testigo se detiene en P2 antes de completarla.
+Fuente: Coulouris, cap. 15.2 (exclusión mutua en anillo). Escenario propio.
+Verificación: deducida por IA
+---
+P: En un sistema de 16 procesos, el algoritmo de Maekawa usa subconjuntos de votación de tamaño √N. Sin contención, ¿cuántos mensajes se necesitan en total para entrar y salir de la sección crítica (3 · √N)?
+a) 12
+b) 15
+c) 30
+d) 48
+R: a
+E: La correcta es la a). √16 = 4. Con subconjuntos de tamaño 4, el proceso envía peticiones a los demás miembros de su subconjunto y recibe sus votos (2√N mensajes), y al salir manda una liberación a cada uno (√N). En total 3√N = 3 × 4 = 12 mensajes. Con Ricart y Agrawala (sin multicast) serían 2(N − 1) = 30.
+b) Incorrecta. Es N − 1 = 15, el número de procesos a los que habría que preguntar sin usar subconjuntos.
+c) Incorrecta. Es 2(N − 1) = 30, el coste de entrada de Ricart y Agrawala sin multicast; Maekawa lo reduce.
+d) Incorrecta. 48 = 3N; no tiene nada que ver con el tamaño del subconjunto.
+Fuente: Coulouris, cap. 15.2 (algoritmo de Maekawa). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Algoritmo del abusón (Bully) con 5 procesos P1..P5 (gana el identificador mayor). P5, el coordinador, ha caído. P2 es el primero que lo detecta e inicia una elección. Cada proceso vivo inicia su propia elección solo una vez, los mensajes enviados al proceso caído también se cuentan, y se cuentan las respuestas OK y el mensaje final de coordinador. ¿Cuántos mensajes se envían en total?
+a) 7
+b) 9
+c) 12
+d) 15
+R: c
+E: La correcta es la c). P2 envía ELECCIÓN a P3, P4 y P5 (3). P3 y P4 contestan OK (2) y cada uno inicia su propia elección: P3 envía a P4 y P5 (2) y P4 le contesta OK (1); P4 envía a P5 (1) y nadie le contesta. P4 gana y envía COORDINADOR a P1, P2 y P3 (3). Total: 3 + 2 + 2 + 1 + 1 + 3 = 12.
+a) Incorrecta. Cuenta solo una parte de los mensajes (por ejemplo, olvida las elecciones que inician P3 y P4 al recibir la de P2).
+b) Incorrecta. No encaja con ningún orden de los mensajes: faltan mensajes de elecciones o respuestas OK.
+d) Incorrecta. Se pasa: cuenta de más (por ejemplo, haría que P4 enviase la elección dos veces, cuando cada proceso solo la inicia una vez).
+Fuente: Coulouris, cap. 15.3 (algoritmo del abusón). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Mismo sistema (Bully, 5 procesos, P5 caído), pero ahora el primero en detectar el fallo es P4, el vivo con mayor identificador. ¿Cuántos mensajes se envían hasta que todos conocen al coordinador (contando el mensaje a P5, que no responde)?
+a) 2
+b) 4
+c) 7
+d) 12
+R: b
+E: La correcta es la b). P4 envía ELECCIÓN solo a los procesos con identificador mayor: P5 (1 mensaje), que no responde. Como nadie le contesta, P4 se proclama coordinador y envía COORDINADOR a P1, P2 y P3 (3 mensajes). Total: 1 + 3 = 4. Es el mejor caso del algoritmo.
+a) Incorrecta. Se olvidaría de que hay que avisar de que P4 es el nuevo coordinador a los tres procesos con identificador menor.
+c) Incorrecta. Contaría los mensajes de una elección más larga, como si P4 recibiese mensajes de otros procesos; en este caso nadie más inicia elección.
+d) Incorrecta. Es el peor caso (el de la pregunta anterior, cuando la elección la empieza P2).
+Fuente: Coulouris, cap. 15.3 (algoritmo del abusón, mejor caso). Cálculo propio.
+Verificación: deducida por IA
+---
+P: En el algoritmo del abusón, el antiguo coordinador P5 (el de mayor identificador) se recupera y se reincorpora al sistema, que ya tenía un nuevo coordinador (P4). ¿Qué ocurre?
+a) Nada: P4 sigue siendo coordinador mientras no falle.
+b) P5 inicia una elección, no recibe ningún OK (nadie tiene identificador mayor) y se proclama coordinador, sustituyendo a P4.
+c) P4 expulsa a P5 del sistema.
+d) Todos los procesos deben reiniciar para elegir a un nuevo coordinador.
+R: b
+E: La correcta es la b). En el algoritmo del abusón siempre gana el proceso vivo con mayor identificador. Un proceso que se recupera inicia una elección; al ser el mayor, no le contesta nadie, y se proclama coordinador enviando el mensaje COORDINADOR a todos. De ahí el nombre «abusón» (bully): el mayor siempre se impone.
+a) Incorrecta. Eso ocurriría en otros algoritmos, pero en este el proceso de mayor identificador recupera el puesto en cuanto vuelve.
+c) Incorrecta. Ningún proceso expulsa a otro; el mensaje que se envía es de elección, no de expulsión.
+d) Incorrecta. No hace falta reiniciar nada: basta con una elección.
+Fuente: Coulouris, cap. 15.3 (algoritmo del abusón).
+Verificación: deducida por IA
+---
+P: Elección en anillo de Chang y Roberts con 5 procesos. La elección la inicia justo el proceso con el identificador mayor. ¿Cuántos mensajes se envían en total hasta que todos conocen al coordinador (mejor caso)?
+a) 5
+b) 10
+c) 14
+d) 15
+R: b
+E: La correcta es la b). El mensaje de elección del proceso mayor da la vuelta completa al anillo sin que nadie lo sustituya: 5 mensajes. Al volver a él, sabe que ha ganado y envía el mensaje de coordinador, que da otra vuelta: 5 mensajes más. Total 2N = 10.
+a) Incorrecta. Es solo la primera vuelta (la elección); falta la vuelta del mensaje que anuncia al coordinador.
+c) Incorrecta. Es 3N − 1 = 14, el peor caso (cuando el que inicia la elección es el siguiente al mayor en el anillo).
+d) Incorrecta. 3N = 15 no corresponde a ningún caso; el peor caso es 3N − 1.
+Fuente: Coulouris, cap. 15.3 (elección en anillo, mejor caso 2N y peor caso 3N − 1). Cálculo propio.
+Verificación: deducida por IA
+---
+P: En un grupo de multidifusión, P1 envía m1 y luego m2. P2 recibe m1 y, ya entregado m1, envía m3. P3 entrega los mensajes en este orden: m3, m1, m2. ¿Qué ordenación incumple?
+a) FIFO y causal.
+b) Solo la causal.
+c) Solo la FIFO.
+d) Ninguna de las dos.
+R: b
+E: La correcta es la b). FIFO exige que los mensajes del mismo emisor se entreguen en el orden en que los envió: P1 mandó m1 y luego m2, y P3 entrega m1 y luego m2: se cumple. La ordenación causal, además, exige respetar «sucede antes»: m1 → m3 (P2 envió m3 después de entregar m1), pero P3 entrega m3 antes que m1: se incumple.
+a) Incorrecta. FIFO no se incumple: m1 llega antes que m2, como los mandó P1. El mensaje m3 es de otro emisor y FIFO no lo ordena respecto a los de P1.
+c) Incorrecta. Es justo al revés: FIFO se cumple y la causal no.
+d) Incorrecta. La causal sí se incumple, porque m3 depende causalmente de m1 y se entrega antes.
+Fuente: Coulouris, cap. 15.4 (ordenación FIFO, causal y total en multidifusión). Escenario propio.
+Verificación: deducida por IA
+---
+P: P1 envía a un grupo m1 y después m2. Todos los procesos del grupo entregan primero m2 y luego m1. ¿Qué ordenación cumple esta entrega?
+a) Total, pero no FIFO.
+b) FIFO, pero no total.
+c) FIFO y total.
+d) Ninguna.
+R: a
+E: La correcta es la a). La ordenación total solo pide que todos los procesos entreguen los mensajes en el mismo orden, sea cual sea: todos entregan m2 y luego m1, así que se cumple. La ordenación FIFO pide respetar el orden de envío de cada emisor: P1 envió m1 antes que m2, y aquí se entrega m2 antes, así que no se cumple.
+b) Incorrecta. Al revés: no cumple FIFO (m2 se entrega antes que m1) y sí cumple la total (todos coinciden).
+c) Incorrecta. No es FIFO: se invierte el orden de dos mensajes del mismo emisor.
+d) Incorrecta. La ordenación total sí se cumple, porque todos entregan en el mismo orden.
+Fuente: Coulouris, cap. 15.4 (ordenación total frente a FIFO).
+Verificación: deducida por IA
+---
+P: En una multidifusión fiable, ¿cómo se llama la propiedad que dice «si un proceso correcto entrega el mensaje m, entonces todos los procesos correctos del grupo acaban entregando m»?
+a) Integridad.
+b) Validez.
+c) Acuerdo.
+d) Ordenación total.
+R: c
+E: La correcta es la c). El acuerdo (agreement) es esa propiedad: todos los procesos correctos entregan los mismos mensajes, aunque el emisor falle a mitad del envío. Evita que unos reciban el mensaje y otros no.
+a) Incorrecta. La integridad dice que un proceso correcto entrega un mensaje como máximo una vez y que ese mensaje fue enviado de verdad por alguien.
+b) Incorrecta. La validez dice que, si un proceso correcto envía un mensaje, acaba entregándoselo a sí mismo.
+d) Incorrecta. La ordenación total es otra propiedad (el orden de entrega es el mismo en todos), no la de «todos entregan lo mismo».
+Fuente: Coulouris, cap. 15.4 (multidifusión fiable: integridad, validez y acuerdo).
+Verificación: deducida por IA
+---
+P: En un sistema síncrono pueden fallar por parada (crash) hasta f = 2 procesos. ¿Cuántas rondas necesita como mínimo el algoritmo de consenso con difusión repetida?
+a) 2
+b) 3
+c) 4
+d) 6
+R: b
+E: La correcta es la b). El algoritmo de consenso síncrono con f fallos por parada necesita f + 1 rondas: 2 + 1 = 3. La razón es que con f fallos puede haber como mucho f rondas «estropeadas» (una por fallo); la ronda adicional garantiza una ronda en la que nadie falla y todos los procesos correctos acaban con los mismos valores.
+a) Incorrecta. Con solo f rondas podría fallar un proceso en cada una de ellas y quedar sin una ronda «limpia».
+c) Incorrecta. 4 rondas serían f + 2; más de lo necesario.
+d) Incorrecta. 6 = 3f; es una cifra del problema bizantino (N ≥ 3f + 1 procesos), no de las rondas del consenso con paradas.
+Fuente: Coulouris, cap. 15.5 (consenso en sistemas síncronos: f + 1 rondas).
+Verificación: deducida por IA
+---
+P: Un sistema tiene 10 procesos y puede haber procesos bizantinos (que mienten o se comportan de forma arbitraria). ¿Cuántos procesos bizantinos como máximo puede tolerar un acuerdo en un sistema síncrono (N ≥ 3f + 1)?
+a) 2
+b) 3
+c) 4
+d) 5
+R: b
+E: La correcta es la b). La condición es N ≥ 3f + 1. Con f = 3 hacen falta 3 · 3 + 1 = 10 procesos: justo los que hay. Con f = 4 harían falta 13.
+a) Incorrecta. Con 10 procesos se aguanta más de 2 bizantinos (con 2 bastarían 7).
+c) Incorrecta. f = 4 necesita N ≥ 13; con 10 procesos no se puede.
+d) Incorrecta. Es N/2, que sería la tolerancia en un caso con otras hipótesis (como los fallos por parada con mayoría); con bizantinos el límite es un tercio.
+Fuente: Coulouris, cap. 15.5 (generales bizantinos, N ≥ 3f + 1).
+Verificación: deducida por IA
+---
+P: Hay tres generales (un comandante y dos tenientes) y uno de ellos puede ser traidor. En un sistema síncrono con mensajes orales (sin firmas), ¿se puede garantizar el acuerdo?
+a) Sí, siempre que se repita el mensaje.
+b) No: con N = 3 y f = 1 no se cumple N ≥ 3f + 1, y no existe solución.
+c) Sí, porque N = 3 es mayor que f = 1.
+d) Solo si hay mensajes con retardo cero.
+R: b
+E: La correcta es la b). El resultado de Pease, Shostak y Lamport dice que sin firmas hacen falta al menos 3f + 1 procesos para tolerar f bizantinos; con f = 1, serían 4. Con 3 procesos un teniente no puede distinguir si miente el comandante o el otro teniente, y no hay forma de que todos los leales acaben de acuerdo.
+a) Incorrecta. Repetir el mensaje no ayuda: el traidor puede mentir igual en cada repetición.
+c) Incorrecta. No basta con que N sea mayor que f: el requisito es N ≥ 3f + 1.
+d) Incorrecta. El problema no es el retardo (el sistema ya es síncrono), sino que no se puede saber quién miente.
+Fuente: Coulouris, cap. 15.5 (generales bizantinos; imposibilidad con N ≤ 3f).
+Verificación: deducida por IA
+---
+P: En Paxos con 5 aceptadores (acceptors), ¿cuántos de ellos deben responder para que un proponente consiga un quórum, y cuántos fallos por parada tolera el sistema?
+a) 3 respuestas; tolera 2 fallos.
+b) 2 respuestas; tolera 3 fallos.
+c) 5 respuestas; tolera 0 fallos.
+d) 4 respuestas; tolera 1 fallo.
+R: a
+E: La correcta es la a). Paxos usa un quórum de mayoría: más de la mitad de los aceptadores, es decir, 3 de 5. Dos mayorías siempre comparten al menos un aceptador, y eso garantiza que no se decidan dos valores distintos. Si fallan 2, quedan 3 aceptadores, que forman todavía una mayoría: se toleran f = 2 fallos con N = 2f + 1 = 5.
+b) Incorrecta. 2 de 5 no es mayoría: dos grupos de 2 podrían decidir valores distintos sin compartir ningún aceptador.
+c) Incorrecta. Exigir los 5 haría que un solo fallo detuviera el protocolo; Paxos se diseña justo para evitarlo.
+d) Incorrecta. 4 de 5 es más de lo necesario y toleraría solo 1 fallo; la mayoría basta con 3.
+Fuente: Lamport, «Paxos Made Simple» (quórums de mayoría); apuntes de consenso del Tema 6.
+Verificación: deducida por IA
+---
+P: Un proponente de Paxos quiere proponer el valor «Z» con el número de propuesta n = 7. Envía prepare(7) y recibe promesas de 3 aceptadores: A1 no ha aceptado nada, A2 informa de que aceptó (n = 3, «X») y A3 de que aceptó (n = 5, «Y»). ¿Qué valor debe enviar en la fase de aceptación (accept)?
+a) «Z», porque es el que él quería proponer.
+b) «X», por ser el primero que se aceptó.
+c) «Y», porque tiene el mayor número de propuesta entre los valores ya aceptados.
+d) Cualquiera de los tres.
+R: c
+E: La correcta es la c). En la fase 1 los aceptadores informan del último valor que aceptaron. Si alguno ha aceptado ya algo, el proponente está obligado a adoptar el valor con el mayor número de propuesta de entre los que le cuentan (aquí «Y», con n = 5) y proponerlo con su número, accept(7, «Y»). Así, si algún valor pudo haberse decidido ya, el nuevo proponente lo respeta.
+a) Incorrecta. Solo podría proponer su propio valor si ningún aceptador hubiera aceptado nada antes. Aquí hay valores aceptados y debe respetarlos.
+b) Incorrecta. «X» tiene un número menor (3 < 5): es la propuesta más antigua, no la más reciente.
+d) Incorrecta. No hay libertad: la regla es obligatoria y garantiza la seguridad (que no se decidan dos valores distintos).
+Fuente: Lamport, «Paxos Made Simple» (fase 1b/2a).
+Verificación: deducida por IA
+---
+P: Un aceptador de Paxos ha prometido (promise) ignorar las propuestas con número menor que 6. Después le llega accept(5, «V»). ¿Qué hace?
+a) Lo acepta, porque «V» es un valor nuevo.
+b) Lo rechaza (o lo ignora), porque 5 es menor que el número que había prometido.
+c) Lo acepta y olvida la promesa.
+d) Reinicia el protocolo con n = 5.
+R: b
+E: La correcta es la b). La promesa de la fase 1 es: «no aceptaré ninguna propuesta con número menor que 6». Una propuesta con n = 5 es menor, así que el aceptador la rechaza. De esta forma las propuestas viejas no pueden pisar a las nuevas.
+a) Incorrecta. Que el valor sea nuevo no importa; lo que cuenta es el número de propuesta frente a la promesa hecha.
+c) Incorrecta. Si olvidara su promesa se perdería la seguridad: podría aceptar una propuesta antigua que contradiga una decisión posterior.
+d) Incorrecta. El aceptador no reinicia nada; solo rechaza, y es el proponente quien, si quiere, vuelve a intentarlo con un número mayor.
+Fuente: Lamport, «Paxos Made Simple» (condición de aceptación).
+Verificación: deducida por IA
+---
+P: En Raft, un clúster tiene 5 nodos y uno de ellos pasa a ser candidato. ¿Cuántos votos (incluido el suyo propio) necesita para convertirse en líder?
+a) 2
+b) 3
+c) 4
+d) 5
+R: b
+E: La correcta es la b). Para ser líder hace falta la mayoría de los nodos: más de la mitad de 5, es decir, 3 votos. El candidato se vota a sí mismo, así que necesita 2 votos más.
+a) Incorrecta. 2 de 5 no es mayoría; dos candidatos distintos podrían conseguir cada uno 2 votos y haber dos líderes en el mismo término.
+c) Incorrecta. 4 es más de lo necesario y el sistema aguantaría menos fallos de los posibles.
+d) Incorrecta. Exigir unanimidad impediría elegir líder en cuanto cayera un solo nodo.
+Fuente: Ongaro y Ousterhout, «In Search of an Understandable Consensus Algorithm» (Raft), §5.2.
+Verificación: deducida por IA
+---
+P: En Raft, un candidato C tiene en su registro (log) la última entrada con término 3 e índice 5. Un nodo V tiene su última entrada con término 4 e índice 2. C le pide el voto a V (en un término nuevo). ¿Qué hace V?
+a) Se lo da, porque el registro de C es más largo.
+b) Se lo niega, porque el registro de V está más actualizado (la última entrada es de un término mayor).
+c) Se lo da siempre: un nodo vota al primer candidato que se lo pide.
+d) Se lo niega siempre, porque V ya tenía otro líder.
+R: b
+E: La correcta es la b). Raft solo concede el voto a un candidato cuyo registro esté al menos tan actualizado como el propio. «Más actualizado» se decide primero por el término de la última entrada (el mayor gana) y solo si coincide por la longitud. V tiene término 4 > 3, así que su registro es más reciente y no vota a C. Eso asegura que un líder nunca pierda entradas ya confirmadas.
+a) Incorrecta. La longitud solo se compara si los términos de la última entrada son iguales; aquí el término manda y es mayor en V.
+c) Incorrecta. Vota al primero que se lo pide solo si su registro cumple la condición anterior; no se concede sin comprobarlo.
+d) Incorrecta. No se niega por tener ya un líder: la negativa se debe a que el registro de C está desactualizado.
+Fuente: Ongaro y Ousterhout, Raft, §5.4.1 (restricción de elección).
+Verificación: deducida por IA
+---
+P: Un líder de Raft en un clúster de 5 nodos ha replicado una entrada en su propio registro y en 2 seguidores (los otros 2 nodos aún no la tienen). ¿Qué ocurre con la entrada?
+a) Está confirmada (committed), porque ya está en la mayoría de los nodos (3 de 5).
+b) No está confirmada: hace falta que esté en los 5 nodos.
+c) No está confirmada: hace falta que esté en 4 nodos.
+d) Se descarta, porque 2 nodos no la tienen.
+R: a
+E: La correcta es la a). Una entrada se confirma cuando el líder la ha replicado en la mayoría de los nodos. Aquí está en el líder y en 2 seguidores: 3 de 5 es mayoría. A partir de ese momento el líder puede aplicarla a su máquina de estados y responder al cliente, y los otros 2 nodos la recibirán cuando se pongan al día.
+b) Incorrecta. Si se exigieran los 5 nodos, un solo fallo bloquearía el sistema; Raft se conforma con la mayoría.
+c) Incorrecta. 4 de 5 no es la condición; la mayoría de 5 es 3.
+d) Incorrecta. Los nodos que no la tienen la recibirán después; no es motivo para descartarla.
+Fuente: Ongaro y Ousterhout, Raft, §5.3 (replicación del registro).
+Verificación: deducida por IA
+---
+P: ¿Para qué usa Raft temporizadores de elección (election timeouts) con valores aleatorios distintos en cada nodo?
+a) Para que un solo seguidor suela quedarse sin recibir latidos antes que los demás y gane la elección sin empates (evitar votos divididos).
+b) Para que los relojes de todos los nodos estén sincronizados.
+c) Para que el líder pueda replicar más rápido.
+d) Para que cada nodo conozca su identificador.
+R: a
+E: La correcta es la a). Un seguidor que no recibe latidos del líder durante su timeout se hace candidato. Si todos los timeouts fueran iguales, varios nodos se presentarían a la vez, se repartirían los votos y nadie lograría la mayoría. Con valores aleatorios, normalmente uno salta antes, gana los votos y se hace líder antes de que los demás se presenten.
+b) Incorrecta. Raft no necesita relojes sincronizados; usa términos (números de época) para ordenar los acontecimientos.
+c) Incorrecta. La velocidad de replicación depende de la red y de los latidos, no de los timeouts de elección.
+d) Incorrecta. Los identificadores se asignan en la configuración del clúster, no con los temporizadores.
+Fuente: Ongaro y Ousterhout, Raft, §5.2 (elección de líder).
+Verificación: deducida por IA
+---
+P: Un clúster Raft tiene 7 nodos. ¿Cuántos nodos pueden caer (por parada) sin que el clúster deje de poder elegir líder y confirmar entradas?
+a) 2
+b) 3
+c) 4
+d) 6
+R: b
+E: La correcta es la b). Hace falta la mayoría para elegir líder y confirmar: 4 de 7. Si caen 3, quedan 4 nodos vivos, que son mayoría. Si cayeran 4, solo quedarían 3 y el clúster se detendría. Con N = 2f + 1 nodos se toleran f fallos: 7 = 2 · 3 + 1.
+a) Incorrecta. Tolera más de 2: el clúster sigue funcionando con 4 nodos vivos.
+c) Incorrecta. Con 4 caídos solo quedan 3 de 7, que no es mayoría y el clúster no puede avanzar.
+d) Incorrecta. Con un solo nodo vivo no hay mayoría; Raft no es válido con un 6 de 7 caídos.
+Fuente: Ongaro y Ousterhout, Raft, §5 (N = 2f + 1).
+Verificación: deducida por IA
