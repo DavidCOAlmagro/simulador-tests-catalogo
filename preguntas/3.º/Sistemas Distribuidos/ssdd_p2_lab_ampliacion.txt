@@ -96,8 +96,8 @@ E: La correcta es la c). Un exchange no almacena mensajes: en cuanto llegan los 
 a) Incorrecta. El exchange no guarda nada; solo enruta.
 b) Incorrecta. El broker no tiene un historial por suscriptor: no hay cola donde recuperar nada.
 d) Incorrecta. No hay ninguna política de «los últimos 2»; los mensajes anteriores no se entregan.
-Fuente: ssdd.examples, rabbit-publish-subscribe (publisher.py y subscriber.py). Comportamiento de RabbitMQ.
-Verificación: deducida por IA
+Fuente: ssdd.examples, rabbit-publish-subscribe/subscriber.py (declara su cola anónima exclusiva y la liga al exchange al arrancar) y publisher.py. Comportamiento de RabbitMQ.
+Verificación: comprobada
 ---
 P: En rabbit-publish-subscribe, tanto el publicador como el suscriptor ejecutan `channel.exchange_declare(exchange='twitter', exchange_type='fanout')`. ¿Por qué lo hacen los dos?
 a) Porque declarar un exchange que ya existe con los mismos parámetros es inofensivo, así que da igual cuál de los dos arranque primero.
@@ -135,8 +135,8 @@ E: La correcta es la d). En una clave de enrutado las palabras se separan por pu
 a) Incorrecta. Ninguna de las dos claves tiene tres palabras: no encajan.
 b) Incorrecta. `hoy.*` empieza igual, pero el `*` solo cubre una palabra y aquí sobran dos (`madrid.centro`).
 c) Incorrecta. `*.madrid` exige que la segunda palabra sea «madrid» y que no haya una tercera.
-Fuente: ssdd.examples, rabbit-publish-subscribe-pattern/README (formato de claves con comodines). Semántica de `*` y `#` en RabbitMQ.
-Verificación: deducida por IA
+Fuente: ssdd.examples, rabbit-publish-subscribe-pattern/README (S1 y S2 con claves con comodín). Semántica de `*` (exactamente una palabra) en el tutorial 5 de RabbitMQ.
+Verificación: comprobada
 ---
 P: En el ejemplo rabbit-rpc, el cliente publica la petición con `reply_to=self.callback_queue` y `correlation_id=self.corr_id`. ¿Para qué sirven?
 a) reply_to indica a qué cola debe enviar el servidor la respuesta, y correlation_id permite al cliente reconocer a qué petición corresponde cada respuesta.
@@ -187,8 +187,8 @@ E: La correcta es la a). Una cola durable se vuelve a crear tras reiniciar el br
 b) Incorrecta. La durabilidad de la cola por sí sola no guarda los mensajes que no son persistentes.
 c) Incorrecta. Que una cola sea de uso exclusivo es otra opción (`exclusive=True`), distinta de `durable`.
 d) Incorrecta. El reparto por turnos es el comportamiento por defecto con varios consumidores de la misma cola, y se ajusta con `basic_qos`, no con `durable`.
-Fuente: ssdd.examples, rabbit-round-robin/worker.py; documentación de RabbitMQ (tutorial 2, durabilidad).
-Verificación: deducida por IA
+Fuente: ssdd.examples, rabbit-round-robin/worker.py (queue_declare con durable=True) y producer.py (delivery_mode=2, mensajes persistentes).
+Verificación: comprobada
 
 % ======================================================================
 % MQTT
@@ -231,8 +231,8 @@ E: La correcta es la b). Con QoS 0 («como mucho una vez») el broker no almacen
 a) Incorrecta. El broker no guarda un histórico por defecto.
 c) Incorrecta. Guardaría solo la última lectura si el publicador usara `retain=True`, que en el ejemplo no se usa.
 d) Incorrecta. El publicador no sabe quién se suscribe ni cuándo; es el rasgo de desacoplamiento del modelo publicación-suscripción.
-Fuente: ssdd.examples, mqtt/publisher-humidity.py (publish sin retain ni QoS); comportamiento de MQTT.
-Verificación: deducida por IA
+Fuente: ssdd.examples, mqtt/publisher-humidity.py: publish() sin qos ni retain (por defecto QoS 0 y retain=False).
+Verificación: comprobada
 ---
 P: ¿Qué comodín sirve para «exactamente una palabra o nivel» en los temas de MQTT y en las claves de un exchange topic de RabbitMQ (AMQP)?
 a) MQTT: `+` (con `/` como separador); RabbitMQ: `*` (con `.` como separador).
@@ -244,8 +244,8 @@ E: La correcta es la a). En MQTT los niveles se separan con `/`, `+` sustituye u
 b) Incorrecta. Están cambiados: `*` es de RabbitMQ y `+` de MQTT.
 c) Incorrecta. `#` significa «cero o más niveles/palabras» en ambos, no «uno».
 d) Incorrecta. `?` no es un comodín en ninguno de los dos.
-Fuente: ssdd.examples, mqtt/subscriber.py y rabbit-publish-subscribe-pattern/README; documentación de MQTT y RabbitMQ.
-Verificación: deducida por IA
+Fuente: ssdd.examples, mqtt/subscriber.py (suscripción a `temperature/+`) y rabbit-publish-subscribe-pattern/README; tutorial 5 de RabbitMQ.
+Verificación: comprobada
 
 % ======================================================================
 % ICE Y SLICE
@@ -288,8 +288,8 @@ E: La correcta es la a). `getProperty` devuelve una cadena vacía si la propieda
 b) Incorrecta. Ice no lanza excepciones por propiedades que faltan; devuelve la cadena vacía.
 c) Incorrecta. No devuelve None, sino una cadena vacía.
 d) Incorrecta. El nombre de la propiedad no se devuelve como valor.
-Fuente: Manual de Ice, interfaz Properties (getProperty y getPropertyWithDefault).
-Verificación: deducida por IA
+Fuente: Documentación oficial de Ice 3.8 (zeroc-ice/ice-docs), clase Properties: getProperty devuelve una cadena vacía si la propiedad no está definida; existen las variantes WithDefault.
+Verificación: comprobada
 ---
 P: En Ice, la identidad `"media/track42"` (convertida con `Ice.stringToIdentity`), ¿qué nombre y categoría tiene?
 a) Categoría `media`, nombre `track42`.
@@ -310,12 +310,12 @@ b) Compila el fichero Slice.
 c) Cierra el adaptador y libera los sirvientes.
 d) Registra el adaptador en un servidor DNS.
 R: a
-E: La correcta es la a). Al crearse, el adaptador está en espera (holding): aún no despacha invocaciones a los sirvientes. `activate()` lo activa para que empiece a atender las peticiones de los clientes. Por eso los servidores llaman a `adapter.activate()` y después a `ic.waitForShutdown()` para quedarse atendiendo.
+E: La correcta es la a). Al crearse, el adaptador está en espera (holding): aún no despacha invocaciones a los sirvientes. Mientras tanto, los clientes que intenten conectar no son atendidos (en el manual, ConnectTimeoutException). `activate()` lo activa para que empiece a atender las peticiones de los clientes. Por eso los servidores llaman a `adapter.activate()` y después a `ic.waitForShutdown()` para quedarse atendiendo.
 b) Incorrecta. La compilación del Slice se hace aparte (con `slice2py` o `Ice.loadSlice`).
 c) Incorrecta. Cerrar el adaptador se hace con `deactivate()` o `destroy()`, no con `activate()`.
 d) Incorrecta. Ice no registra nada en DNS; el registro de adaptadores lo hace el Locator (IceGrid), si se configura.
-Fuente: Manual de Ice, adaptador de objetos (estados del adaptador, activate).
-Verificación: deducida por IA
+Fuente: Documentación oficial de Ice 3.8 (zeroc-ice/ice-docs), ejemplo del servidor Greeter en Python: adapter.activate() empieza a aceptar conexiones (antes, los clientes recibirían ConnectTimeoutException).
+Verificación: comprobada
 ---
 P: Un cliente tiene un proxy directo (`mediaProvider0:tcp -h 127.0.0.1 -p 10000`) y el servidor está parado. Al invocar una operación, ¿qué excepción de Ice es la esperable?
 a) ConnectionRefusedException (la conexión es rechazada porque nadie escucha en ese puerto).
@@ -327,8 +327,8 @@ E: La correcta es la a). Si el servidor no está en marcha, el sistema operativo
 b) Incorrecta. ObjectNotExistException la devuelve un servidor que está en marcha cuando la identidad no está en su adaptador. Aquí no hay ningún servidor que conteste.
 c) Incorrecta. OperationNotExistException la devuelve un servidor que sí tiene el objeto, pero no esa operación. Con el servidor parado no hay respuesta.
 d) Incorrecta. Un error de interpretación aparece al leer una respuesta mal formada; aquí no llega ninguna respuesta.
-Fuente: Manual de Ice, excepciones locales de Ice (ConnectionRefusedException, ObjectNotExistException).
-Verificación: deducida por IA
+Fuente: ssdd_lab.txt (código de Spotifice: ice_ping con ice_timeout y captura de ConnectionRefusedException cuando el servidor no está en marcha).
+Verificación: comprobada
 ---
 P: Un cliente invoca una operación `set_volume` sobre un proxy `uncheckedCast` hacia `MediaRender`, pero el objeto remoto, que existe y está activo, es un MediaProvider (que no tiene `set_volume`). ¿Qué ocurre?
 a) El servidor responde con OperationNotExistException (la operación no existe en ese objeto).
