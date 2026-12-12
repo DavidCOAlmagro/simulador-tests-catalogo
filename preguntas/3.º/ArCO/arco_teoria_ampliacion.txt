@@ -1,0 +1,243 @@
+% Ampliación de teoría de ArCo: preguntas basadas en los exámenes anteriores (enero de 2026) y en huecos
+% detectados en los bancos existentes (coherencia, ROB, vectorización y Roofline).
+@titulo: ArCo - Teoría, ampliación
+@preguntas: 10
+@penalizacion: 0
+
+T: 1 · Rendimiento y paralelismo
+P: Antes de llegar a los multinúcleo, ¿qué dos «muros» se fueron alcanzando en la evolución de la arquitectura de computadores?
+a) Solo el muro de la memoria.
+b) El muro de la potencia y el muro del ILP (no se encuentra más paralelismo entre instrucciones).
+c) El muro de la frecuencia y el de la capacidad de disco.
+d) Ninguno: los multinúcleo aparecieron por moda.
+R: b
+E: La correcta es la b). Primero se chocó con el muro de la potencia (subir frecuencia y voltaje ya no era viable por calor), después se exprimió el paralelismo entre instrucciones hasta el muro del ILP (ya no se encuentra más). Por eso se simplificaron los núcleos y se pusieron varios en el chip. Después, el límite en el número de núcleos (sincronización, Amdahl, interconexión) llevó a las arquitecturas de dominio específico (DSA).
+a) Incorrecta. El muro de la memoria existe, pero no es el único: los otros dos explican el salto a multinúcleo.
+c) Incorrecta. La frecuencia choca con la potencia; la capacidad de disco no es un hito de esa evolución.
+d) Incorrecta. Fue una consecuencia de límites físicos y de diseño, no de moda.
+Fuente: Examen de enero de 2026, pregunta 2 (solución), p. 2.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: ¿Cuál de estas técnicas es de planificación ESTÁTICA (la hace el compilador en tiempo de compilación)?
+a) Tomasulo.
+b) El ROB.
+c) La lista de Warren con prioridad al camino crítico.
+d) La predicción gshare.
+R: c
+E: La correcta es la c). Warren (planificación por lista) es una técnica del compilador: ordena las instrucciones de un bloque antes de ejecutar, priorizando el camino crítico. Lo mismo ocurre con el desenrollado de bucles y la planificación con restricción de recursos para VLIW.
+a) Incorrecta. Tomasulo reordena en tiempo de ejecución en el hardware: es planificación dinámica.
+b) Incorrecta. El ROB es hardware que garantiza el commit en orden: pertenece a la ejecución dinámica.
+d) Incorrecta. gshare es un predictor de saltos hardware que se usa en ejecución especulativa, que es dinámica.
+Fuente: Examen de enero de 2026, pregunta 3 (solución), pp. 2-3.
+Verificación: comprobada
+---
+T: 3 · Dependencias y Warren
+P: En la tabla de Warren, ¿qué significa que una operación aparezca en la columna «elegibles» de un ciclo?
+a) Que ya se ha ejecutado en ese ciclo.
+b) Que todas sus operaciones predecesoras ya están colocadas y se han cumplido las latencias de los arcos que llegan a ella.
+c) Que está en el camino crítico.
+d) Que no tiene ninguna dependencia, ni siquiera con operaciones futuras.
+R: b
+E: La correcta es la b). Una operación es elegible cuando podría emitirse en ese ciclo: sus predecesores ya están planificados y ha pasado el tiempo que marcan los pesos de los arcos. De las elegibles se escoge la de mayor prioridad (camino restante más largo) hasta llenar los huecos de recursos del ciclo.
+a) Incorrecta. Estar elegible no significa estar ya planificada; la que se elige pasa a la columna «planificadas».
+c) Incorrecta. Estar en el camino crítico es otra propiedad; una operación fuera de ese camino también puede estar elegible.
+d) Incorrecta. Las dependencias con operaciones futuras no cuentan: lo que importa son los predecesores, es decir, los datos que necesita.
+Fuente: Deducida por IA; formato de la tabla de Warren (Examen de enero de 2026, pregunta 4c, p. 5-6).
+Verificación: sin revisar
+---
+T: 3 · Dependencias y Warren
+P: ¿Por qué al desenrollar un bucle se suelen usar registros distintos en cada copia del cuerpo?
+a) Para que el procesador tenga más registros disponibles en el siguiente ciclo.
+b) Para que las copias no compartan nombres de registro, evitando dependencias WAR y WAW falsas que impedirían reordenarlas.
+c) Porque RISC-V lo exige por su formato de instrucciones.
+d) Para reducir el número de saltos.
+R: b
+E: La correcta es la b). Si todas las copias usan los mismos registros, aparecen dependencias de nombre (WAR y WAW) entre copias que no son reales: el compilador no podría solaparlas. Al renombrar (usar otros registros en cada copia) solo quedan las dependencias de datos verdaderas y la planificación puede mezclar iteraciones.
+a) Incorrecta. Los registros no se «ganan» con el desenrollado; hay que reservarlos explícitamente.
+c) Incorrecta. La ISA no obliga a ello; es una decisión del compilador para poder planificar mejor.
+d) Incorrecta. El desenrollado sí reduce saltos, pero por repetir el cuerpo, no por cambiar de registros.
+Fuente: Deducida por IA; desenrollado y renombrado de registros, Tema 3.
+Verificación: sin revisar
+---
+T: 4 · Superscalares y saltos
+P: ¿Qué ventaja tiene un predictor global (como gshare) sobre uno local?
+a) Es el único capaz de manejar saltos indirectos con una pila de retorno.
+b) Puede aprender correlaciones entre saltos distintos, donde el resultado de uno influye en el siguiente.
+c) No necesita un BTB para funcionar.
+d) Consume menos energía porque no guarda historial.
+R: b
+E: La correcta es la b). Un predictor global usa la historia de los últimos saltos de todo el programa, así que puede detectar que, por ejemplo, «si el salto anterior se tomó, este también». El local solo mira la historia de cada salto por separado.
+a) Incorrecta. La pila de direcciones de retorno es otro mecanismo, para las llamadas y retornos; no es exclusiva del predictor global.
+c) Incorrecta. El predictor decide la dirección (tomado o no); para saber el destino sigue haciendo falta el BTB.
+d) Incorrecta. Sí guarda historial (la global); no ahorra energía por eso.
+Fuente: Examen de enero de 2026, pregunta (i) del test, p. 2.
+Verificación: comprobada
+---
+T: 4 · Superscalares y saltos
+P: En un procesador fuera de orden con ROB, ¿cuándo se considera que las instrucciones posteriores a un salto dejan de ser especulativas?
+a) En cuanto se predice el salto.
+b) Cuando el salto ejecuta y se conoce su resultado.
+c) En el instante en que el salto hace commit.
+d) Cuando las instrucciones entran en la ventana de instrucciones.
+R: c
+E: La correcta es la c). Las instrucciones posteriores se ejecutan suponiendo que el salto se resolvió como se predijo. Hasta que el salto no se retira (commit) en orden, siguen siendo especulativas. Si el salto hace commit y estaba bien predicho, sus resultados pasan a ser definitivos.
+a) Incorrecta. Al predecir solo se apuesta; todavía no se sabe si es correcto.
+b) Incorrecta. Aunque el salto ejecute, puede haber instrucciones anteriores sin retirar; el commit en orden es lo que da el visto bueno.
+d) Incorrecta. Entrar en la ventana es solo esperar para ejecutar; no tiene que ver con confirmar la predicción.
+Fuente: Examen de enero de 2026, ejercicio 5(e), p. 8.
+Verificación: comprobada
+---
+T: 4 · Superscalares y saltos
+P: En un superscalar con ROB, un salto falla en la predicción. ¿Qué debe ocurrir con las instrucciones que se cargaron por el camino equivocado?
+a) Se dejan ejecutar y se descartan solo cuando acaban.
+b) Se eliminan de las colas y de las ventanas, y se marca como flush su entrada en el ROB.
+c) Se retiran con commit normal pero sin escribir en memoria.
+d) Se vuelven a ejecutar con el mismo resultado.
+R: b
+E: La correcta es la b). Al detectar el fallo, hay que vaciar (flush) todo lo posterior al salto: se quitan de las colas de entrada y de las ventanas de instrucciones, y se marcan en el ROB para que nunca hagan commit. Así sus resultados no se escriben en registros ni en memoria.
+a) Incorrecta. Dejarlas ejecutar gasta recursos y puede ensuciar el estado; se anulan en cuanto se detecta el fallo.
+c) Incorrecta. Si hicieran commit, sus resultados quedarían visibles y se rompería la corrección del programa.
+d) Incorrecta. Son del camino equivocado: ejecutarlas de nuevo no tiene sentido; se empieza a cargar desde el destino correcto.
+Fuente: Examen de enero de 2026, ejercicio 5(d), p. 8.
+Verificación: comprobada
+---
+T: 4 · Superscalares y saltos
+P: ¿Cuándo sale una instrucción de la ventana de instrucciones y cuándo sale del ROB?
+a) De la ventana al terminar su ejecución; del ROB al hacer commit.
+b) De ambos al terminar su ejecución.
+c) De la ventana al hacer commit; del ROB al terminar su ejecución.
+d) De ambos al hacer commit.
+R: a
+E: La correcta es la a). La ventana de instrucciones guarda las que esperan operandos o unidad de ejecución, y se vacía cuando la instrucción termina de ejecutar. El ROB guarda todas las instrucciones en vuelo, en orden, hasta que se retiran (commit). Por eso una instrucción terminada puede seguir en el ROB esperando a las anteriores.
+b) Incorrecta. El ROB conserva la instrucción mientras haya anteriores sin retirar.
+c) Incorrecta. Invierte los papeles: la ventana es para esperar a ejecutar y el ROB para ordenar la retirada.
+d) Incorrecta. La ventana no guarda las instrucciones ya ejecutadas; solo el ROB lo hace.
+Fuente: Examen de enero de 2026, ejercicio 5(b), p. 7 (la instrucción desaparece de la ventana al terminar de ejecutar).
+Verificación: comprobada
+---
+T: 4 · Superscalares y saltos
+P: En Tomasulo, ¿qué hace el bus común de datos (CDB)?
+a) Almacena las instrucciones pendientes.
+b) Difunde el resultado con su etiqueta a las estaciones de reserva que lo esperan, al ROB y a los registros.
+c) Predice el sentido de los saltos.
+d) Conecta la caché de datos con la memoria principal.
+R: b
+E: La correcta es la b). Cuando una unidad funcional termina, publica en el CDB la pareja (etiqueta, valor). Las estaciones de reserva que esperaban esa etiqueta capturan el valor y quedan listas para ejecutar, y el ROB y los registros lo guardan. Como solo hay un bus (o pocos), solo se pueden escribir unos pocos resultados por ciclo.
+a) Incorrecta. Las instrucciones pendientes se guardan en las estaciones de reserva.
+c) Incorrecta. La predicción de saltos la hace el predictor y el BTB.
+d) Incorrecta. La conexión caché-memoria es otro bus, no el CDB.
+Fuente: Deducida por IA; CDB y etiquetas en Tomasulo, Tema 4 (U4, estaciones de reserva, etiquetas y CDB).
+Verificación: sin revisar
+---
+T: 5 · Hilos y coherencia
+P: ¿Qué propiedad garantiza que todos los procesadores vean las escrituras a una misma posición de memoria en el mismo orden?
+a) La propagación de escrituras.
+b) La preservación del orden de programa.
+c) La serialización de escrituras.
+d) La consistencia secuencial.
+R: c
+E: La correcta es la c). La serialización de escrituras obliga a que las escrituras a una misma dirección se vean en el mismo orden en todas las cachés. Es una de las condiciones de la coherencia.
+a) Incorrecta. La propagación dice que una escritura acabará siendo visible para los demás, pero no fija el orden entre varias.
+b) Incorrecta. El orden de programa garantiza que un procesador vea sus propias escrituras en el orden en que las hizo, no el orden global entre procesadores.
+d) Incorrecta. La consistencia trata del orden entre accesos a posiciones distintas; el orden de las escrituras a una misma posición lo da la serialización.
+Fuente: Examen de enero de 2026, pregunta (h) del test, p. 2.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: En MSI, un núcleo escribe en un bloque que tiene en estado S (acierto de escritura). ¿Qué transacción de bus se emite?
+a) Ninguna: escribe directamente.
+b) Una invalidación sin transferencia de datos (BusUpgr), para que las otras copias pasen a I.
+c) Un BusRd.
+d) Un Flush.
+R: b
+E: La correcta es la b). El núcleo ya tiene los datos, solo le falta el permiso exclusivo: emite una invalidación (BusUpgr) y las demás cachés con copia pasan a I. Luego su línea pasa a M. En protocolos sin BusUpgr se usa un BusRdX.
+a) Incorrecta. Escribir sin avisar dejaría copias desactualizadas en otras cachés.
+c) Incorrecta. BusRd es para leer; aquí ya se tiene el dato y se quiere escribir.
+d) Incorrecta. Flush es lo que hace una caché con el dato modificado cuando otra lo pide; no es el caso.
+Fuente: Examen de enero de 2026, ejercicio 6 (solución, P1: Pr1 Write 0000), p. 10.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: En MSI, P1 tiene un bloque en M. P2 lee ese bloque (fallo de lectura, BusRd). ¿Qué ocurre?
+a) P1 lo invalida y P2 lo trae de memoria sin datos nuevos.
+b) P1 vuelca (Flush) el bloque, la caché de P1 pasa a S y P2 lo recibe en S.
+c) P1 sigue en M y P2 recibe el dato antiguo de memoria.
+d) P1 pasa a I y P2 pasa a M.
+R: b
+E: La correcta es la b). El único dato válido es el que tiene P1 en M. P1 lo vuelca (Flush) al bus y a memoria; después los dos tienen el bloque en S, y la memoria vuelve a estar actualizada.
+a) Incorrecta. La memoria tiene el dato antiguo; traerlo de ahí perdería la modificación.
+c) Incorrecta. Un bloque en M no puede coexistir con otra copia sin antes volcarse; además P2 leería un valor viejo.
+d) Incorrecta. Una lectura solo necesita permiso de lectura (S); no hace falta invalidar a P1 ni pasar a M.
+Fuente: Examen de enero de 2026, ejercicio 6 (solución, P2: Pr2 Read 0000; Pr1 Flush), p. 11.
+Verificación: comprobada
+---
+T: 5 · Hilos y coherencia
+P: ¿Qué diferencia hay entre write-back y write-through?
+a) En write-through se escribe en la caché y en memoria a la vez; en write-back se escribe solo en la caché y se vuelca a memoria al expulsar la línea modificada.
+b) En write-back se escribe siempre en memoria y nunca en la caché.
+c) Write-through solo sirve para lecturas.
+d) No hay diferencia: son dos nombres del mismo protocolo.
+R: a
+E: La correcta es la a). Write-through actualiza la memoria en cada escritura (más tráfico, más sencillo). Write-back deja el dato modificado en la caché marcado como «sucio» y solo lo escribe en memoria cuando la línea se expulsa, con lo que se reduce el tráfico. Los ejercicios con MSI de la asignatura usan write-back.
+b) Incorrecta. Invierte la idea: write-back escribe en la caché y retrasa la escritura en memoria.
+c) Incorrecta. Las dos políticas se aplican a escrituras.
+d) Incorrecta. Son políticas distintas, con diferente tráfico y coste.
+Fuente: Deducida por IA; el enunciado del ejercicio 6 del examen de enero de 2026 usa cachés write-back con expulsión (p. 8).
+Verificación: sin revisar
+---
+T: Laboratorio · Vectorización y Roofline
+P: ¿Cuál de estos bucles NO se puede vectorizar directamente?
+a) c[i] = a[i] + b[i]
+b) a[i] = a[i-1] + b[i]
+c) a[i] = 2 * b[i]
+d) a[i] = b[i] * b[i] + 1
+R: b
+E: La correcta es la b). Para calcular a[i] hace falta a[i-1], que se calcula en la iteración anterior: hay una dependencia entre iteraciones (RAW arrastrada por el bucle, de distancia 1). Una instrucción SIMD calcula varias iteraciones a la vez, y entonces el valor de a[i-1] aún no existiría.
+a) Incorrecta. Cada iteración es independiente de las demás: se puede vectorizar.
+c) Incorrecta. Cada elemento depende solo de b[i]: totalmente independiente.
+d) Incorrecta. Cada elemento depende solo de b[i]; no hay dependencia entre iteraciones.
+Fuente: Deducida por IA; dependencias arrastradas por el bucle (Tema 3) aplicadas a la vectorización del laboratorio 1.
+Verificación: sin revisar
+---
+T: Laboratorio · Vectorización y Roofline
+P: La suma de vectores con AVX2 sobre vectores de 268 MB solo da una aceleración de 1,17× frente a la escalar, aunque AVX2 procesa 8 floats por instrucción. ¿Por qué?
+a) El compilador no ha vectorizado el código.
+b) Los datos vienen de la RAM y el programa está limitado por el ancho de banda de memoria (memory wall).
+c) AVX2 solo funciona con enteros.
+d) Hay un error en el código de las intrinsics.
+R: b
+E: La correcta es la b). Con vectores tan grandes los datos no caben en la caché, así que vienen de la RAM, que es lenta. El procesador podría sumar 8 veces más rápido, pero pasa casi todo el tiempo esperando datos. Con vectores pequeños que caben en la caché L1 la aceleración sube a unas 10×. Es un programa limitado por memoria (memory-bound).
+a) Incorrecta. La versión autovectorizada y la de intrinsics empatan, y con vectores pequeños sí se acelera mucho: la vectorización funciona.
+c) Incorrecta. AVX2 admite floats, dobles y enteros.
+d) Incorrecta. Si el código fuera erróneo, la versión con vectores pequeños tampoco se aceleraría.
+Fuente: Laboratorio 1, vectorización y Roofline, pp. 8-9 (resultados de Kaggle: 1,17× con vectores grandes).
+Verificación: comprobada
+---
+T: Laboratorio · Vectorización y Roofline
+P: Compilando con gcc -O3 pero sin -mavx2, ¿cuántos floats procesa una instrucción SIMD de la CPU?
+a) 8, porque -O3 ya activa AVX2.
+b) 4, porque sin permiso explícito gcc se queda en SSE2 (128 bits).
+c) 16, porque usa AVX-512.
+d) 1, porque -O3 desactiva la vectorización.
+R: b
+E: La correcta es la b). -O3 intenta vectorizar, pero -mavx2 es el permiso para usar los registros de 256 bits (8 floats). Sin él, gcc usa SSE2 (128 bits = 4 floats). Con permiso pero sin esfuerzo no se vectoriza; con esfuerzo pero sin permiso se vectoriza con anchura menor.
+a) Incorrecta. -O3 activa la vectorización, pero no el permiso para usar AVX2.
+c) Incorrecta. La CPU del laboratorio tiene AVX2 y FMA, pero no AVX-512.
+d) Incorrecta. -O3 activa justo -ftree-vectorize.
+Fuente: Laboratorio 1, vectorización y Roofline, p. 8 (tabla de flags del compilador).
+Verificación: comprobada
+---
+T: Laboratorio · Vectorización y Roofline
+P: En el Roofline, ¿cómo se llama un programa cuya intensidad operacional queda a la izquierda del punto de cruce (ridge point)?
+a) Limitado por el cálculo (compute-bound).
+b) Limitado por la memoria (memory-bound).
+c) Perfectamente vectorizado.
+d) Con falsa compartición.
+R: b
+E: La correcta es la b). A la izquierda del punto de cruce, el rendimiento lo limita el ancho de banda de memoria (intensidad × GB/s): es memory-bound, y vectorizar más no ayuda. A la derecha manda el pico de cálculo (compute-bound).
+a) Incorrecta. Compute-bound es lo que ocurre a la derecha del punto de cruce.
+c) Incorrecta. La posición en el Roofline no dice si el código está vectorizado, sino qué recurso limita.
+d) Incorrecta. La falsa compartición es un problema de coherencia de caché entre núcleos, no del Roofline.
+Fuente: Laboratorio 1, vectorización y Roofline, p. 17 (punto de cruce, memory-bound y compute-bound).
+Verificación: comprobada
