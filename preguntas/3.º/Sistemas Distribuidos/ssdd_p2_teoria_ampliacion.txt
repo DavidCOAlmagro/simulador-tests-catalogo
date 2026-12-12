@@ -1,0 +1,362 @@
+% Ampliación del banco de teoría de Sistemas Distribuidos para la Prueba 2 (segundo parcial).
+% Temas: 5 Tiempo y estados globales, 6 Coordinación y acuerdo, 7 Replicación.
+% Complementa a ssdd_p2_teoria.txt sin repetir sus preguntas: aquí hay (1) preguntas de
+% los exámenes de la Prueba 2 de 14/15 y 15/16 con su solución oficial, y (2) problemas
+% numéricos y escenarios calculados a mano (relojes de Lamport y vectoriales, Cristian,
+% Berkeley, NTP, cortes, Chandy-Lamport, Ricart-Agrawala, anillo, Bully, Paxos, Raft,
+% quórums, modelos de consistencia). Las cuentas se han repasado con un script de Python.
+% Las preguntas que no vienen de un solucionario van como «deducida por IA» y citan
+% a Coulouris, Dollimore y Kindberg, «Distributed Systems: Concepts and Design».
+
+@titulo: SSDD - Prueba 2 (teoría, ampliación)
+@tiempo: 40
+@penalizacion: 3
+@preguntas: 20
+@reparto: Tiempo=7; Coordinación=7; Replicación=6
+
+% ======================================================================
+% TIEMPO Y ESTADOS GLOBALES
+% ======================================================================
+---
+T: Tiempo y estados globales
+P: Un cliente implementa el algoritmo de Cristian y tiene configurados 3 servidores de tiempo. Hace una petición a cada uno en el mismo instante y obtiene tres respuestas. ¿Qué tiempo utiliza para sincronizarse?
+a) La media de las tres respuestas, para minimizar el error.
+b) La respuesta de un único servidor: la que minimiza el error (la de menor tiempo de ida y vuelta).
+c) La última respuesta recibida, por ser la más actual.
+R: b
+E: La correcta es la b). En el algoritmo de Cristian el cliente pregunta la hora a un servidor y estima la hora actual como la que dice el servidor más la mitad del tiempo de ida y vuelta (RTT). El error de esa estimación crece con el RTT: cuanto más rápida fue la consulta, más fiable es el resultado. Por eso, si hay varias respuestas, se queda con la de menor RTT y no mezcla las demás.
+a) Incorrecta. Hacer la media mezclaría estimaciones buenas con otras peores (de consultas más lentas), y empeoraría la mejor. No es lo que hace el algoritmo.
+c) Incorrecta. Que una respuesta llegue la última no la hace más precisa: lo que importa es lo que tardó en ir y volver, no el orden de llegada.
+Fuente: Examen SSDD 14/15, Prueba 2, pregunta 8 (solución oficial).
+Verificación: comprobada
+---
+P: ¿Qué relación existe entre el reloj físico y el reloj lógico dentro de un mismo computador?
+a) El reloj lógico tiene aproximadamente la mitad de deriva que el físico.
+b) El reloj lógico es mucho más preciso, porque puede interpolar valores entre dos ticks del reloj físico.
+c) Al reloj lógico se le aplica una restricción sobre el valor máximo de sesgo.
+d) No existe ninguna relación entre ambos relojes.
+R: d
+E: La correcta es la d). Un reloj lógico (como el de Lamport) es solo un contador que aumenta con los eventos y con los mensajes recibidos. No mide segundos ni se apoya en el oscilador de cuarzo del reloj físico: se puede implementar sin mirar el reloj físico para nada. Sirve para ordenar eventos, no para saber qué hora es.
+a) Incorrecta. La deriva es una propiedad de los relojes físicos (cuánto se adelantan o atrasan). Un contador lógico no tiene deriva.
+b) Incorrecta. El reloj lógico no tiene resolución en tiempo real: no interpola nada entre ticks. Solo cuenta eventos.
+c) Incorrecta. El sesgo (skew) es la diferencia entre dos relojes físicos. No se aplica al reloj lógico.
+Fuente: Examen SSDD 15/16, Prueba 2, pregunta 9 (solución oficial).
+Verificación: comprobada
+---
+P: Un conjunto de computadores se ha sincronizado con el algoritmo de Berkeley. Pocos segundos después se ve que el reloj de uno de ellos se está adelantando. ¿Cuál es la causa más probable?
+a) Hay un proceso en ese computador que ha enviado o recibido muchos eventos.
+b) Su oscilador de cuarzo tiene un defecto y trabaja a una frecuencia mayor de lo normal.
+c) Ese computador se comunica con el servidor por una línea de alta latencia.
+d) Probablemente es un efecto aleatorio.
+R: b
+E: La correcta es la b). Un reloj físico se adelanta si su oscilador de cuarzo va más rápido de lo normal: es la deriva (drift). La sincronización solo pone el reloj en hora en un momento dado; después el reloj vuelve a separarse según su deriva, por eso hay que repetirla de vez en cuando.
+a) Incorrecta. El número de eventos o mensajes que maneja un proceso no cambia la velocidad del reloj físico. Eso afectaría, en todo caso, a un reloj lógico.
+c) Incorrecta. La latencia de la línea afecta a la precisión de la sincronización (el error al ajustar), pero no hace que el reloj se adelante después de ajustado.
+d) Incorrecta. Un adelanto sistemático no es aleatorio: es la deriva del cristal.
+Fuente: Examen SSDD 15/16, Prueba 2, pregunta 10 (solución oficial).
+Verificación: comprobada
+---
+P: Completa la frase sobre los cortes consistentes: «Dado un conjunto de parejas de eventos causa-efecto…»
+a) Si el corte incluye la causa, debe incluir también la consecuencia.
+b) El corte debe incluir obligatoriamente todas las causas, pero ninguna de las consecuencias.
+c) Si el corte incluye la consecuencia, debe incluir también la causa.
+d) Si la consecuencia precede a un tercer evento, debe incluirlo también si es un mensaje saliente.
+R: c
+E: La correcta es la c). Un corte es una «foto» de qué eventos de cada proceso han ocurrido ya. Es consistente si no hay efectos sin causa: por ejemplo, si el corte contiene la recepción de un mensaje, también tiene que contener su envío. Lo contrario sí se permite: puede estar el envío sin la recepción (el mensaje está en tránsito).
+a) Incorrecta. Está al revés: incluir la causa no obliga a incluir la consecuencia. Un mensaje enviado y todavía no recibido es un estado perfectamente posible.
+b) Incorrecta. Un corte puede incluir causas y también consecuencias, siempre que cada consecuencia lleve su causa.
+d) Incorrecta. Esa condición no forma parte de la definición de corte consistente; la definición solo habla de causas y consecuencias.
+Fuente: Examen SSDD 15/16, Prueba 2, pregunta 11 (solución oficial).
+Verificación: comprobada
+---
+P: Sobre los relojes vectoriales en un grupo de N procesos, ¿cuál de estas afirmaciones es correcta?
+a) Cada vector incluye el identificador del propio proceso como n-ésimo componente.
+b) El reloj tiene un componente por cada proceso del grupo.
+c) Al recibir un mensaje de otro proceso se actualizan todos los valores del vector local sumándoles 1.
+d) Un reloj vectorial tiene un único número, igual que el de Lamport, pero más grande.
+R: b
+E: La correcta es la b). El reloj vectorial de cada proceso es un vector de N números: el componente i cuenta cuántos eventos conoce el proceso que han ocurrido en el proceso i. Por eso crece con el tamaño del grupo (es su principal inconveniente) y por eso permite saber si dos eventos son concurrentes.
+a) Incorrecta. El vector no guarda el identificador del proceso, sino contadores; el proceso solo usa su identificador para saber qué posición es la suya.
+c) Incorrecta. Al recibir se toma el máximo componente a componente entre el vector local y el del mensaje, y luego se incrementa solo la posición propia. No se suma 1 a todos.
+d) Incorrecta. Con un único número (Lamport) no se puede distinguir si dos eventos son concurrentes; esa es justo la razón de usar un vector.
+Fuente: Examen SSDD 15/16, Prueba 2, pregunta 12 (solución oficial).
+Verificación: comprobada
+---
+P: Con Cristian, un cliente envía la petición cuando su reloj marca 10:00:00,000 y recibe la respuesta cuando marca 10:00:00,120. El servidor contestó que su hora era 10:00:05,000. Suponiendo que ida y vuelta tardan lo mismo, ¿qué hora pone el cliente en su reloj?
+a) 10:00:05,000
+b) 10:00:05,060
+c) 10:00:05,120
+d) 10:00:05,240
+R: b
+E: La correcta es la b). El tiempo de ida y vuelta (RTT) es 120 − 0 = 120 ms. Si ida y vuelta duran lo mismo, la respuesta tardó 60 ms en llegar. Cuando el cliente la recibe, la hora real es la que dijo el servidor más ese tiempo: 5,000 + 0,060 = 10:00:05,060.
+a) Incorrecta. Es la hora que dijo el servidor, pero ya está «vieja»: han pasado 60 ms desde que la dijo hasta que llegó.
+c) Incorrecta. Sumaría el RTT completo (120 ms). El mensaje solo viajó la mitad del RTT desde el servidor hasta el cliente.
+d) Incorrecta. Sumaría dos veces el RTT; no tiene sentido en este algoritmo.
+Fuente: Coulouris, cap. 14.3 (algoritmo de Cristian: T + RTT/2). Cálculo propio.
+Verificación: deducida por IA
+---
+P: En el mismo escenario de Cristian (RTT = 120 ms), se sabe que el tiempo mínimo de un mensaje de ida (o de vuelta) es de 20 ms. ¿Cuál es la precisión de la estimación, es decir, el error máximo?
+a) ±120 ms
+b) ±60 ms
+c) ±40 ms
+d) ±20 ms
+R: c
+E: La correcta es la c). La fórmula de Cristian es ±(RTT/2 − mín), donde mín es el tiempo mínimo de un mensaje. Aquí RTT/2 = 60 y mín = 20, así que el error máximo es ±(60 − 20) = ±40 ms. Razón: el mensaje de respuesta tardó, como mínimo, 20 ms y, como máximo, 120 − 20 = 100 ms; la estimación usa 60, que se equivoca como mucho en 40 ms hacia cada lado.
+a) Incorrecta. Es el RTT entero; el error nunca es tan grande si se conoce el mínimo.
+b) Incorrecta. Es RTT/2, el error que se tendría si el mínimo fuese 0. Aquí sí conocemos un mínimo de 20 ms y se descuenta.
+d) Incorrecta. Es el propio valor mínimo, no el error. El error es RTT/2 menos ese mínimo.
+Fuente: Coulouris, cap. 14.3 (precisión del algoritmo de Cristian: ±(RTT/2 − mín)). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Berkeley con 3 nodos. El maestro (nodo 1) marca las 3:00, el nodo 2 marca las 3:25 y el nodo 3 las 2:50. ¿Qué correcciones (en minutos) deben aplicar los nodos 1, 2 y 3, respectivamente?
+a) +5, −20, +15
+b) 0, −25, +10
+c) +25, 0, +35
+d) +5, +20, −15
+R: a
+E: La correcta es la a). El maestro calcula la media de los tres relojes. Tomando como referencia 3:00: diferencias 0, +25 y −10; media = (0 + 25 − 10) / 3 = +5, o sea, hora media 3:05. Cada nodo recibe lo que le falta para llegar a 3:05: nodo 1: 3:05 − 3:00 = +5; nodo 2: 3:05 − 3:25 = −20; nodo 3: 3:05 − 2:50 = +15.
+b) Incorrecta. Toma como referencia la hora del maestro (3:00), pero Berkeley no sincroniza con el maestro, sino con la media de todos (incluido el maestro).
+c) Incorrecta. Mezcla las diferencias con respecto al nodo más atrasado (2:50) y no con la hora media.
+d) Incorrecta. Tiene el signo cambiado en los nodos 2 y 3: el nodo 2 va adelantado y hay que retrasarlo (−20), el 3 va atrasado y hay que adelantarlo (+15).
+Fuente: Coulouris, cap. 14.3 (algoritmo de Berkeley). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Berkeley con 4 nodos y tolerancia de 5 minutos. El maestro marca las 10:00 y los otros marcan 10:02, 09:58 y 11:30. El maestro descarta las lecturas que se separan más de 5 minutos de las demás. ¿Qué hora media calcula?
+a) 10:00
+b) 10:22
+c) 10:07
+d) 10:30
+R: a
+E: La correcta es la a). El reloj de 11:30 se aleja más de 5 minutos de los demás (probablemente está averiado) y se descarta. Con los otros tres: diferencias respecto a 10:00 de 0, +2 y −2; media = 0, o sea, la hora media es 10:00. Después el maestro envía a cada nodo el ajuste que necesita (incluido el nodo de 11:30, que recibe −90 para volver a 10:00).
+b) Incorrecta. Es la media de los cuatro relojes (0 + 2 − 2 + 90 = 90 minutos entre 4 = 22,5 min, es decir, unas 10:22). No se descarta el valor erróneo, y por eso sale un resultado contaminado.
+c) Incorrecta. No corresponde a ninguna media razonable de estos datos.
+d) Incorrecta. Quedaría a medio camino de la hora del reloj averiado (11:30), que justamente se descarta; no es la media de ningún grupo de relojes de este problema.
+Fuente: Coulouris, cap. 14.3 (Berkeley: se ignoran los relojes con lecturas anómalas). Cálculo propio.
+Verificación: deducida por IA
+---
+P: En NTP, un cliente envía una petición y anota t1 = 100 ms (cuando la envía). El servidor la recibe en t2 = 160 ms y contesta en t3 = 162 ms (ambos tiempos medidos con el reloj del servidor). El cliente recibe la respuesta en t4 = 130 ms (reloj del cliente). ¿Cuál es el desfase (offset) estimado del reloj del servidor respecto al cliente, θ = ((t2 − t1) + (t3 − t4)) / 2?
+a) 28 ms
+b) 32 ms
+c) 46 ms
+d) 92 ms
+R: c
+E: La correcta es la c). θ = ((160 − 100) + (162 − 130)) / 2 = (60 + 32) / 2 = 46 ms. Significa que el reloj del servidor va 46 ms por delante del cliente. Comprobación: el viaje de ida dura unos 14 ms, así que cuando el servidor recibe la petición, el reloj del cliente marcaría 114 y el del servidor 160: diferencia 46.
+a) Incorrecta. 28 ms es el retardo de red (delay), no el desfase. Se calcula como (t4 − t1) − (t3 − t2) = 30 − 2.
+b) Incorrecta. Es solo el segundo sumando (t3 − t4); falta sumar el primero y dividir entre dos.
+d) Incorrecta. Es la suma sin dividir entre 2: el desfase es la media de las dos diferencias.
+Fuente: Coulouris, cap. 14.3 (NTP: desfase y retardo de un par de mensajes). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Con los mismos datos de NTP (t1 = 100, t2 = 160, t3 = 162, t4 = 130, en ms), ¿cuál es el retardo (delay) de ida y vuelta de la red, δ = (t4 − t1) − (t3 − t2)?
+a) 28 ms
+b) 30 ms
+c) 14 ms
+d) 2 ms
+R: a
+E: La correcta es la a). Desde que el cliente envía hasta que recibe pasan t4 − t1 = 30 ms. De ellos, el servidor estuvo t3 − t2 = 2 ms procesando, así que la red solo ha consumido 30 − 2 = 28 ms entre la ida y la vuelta (14 ms cada trayecto, si son simétricos).
+b) Incorrecta. 30 ms es el tiempo total medido por el cliente, que incluye los 2 ms de proceso del servidor.
+c) Incorrecta. 14 ms es el retardo de un solo trayecto (la mitad del delay), no el de ida y vuelta.
+d) Incorrecta. 2 ms es lo que tarda el servidor en contestar, no la red.
+Fuente: Coulouris, cap. 14.3 (NTP). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Dos relojes tienen una deriva máxima de 10⁻⁵ s/s respecto al tiempo real (cada uno puede ir un poco rápido o lento). Se quiere que el sesgo entre ambos no pase de 10 ms. Como mucho, ¿cada cuánto hay que sincronizarlos?
+a) Cada 1000 s
+b) Cada 500 s
+c) Cada 100 s
+d) Cada 5000 s
+R: b
+E: La correcta es la b). En el peor caso, un reloj se adelanta a razón de ρ y el otro se atrasa a razón de ρ, así que se separan a 2ρ por segundo. Para que el sesgo no pase de δ hay que sincronizar como mucho cada δ / (2ρ) = 0,010 / (2 · 10⁻⁵) = 500 s.
+a) Incorrecta. Es δ / ρ = 1000 s: se olvida de que los dos relojes pueden derivar en sentidos opuestos, lo que duplica la velocidad de separación.
+c) Incorrecta. Sincronizaría más veces de las necesarias; la cota pedida es la más larga permitida, 500 s.
+d) Incorrecta. Se pasaría muy por encima del límite: tras 5000 s el sesgo llegaría a unos 100 ms.
+Fuente: Coulouris, cap. 14.3 (intervalo de sincronización δ/2ρ). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Un reloj de cuarzo tiene una deriva constante de 2 · 10⁻⁶ s/s (se adelanta 2 microsegundos cada segundo). Si no se sincroniza nunca, ¿cuánto se habrá adelantado tras un día (86 400 s)?
+a) Unos 17,3 ms
+b) Unos 172,8 ms
+c) Unos 1,73 s
+d) Unos 2 s
+R: b
+E: La correcta es la b). El error acumulado es la deriva por el tiempo transcurrido: 2 · 10⁻⁶ s/s × 86 400 s = 0,1728 s = 172,8 ms.
+a) Incorrecta. Se queda un factor 10 por debajo; saldría si la deriva fuese 2 · 10⁻⁷.
+c) Incorrecta. Se pasa un factor 10; saldría con una deriva de 2 · 10⁻⁵.
+d) Incorrecta. Es 2 microsegundos tomados como segundos: una confusión de unidades, que da una cifra imposible.
+Fuente: Coulouris, cap. 14.1 (deriva de los relojes). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Tres procesos ejecutan estos eventos (todos los relojes de Lamport empiezan en 0; las flechas son mensajes):
+```
+P1:  a: local     b: envía m1 a P2     c: local
+P2:  d: local     e: recibe m1         f: envía m2 a P3
+P3:  g: recibe m2 h: local
+```
+¿Cuánto vale el reloj de Lamport del evento h?
+a) 4
+b) 5
+c) 6
+d) 7
+R: c
+E: La correcta es la c). Reglas: en un evento local o de envío se suma 1; al recibir, se toma el máximo entre el reloj local y el del mensaje y se suma 1. P1: a = 1, b = 2 (m1 viaja con 2), c = 3. P2: d = 1; e recibe m1: máx(1, 2) + 1 = 3; f = 4 (m2 viaja con 4). P3: g recibe m2: máx(0, 4) + 1 = 5; h = 6.
+a) Incorrecta. Sería el valor de f; no tiene en cuenta que g y h vienen después de f en la cadena causal.
+b) Incorrecta. Es el valor de g, el evento anterior a h. Falta sumar 1 por el evento local h.
+d) Incorrecta. Ningún evento llega a 7: la cadena causal más larga hasta h es a → b → e → f → g → h, que tiene 6 eventos. Este valor cuenta uno de más.
+Fuente: Coulouris, cap. 14.4 (relojes de Lamport). Escenario propio.
+Verificación: deducida por IA
+---
+P: En el mismo escenario (a, b, c en P1; d, e, f en P2; g, h en P3; m1 de b a e y m2 de f a g) los relojes de Lamport valen L(c) = 3 y L(f) = 4. ¿Qué se puede afirmar?
+a) c sucedió antes que f en sentido causal (c → f), porque 3 < 4.
+b) Con solo los relojes de Lamport no se puede afirmar que c → f; mirando el diagrama, c y f son concurrentes.
+c) f sucedió antes que c (f → c), porque está más a la derecha en el diagrama.
+d) c y f son el mismo evento porque sus valores son consecutivos.
+R: b
+E: La correcta es la b). El reloj de Lamport cumple «si a → b entonces L(a) < L(b)», pero no al revés: L(a) < L(b) no demuestra que a → b. Aquí c está en P1 y f en P2, y no hay ningún camino de mensajes de c a f (P1 solo envía m1 con b, antes de c). Son concurrentes: con relojes vectoriales se vería (3,0,0) frente a (2,3,0).
+a) Incorrecta. Es el error típico: el contrario de la propiedad de Lamport no es cierto. Un valor menor no implica causalidad.
+c) Incorrecta. La posición en el dibujo no define el orden causal; solo cuentan los eventos del mismo proceso y los mensajes.
+d) Incorrecta. Son eventos distintos (de procesos distintos); tener valores consecutivos no significa nada.
+Fuente: Coulouris, cap. 14.4 (condición del reloj de Lamport). Escenario propio.
+Verificación: deducida por IA
+---
+P: En el mismo escenario con relojes vectoriales (orden de componentes: P1, P2, P3), ¿cuál es el vector del evento e (P2 recibe m1)? Recuerda que b = (2,0,0) y d = (0,1,0).
+a) (2,1,0)
+b) (2,2,0)
+c) (1,2,0)
+d) (3,2,0)
+R: b
+E: La correcta es la b). Al recibir, se hace el máximo componente a componente entre el vector local, d = (0,1,0), y el del mensaje, b = (2,0,0): da (2,1,0). Después se incrementa la posición propia (la de P2): (2,2,0).
+a) Incorrecta. Es el máximo, pero falta sumar 1 en la posición de P2 por el propio evento de recepción.
+c) Incorrecta. Usa el vector de a (1,0,0) en lugar del de b (2,0,0): el mensaje m1 lo envía b, no a.
+d) Incorrecta. Usa el vector de c (3,0,0), que es posterior al envío de m1 y por tanto no viaja en el mensaje.
+Fuente: Coulouris, cap. 14.4 (relojes vectoriales). Escenario propio.
+Verificación: deducida por IA
+---
+P: Con el mismo escenario (vectores: a=(1,0,0), b=(2,0,0), c=(3,0,0), d=(0,1,0), e=(2,2,0), f=(2,3,0), g=(2,3,1), h=(2,3,2)), ¿cuál de estas afirmaciones es cierta?
+a) a → d
+b) c → g
+c) b → g
+d) h → g
+R: c
+E: La correcta es la c). V(b) = (2,0,0) es menor o igual que V(g) = (2,3,1) componente a componente y distinto, así que b → g. Se ve también en el diagrama: b envía m1, e lo recibe, f va después de e en P2 y envía m2, que recibe g.
+a) Incorrecta. a = (1,0,0) y d = (0,1,0): cada uno tiene una componente mayor que el otro, así que son concurrentes.
+b) Incorrecta. c = (3,0,0) y g = (2,3,1): c tiene más en P1 y g más en P2 y P3. Son concurrentes: c ocurre después de enviar m1 y nunca influye en nadie.
+d) Incorrecta. h = (2,3,2) es posterior a g = (2,3,1) en P3 (g → h), no al revés.
+Fuente: Coulouris, cap. 14.4 (comparación de relojes vectoriales). Escenario propio.
+Verificación: deducida por IA
+---
+P: Dos eventos tienen relojes vectoriales V(x) = (2,3,1) y V(y) = (2,2,4). ¿Qué relación hay entre ellos?
+a) x → y (x sucede antes que y).
+b) y → x (y sucede antes que x).
+c) Son concurrentes.
+d) Son el mismo evento.
+R: c
+E: La correcta es la c). Para que x → y haría falta que todos los componentes de V(x) fueran ≤ los de V(y) y alguno menor. Aquí la segunda componente de x (3) es mayor que la de y (2), pero la tercera de x (1) es menor que la de y (4). Ninguno es menor o igual que el otro en todas las posiciones, así que son concurrentes.
+a) Incorrecta. Falla en la segunda componente: 3 > 2, así que x no puede haber ocurrido antes que y.
+b) Incorrecta. Falla en la tercera componente: 4 > 1, así que y tampoco precede a x.
+d) Incorrecta. Si fueran el mismo evento tendrían vectores iguales.
+Fuente: Coulouris, cap. 14.4 (V(a) < V(b) ⇔ a → b). Cálculo propio.
+Verificación: deducida por IA
+---
+P: El proceso P2 tiene el reloj vectorial (3,5,1) y recibe un mensaje que lleva el vector (4,2,2). ¿Cuál es su reloj vectorial tras la recepción? (orden de componentes: P1, P2, P3)
+a) (4,5,2)
+b) (3,6,1)
+c) (4,6,2)
+d) (7,7,3)
+R: c
+E: La correcta es la c). Primero se hace el máximo componente a componente: máx(3,4) = 4, máx(5,2) = 5, máx(1,2) = 2, es decir (4,5,2). Después, por el evento de recepción, se suma 1 a la posición propia (la de P2): (4,6,2).
+a) Incorrecta. Es el máximo, pero falta incrementar la posición de P2 por el evento de recepción.
+b) Incorrecta. Solo incrementa la posición propia, sin mezclar lo que sabe el emisor.
+d) Incorrecta. Suma los vectores en lugar de tomar el máximo; así el reloj crecería de forma exagerada y perdería su significado.
+Fuente: Coulouris, cap. 14.4 (regla de recepción de los relojes vectoriales). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Para construir un orden total con relojes de Lamport se desempata por el identificador del proceso. Hay dos eventos: x con reloj 5 en el proceso P2, e y con reloj 5 en el proceso P1. ¿Cuál va primero en el orden total?
+a) x, porque P2 llegó después.
+b) y, porque con el mismo valor de reloj gana el identificador menor (P1).
+c) Son iguales y no se pueden ordenar.
+d) Se ordenan al azar en cada ejecución.
+R: b
+E: La correcta es la b). El orden total se define comparando primero el reloj de Lamport y, si coinciden, el identificador del proceso: (5, P1) va antes que (5, P2). Así todos los procesos ordenan de la misma manera cualquier pareja de eventos, aunque sean concurrentes.
+a) Incorrecta. No importa «quién llegó después»: el criterio es el identificador (menor primero), no el orden de llegada.
+c) Incorrecta. Precisamente el desempate sirve para que dos eventos con el mismo reloj queden ordenados.
+d) Incorrecta. Un orden total debe ser el mismo en todos los procesos y en todas las ejecuciones; nada se deja al azar.
+Fuente: Coulouris, cap. 14.4 (orden total con relojes de Lamport). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Dos procesos: P1 ejecuta a1, a2 (envía m a P2) y a3; P2 ejecuta b1, b2 (recibe m) y b3. Un corte indica cuántos eventos de cada proceso incluye (de 0 a 3 en cada uno). ¿Cuántos cortes consistentes hay?
+a) 16
+b) 12
+c) 10
+d) 8
+R: b
+E: La correcta es la b). En total hay 4 × 4 = 16 cortes posibles (de 0 a 3 eventos por proceso). Son inconsistentes los que incluyen b2 (la recepción de m) sin incluir a2 (su envío): P2 con 2 o 3 eventos y P1 con 0 o 1 evento, 2 × 2 = 4 cortes. Quedan 16 − 4 = 12 consistentes.
+a) Incorrecta. Son todos los cortes posibles, incluyendo los 4 en los que aparece la recepción de m sin su envío.
+c) Incorrecta. Resta de más: solo hay 4 cortes inconsistentes, no 6.
+d) Incorrecta. Resta la mitad de los cortes, pero solo 4 de 16 son inconsistentes.
+Fuente: Coulouris, cap. 14.5 (cortes consistentes). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Dos procesos independientes (no se envían ningún mensaje) ejecutan 3 eventos cada uno. ¿Cuántos estados globales distintos puede haber en la retícula de estados (contando el estado inicial y el final)?
+a) 9
+b) 16
+c) 6
+d) 20
+R: b
+E: La correcta es la b). Un estado global es una pareja (eventos ya ejecutados por P1, eventos ya ejecutados por P2), con cada valor entre 0 y 3. Como no hay mensajes, todas las parejas son consistentes: 4 × 4 = 16 estados.
+a) Incorrecta. 3 × 3 = 9 no cuenta el estado «0 eventos» de cada proceso; hay 4 posibilidades (0, 1, 2 o 3) por proceso.
+c) Incorrecta. 6 = 3 + 3 es el total de eventos, no el de estados globales.
+d) Incorrecta. No hay forma de llegar a 20 con dos procesos de 3 eventos sin mensajes; los estados forman una cuadrícula 4 × 4.
+Fuente: Coulouris, cap. 14.5 (estados globales y retícula). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Dos procesos P1 y P2 se pasan dinero. Al principio P1 tiene 500 y P2 tiene 300. P2 envía 30 a P1 (le quedan 270). A continuación P1 inicia un snapshot de Chandy-Lamport: anota su estado (500) y envía un marcador por el canal hacia P2. P2 recibe el marcador (primera vez), anota su estado y envía un marcador por el canal hacia P1, detrás del mensaje de 30. ¿Qué anota el snapshot para el canal de P2 a P1 y cuánto suma en total?
+a) El canal vacío; total 770.
+b) El canal con el mensaje de 30; total 800.
+c) El canal con el mensaje de 30; total 830.
+d) El canal vacío; total 800.
+R: b
+E: La correcta es la b). P1 ya había anotado su estado (500) cuando le llega el mensaje de 30 por el canal de P2, y todavía no ha llegado el marcador por ese canal. Según el algoritmo, todo lo que llega por un canal después de anotar el estado propio y antes del marcador de ese canal es parte del estado del canal. Por eso el canal guarda {30}. El total es 500 (P1) + 270 (P2) + 30 (canal) = 800, el dinero que había al principio: el snapshot es consistente.
+a) Incorrecta. Un canal vacío haría que los 30 desaparecieran del recuento: P2 ya los había descontado y P1 todavía no los había anotado, y el total sería 770.
+c) Incorrecta. El canal sí lleva {30}, pero el total sería 830: el dinero se contaría dos veces; la suma correcta es 500 + 270 + 30 = 800.
+d) Incorrecta. Es una combinación imposible: con el canal vacío la suma sería 500 + 270 = 770, no 800. Para que el total sea 800 hacen falta los 30 que iban por el canal.
+Fuente: Coulouris, cap. 14.5 (algoritmo de Chandy y Lamport). Escenario propio.
+Verificación: deducida por IA
+---
+P: En un sistema de 5 procesos conectados todos con todos con canales unidireccionales, se ejecuta el algoritmo de Chandy-Lamport y todos los procesos terminan anotando su estado. ¿Cuántos mensajes marcador se envían en total?
+a) 5
+b) 10
+c) 20
+d) 25
+R: c
+E: La correcta es la c). Cada proceso, al anotar su estado, envía un marcador por cada uno de sus canales de salida (uno hacia cada otro proceso): 4 marcadores por proceso. En total, 5 × 4 = 20 marcadores, uno por canal. Es el mismo número que de canales: N(N − 1).
+a) Incorrecta. Sería un marcador por proceso; pero cada uno tiene que enviar uno por cada canal de salida.
+b) Incorrecta. Es N(N − 1)/2, que contaría cada pareja de procesos una sola vez; pero cada pareja tiene dos canales (uno en cada sentido).
+d) Incorrecta. N² incluiría un canal de cada proceso consigo mismo, que no existe.
+Fuente: Coulouris, cap. 14.5 (algoritmo de Chandy y Lamport). Cálculo propio.
+Verificación: deducida por IA
+---
+P: ¿Por qué el algoritmo de Chandy-Lamport necesita canales FIFO (los mensajes llegan en el orden en que se enviaron)?
+a) Para que el marcador separe sin dudas los mensajes enviados antes de anotar el estado de los enviados después.
+b) Para que los mensajes no se pierdan nunca.
+c) Para que todos los procesos anoten su estado exactamente a la vez.
+d) Para que no haga falta ningún marcador.
+R: a
+E: La correcta es la a). El marcador se envía por el canal justo después de anotar el estado. Si el canal es FIFO, todo lo que llega antes del marcador fue enviado antes de que el emisor anotara su estado, y lo que llega después fue enviado después. Eso permite decidir qué mensajes pertenecen al estado del canal. Sin FIFO, un mensaje podría adelantar al marcador y el snapshot sería incorrecto.
+b) Incorrecta. FIFO habla del orden, no de la fiabilidad; el algoritmo supone además que los canales no pierden mensajes, pero es otra condición.
+c) Incorrecta. Los procesos anotan su estado en momentos distintos, cuando les llega el primer marcador; no hace falta (ni se puede) sincronizarlos.
+d) Incorrecta. Los marcadores son la base del algoritmo; FIFO es lo que les da sentido.
+Fuente: Coulouris, cap. 14.5 (algoritmo de Chandy y Lamport, supuestos).
+Verificación: deducida por IA
+---
+P: Dos procesos independientes ejecutan un evento cada uno (P1: x; P2: y), así que la retícula tiene los estados S00, S10 (solo x ejecutado), S01 (solo y ejecutado) y S11. El predicado φ solo es cierto en S10. ¿Qué valen «posiblemente(φ)» y «definitivamente(φ)»?
+a) (falso, falso)
+b) (falso, verdadero)
+c) (verdadero, falso)
+d) (verdadero, verdadero)
+R: c
+E: La correcta es la c). «Posiblemente(φ)» es cierto si existe alguna ejecución consistente que pase por un estado donde φ se cumple: la ejecución S00 → S10 → S11 pasa por S10, así que es cierto. «Definitivamente(φ)» exige que todas las ejecuciones pasen por un estado con φ: la ejecución S00 → S01 → S11 evita S10, así que es falso.
+a) Incorrecta. Existe un camino que pasa por S10, luego «posiblemente» sí es cierto.
+b) Incorrecta. Si «definitivamente» fuera cierto, «posiblemente» también lo sería (si todas las ejecuciones lo cumplen, alguna lo cumple). Es una combinación imposible.
+d) Incorrecta. «Definitivamente» no se cumple, porque hay una ejecución que evita S10 pasando por S01.
+Fuente: Coulouris, cap. 14.5 (predicados posiblemente y definitivamente).
+Verificación: deducida por IA
