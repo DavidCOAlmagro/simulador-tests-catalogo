@@ -1,0 +1,498 @@
+% Ampliación del banco de laboratorio de Sistemas Distribuidos para la Prueba 2.
+% Complementa a ssdd_p2_lab.txt, ssdd_lab.txt y ssdd_despliegue_icegrid.txt sin repetirlos.
+% Aquí van (1) la mensajería del laboratorio con RabbitMQ y MQTT, sacada del código de
+% ssdd.examples (rabbit-hello, rabbit-round-robin, rabbit-publish-subscribe,
+% rabbit-publish-subscribe-pattern, rabbit-rpc y mqtt), y (2) detalles de Ice, Slice,
+% IceGrid e IceStorm que no estaban preguntados.
+% Las preguntas que se responden leyendo el código o el README de los ejemplos van como
+% «comprobada»; las que se apoyan en la documentación general de Ice, RabbitMQ o MQTT
+% (no incluida en el material) van como «deducida por IA».
+% Hueco conocido: no hay enunciado de Spotifice v3 y v4 en el material, así que no hay
+% preguntas propias de esas versiones.
+
+@titulo: SSDD Lab - Prueba 2 (RabbitMQ, MQTT, Ice, IceGrid e IceStorm, ampliación)
+@tiempo: 20
+@penalizacion: 3
+@preguntas: 12
+@reparto: RabbitMQ=4; MQTT=2; Ice y Slice=4; IceGrid y IceStorm=2
+
+% ======================================================================
+% RABBITMQ
+% ======================================================================
+---
+T: RabbitMQ
+P: En el ejemplo rabbit-hello, el productor hace `channel.basic_publish(exchange='', routing_key='hello', body=message)`. ¿Cómo llega el mensaje a la cola `hello`?
+a) Con exchange vacío no llega a ninguna cola: el mensaje se pierde.
+b) Con el exchange por defecto (nombre vacío), que entrega el mensaje a la cola cuyo nombre coincide con la routing_key.
+c) Porque el exchange vacío es de tipo fanout y reparte a todas las colas.
+d) Porque el consumidor ha creado un exchange llamado `hello`.
+R: b
+E: La correcta es la b). En RabbitMQ todo mensaje se publica en un exchange. El exchange sin nombre (cadena vacía) es el exchange por defecto: enruta el mensaje directamente a la cola cuyo nombre es igual a la routing_key. Por eso el productor, que no declara ningún exchange, consigue que el mensaje llegue a la cola `hello` que ha declarado con `queue_declare`.
+a) Incorrecta. El exchange por defecto existe siempre y no se pierde el mensaje mientras la cola exista.
+c) Incorrecta. El exchange por defecto es de tipo direct (por nombre de cola), no fanout; un fanout reparte a todas las colas ligadas, ignorando la routing_key.
+d) Incorrecta. En este ejemplo nadie crea un exchange `hello`; lo que existe es la cola `hello`.
+Fuente: ssdd.examples, rabbit-hello/producer.py y consumer.py.
+Verificación: comprobada
+---
+P: En rabbit-hello, el consumidor usa `auto_ack=True`; en rabbit-round-robin, el worker llama a `ch.basic_ack(delivery_tag=method.delivery_tag)` al terminar la tarea. ¿Qué diferencia práctica hay?
+a) Con auto_ack=True el mensaje se da por entregado en cuanto se envía al consumidor: si este cae a mitad de tarea, el mensaje se pierde. Con basic_ack, RabbitMQ lo reenvía a otro worker si el actual cae sin confirmar.
+b) Con basic_ack los mensajes llegan más rápido que con auto_ack.
+c) Con auto_ack=True el mensaje se entrega a todos los consumidores.
+d) No hay ninguna diferencia: son dos formas de escribir lo mismo.
+R: a
+E: La correcta es la a). La confirmación (ack) le dice a RabbitMQ que el consumidor ya ha procesado el mensaje y que puede borrarlo de la cola. Con auto_ack=True la confirmación es automática al entregar, antes de procesar: si el consumidor se cae a mitad, el mensaje ya no existe. Con la confirmación manual al final de la tarea (basic_ack), si el worker muere sin confirmar, RabbitMQ vuelve a ponerlo en la cola para otro worker. Por eso la cola de trabajos usa ack manual.
+b) Incorrecta. La velocidad de entrega no depende de eso; el ack manual añade un mensaje de confirmación, no lo quita.
+c) Incorrecta. En ambos casos cada mensaje de una cola va a un solo consumidor; auto_ack no cambia a quién se entrega.
+d) Incorrecta. Cambia cuándo se considera entregado el mensaje y, con él, qué pasa si el consumidor falla.
+Fuente: ssdd.examples, rabbit-hello/consumer.py y rabbit-round-robin/worker.py.
+Verificación: comprobada
+---
+P: En rabbit-round-robin se lanzan dos workers (W1, W2) y un productor envía tres tareas que tardan 4 s (job1), 1 s (job2) y 3 s (job3), por este orden. Con `STRICT_ROUND_ROBIN = True` (se llama a `channel.basic_qos()` sin límite), ¿cuándo han acabado todas las tareas (todo empieza en t = 0)?
+a) A los 4 s.
+b) A los 7 s.
+c) A los 8 s.
+d) A los 3 s.
+R: b
+E: La correcta es la b). Sin límite de prefetch, RabbitMQ reparte los mensajes por turnos sin mirar si el worker está libre: W1 recibe job1 y job3, W2 recibe job2. W1 tarda 4 + 3 = 7 s y W2 solo 1 s: todo acaba a los 7 s, mientras W2 pasa 6 s sin hacer nada.
+a) Incorrecta. Serían los 4 s del reparto con `prefetch_count=1`: W2 acabaría job2 a 1 s y recibiría entonces job3 (1 + 3 = 4 s). Pero con reparto estricto no se reasigna.
+c) Incorrecta. Es 4 + 1 + 3 = 8 s, el tiempo de hacerlo todo en un solo worker, sin aprovechar el segundo.
+d) Incorrecta. 3 s es lo que dura job3, la tarea más corta que llega a un worker después de job1; no es el tiempo total.
+Fuente: ssdd.examples, rabbit-round-robin/worker.py y README (cada punto del mensaje es un segundo de trabajo).
+Verificación: comprobada
+---
+P: En el mismo ejemplo, con `STRICT_ROUND_ROBIN = False` el worker llama a `channel.basic_qos(prefetch_count=1)`. ¿Qué cambia y cuándo acaban las tres tareas (4 s, 1 s y 3 s) con dos workers?
+a) Nada cambia: acaban a los 7 s.
+b) Cada worker solo recibe un mensaje nuevo cuando ha confirmado el anterior. W2 acaba job2 a 1 s, recibe job3 y todo acaba a los 4 s.
+c) Cada worker procesa los mensajes de uno en uno, pero todos reciben lo mismo; acaban a los 8 s.
+d) Los workers se reparten las tareas al azar y no se puede saber cuándo acaban.
+R: b
+E: La correcta es la b). `prefetch_count=1` significa «no me des un segundo mensaje hasta que haya confirmado el que tengo». Así RabbitMQ manda los mensajes al worker que esté libre y no por turnos. W1 coge job1 (4 s) y W2 coge job2 (1 s); cuando W2 confirma a 1 s, recibe job3 (3 s) y termina a los 4 s. W1 también termina a los 4 s. Reparto más equilibrado y menos tiempo total.
+a) Incorrecta. Son los 7 s del reparto estricto por turnos, que es justo lo que se evita aquí.
+c) Incorrecta. Los mensajes no se duplican: cada tarea la recibe un solo worker. Los 8 s serían ejecutar todo en serie.
+d) Incorrecta. No es aleatorio: el criterio es que el worker esté libre (haya confirmado).
+Fuente: ssdd.examples, rabbit-round-robin/worker.py (STRICT_ROUND_ROBIN) y README.
+Verificación: comprobada
+---
+P: En rabbit-publish-subscribe, el suscriptor hace `result = channel.queue_declare(queue='', exclusive=True)` y usa `result.method.queue` para ligarla al exchange. ¿Qué significa?
+a) Crea una cola con el nombre vacío compartida por todos los suscriptores.
+b) Crea una cola temporal con un nombre generado por RabbitMQ, privada de esa conexión y que se borra cuando el suscriptor se desconecta.
+c) Crea una cola persistente que sobrevive a un reinicio de RabbitMQ.
+d) Crea un exchange nuevo de tipo fanout.
+R: b
+E: La correcta es la b). Al pasar `queue=''`, RabbitMQ inventa un nombre aleatorio y lo devuelve en `result.method.queue`. Con `exclusive=True`, la cola solo puede usarla esa conexión y se elimina automáticamente al cerrarla. Así cada suscriptor tiene su propia cola, ligada al exchange fanout, y todos reciben copia de cada mensaje.
+a) Incorrecta. Si todos compartieran la cola, los mensajes se repartirían entre ellos en vez de llegar a todos. Aquí cada uno tiene la suya.
+c) Incorrecta. La persistencia se pide con `durable=True`, que además va en el worker de round-robin, no aquí. Una cola exclusiva desaparece al desconectarse.
+d) Incorrecta. El exchange se crea con `exchange_declare`, en otra línea. Esta línea solo declara una cola.
+Fuente: ssdd.examples, rabbit-publish-subscribe/subscriber.py.
+Verificación: comprobada
+---
+P: En rabbit-publish-subscribe (exchange fanout), un publicador envía 5 mensajes. Después se arranca un suscriptor nuevo. ¿Recibe esos 5 mensajes?
+a) Sí: el exchange los guarda y los entrega a quien se suscriba.
+b) Sí: el suscriptor los recupera del broker al conectarse.
+c) No: un exchange no guarda mensajes; los copia a las colas que ya estaban ligadas en ese momento, y la cola del suscriptor nuevo no existía.
+d) Solo recibe los 2 últimos.
+R: c
+E: La correcta es la c). Un exchange no almacena mensajes: en cuanto llegan los copia a las colas ligadas y ya. Los 5 mensajes se enviaron cuando el nuevo suscriptor aún no tenía cola (la crea y la liga al arrancar), por lo que no llegaron a ninguna cola suya. El suscriptor solo recibe lo publicado desde que se liga. Es una diferencia importante con una cola de trabajo, donde los mensajes esperan en la cola.
+a) Incorrecta. El exchange no guarda nada; solo enruta.
+b) Incorrecta. El broker no tiene un historial por suscriptor: no hay cola donde recuperar nada.
+d) Incorrecta. No hay ninguna política de «los últimos 2»; los mensajes anteriores no se entregan.
+Fuente: ssdd.examples, rabbit-publish-subscribe (publisher.py y subscriber.py). Comportamiento de RabbitMQ.
+Verificación: deducida por IA
+---
+P: En rabbit-publish-subscribe, tanto el publicador como el suscriptor ejecutan `channel.exchange_declare(exchange='twitter', exchange_type='fanout')`. ¿Por qué lo hacen los dos?
+a) Porque declarar un exchange que ya existe con los mismos parámetros es inofensivo, así que da igual cuál de los dos arranque primero.
+b) Porque cada declaración crea un exchange distinto con el mismo nombre.
+c) Porque solo el último que lo declara puede usarlo.
+d) Porque RabbitMQ obliga a que haya al menos dos exchanges.
+R: a
+E: La correcta es la a). Declarar es idempotente: si el exchange no existe, se crea; si ya existe con los mismos parámetros, no pasa nada. Como el publicador y el suscriptor pueden arrancarse en cualquier orden, los dos lo declaran para asegurarse de que existe.
+b) Incorrecta. Los nombres de exchange son únicos en el broker; no pueden duplicarse. Una segunda declaración idéntica no crea otro.
+c) Incorrecta. El exchange lo pueden usar todos los clientes que lo conozcan; no es «del último».
+d) Incorrecta. RabbitMQ no impone ningún número mínimo de exchanges.
+Fuente: ssdd.examples, rabbit-publish-subscribe/publisher.py y subscriber.py.
+Verificación: comprobada
+---
+P: En rabbit-publish-subscribe-pattern (exchange topic), el suscriptor S1 se liga con la clave `*.madrid` y S2 con `hoy.*`. El publicador envía un mensaje con routing key `hoy.madrid`. ¿Quién lo recibe?
+a) Solo S1.
+b) Solo S2.
+c) S1 y S2.
+d) Ninguno.
+R: c
+E: La correcta es la c). En un exchange topic, el mensaje llega a todas las colas cuya clave de enlace (binding key) encaja con la routing key. El asterisco `*` sustituye exactamente una palabra. `hoy.madrid` encaja con `*.madrid` (primera palabra cualquiera, segunda «madrid») y también con `hoy.*` (primera «hoy», segunda cualquiera). Se entrega a las dos colas.
+a) Incorrecta. S1 lo recibe, pero también lo recibe S2 porque `hoy.*` también encaja.
+b) Incorrecta. S2 lo recibe, pero también lo recibe S1 porque `*.madrid` también encaja.
+d) Incorrecta. Las dos claves encajan; no se pierde.
+Fuente: ssdd.examples, rabbit-publish-subscribe-pattern/README y subscriber.py.
+Verificación: comprobada
+---
+P: Con las mismas claves (S1 con `*.madrid`, S2 con `hoy.*`), el publicador envía el mensaje con routing key `hoy.madrid.centro`. ¿Quién lo recibe?
+a) S1 y S2.
+b) Solo S2.
+c) Solo S1.
+d) Ninguno de los dos.
+R: d
+E: La correcta es la d). En una clave de enrutado las palabras se separan por puntos y `*` sustituye exactamente una palabra. `hoy.madrid.centro` tiene tres palabras. `*.madrid` exige dos palabras, y `hoy.*` también, así que ninguna encaja. Para atrapar cualquier número de palabras se usaría `#` (por ejemplo, `hoy.#`).
+a) Incorrecta. Ninguna de las dos claves tiene tres palabras: no encajan.
+b) Incorrecta. `hoy.*` empieza igual, pero el `*` solo cubre una palabra y aquí sobran dos (`madrid.centro`).
+c) Incorrecta. `*.madrid` exige que la segunda palabra sea «madrid» y que no haya una tercera.
+Fuente: ssdd.examples, rabbit-publish-subscribe-pattern/README (formato de claves con comodines). Semántica de `*` y `#` en RabbitMQ.
+Verificación: deducida por IA
+---
+P: En el ejemplo rabbit-rpc, el cliente publica la petición con `reply_to=self.callback_queue` y `correlation_id=self.corr_id`. ¿Para qué sirven?
+a) reply_to indica a qué cola debe enviar el servidor la respuesta, y correlation_id permite al cliente reconocer a qué petición corresponde cada respuesta.
+b) reply_to es el nombre del servidor y correlation_id es la contraseña de la conexión.
+c) Los dos sirven para que RabbitMQ cifre el mensaje.
+d) Los dos sirven para que el servidor sepa en qué orden se enviaron las peticiones.
+R: a
+E: La correcta es la a). RabbitMQ no tiene «llamadas» como tal: el RPC se monta con dos colas. El cliente manda la petición a `rpc_queue` y pone en `reply_to` la cola privada donde espera la respuesta. El servidor publica el resultado en esa cola (`routing_key=props.reply_to`) y copia el `correlation_id` de la petición. El cliente compara ese identificador con el suyo (`self.corr_id == props.correlation_id`) para saber que la respuesta es la de su petición y no otra.
+b) Incorrecta. Ninguna de las dos propiedades es un nombre de servidor ni una contraseña; son metadatos del mensaje.
+c) Incorrecta. No tienen que ver con el cifrado; la seguridad se configura con TLS o permisos.
+d) Incorrecta. El orden de las peticiones lo da la propia cola (FIFO); correlation_id sirve para emparejar respuestas, no para ordenar.
+Fuente: ssdd.examples, rabbit-rpc/client.py y server.py.
+Verificación: comprobada
+---
+P: En rabbit-publish-subscribe el publicador usa `channel.basic_publish(exchange='twitter', routing_key='', body=message)` con un exchange de tipo fanout. ¿Qué papel tiene la routing_key vacía?
+a) Ninguno: un exchange fanout ignora la routing_key y copia el mensaje a todas las colas ligadas.
+b) Es obligatorio que esté vacía; si no, el mensaje se descarta.
+c) Indica que el mensaje va a la cola por defecto.
+d) Hace que el mensaje se envíe solo al primer suscriptor.
+R: a
+E: La correcta es la a). El exchange fanout difunde a todas las colas que tiene ligadas y no mira la routing_key. Se pasa vacía por costumbre, pero daría igual cualquier valor.
+b) Incorrecta. No es obligatorio que esté vacía; simplemente no se usa para decidir.
+c) Incorrecta. La cola por defecto no existe como tal; la routing_key vacía no apunta a ninguna cola.
+d) Incorrecta. Es lo contrario: todos los suscriptores reciben su copia.
+Fuente: ssdd.examples, rabbit-publish-subscribe/publisher.py; semántica de fanout en RabbitMQ.
+Verificación: comprobada
+---
+P: En los ejemplos de RabbitMQ con `pika`, la función callback recibe `(ch, method, properties, body)`. ¿De qué tipo es `body` y cómo se muestra como texto?
+a) Es un str y se puede imprimir directamente.
+b) Es un objeto de bytes y se decodifica con `body.decode("UTF-8")`, como hacen los ejemplos.
+c) Es un diccionario con los campos del mensaje.
+d) Es siempre un entero con la longitud del mensaje.
+R: b
+E: La correcta es la b). RabbitMQ transporta bytes, no texto: el cuerpo del mensaje llega como bytes. Los ejemplos llaman a `body.decode("UTF-8")` para obtener el texto (por ejemplo, `print("[x] Received %r" % body.decode("UTF-8"))`). Si se envía otra cosa (JSON, Protocol Buffers), cada parte se pone de acuerdo en cómo codificarla y decodificarla.
+a) Incorrecta. Si se imprimiera directamente saldría con el prefijo `b'...'`; por eso los ejemplos lo decodifican.
+c) Incorrecta. `properties` guarda los metadatos (reply_to, correlation_id…), pero el cuerpo es una secuencia de bytes sin estructura.
+d) Incorrecta. La longitud no se pasa; el cuerpo es el propio contenido.
+Fuente: ssdd.examples, rabbit-hello/consumer.py y rabbit-publish-subscribe-pattern/subscriber.py.
+Verificación: comprobada
+---
+P: En rabbit-round-robin el worker declara la cola con `channel.queue_declare(queue='task_queue', durable=True)`. ¿Qué garantiza `durable=True` por sí solo?
+a) Que la definición de la cola sobrevive a un reinicio de RabbitMQ; los mensajes solo sobreviven si además se publican como persistentes.
+b) Que todos los mensajes se guardan siempre en disco y nunca se pierden.
+c) Que la cola solo puede usarla un consumidor.
+d) Que los mensajes se repartan por turnos.
+R: a
+E: La correcta es la a). Una cola durable se vuelve a crear tras reiniciar el broker. Pero los mensajes que contiene solo se conservan si el productor los publicó marcados como persistentes (`delivery_mode=2`). Para que un mensaje sobreviva hacen falta las dos cosas.
+b) Incorrecta. La durabilidad de la cola por sí sola no guarda los mensajes que no son persistentes.
+c) Incorrecta. Que una cola sea de uso exclusivo es otra opción (`exclusive=True`), distinta de `durable`.
+d) Incorrecta. El reparto por turnos es el comportamiento por defecto con varios consumidores de la misma cola, y se ajusta con `basic_qos`, no con `durable`.
+Fuente: ssdd.examples, rabbit-round-robin/worker.py; documentación de RabbitMQ (tutorial 2, durabilidad).
+Verificación: deducida por IA
+
+% ======================================================================
+% MQTT
+% ======================================================================
+---
+T: MQTT
+P: En el ejemplo mqtt, el suscriptor se suscribe al tema `temperature/+`. Los publicadores envían a `temperature/X002` y a `humidity/X001`. ¿Qué mensajes recibe el suscriptor?
+a) Solo los de `temperature/X002`.
+b) Los de `temperature/X002` y los de `humidity/X001`.
+c) Ninguno: tiene que suscribirse a los temas exactos.
+d) Solo los de `humidity/X001`.
+R: a
+E: La correcta es la a). En MQTT los temas tienen niveles separados por `/`. El comodín `+` sustituye exactamente un nivel, así que `temperature/+` encaja con `temperature/X002` (y con cualquier `temperature/<id>`), pero no con `humidity/X001`, cuyo primer nivel es distinto.
+b) Incorrecta. `humidity/X001` no encaja con `temperature/+`: el primer nivel debe ser `temperature`.
+c) Incorrecta. Los comodines existen precisamente para no tener que suscribirse a cada tema exacto.
+d) Incorrecta. Es justo lo contrario: la humedad no encaja con el filtro.
+Fuente: ssdd.examples, mqtt/subscriber.py y publisher-temperature.py / publisher-humidity.py.
+Verificación: comprobada
+---
+P: En el ejemplo mqtt, ¿qué papel tiene Mosquitto y qué hace `subscriber.loop_forever()`?
+a) Mosquitto es el broker que recibe lo que publican los publicadores y lo reparte a los suscriptores; loop_forever bloquea el programa procesando la red y llamando al callback cada vez que llega un mensaje.
+b) Mosquitto es el suscriptor y loop_forever lo detiene.
+c) Mosquitto es una librería de Python y loop_forever la carga.
+d) Mosquitto cifra los mensajes y loop_forever los descifra.
+R: a
+E: La correcta es la a). En MQTT los clientes no se hablan entre sí: se conectan a un broker (aquí Mosquitto, instalado con `apt`), y publicar o suscribirse es hablar con él. El broker reparte cada mensaje a los clientes suscritos al tema. `loop_forever()` es el bucle bloqueante de paho-mqtt que mantiene la conexión viva y llama a `on_message` (la función `callback`) cuando llega un mensaje.
+b) Incorrecta. El suscriptor es el programa subscriber.py; Mosquitto es el servidor intermedio.
+c) Incorrecta. La librería de Python es paho-mqtt (python3-paho-mqtt); Mosquitto es un programa aparte.
+d) Incorrecta. Mosquitto no cifra por defecto; y loop_forever gestiona la red, no el cifrado.
+Fuente: ssdd.examples, mqtt/README y subscriber.py.
+Verificación: comprobada
+---
+P: En el ejemplo mqtt, un publicador manda lecturas cada segundo y, con el nivel de calidad de servicio por defecto (QoS 0, sin mensajes retenidos), un suscriptor se conecta y se suscribe 10 segundos después. ¿Recibe las lecturas de esos 10 segundos?
+a) Sí: el broker las guarda todas.
+b) No: con QoS 0 y sin retener, el broker solo entrega los mensajes a los suscriptores que ya están suscritos cuando llegan.
+c) Sí, pero solo la última.
+d) Sí: el publicador las vuelve a enviar al suscribirse.
+R: b
+E: La correcta es la b). Con QoS 0 («como mucho una vez») el broker no almacena los mensajes para suscriptores que todavía no están. Si un mensaje no tiene a nadie suscrito, se descarta. La excepción serían los mensajes marcados como retenidos (`retain`), de los que el broker guarda el último de cada tema; aquí no se usan.
+a) Incorrecta. El broker no guarda un histórico por defecto.
+c) Incorrecta. Guardaría solo la última lectura si el publicador usara `retain=True`, que en el ejemplo no se usa.
+d) Incorrecta. El publicador no sabe quién se suscribe ni cuándo; es el rasgo de desacoplamiento del modelo publicación-suscripción.
+Fuente: ssdd.examples, mqtt/publisher-humidity.py (publish sin retain ni QoS); comportamiento de MQTT.
+Verificación: deducida por IA
+---
+P: ¿Qué comodín sirve para «exactamente una palabra o nivel» en los temas de MQTT y en las claves de un exchange topic de RabbitMQ (AMQP)?
+a) MQTT: `+` (con `/` como separador); RabbitMQ: `*` (con `.` como separador).
+b) MQTT: `*`; RabbitMQ: `+`.
+c) Los dos usan `#` para una sola palabra.
+d) Los dos usan `?`.
+R: a
+E: La correcta es la a). En MQTT los niveles se separan con `/`, `+` sustituye un nivel y `#` sustituye cualquier número de niveles restantes. En un exchange topic de RabbitMQ las palabras se separan con `.`, `*` sustituye exactamente una palabra y `#` cero o más. Los ejemplos lo muestran: `temperature/+` en MQTT y `hoy.*` en RabbitMQ.
+b) Incorrecta. Están cambiados: `*` es de RabbitMQ y `+` de MQTT.
+c) Incorrecta. `#` significa «cero o más niveles/palabras» en ambos, no «uno».
+d) Incorrecta. `?` no es un comodín en ninguno de los dos.
+Fuente: ssdd.examples, mqtt/subscriber.py y rabbit-publish-subscribe-pattern/README; documentación de MQTT y RabbitMQ.
+Verificación: deducida por IA
+
+% ======================================================================
+% ICE Y SLICE
+% ======================================================================
+---
+T: Ice y Slice
+P: En Slice se define `string describe(int id, out string title);`. ¿Cómo se invoca desde Python y qué devuelve?
+a) `result, title = proxy.describe(id)`: la operación devuelve una tupla con el valor de retorno primero y los parámetros out después.
+b) `proxy.describe(id, title)` y `title` se modifica en el sitio.
+c) `title = proxy.describe(id)` y el valor de retorno se pierde.
+d) No se puede: Slice no admite parámetros out.
+R: a
+E: La correcta es la a). En Python las cadenas son inmutables, así que Ice no puede modificar `title` en el sitio. En el mapeo de Slice a Python, los parámetros `out` no se pasan: la operación devuelve el valor de retorno seguido de los parámetros out, en el orden en que están declarados (una tupla si hay más de uno).
+b) Incorrecta. Python no tiene paso por referencia de cadenas; los out no se pasan como argumentos.
+c) Incorrecta. Devuelve ambos, retorno y out, no solo uno.
+d) Incorrecta. Slice sí admite out; es una de sus características.
+Fuente: Manual de Ice, mapeo de Slice a Python (operaciones con parámetros out).
+Verificación: deducida por IA
+---
+P: Una operación Slice está declarada como `void play() throws Error;`. Dentro del sirviente, un método lanza una excepción de Python que no es ninguna excepción de Slice (por ejemplo, un ZeroDivisionError). ¿Qué ve el cliente?
+a) Una excepción de Ice que indica que el servidor ha tenido un error inesperado (UnknownException), sin el detalle del tipo de Python.
+b) Una excepción `Error` de Slice con el mensaje de Python.
+c) Nada: la invocación termina bien.
+d) El mismo ZeroDivisionError de Python, igual que en una llamada local.
+R: a
+E: La correcta es la a). A través de la red solo pueden viajar las excepciones declaradas en el Slice (en `throws`). Si el sirviente lanza otra cosa, el servidor Ice lo captura y responde al cliente con una excepción genérica de Ice (UnknownException o UnknownLocalException), sin los detalles de la excepción original.
+b) Incorrecta. Solo se envía como `Error` si el sirviente lanza esa clase de Slice; un error de Python no se convierte en ella.
+c) Incorrecta. La invocación falla; no termina bien.
+d) Incorrecta. El tipo ZeroDivisionError no existe para el cliente (que podría estar escrito en otro lenguaje) y no cruza la red.
+Fuente: Manual de Ice, excepciones de usuario y excepciones desconocidas (UnknownException).
+Verificación: deducida por IA
+---
+P: En Python, `ic.getProperties().getProperty("Spotifice.MediaProvider.Content")` se ejecuta sobre un fichero de configuración que no define esa propiedad. ¿Qué devuelve?
+a) Una cadena vacía; existe también `getPropertyWithDefault(clave, valor)` para dar un valor por defecto.
+b) Lanza una excepción PropertyNotFound.
+c) Devuelve None.
+d) Devuelve el nombre de la propiedad.
+R: a
+E: La correcta es la a). `getProperty` devuelve una cadena vacía si la propiedad no está definida. Por eso, si se quiere distinguir «no definida» de «definida vacía», o dar un valor por defecto, se usan `getPropertyWithDefault` o `getPropertyAsIntWithDefault`.
+b) Incorrecta. Ice no lanza excepciones por propiedades que faltan; devuelve la cadena vacía.
+c) Incorrecta. No devuelve None, sino una cadena vacía.
+d) Incorrecta. El nombre de la propiedad no se devuelve como valor.
+Fuente: Manual de Ice, interfaz Properties (getProperty y getPropertyWithDefault).
+Verificación: deducida por IA
+---
+P: En Ice, la identidad `"media/track42"` (convertida con `Ice.stringToIdentity`), ¿qué nombre y categoría tiene?
+a) Categoría `media`, nombre `track42`.
+b) Categoría `track42`, nombre `media`.
+c) Nombre `media/track42` y categoría vacía.
+d) No es una identidad válida porque contiene `/`.
+R: a
+E: La correcta es la a). Una identidad de Ice tiene dos partes: `category` y `name`. La forma textual es `categoría/nombre`: lo que va antes de la `/` es la categoría y lo de después, el nombre. Aquí categoría `media` y nombre `track42`. Si no hay `/`, la categoría queda vacía. La categoría es la que usan los sirvientes por defecto (default servant) para encargarse de todos los objetos de ese grupo.
+b) Incorrecta. Está invertida: la categoría va antes de la barra.
+c) Incorrecta. La barra separa categoría y nombre; no forma parte del nombre.
+d) Incorrecta. La barra es el separador válido de la forma textual de una identidad.
+Fuente: Manual de Ice, identidades de objeto (Ice::Identity, stringToIdentity); relación con el sirviente por defecto de ssdd_p2_lab.txt.
+Verificación: deducida por IA
+---
+P: Un servidor Ice crea el adaptador, le añade el sirviente con `adapter.add(...)` y llama a `adapter.activate()`. ¿Qué hace `activate()`?
+a) Empieza a atender las invocaciones que llegan por los endpoints del adaptador.
+b) Compila el fichero Slice.
+c) Cierra el adaptador y libera los sirvientes.
+d) Registra el adaptador en un servidor DNS.
+R: a
+E: La correcta es la a). Al crearse, el adaptador está en espera (holding): aún no despacha invocaciones a los sirvientes. `activate()` lo activa para que empiece a atender las peticiones de los clientes. Por eso los servidores llaman a `adapter.activate()` y después a `ic.waitForShutdown()` para quedarse atendiendo.
+b) Incorrecta. La compilación del Slice se hace aparte (con `slice2py` o `Ice.loadSlice`).
+c) Incorrecta. Cerrar el adaptador se hace con `deactivate()` o `destroy()`, no con `activate()`.
+d) Incorrecta. Ice no registra nada en DNS; el registro de adaptadores lo hace el Locator (IceGrid), si se configura.
+Fuente: Manual de Ice, adaptador de objetos (estados del adaptador, activate).
+Verificación: deducida por IA
+---
+P: Un cliente tiene un proxy directo (`mediaProvider0:tcp -h 127.0.0.1 -p 10000`) y el servidor está parado. Al invocar una operación, ¿qué excepción de Ice es la esperable?
+a) ConnectionRefusedException (la conexión es rechazada porque nadie escucha en ese puerto).
+b) ObjectNotExistException (el objeto no existe).
+c) OperationNotExistException (no existe la operación).
+d) UnmarshalOutOfBoundsException (error al interpretar la respuesta).
+R: a
+E: La correcta es la a). Si el servidor no está en marcha, el sistema operativo rechaza el intento de conexión al puerto y Ice lo notifica con `ConnectionRefusedException` (una excepción de conexión). Las otras dos son de cuando el servidor sí responde, pero el objeto o la operación no existen.
+b) Incorrecta. ObjectNotExistException la devuelve un servidor que está en marcha cuando la identidad no está en su adaptador. Aquí no hay ningún servidor que conteste.
+c) Incorrecta. OperationNotExistException la devuelve un servidor que sí tiene el objeto, pero no esa operación. Con el servidor parado no hay respuesta.
+d) Incorrecta. Un error de interpretación aparece al leer una respuesta mal formada; aquí no llega ninguna respuesta.
+Fuente: Manual de Ice, excepciones locales de Ice (ConnectionRefusedException, ObjectNotExistException).
+Verificación: deducida por IA
+---
+P: Un cliente invoca una operación `set_volume` sobre un proxy `uncheckedCast` hacia `MediaRender`, pero el objeto remoto, que existe y está activo, es un MediaProvider (que no tiene `set_volume`). ¿Qué ocurre?
+a) El servidor responde con OperationNotExistException (la operación no existe en ese objeto).
+b) El cliente recibe ObjectNotExistException (el objeto no existe).
+c) El cliente lo detecta antes de enviar nada y lanza un TypeError.
+d) El servidor ejecuta otra operación parecida.
+R: a
+E: La correcta es la a). El `uncheckedCast` no comprueba nada con el servidor: solo cambia el tipo del proxy en el cliente. La invocación sí se envía, y el servidor, al ver que el objeto existe pero no tiene esa operación, contesta con OperationNotExistException. Si el cliente hubiera usado `checkedCast`, el fallo se habría detectado antes (devolviendo None).
+b) Incorrecta. ObjectNotExistException se devuelve cuando la identidad no está en el adaptador. Aquí sí está (es el MediaProvider), lo que falta es la operación.
+c) Incorrecta. El cliente no conoce el tipo real remoto: el `uncheckedCast` no lo comprueba, así que el error viene del servidor, no de Python.
+d) Incorrecta. Ice nunca sustituye una operación por otra.
+Fuente: Manual de Ice, checkedCast/uncheckedCast y excepciones (OperationNotExistException).
+Verificación: deducida por IA
+---
+P: ¿Cómo se llama en Python la clase que representa el proxy de una interfaz Slice `Spotifice::MediaRender` y cómo se usa?
+a) `Spotifice.MediaRenderPrx`, con métodos estáticos `checkedCast` y `uncheckedCast`.
+b) `Spotifice.MediaRenderProxy`, con un constructor normal.
+c) `Spotifice.MediaRender`, la misma clase que usa el sirviente.
+d) `Ice.Proxy`, genérica para todas las interfaces.
+R: a
+E: La correcta es la a). Para cada interfaz Slice, el compilador genera una clase abstracta para el sirviente (`Spotifice.MediaRender`, de la que se hereda) y una clase de proxy con el sufijo `Prx` (`Spotifice.MediaRenderPrx`). Esta tiene las operaciones y los métodos estáticos `checkedCast` y `uncheckedCast`, que se aplican al proxy genérico (por ejemplo, el que devuelve `stringToProxy`).
+b) Incorrecta. El sufijo es `Prx`, no `Proxy`, y los proxies no se crean con un constructor sino con `stringToProxy` y los casts.
+c) Incorrecta. `Spotifice.MediaRender` es la clase base del sirviente (la que se implementa), no la del proxy.
+d) Incorrecta. `Ice.ObjectPrx` es el proxy genérico y cada interfaz tiene su propia clase `...Prx`.
+Fuente: Manual de Ice, mapeo de Slice a Python (interfaces y proxies); ssdd_lab.txt (checkedCast).
+Verificación: deducida por IA
+---
+P: En un programa servidor, ¿qué diferencia hay entre `ic.shutdown()` y `ic.destroy()`?
+a) `shutdown()` pide terminar y hace que `waitForShutdown()` retorne; `destroy()` libera los recursos del communicator y es lo último que se llama.
+b) Son iguales: se pueden llamar indistintamente.
+c) `shutdown()` borra los ficheros del servidor y `destroy()` los restaura.
+d) `destroy()` arranca el servidor y `shutdown()` lo para.
+R: a
+E: La correcta es la a). `ic.shutdown()` solo avisa al communicator de que debe terminar: hace que el `ic.waitForShutdown()` bloqueado en el hilo principal retorne. Después hay que llamar a `ic.destroy()`, que cierra los adaptadores, las conexiones y libera todos los recursos. En un programa Ice, `destroy()` va al final (normalmente en un `finally`).
+b) Incorrecta. Son pasos distintos: uno solicita parar, el otro libera recursos.
+c) Incorrecta. Ninguna toca ficheros del servidor.
+d) Incorrecta. Ninguna arranca el servidor; el arranque lo hace `activate()` del adaptador.
+Fuente: Manual de Ice, ciclo de vida del communicator (shutdown, waitForShutdown y destroy).
+Verificación: deducida por IA
+
+% ======================================================================
+% ICEGRID E ICESTORM
+% ======================================================================
+---
+T: IceGrid y IceStorm
+P: En un grupo de réplicas de IceGrid se usa el tipo de balanceo `adaptive`. ¿Cómo decide el Locator qué réplica devuelve al cliente?
+a) Por la carga de los nodos: devuelve las réplicas de los nodos menos cargados.
+b) Siempre la primera de la lista.
+c) Una al azar sin mirar nada.
+d) Por turnos estrictos, una vez cada réplica.
+R: a
+E: La correcta es la a). Los tipos de balanceo de IceGrid son: `round-robin` (por turnos), `random` (al azar), `ordered` (por la prioridad de la lista, primero la primera) y `adaptive` (según la carga que informan los nodos). En el adaptativo, el registry tiene en cuenta la carga de CPU de cada nodo y devuelve la réplica del nodo menos cargado.
+b) Incorrecta. Eso es el tipo `ordered`: se usa la primera mientras esté viva.
+c) Incorrecta. Eso es el tipo `random`.
+d) Incorrecta. Eso es el tipo `round-robin`.
+Fuente: Manual de Ice, §7.1 (grupos de réplicas y tipos de balanceo); ssdd_p2_lab.txt (grupos de réplicas).
+Verificación: deducida por IA
+---
+P: En un descriptor de IceGrid, un servidor usa la plantilla de servidor `Provider` y se declara `<server-instance template="Provider" index="2"/>`, con un identificador del servidor definido como `Provider${index}`. ¿Qué se obtiene?
+a) Un servidor llamado Provider2: se sustituye `${index}` por el parámetro 2 al instanciar la plantilla.
+b) Dos servidores llamados Provider y Provider2.
+c) Un error: las plantillas no admiten parámetros.
+d) Un servidor llamado `Provider${index}` sin sustituir.
+R: a
+E: La correcta es la a). Una plantilla (`<server-template>`) declara parámetros que se usan como `${nombre}` dentro del descriptor. Al crear una instancia con `<server-instance template="..." index="2"/>`, IceGrid sustituye cada `${index}` por 2 y obtiene un servidor concreto (Provider2) con sus adaptadores, propiedades y directorio. Es la forma de desplegar varios servidores iguales sin repetir el descriptor.
+b) Incorrecta. Cada `server-instance` crea un solo servidor; para tener Provider1 y Provider2 hay dos instancias.
+c) Incorrecta. Las plantillas están hechas precisamente para recibir parámetros.
+d) Incorrecta. IceGrid sustituye las variables al instanciar; no deja el literal.
+Fuente: Manual de Ice, §3 (plantillas de IceGrid); ssdd_despliegue_icegrid.txt (plantillas de Spotifice).
+Verificación: deducida por IA
+---
+P: En IceStorm, un publicador hace `manager.retrieve("alarms")` y el canal «alarms» nunca se ha creado. ¿Qué ocurre?
+a) Se lanza la excepción NoSuchTopic; el código típico la captura y llama a `manager.create("alarms")`.
+b) Se crea el canal automáticamente.
+c) Devuelve None sin avisar.
+d) Se lanza TopicExists.
+R: a
+E: La correcta es la a). El `TopicManager` de IceStorm tiene `create(nombre)` para crear un canal y `retrieve(nombre)` para obtener uno existente. `retrieve` sobre un nombre inexistente lanza `NoSuchTopic`; por eso el código típico hace `try: topic = manager.retrieve(nombre) except NoSuchTopic: topic = manager.create(nombre)`.
+b) Incorrecta. `retrieve` no crea nada; para crear hay que llamar a `create`.
+c) Incorrecta. No devuelve None: la ausencia del canal se señala con una excepción.
+d) Incorrecta. `TopicExists` es la excepción contraria: la lanza `create` cuando el canal ya existe.
+Fuente: Manual de Ice, servicio IceStorm (TopicManager: create, retrieve; NoSuchTopic y TopicExists).
+Verificación: deducida por IA
+---
+T: RabbitMQ
+P: Un productor envía 6 mensajes iguales (todos tardan lo mismo). Caso A: 2 workers consumen de la misma cola de trabajo. Caso B: 2 suscriptores, cada uno con su cola exclusiva, ligadas a un exchange fanout. ¿Cuántos mensajes procesa cada consumidor?
+a) A: 3 cada worker. B: 6 cada suscriptor.
+b) A: 6 cada worker. B: 3 cada suscriptor.
+c) A: 3 cada worker. B: 3 cada suscriptor.
+d) A: 6 cada worker. B: 6 cada suscriptor.
+R: a
+E: La correcta es la a). En una cola de trabajo, cada mensaje se entrega a un solo consumidor de la cola: los dos workers se reparten los 6 (3 cada uno si todos tardan igual). Con un fanout, el exchange copia cada mensaje a todas las colas ligadas; como cada suscriptor tiene su propia cola, los dos reciben los 6 mensajes.
+b) Incorrecta. Está invertido: en la cola de trabajo se reparten, en el fanout se duplican.
+c) Incorrecta. El fanout no reparte entre suscriptores; entrega una copia a cada uno.
+d) Incorrecta. En la cola de trabajo, si los dos workers procesaran los 6, cada tarea se ejecutaría dos veces, que es justo lo que ese patrón evita.
+Fuente: ssdd.examples, rabbit-round-robin (README) y rabbit-publish-subscribe (subscriber.py).
+Verificación: comprobada
+---
+T: RabbitMQ
+P: En rabbit-publish-subscribe-pattern, el suscriptor ejecuta `channel.queue_bind(exchange='twitter-pattern', queue=queue_name, routing_key=binding_key)`. ¿Qué pasaría si se omitiera esa línea?
+a) La cola existiría pero no estaría ligada al exchange, así que no recibiría ningún mensaje.
+b) La cola recibiría todos los mensajes, igual que con un fanout.
+c) El programa daría un error de sintaxis.
+d) Los mensajes se enviarían a la cola por defecto.
+R: a
+E: La correcta es la a). El enlace (binding) es lo que le dice al exchange «esta cola quiere los mensajes que encajen con esta clave». Sin `queue_bind`, la cola existe pero ningún exchange le entrega nada, y el suscriptor se queda esperando sin recibir. Con un exchange topic, además, cada binding_key decide qué mensajes llegan.
+b) Incorrecta. Sin enlace no recibe ni siquiera con un fanout; el enlace es necesario en cualquier tipo de exchange (salvo el exchange por defecto, que usa el nombre de la cola).
+c) Incorrecta. No hay ningún error de sintaxis: el programa arranca normalmente, pero no llega nada.
+d) Incorrecta. Los mensajes publicados en el exchange topic no se desvían a ninguna cola por defecto.
+Fuente: ssdd.examples, rabbit-publish-subscribe-pattern/subscriber.py.
+Verificación: comprobada
+---
+T: Ice y Slice
+P: En Slice se declara `dictionary<string, string> Props; sequence<string> Names; struct Item { string id; int size; };`. ¿Cómo se usan en Python?
+a) Props es un dict, Names es una lista y Item es una clase con los campos id y size.
+b) Los tres son cadenas JSON que hay que interpretar a mano.
+c) Props y Names son tuplas inmutables y Item es un diccionario.
+d) No se pueden usar en Python: solo existen en C++ y Java.
+R: a
+E: La correcta es la a). El mapeo de Slice a Python convierte `sequence<T>` en una lista (`list`), `dictionary<K,V>` en un diccionario (`dict`) y `struct` en una clase con un atributo por campo (`item = Item(id="a", size=3)`; `item.size`). Por eso se pueden usar de forma natural, sin conversiones.
+b) Incorrecta. Ice codifica los datos en su propio formato binario y entrega a Python objetos nativos, no cadenas JSON.
+c) Incorrecta. Los tipos de Slice se mapean a tipos modificables de Python; Item no es un dict.
+d) Incorrecta. Ice tiene mapeo para Python, igual que para C++ o Java; de hecho Spotifice se hace en Python.
+Fuente: Manual de Ice, mapeo de Slice a Python (secuencias, diccionarios y estructuras).
+Verificación: deducida por IA
+---
+T: IceGrid y IceStorm
+P: ¿Qué valor suele tener la propiedad `Ice.Default.Locator` de un cliente que usa IceGrid?
+a) `IceGrid/Locator:tcp -h <host del registry> -p <puerto cliente del registry>`, el proxy del Locator del registry.
+b) El nombre del fichero Slice.
+c) La dirección IP del servidor que quiere invocar.
+d) El identificador del adaptador del servidor.
+R: a
+E: La correcta es la a). `Ice.Default.Locator` es el proxy del Locator, que en IceGrid está en el registry con la identidad `IceGrid/Locator` y escucha en el puerto de cliente del registry (por defecto 4061). Con esa propiedad, el cliente sabe a quién preguntar para resolver los proxies indirectos del tipo `objeto @ adaptador`.
+b) Incorrecta. El fichero Slice se usa al compilar o cargar, y no se pone en una propiedad del Locator.
+c) Incorrecta. Si el cliente supiera la dirección del servidor no haría falta el Locator; el Locator existe para no tener que saberla.
+d) Incorrecta. El identificador del adaptador va dentro del proxy indirecto, no en esta propiedad.
+Fuente: Manual de Ice, §3 (IceGrid Locator); ssdd_p2_lab.txt (registry replicado y Ice.Default.Locator).
+Verificación: deducida por IA
+---
+T: IceGrid y IceStorm
+P: En un nodo de IceGrid aparece la propiedad `IceGrid.Node.Data=/var/ice/node1`. ¿Para qué sirve?
+a) Es el directorio donde el nodo guarda sus datos de trabajo (configuraciones y directorios de los servidores que activa).
+b) Es la carpeta donde están los programas de los servidores, copiados por el registry.
+c) Es la dirección a la que el cliente envía sus invocaciones.
+d) Es la base de datos del registry.
+R: a
+E: La correcta es la a). Cada nodo necesita un directorio propio donde crea los ficheros de configuración de los servidores que arranca y los directorios de trabajo (según el descriptor). Por eso dos nodos en la misma máquina deben usar directorios `IceGrid.Node.Data` distintos.
+b) Incorrecta. IceGrid no copia los programas de los servidores a los nodos; los despliega el administrador (por ejemplo, con ansible).
+c) Incorrecta. La dirección de las invocaciones la dan los endpoints de los adaptadores, no esta propiedad.
+d) Incorrecta. La base de datos del registry se fija con `IceGrid.Registry.Data` (o la ruta de LMDB del registry), no con el directorio del nodo.
+Fuente: Manual de Ice, §3 (configuración de nodos IceGrid); ssdd_despliegue_icegrid.txt (varios nodos).
+Verificación: deducida por IA
+---
+T: IceGrid y IceStorm
+P: En el descriptor de IceGrid, un servidor declara `<adapter name="PrinterAdapter" id="PrinterAdapter-${server}" endpoints="tcp" replica-group="PrinterGroup"/>`. ¿Qué indica `replica-group`?
+a) Que el adaptador forma parte del grupo de réplicas PrinterGroup, y los clientes pueden usar un proxy que apunte al grupo en lugar de a un adaptador concreto.
+b) Que el servidor se copia automáticamente en todos los nodos.
+c) Que el adaptador se destruye al arrancar el segundo servidor.
+d) Que el adaptador solo acepta invocaciones oneway.
+R: a
+E: La correcta es la a). Un grupo de réplicas agrupa adaptadores de varios servidores que ofrecen el mismo servicio. El atributo `replica-group` del adaptador lo mete en el grupo. Un cliente con el proxy `objeto @ PrinterGroup` deja que el Locator elija uno de los adaptadores del grupo según el tipo de balanceo (round-robin, random, ordered o adaptive).
+b) Incorrecta. IceGrid no copia servidores a los nodos; cada servidor tiene que estar ya desplegado.
+c) Incorrecta. No se destruye nada; los adaptadores del grupo coexisten.
+d) Incorrecta. El grupo de réplicas no limita el tipo de invocación.
+Fuente: Manual de Ice, §7.1 (grupos de réplicas); ssdd_p2_lab.txt (grupo de réplicas).
+Verificación: deducida por IA
