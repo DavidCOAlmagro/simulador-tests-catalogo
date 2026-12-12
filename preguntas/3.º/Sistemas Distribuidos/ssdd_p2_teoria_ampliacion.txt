@@ -92,8 +92,8 @@ E: La correcta es la b). El tiempo de ida y vuelta (RTT) es 120 − 0 = 120 ms. 
 a) Incorrecta. Es la hora que dijo el servidor, pero ya está «vieja»: han pasado 60 ms desde que la dijo hasta que llegó.
 c) Incorrecta. Sumaría el RTT completo (120 ms). El mensaje solo viajó la mitad del RTT desde el servidor hasta el cliente.
 d) Incorrecta. Sumaría dos veces el RTT; no tiene sentido en este algoritmo.
-Fuente: Coulouris, cap. 14.3 (algoritmo de Cristian: T + RTT/2). Cálculo propio.
-Verificación: deducida por IA
+Fuente: Tema 5 (Tiempo y estados globales), diapositivas 18-19 (algoritmo de Cristian, hora = T_S + RTT/2). Cálculo propio.
+Verificación: comprobada
 ---
 P: En el mismo escenario de Cristian (RTT = 120 ms), se sabe que el tiempo mínimo de un mensaje de ida (o de vuelta) es de 20 ms. ¿Cuál es la precisión de la estimación, es decir, el error máximo?
 a) ±120 ms
@@ -105,7 +105,7 @@ E: La correcta es la c). La fórmula de Cristian es ±(RTT/2 − mín), donde m�
 a) Incorrecta. Es el RTT entero; el error nunca es tan grande si se conoce el mínimo.
 b) Incorrecta. Es RTT/2, el error que se tendría si el mínimo fuese 0. Aquí sí conocemos un mínimo de 20 ms y se descuenta.
 d) Incorrecta. Es el propio valor mínimo, no el error. El error es RTT/2 menos ese mínimo.
-Fuente: Coulouris, cap. 14.3 (precisión del algoritmo de Cristian: ±(RTT/2 − mín)). Cálculo propio.
+Fuente: Coulouris, cap. 14.3 (precisión del algoritmo de Cristian: ±(RTT/2 − mín)). Cálculo propio. Las diapositivas 18-19 dan la estimación T_S + RTT/2, pero no el error máximo.
 Verificación: deducida por IA
 ---
 P: Berkeley con 3 nodos. El maestro (nodo 1) marca las 3:00, el nodo 2 marca las 3:25 y el nodo 3 las 2:50. ¿Qué correcciones (en minutos) deben aplicar los nodos 1, 2 y 3, respectivamente?
@@ -118,8 +118,8 @@ E: La correcta es la a). El maestro calcula la media de los tres relojes. Tomand
 b) Incorrecta. Toma como referencia la hora del maestro (3:00), pero Berkeley no sincroniza con el maestro, sino con la media de todos (incluido el maestro).
 c) Incorrecta. Mezcla las diferencias con respecto al nodo más atrasado (2:50) y no con la hora media.
 d) Incorrecta. Tiene el signo cambiado en los nodos 2 y 3: el nodo 2 va adelantado y hay que retrasarlo (−20), el 3 va atrasado y hay que adelantarlo (+15).
-Fuente: Coulouris, cap. 14.3 (algoritmo de Berkeley). Cálculo propio.
-Verificación: deducida por IA
+Fuente: Tema 5 (Tiempo y estados globales), diapositivas 21-22 (algoritmo de Berkeley; el ejemplo 3:00, 3:25, 2:50 da +5, −20, +15).
+Verificación: comprobada
 ---
 P: Berkeley con 4 nodos y tolerancia de 5 minutos. El maestro marca las 10:00 y los otros marcan 10:02, 09:58 y 11:30. El maestro descarta las lecturas que se separan más de 5 minutos de las demás. ¿Qué hora media calcula?
 a) 10:00
@@ -131,7 +131,7 @@ E: La correcta es la a). El reloj de 11:30 se aleja más de 5 minutos de los dem
 b) Incorrecta. Es la media de los cuatro relojes (0 + 2 − 2 + 90 = 90 minutos entre 4 = 22,5 min, es decir, unas 10:22). No se descarta el valor erróneo, y por eso sale un resultado contaminado.
 c) Incorrecta. No corresponde a ninguna media razonable de estos datos.
 d) Incorrecta. Quedaría a medio camino de la hora del reloj averiado (11:30), que justamente se descarta; no es la media de ningún grupo de relojes de este problema.
-Fuente: Coulouris, cap. 14.3 (Berkeley: se ignoran los relojes con lecturas anómalas). Cálculo propio.
+Fuente: Coulouris, cap. 14.3 (Berkeley: se ignoran los relojes con lecturas anómalas). Cálculo propio. Las diapositivas 21-22 describen Berkeley (media de los desfases) pero no descartar lecturas anómalas.
 Verificación: deducida por IA
 ---
 P: En NTP, un cliente envía una petición y anota t1 = 100 ms (cuando la envía). El servidor la recibe en t2 = 160 ms y contesta en t3 = 162 ms (ambos tiempos medidos con el reloj del servidor). El cliente recibe la respuesta en t4 = 130 ms (reloj del cliente). ¿Cuál es el desfase (offset) estimado del reloj del servidor respecto al cliente, θ = ((t2 − t1) + (t3 − t4)) / 2?
@@ -144,7 +144,7 @@ E: La correcta es la c). θ = ((160 − 100) + (162 − 130)) / 2 = (60 + 32) / 
 a) Incorrecta. 28 ms es el retardo de red (delay), no el desfase. Se calcula como (t4 − t1) − (t3 − t2) = 30 − 2.
 b) Incorrecta. Es solo el segundo sumando (t3 − t4); falta sumar el primero y dividir entre dos.
 d) Incorrecta. Es la suma sin dividir entre 2: el desfase es la media de las dos diferencias.
-Fuente: Coulouris, cap. 14.3 (NTP: desfase y retardo de un par de mensajes). Cálculo propio.
+Fuente: Coulouris, cap. 14.3 (NTP: desfase y retardo de un par de mensajes). Cálculo propio. La diapositiva 20 solo dice que NTP aplica Cristian; las fórmulas de desfase y retardo no están en las diapositivas.
 Verificación: deducida por IA
 ---
 P: Con los mismos datos de NTP (t1 = 100, t2 = 160, t3 = 162, t4 = 130, en ms), ¿cuál es el retardo (delay) de ida y vuelta de la red, δ = (t4 − t1) − (t3 − t2)?
@@ -157,7 +157,7 @@ E: La correcta es la a). Desde que el cliente envía hasta que recibe pasan t4 �
 b) Incorrecta. 30 ms es el tiempo total medido por el cliente, que incluye los 2 ms de proceso del servidor.
 c) Incorrecta. 14 ms es el retardo de un solo trayecto (la mitad del delay), no el de ida y vuelta.
 d) Incorrecta. 2 ms es lo que tarda el servidor en contestar, no la red.
-Fuente: Coulouris, cap. 14.3 (NTP). Cálculo propio.
+Fuente: Coulouris, cap. 14.3 (NTP). Cálculo propio. La diapositiva 20 solo dice que NTP aplica Cristian; las fórmulas de desfase y retardo no están en las diapositivas.
 Verificación: deducida por IA
 ---
 P: Dos relojes tienen una deriva máxima de 10⁻⁵ s/s respecto al tiempo real (cada uno puede ir un poco rápido o lento). Se quiere que el sesgo entre ambos no pase de 10 ms. Como mucho, ¿cada cuánto hay que sincronizarlos?
@@ -170,7 +170,7 @@ E: La correcta es la b). En el peor caso, un reloj se adelanta a razón de ρ y 
 a) Incorrecta. Es δ / ρ = 1000 s: se olvida de que los dos relojes pueden derivar en sentidos opuestos, lo que duplica la velocidad de separación.
 c) Incorrecta. Sincronizaría más veces de las necesarias; la cota pedida es la más larga permitida, 500 s.
 d) Incorrecta. Se pasaría muy por encima del límite: tras 5000 s el sesgo llegaría a unos 100 ms.
-Fuente: Coulouris, cap. 14.3 (intervalo de sincronización δ/2ρ). Cálculo propio.
+Fuente: Coulouris, cap. 14.3 (intervalo de sincronización δ/2ρ). Cálculo propio. Las diapositivas 16-17 dan la cota de deriva ρ, pero no la fórmula del intervalo de sincronización.
 Verificación: deducida por IA
 ---
 P: Un reloj de cuarzo tiene una deriva constante de 2 · 10⁻⁶ s/s (se adelanta 2 microsegundos cada segundo). Si no se sincroniza nunca, ¿cuánto se habrá adelantado tras un día (86 400 s)?
@@ -183,8 +183,8 @@ E: La correcta es la b). El error acumulado es la deriva por el tiempo transcurr
 a) Incorrecta. Se queda un factor 10 por debajo; saldría si la deriva fuese 2 · 10⁻⁷.
 c) Incorrecta. Se pasa un factor 10; saldría con una deriva de 2 · 10⁻⁵.
 d) Incorrecta. Es 2 microsegundos tomados como segundos: una confusión de unidades, que da una cifra imposible.
-Fuente: Coulouris, cap. 14.1 (deriva de los relojes). Cálculo propio.
-Verificación: deducida por IA
+Fuente: Tema 5 (Tiempo y estados globales), diapositivas 11 y 16 (deriva de los relojes de cuarzo, ~10⁻⁶ s/s). Cálculo propio.
+Verificación: comprobada
 ---
 P: Tres procesos ejecutan estos eventos (todos los relojes de Lamport empiezan en 0; las flechas son mensajes):
 ```
@@ -202,8 +202,8 @@ E: La correcta es la c). Reglas: en un evento local o de envío se suma 1; al re
 a) Incorrecta. Sería el valor de f; no tiene en cuenta que g y h vienen después de f en la cadena causal.
 b) Incorrecta. Es el valor de g, el evento anterior a h. Falta sumar 1 por el evento local h.
 d) Incorrecta. Ningún evento llega a 7: la cadena causal más larga hasta h es a → b → e → f → g → h, que tiene 6 eventos. Este valor cuenta uno de más.
-Fuente: Coulouris, cap. 14.4 (relojes de Lamport). Escenario propio.
-Verificación: deducida por IA
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 26 (regla del reloj de Lamport). Escenario propio.
+Verificación: comprobada
 ---
 P: En el mismo escenario (a, b, c en P1; d, e, f en P2; g, h en P3; m1 de b a e y m2 de f a g) los relojes de Lamport valen L(c) = 3 y L(f) = 4. ¿Qué se puede afirmar?
 a) c sucedió antes que f en sentido causal (c → f), porque 3 < 4.
@@ -215,8 +215,8 @@ E: La correcta es la b). El reloj de Lamport cumple «si a → b entonces L(a) <
 a) Incorrecta. Es el error típico: el contrario de la propiedad de Lamport no es cierto. Un valor menor no implica causalidad.
 c) Incorrecta. La posición en el dibujo no define el orden causal; solo cuentan los eventos del mismo proceso y los mensajes.
 d) Incorrecta. Son eventos distintos (de procesos distintos); tener valores consecutivos no significa nada.
-Fuente: Coulouris, cap. 14.4 (condición del reloj de Lamport). Escenario propio.
-Verificación: deducida por IA
+Fuente: Tema 5 (Tiempo y estados globales), diapositivas 27 y 31 (L(e) < L(e') no implica e → e'). Escenario propio.
+Verificación: comprobada
 ---
 P: En el mismo escenario con relojes vectoriales (orden de componentes: P1, P2, P3), ¿cuál es el vector del evento e (P2 recibe m1)? Recuerda que b = (2,0,0) y d = (0,1,0).
 a) (2,1,0)
@@ -228,8 +228,8 @@ E: La correcta es la b). Al recibir, se hace el máximo componente a componente 
 a) Incorrecta. Es el máximo, pero falta sumar 1 en la posición de P2 por el propio evento de recepción.
 c) Incorrecta. Usa el vector de a (1,0,0) en lugar del de b (2,0,0): el mensaje m1 lo envía b, no a.
 d) Incorrecta. Usa el vector de c (3,0,0), que es posterior al envío de m1 y por tanto no viaja en el mensaje.
-Fuente: Coulouris, cap. 14.4 (relojes vectoriales). Escenario propio.
-Verificación: deducida por IA
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 32 (regla de los relojes vectoriales). Escenario propio.
+Verificación: comprobada
 ---
 P: Con el mismo escenario (vectores: a=(1,0,0), b=(2,0,0), c=(3,0,0), d=(0,1,0), e=(2,2,0), f=(2,3,0), g=(2,3,1), h=(2,3,2)), ¿cuál de estas afirmaciones es cierta?
 a) a → d
@@ -241,8 +241,8 @@ E: La correcta es la c). V(b) = (2,0,0) es menor o igual que V(g) = (2,3,1) comp
 a) Incorrecta. a = (1,0,0) y d = (0,1,0): cada uno tiene una componente mayor que el otro, así que son concurrentes.
 b) Incorrecta. c = (3,0,0) y g = (2,3,1): c tiene más en P1 y g más en P2 y P3. Son concurrentes: c ocurre después de enviar m1 y nunca influye en nadie.
 d) Incorrecta. h = (2,3,2) es posterior a g = (2,3,1) en P3 (g → h), no al revés.
-Fuente: Coulouris, cap. 14.4 (comparación de relojes vectoriales). Escenario propio.
-Verificación: deducida por IA
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 35 (comparación de relojes vectoriales). Escenario propio.
+Verificación: comprobada
 ---
 P: Dos eventos tienen relojes vectoriales V(x) = (2,3,1) y V(y) = (2,2,4). ¿Qué relación hay entre ellos?
 a) x → y (x sucede antes que y).
@@ -254,8 +254,8 @@ E: La correcta es la c). Para que x → y haría falta que todos los componentes
 a) Incorrecta. Falla en la segunda componente: 3 > 2, así que x no puede haber ocurrido antes que y.
 b) Incorrecta. Falla en la tercera componente: 4 > 1, así que y tampoco precede a x.
 d) Incorrecta. Si fueran el mismo evento tendrían vectores iguales.
-Fuente: Coulouris, cap. 14.4 (V(a) < V(b) ⇔ a → b). Cálculo propio.
-Verificación: deducida por IA
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 35 (comparación de relojes vectoriales: concurrentes si ninguno es ≤ al otro). Cálculo propio.
+Verificación: comprobada
 ---
 P: El proceso P2 tiene el reloj vectorial (3,5,1) y recibe un mensaje que lleva el vector (4,2,2). ¿Cuál es su reloj vectorial tras la recepción? (orden de componentes: P1, P2, P3)
 a) (4,5,2)
@@ -267,8 +267,8 @@ E: La correcta es la c). Primero se hace el máximo componente a componente: má
 a) Incorrecta. Es el máximo, pero falta incrementar la posición de P2 por el evento de recepción.
 b) Incorrecta. Solo incrementa la posición propia, sin mezclar lo que sabe el emisor.
 d) Incorrecta. Suma los vectores en lugar de tomar el máximo; así el reloj crecería de forma exagerada y perdería su significado.
-Fuente: Coulouris, cap. 14.4 (regla de recepción de los relojes vectoriales). Cálculo propio.
-Verificación: deducida por IA
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 32 (regla de recepción: máximo componente a componente y +1 en la propia). Cálculo propio.
+Verificación: comprobada
 ---
 P: Para construir un orden total con relojes de Lamport se desempata por el identificador del proceso. Hay dos eventos: x con reloj 5 en el proceso P2, e y con reloj 5 en el proceso P1. ¿Cuál va primero en el orden total?
 a) x, porque P2 llegó después.
@@ -280,8 +280,8 @@ E: La correcta es la b). El orden total se define comparando primero el reloj de
 a) Incorrecta. No importa «quién llegó después»: el criterio es el identificador (menor primero), no el orden de llegada.
 c) Incorrecta. Precisamente el desempate sirve para que dos eventos con el mismo reloj queden ordenados.
 d) Incorrecta. Un orden total debe ser el mismo en todos los procesos y en todas las ejecuciones; nada se deja al azar.
-Fuente: Coulouris, cap. 14.4 (orden total con relojes de Lamport). Cálculo propio.
-Verificación: deducida por IA
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 29 (relojes lógicos totalmente ordenados: (T, i) con desempate por identificador). Cálculo propio.
+Verificación: comprobada
 ---
 P: Dos procesos: P1 ejecuta a1, a2 (envía m a P2) y a3; P2 ejecuta b1, b2 (recibe m) y b3. Un corte indica cuántos eventos de cada proceso incluye (de 0 a 3 en cada uno). ¿Cuántos cortes consistentes hay?
 a) 16
@@ -293,8 +293,8 @@ E: La correcta es la b). En total hay 4 × 4 = 16 cortes posibles (de 0 a 3 even
 a) Incorrecta. Son todos los cortes posibles, incluyendo los 4 en los que aparece la recepción de m sin su envío.
 c) Incorrecta. Resta de más: solo hay 4 cortes inconsistentes, no 6.
 d) Incorrecta. Resta la mitad de los cortes, pero solo 4 de 16 son inconsistentes.
-Fuente: Coulouris, cap. 14.5 (cortes consistentes). Cálculo propio.
-Verificación: deducida por IA
+Fuente: Tema 5 (Tiempo y estados globales), diapositivas 37-38 (corte consistente: si incluye un evento, incluye todo lo que ocurrió antes). Cálculo propio.
+Verificación: comprobada
 ---
 P: Dos procesos independientes (no se envían ningún mensaje) ejecutan 3 eventos cada uno. ¿Cuántos estados globales distintos puede haber en la retícula de estados (contando el estado inicial y el final)?
 a) 9
@@ -306,8 +306,8 @@ E: La correcta es la b). Un estado global es una pareja (eventos ya ejecutados p
 a) Incorrecta. 3 × 3 = 9 no cuenta el estado «0 eventos» de cada proceso; hay 4 posibilidades (0, 1, 2 o 3) por proceso.
 c) Incorrecta. 6 = 3 + 3 es el total de eventos, no el de estados globales.
 d) Incorrecta. No hay forma de llegar a 20 con dos procesos de 3 eventos sin mensajes; los estados forman una cuadrícula 4 × 4.
-Fuente: Coulouris, cap. 14.5 (estados globales y retícula). Cálculo propio.
-Verificación: deducida por IA
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 50 (retícula de estados globales consistentes). Cálculo propio.
+Verificación: comprobada
 ---
 P: Dos procesos P1 y P2 se pasan dinero. Al principio P1 tiene 500 y P2 tiene 300. P2 envía 30 a P1 (le quedan 270). A continuación P1 inicia un snapshot de Chandy-Lamport: anota su estado (500) y envía un marcador por el canal hacia P2. P2 recibe el marcador (primera vez), anota su estado y envía un marcador por el canal hacia P1, detrás del mensaje de 30. ¿Qué anota el snapshot para el canal de P2 a P1 y cuánto suma en total?
 a) El canal vacío; total 770.
@@ -319,8 +319,8 @@ E: La correcta es la b). P1 ya había anotado su estado (500) cuando le llega el
 a) Incorrecta. Un canal vacío haría que los 30 desaparecieran del recuento: P2 ya los había descontado y P1 todavía no los había anotado, y el total sería 770.
 c) Incorrecta. El canal sí lleva {30}, pero el total sería 830: el dinero se contaría dos veces; la suma correcta es 500 + 270 + 30 = 800.
 d) Incorrecta. Es una combinación imposible: con el canal vacío la suma sería 500 + 270 = 770, no 800. Para que el total sea 800 hacen falta los 30 que iban por el canal.
-Fuente: Coulouris, cap. 14.5 (algoritmo de Chandy y Lamport). Escenario propio.
-Verificación: deducida por IA
+Fuente: Tema 5 (Tiempo y estados globales), diapositivas 39-41 y 44-46 (algoritmo de Chandy y Lamport; el ejemplo de la diapositiva 46 es del mismo tipo). Escenario propio.
+Verificación: comprobada
 ---
 P: En un sistema de 5 procesos conectados todos con todos con canales unidireccionales, se ejecuta el algoritmo de Chandy-Lamport y todos los procesos terminan anotando su estado. ¿Cuántos mensajes marcador se envían en total?
 a) 5
@@ -332,8 +332,8 @@ E: La correcta es la c). Cada proceso, al anotar su estado, envía un marcador p
 a) Incorrecta. Sería un marcador por proceso; pero cada uno tiene que enviar uno por cada canal de salida.
 b) Incorrecta. Es N(N − 1)/2, que contaría cada pareja de procesos una sola vez; pero cada pareja tiene dos canales (uno en cada sentido).
 d) Incorrecta. N² incluiría un canal de cada proceso consigo mismo, que no existe.
-Fuente: Coulouris, cap. 14.5 (algoritmo de Chandy y Lamport). Cálculo propio.
-Verificación: deducida por IA
+Fuente: Tema 5 (Tiempo y estados globales), diapositivas 39-40 (cada proceso envía un marcador por cada canal de salida; con N procesos y canales entre todos, N·(N−1)). Cálculo propio.
+Verificación: comprobada
 ---
 P: ¿Por qué el algoritmo de Chandy-Lamport necesita canales FIFO (los mensajes llegan en el orden en que se enviaron)?
 a) Para que el marcador separe sin dudas los mensajes enviados antes de anotar el estado de los enviados después.
@@ -345,8 +345,8 @@ E: La correcta es la a). El marcador se envía por el canal justo después de an
 b) Incorrecta. FIFO habla del orden, no de la fiabilidad; el algoritmo supone además que los canales no pierden mensajes, pero es otra condición.
 c) Incorrecta. Los procesos anotan su estado en momentos distintos, cuando les llega el primer marcador; no hace falta (ni se puede) sincronizarlos.
 d) Incorrecta. Los marcadores son la base del algoritmo; FIFO es lo que les da sentido.
-Fuente: Coulouris, cap. 14.5 (algoritmo de Chandy y Lamport, supuestos).
-Verificación: deducida por IA
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 39 (canales FIFO y marcadores en el algoritmo de Chandy y Lamport).
+Verificación: comprobada
 ---
 P: Dos procesos independientes ejecutan un evento cada uno (P1: x; P2: y), así que la retícula tiene los estados S00, S10 (solo x ejecutado), S01 (solo y ejecutado) y S11. El predicado φ solo es cierto en S10. ¿Qué valen «posiblemente(φ)» y «definitivamente(φ)»?
 a) (falso, falso)
@@ -358,8 +358,8 @@ E: La correcta es la c). «Posiblemente(φ)» es cierto si existe alguna ejecuci
 a) Incorrecta. Existe un camino que pasa por S10, luego «posiblemente» sí es cierto.
 b) Incorrecta. Si «definitivamente» fuera cierto, «posiblemente» también lo sería (si todas las ejecuciones lo cumplen, alguna lo cumple). Es una combinación imposible.
 d) Incorrecta. «Definitivamente» no se cumple, porque hay una ejecución que evita S10 pasando por S01.
-Fuente: Coulouris, cap. 14.5 (predicados posiblemente y definitivamente).
-Verificación: deducida por IA
+Fuente: Tema 5 (Tiempo y estados globales), diapositivas 50-52 (retícula y algoritmo de Marzullo y Neiger: posiblemente / definitivamente).
+Verificación: comprobada
 
 % ======================================================================
 % COORDINACIÓN Y ACUERDO
@@ -409,8 +409,8 @@ E: La correcta es la b). El proceso que quiere entrar envía una sola petición 
 a) Incorrecta. Serían solo las 6 respuestas; falta contar el mensaje de petición por multicast.
 c) Incorrecta. Es 2(N − 1) = 12, que es el coste sin multicast por hardware (6 peticiones separadas y 6 respuestas).
 d) Incorrecta. 14 = 2N; no sale de ningún caso de este algoritmo.
-Fuente: Coulouris, cap. 15.2 (algoritmo de Ricart y Agrawala, N mensajes con multicast). Cálculo propio.
-Verificación: deducida por IA
+Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 23 (Ricart y Agrawala: con multicast entrar cuesta N mensajes, 1 petición y N−1 respuestas). Cálculo propio.
+Verificación: comprobada
 ---
 P: Ricart y Agrawala con tres procesos. P1 y P2 quieren entrar a la vez y están en estado WANTED, con marcas de tiempo (T=8, P1) y (T=5, P2). P3 está en RELEASED. ¿Qué ocurre?
 a) P1 entra primero, porque su identificador es menor.
@@ -422,8 +422,8 @@ E: La correcta es la b). Cuando un proceso en WANTED recibe una petición, compa
 a) Incorrecta. El identificador solo se usa para desempatar cuando las marcas de tiempo son iguales; aquí 5 < 8 decide.
 c) Incorrecta. Eso rompería la exclusión mutua (seguridad). P2 retiene su respuesta a P1 mientras tenga la prioridad.
 d) Incorrecta. No hay interbloqueo: justo la comparación de marcas hace que uno de los dos (el de la petición más antigua) pueda avanzar.
-Fuente: Coulouris, cap. 15.2 (algoritmo de Ricart y Agrawala). Escenario propio.
-Verificación: deducida por IA
+Fuente: Tema 6 (Coordinación y acuerdo), diapositivas 15-22 (Ricart y Agrawala: se pospone la respuesta si se está WANTED con marca menor). Escenario propio.
+Verificación: comprobada
 ---
 P: Exclusión mutua en anillo con 6 procesos (P1→P2→P3→P4→P5→P6→P1). El testigo está en P4 (que no lo necesita) y P2 quiere entrar en la sección crítica. ¿Cuántos mensajes de testigo se envían hasta que P2 lo recibe?
 a) 2
@@ -435,8 +435,8 @@ E: La correcta es la c). El testigo solo circula en un sentido: P4 → P5 → P6
 a) Incorrecta. Serían los envíos si fuese en sentido contrario (P4 → P3 → P2); pero el anillo solo va en un sentido.
 b) Incorrecta. Se queda un salto corto: de P4 a P2 siguiendo el sentido del anillo hay 4 saltos.
 d) Incorrecta. Es dar una vuelta completa (N); el testigo se detiene en P2 antes de completarla.
-Fuente: Coulouris, cap. 15.2 (exclusión mutua en anillo). Escenario propio.
-Verificación: deducida por IA
+Fuente: Tema 6 (Coordinación y acuerdo), diapositivas 11-13 (anillo con testigo; entrar cuesta entre 0 y n mensajes). Escenario propio.
+Verificación: comprobada
 ---
 P: En un sistema de 16 procesos, el algoritmo de Maekawa usa subconjuntos de votación de tamaño √N. Sin contención, ¿cuántos mensajes se necesitan en total para entrar y salir de la sección crítica (3 · √N)?
 a) 12
@@ -448,21 +448,21 @@ E: La correcta es la a). √16 = 4. Con subconjuntos de tamaño 4, el proceso en
 b) Incorrecta. Es N − 1 = 15, el número de procesos a los que habría que preguntar sin usar subconjuntos.
 c) Incorrecta. Es 2(N − 1) = 30, el coste de entrada de Ricart y Agrawala sin multicast; Maekawa lo reduce.
 d) Incorrecta. 48 = 3N; no tiene nada que ver con el tamaño del subconjunto.
-Fuente: Coulouris, cap. 15.2 (algoritmo de Maekawa). Cálculo propio.
-Verificación: deducida por IA
+Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 28 (Maekawa: 2√N para entrar y √N para salir, 3√N en total). Cálculo propio.
+Verificación: comprobada
 ---
-P: Algoritmo del abusón (Bully) con 5 procesos P1..P5 (gana el identificador mayor). P5, el coordinador, ha caído. P2 es el primero que lo detecta e inicia una elección. Cada proceso vivo inicia su propia elección solo una vez, los mensajes enviados al proceso caído también se cuentan, y se cuentan las respuestas OK y el mensaje final de coordinador. ¿Cuántos mensajes se envían en total?
+P: Algoritmo del abusón (Bully) con 5 procesos P1..P5 (gana el identificador mayor). P5, el coordinador, ha caído. P2 es el primero que lo detecta e inicia una elección. Cada proceso vivo inicia su propia elección solo una vez, los mensajes enviados al proceso caído también se cuentan, y se cuentan las respuestas (mensajes «answer») y el mensaje final de coordinador. ¿Cuántos mensajes se envían en total?
 a) 7
 b) 9
 c) 12
 d) 15
 R: c
-E: La correcta es la c). P2 envía ELECCIÓN a P3, P4 y P5 (3). P3 y P4 contestan OK (2) y cada uno inicia su propia elección: P3 envía a P4 y P5 (2) y P4 le contesta OK (1); P4 envía a P5 (1) y nadie le contesta. P4 gana y envía COORDINADOR a P1, P2 y P3 (3). Total: 3 + 2 + 2 + 1 + 1 + 3 = 12.
+E: La correcta es la c). P2 envía ELECCIÓN a P3, P4 y P5 (3). P3 y P4 contestan con un answer (2) y cada uno inicia su propia elección: P3 envía a P4 y P5 (2) y P4 le contesta con un answer (1); P4 envía a P5 (1) y nadie le contesta. P4 gana y envía COORDINADOR a P1, P2 y P3 (3). Total: 3 + 2 + 2 + 1 + 1 + 3 = 12.
 a) Incorrecta. Cuenta solo una parte de los mensajes (por ejemplo, olvida las elecciones que inician P3 y P4 al recibir la de P2).
-b) Incorrecta. No encaja con ningún orden de los mensajes: faltan mensajes de elecciones o respuestas OK.
+b) Incorrecta. No encaja con ningún orden de los mensajes: faltan mensajes de elecciones o respuestas (answer).
 d) Incorrecta. Se pasa: cuenta de más (por ejemplo, haría que P4 enviase la elección dos veces, cuando cada proceso solo la inicia una vez).
-Fuente: Coulouris, cap. 15.3 (algoritmo del abusón). Cálculo propio.
-Verificación: deducida por IA
+Fuente: Tema 6 (Coordinación y acuerdo), diapositivas 46-47 (Bully: mensajes election, answer y coordinator). El recuento sigue las reglas indicadas en el enunciado. Cálculo propio.
+Verificación: comprobada
 ---
 P: Mismo sistema (Bully, 5 procesos, P5 caído), pero ahora el primero en detectar el fallo es P4, el vivo con mayor identificador. ¿Cuántos mensajes se envían hasta que todos conocen al coordinador (contando el mensaje a P5, que no responde)?
 a) 2
@@ -474,21 +474,21 @@ E: La correcta es la b). P4 envía ELECCIÓN solo a los procesos con identificad
 a) Incorrecta. Se olvidaría de que hay que avisar de que P4 es el nuevo coordinador a los tres procesos con identificador menor.
 c) Incorrecta. Contaría los mensajes de una elección más larga, como si P4 recibiese mensajes de otros procesos; en este caso nadie más inicia elección.
 d) Incorrecta. Es el peor caso (el de la pregunta anterior, cuando la elección la empieza P2).
-Fuente: Coulouris, cap. 15.3 (algoritmo del abusón, mejor caso). Cálculo propio.
-Verificación: deducida por IA
+Fuente: Tema 6 (Coordinación y acuerdo), diapositivas 46-47 (Bully: mensajes election, answer y coordinator). Cálculo propio.
+Verificación: comprobada
 ---
 P: En el algoritmo del abusón, el antiguo coordinador P5 (el de mayor identificador) se recupera y se reincorpora al sistema, que ya tenía un nuevo coordinador (P4). ¿Qué ocurre?
 a) Nada: P4 sigue siendo coordinador mientras no falle.
-b) P5 inicia una elección, no recibe ningún OK (nadie tiene identificador mayor) y se proclama coordinador, sustituyendo a P4.
+b) P5 comprueba que nadie tiene un identificador mayor (si inicia una elección, nadie le contesta) y se proclama coordinador, sustituyendo a P4.
 c) P4 expulsa a P5 del sistema.
 d) Todos los procesos deben reiniciar para elegir a un nuevo coordinador.
 R: b
-E: La correcta es la b). En el algoritmo del abusón siempre gana el proceso vivo con mayor identificador. Un proceso que se recupera inicia una elección; al ser el mayor, no le contesta nadie, y se proclama coordinador enviando el mensaje COORDINADOR a todos. De ahí el nombre «abusón» (bully): el mayor siempre se impone.
+E: La correcta es la b). En el algoritmo del abusón siempre gana el proceso vivo con mayor identificador. Según las diapositivas, el proceso que sabe que tiene el identificador mayor envía directamente el mensaje de coordinador a todos los procesos con identificador menor; si en su lugar inicia una elección, nadie le contesta (no hay mayores) y llega al mismo resultado. De ahí el nombre «abusón» (bully): el mayor siempre se impone.
 a) Incorrecta. Eso ocurriría en otros algoritmos, pero en este el proceso de mayor identificador recupera el puesto en cuanto vuelve.
 c) Incorrecta. Ningún proceso expulsa a otro; el mensaje que se envía es de elección, no de expulsión.
 d) Incorrecta. No hace falta reiniciar nada: basta con una elección.
-Fuente: Coulouris, cap. 15.3 (algoritmo del abusón).
-Verificación: deducida por IA
+Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 47 (el proceso que sabe que tiene el identificador mayor envía coordinator a todos los menores).
+Verificación: comprobada
 ---
 P: Elección en anillo de Chang y Roberts con 5 procesos. La elección la inicia justo el proceso con el identificador mayor. ¿Cuántos mensajes se envían en total hasta que todos conocen al coordinador (mejor caso)?
 a) 5
@@ -500,8 +500,8 @@ E: La correcta es la b). El mensaje de elección del proceso mayor da la vuelta 
 a) Incorrecta. Es solo la primera vuelta (la elección); falta la vuelta del mensaje que anuncia al coordinador.
 c) Incorrecta. Es 3N − 1 = 14, el peor caso (cuando el que inicia la elección es el siguiente al mayor en el anillo).
 d) Incorrecta. 3N = 15 no corresponde a ningún caso; el peor caso es 3N − 1.
-Fuente: Coulouris, cap. 15.3 (elección en anillo, mejor caso 2N y peor caso 3N − 1). Cálculo propio.
-Verificación: deducida por IA
+Fuente: Tema 6 (Coordinación y acuerdo), diapositivas 31 y 45 (Chang y Roberts: peor caso 3n−1 = n−1 + n + n; mejor caso, quien inicia es el mayor: 2n). Cálculo propio.
+Verificación: comprobada
 ---
 P: En un grupo de multidifusión, P1 envía m1 y luego m2. P2 recibe m1 y, ya entregado m1, envía m3. P3 entrega los mensajes en este orden: m3, m1, m2. ¿Qué ordenación incumple?
 a) FIFO y causal.
@@ -513,8 +513,8 @@ E: La correcta es la b). FIFO exige que los mensajes del mismo emisor se entregu
 a) Incorrecta. FIFO no se incumple: m1 llega antes que m2, como los mandó P1. El mensaje m3 es de otro emisor y FIFO no lo ordena respecto a los de P1.
 c) Incorrecta. Es justo al revés: FIFO se cumple y la causal no.
 d) Incorrecta. La causal sí se incumple, porque m3 depende causalmente de m1 y se entrega antes.
-Fuente: Coulouris, cap. 15.4 (ordenación FIFO, causal y total en multidifusión). Escenario propio.
-Verificación: deducida por IA
+Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 65 (ordenación FIFO, causal y total en multidifusión). Escenario propio.
+Verificación: comprobada
 ---
 P: P1 envía a un grupo m1 y después m2. Todos los procesos del grupo entregan primero m2 y luego m1. ¿Qué ordenación cumple esta entrega?
 a) Total, pero no FIFO.
@@ -526,8 +526,8 @@ E: La correcta es la a). La ordenación total solo pide que todos los procesos e
 b) Incorrecta. Al revés: no cumple FIFO (m2 se entrega antes que m1) y sí cumple la total (todos coinciden).
 c) Incorrecta. No es FIFO: se invierte el orden de dos mensajes del mismo emisor.
 d) Incorrecta. La ordenación total sí se cumple, porque todos entregan en el mismo orden.
-Fuente: Coulouris, cap. 15.4 (ordenación total frente a FIFO).
-Verificación: deducida por IA
+Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 65 (ordenación total frente a FIFO).
+Verificación: comprobada
 ---
 P: En una multidifusión fiable, ¿cómo se llama la propiedad que dice «si un proceso correcto entrega el mensaje m, entonces todos los procesos correctos del grupo acaban entregando m»?
 a) Integridad.
@@ -539,8 +539,8 @@ E: La correcta es la c). El acuerdo (agreement) es esa propiedad: todos los proc
 a) Incorrecta. La integridad dice que un proceso correcto entrega un mensaje como máximo una vez y que ese mensaje fue enviado de verdad por alguien.
 b) Incorrecta. La validez dice que, si un proceso correcto envía un mensaje, acaba entregándoselo a sí mismo.
 d) Incorrecta. La ordenación total es otra propiedad (el orden de entrega es el mismo en todos), no la de «todos entregan lo mismo».
-Fuente: Coulouris, cap. 15.4 (multidifusión fiable: integridad, validez y acuerdo).
-Verificación: deducida por IA
+Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 61 (multidifusión fiable: integridad, validez, acuerdo y acuerdo uniforme).
+Verificación: comprobada
 ---
 P: En un sistema síncrono pueden fallar por parada (crash) hasta f = 2 procesos. ¿Cuántas rondas necesita como mínimo el algoritmo de consenso con difusión repetida?
 a) 2
@@ -552,7 +552,7 @@ E: La correcta es la b). El algoritmo de consenso síncrono con f fallos por par
 a) Incorrecta. Con solo f rondas podría fallar un proceso en cada una de ellas y quedar sin una ronda «limpia».
 c) Incorrecta. 4 rondas serían f + 2; más de lo necesario.
 d) Incorrecta. 6 = 3f; es una cifra del problema bizantino (N ≥ 3f + 1 procesos), no de las rondas del consenso con paradas.
-Fuente: Coulouris, cap. 15.5 (consenso en sistemas síncronos: f + 1 rondas).
+Fuente: Coulouris, cap. 15.5 (consenso en sistemas síncronos: f + 1 rondas). No aparece en las diapositivas del Tema 6.
 Verificación: deducida por IA
 ---
 P: Un sistema tiene 10 procesos y puede haber procesos bizantinos (que mienten o se comportan de forma arbitraria). ¿Cuántos procesos bizantinos como máximo puede tolerar un acuerdo en un sistema síncrono (N ≥ 3f + 1)?
@@ -565,7 +565,7 @@ E: La correcta es la b). La condición es N ≥ 3f + 1. Con f = 3 hacen falta 3 
 a) Incorrecta. Con 10 procesos se aguanta más de 2 bizantinos (con 2 bastarían 7).
 c) Incorrecta. f = 4 necesita N ≥ 13; con 10 procesos no se puede.
 d) Incorrecta. Es N/2, que sería la tolerancia en un caso con otras hipótesis (como los fallos por parada con mayoría); con bizantinos el límite es un tercio.
-Fuente: Coulouris, cap. 15.5 (generales bizantinos, N ≥ 3f + 1).
+Fuente: Coulouris, cap. 15.5 (generales bizantinos, N ≥ 3f + 1). Las diapositivas 69-78 resuelven 4 generales con 1 traidor, pero no enuncian N ≥ 3f + 1.
 Verificación: deducida por IA
 ---
 P: Hay tres generales (un comandante y dos tenientes) y uno de ellos puede ser traidor. En un sistema síncrono con mensajes orales (sin firmas), ¿se puede garantizar el acuerdo?
@@ -578,7 +578,7 @@ E: La correcta es la b). El resultado de Pease, Shostak y Lamport dice que sin f
 a) Incorrecta. Repetir el mensaje no ayuda: el traidor puede mentir igual en cada repetición.
 c) Incorrecta. No basta con que N sea mayor que f: el requisito es N ≥ 3f + 1.
 d) Incorrecta. El problema no es el retardo (el sistema ya es síncrono), sino que no se puede saber quién miente.
-Fuente: Coulouris, cap. 15.5 (generales bizantinos; imposibilidad con N ≤ 3f).
+Fuente: Coulouris, cap. 15.5 (generales bizantinos; imposibilidad con N ≤ 3f). Las diapositivas 69-78 resuelven 4 generales con 1 traidor, pero no tratan el caso de 3.
 Verificación: deducida por IA
 ---
 P: En Paxos con 5 aceptadores (acceptors), ¿cuántos de ellos deben responder para que un proponente consiga un quórum, y cuántos fallos por parada tolera el sistema?
@@ -739,8 +739,8 @@ E: La correcta es la b). Con N = 6: W debe ser mayor que 3 (W ≥ 4) y R + W deb
 a) Incorrecta. W = 3 no es mayor que N/2 = 3, y R + W = 6 no es mayor que 6. Incumple las dos condiciones.
 c) Incorrecta. W = 4 sí cumple la primera, pero R + W = 6 no es mayor que 6: una lectura podría no tocar ninguna réplica con la última escritura.
 d) Incorrecta. R + W = 7 > 6 se cumple, pero W = 2 no es mayor que 3: dos escrituras podrían ir a grupos de réplicas distintos y no verse entre sí.
-Fuente: Coulouris, cap. 18 (replicación basada en quórums). Cálculo propio.
-Verificación: deducida por IA
+Fuente: Tema 7 (Replicación), diapositivas 39 y 41 (quórums: W > N/2 y R + W > N). Cálculo propio.
+Verificación: comprobada
 ---
 P: Con N = 5 réplicas y un quórum de lectura R = 3 y de escritura W = 3, ¿cuántas réplicas pueden estar caídas para que sigan siendo posibles tanto las lecturas como las escrituras?
 a) 1
@@ -752,8 +752,8 @@ E: La correcta es la b). Con N − 2 = 3 réplicas vivas todavía se puede reuni
 a) Incorrecta. Aguanta más: con 2 caídas todavía quedan 3 réplicas vivas, justo las del quórum.
 c) Incorrecta. Con 3 caídas solo hay 2 vivas, que no llegan al quórum de 3.
 d) Incorrecta. Con 4 caídas solo queda una réplica viva; no se pueden leer ni escribir quórums de 3.
-Fuente: Coulouris, cap. 18 (quórums y tolerancia a fallos). Cálculo propio.
-Verificación: deducida por IA
+Fuente: Tema 7 (Replicación), diapositiva 39 (quórums: W > N/2 y R + W > N). Cálculo propio.
+Verificación: comprobada
 ---
 P: Un sistema con N = 5 réplicas usa W = 4 y R = 2 (R + W = 6 > 5 y W > N/2). Caen 2 réplicas. ¿Qué pasa?
 a) Se pueden leer y escribir con normalidad.
@@ -765,8 +765,8 @@ E: La correcta es la b). Quedan 3 réplicas vivas. Para escribir hacen falta W =
 a) Incorrecta. Con solo 3 vivas no se alcanza el quórum de escritura de 4.
 c) Incorrecta. Es al revés: el quórum de lectura es el pequeño (2) y el de escritura el grande (4).
 d) Incorrecta. La lectura sí puede completarse con 2 de las 3 réplicas vivas.
-Fuente: Coulouris, cap. 18 (quórums). Cálculo propio.
-Verificación: deducida por IA
+Fuente: Tema 7 (Replicación), diapositiva 39 (quórums: W > N/2 y R + W > N). Cálculo propio.
+Verificación: comprobada
 ---
 P: Con N = 3 réplicas y quórums R = 1 y W = 1, ¿por qué se pueden obtener lecturas obsoletas?
 a) Porque R + W = 2 no supera a N = 3: el quórum de lectura puede no incluir ninguna réplica que tenga la última escritura.
@@ -778,8 +778,8 @@ E: La correcta es la a). Para asegurar que toda lectura ve la última escritura 
 b) Incorrecta. W = 1 no es mayor que N/2 = 1,5; de hecho esa condición tampoco se cumple, y por eso dos escrituras pueden no verse entre sí.
 c) Incorrecta. El origen de los datos (disco o memoria) no es la causa; es la falta de solape entre quórums.
 d) Incorrecta. El cliente no tiene por qué leer de la réplica en la que escribió; con R = 1 se elige una réplica cualquiera.
-Fuente: Coulouris, cap. 18 (quórums). Cálculo propio.
-Verificación: deducida por IA
+Fuente: Tema 7 (Replicación), diapositiva 41 (R = 1 y W = 1: consistencia eventual, lecturas obsoletas) y 39 (R + W > N).
+Verificación: comprobada
 ---
 P: Se usa ROWA (Read One, Write All) con 5 réplicas: se lee de una y se escribe en las 5. ¿Cuál es su principal inconveniente?
 a) Las lecturas son lentas porque hay que consultar las 5 réplicas.
@@ -804,8 +804,8 @@ E: La correcta es la b). En un sistema con quórums la lectura consulta a R rép
 a) Incorrecta. El orden de respuesta no importa; se compara la versión de los datos, no quién responde último.
 c) Incorrecta. Que no coincidan es normal y se resuelve eligiendo la versión mayor; no es un error.
 d) Incorrecta. No se vota por mayoría de réplicas sino por la versión más reciente; además, de las 3 réplicas, 2 tienen la versión 5.
-Fuente: Coulouris, cap. 18 (lectura con quórum y versiones). Cálculo propio.
-Verificación: deducida por IA
+Fuente: Tema 7 (Replicación), diapositiva 39 (todo quórum de lectura y de escritura contiene al menos una réplica actualizada). Cálculo propio.
+Verificación: comprobada
 ---
 P: ¿Qué requisito principal tiene la replicación activa (máquina de estados replicada), en la que todas las réplicas ejecutan todas las peticiones?
 a) Que las operaciones sean deterministas y todas las réplicas las reciban en el mismo orden.
@@ -817,7 +817,7 @@ E: La correcta es la a). En la replicación activa todas las réplicas arrancan 
 b) Incorrecta. Eso describe la replicación pasiva (primario y respaldos): solo el primario ejecuta y los respaldos reciben el estado.
 c) Incorrecta. Los relojes físicos no sirven para ordenar las peticiones; se usa un orden total en la entrega.
 d) Incorrecta. Al contrario: el cliente envía la petición a todas las réplicas (o a un sistema que la difunde a todas).
-Fuente: Coulouris, cap. 18.3 (replicación activa y pasiva).
+Fuente: Coulouris, cap. 18.3 (replicación activa y pasiva). Ojo: en las diapositivas del Tema 7 (diap. 12 y 19) «activa» se usa en sentido más amplio (réplicas activas, varios escritores); aquí se pide la definición clásica de máquina de estados.
 Verificación: deducida por IA
 ---
 P: Se tiene este historial de operaciones sobre una variable x (inicialmente vacía). P1 escribe x = 1. P2 lee x = 1 y después escribe x = 2. P3 lee x = 2 y después lee x = 1.
@@ -836,8 +836,8 @@ E: La correcta es la b). La consistencia causal exige que las escrituras relacio
 a) Incorrecta. Que sean procesos distintos no las hace independientes: la lectura de P2 las relaciona.
 c) Incorrecta. Leer valores que existen no basta; hay que respetar el orden de las escrituras relacionadas.
 d) Incorrecta. No hay ninguna restricción entre cuándo leen P2 y P3; el fallo está en el orden en que P3 ve las dos escrituras.
-Fuente: Tanenbaum y van Steen, «Distributed Systems», cap. 7 (consistencia causal). Escenario propio.
-Verificación: deducida por IA
+Fuente: Tema 7 (Replicación), diapositiva 28 (consistencia causal: las escrituras relacionadas causalmente se ven en el mismo orden). Escenario propio.
+Verificación: comprobada
 ---
 P: Historial sobre x: P1 escribe W(x)1 y P2 escribe W(x)2 (independientes, sin leer nada antes). P3 lee x = 1 y luego x = 2. P4 lee x = 2 y luego x = 1.
 ```
@@ -856,21 +856,21 @@ E: La correcta es la a). W(x)1 y W(x)2 son concurrentes (nadie leyó una antes d
 b) Incorrecta. La secuencial es más fuerte que la causal: lo que cumple la secuencial cumple también la causal; no puede ser al revés.
 c) Incorrecta. La causal sí se cumple, porque las escrituras no están relacionadas.
 d) Incorrecta. La secuencial se incumple porque P3 y P4 ven las dos escrituras en órdenes distintos.
-Fuente: Tanenbaum y van Steen, «Distributed Systems», cap. 7 (consistencia secuencial y causal). Escenario propio.
-Verificación: deducida por IA
+Fuente: Tema 7 (Replicación), diapositivas 27-28 (consistencia secuencial y causal). Escenario propio.
+Verificación: comprobada
 ---
 P: P1 escribe x = 1 y termina la escritura en el instante 1 (tiempo real). P2 lee x en el instante 2 y obtiene 0; en el instante 3 vuelve a leer y obtiene 1. ¿Qué consistencia cumple?
-a) Cumple la consistencia secuencial pero no la estricta.
-b) Cumple la estricta pero no la secuencial.
+a) Cumple la consistencia secuencial pero no la fuerte (linealizabilidad).
+b) Cumple la fuerte (linealizabilidad) pero no la secuencial.
 c) No cumple ninguna de las dos.
 d) Cumple las dos.
 R: a
-E: La correcta es la a). La consistencia estricta exige que cualquier lectura devuelva el valor de la escritura más reciente en tiempo real; en el instante 2 la escritura ya había terminado, así que debía leerse 1, no 0. Se incumple. La secuencial solo exige un orden global que respete el orden de cada proceso: R(x)0, W(x)1, R(x)1 sirve (P2 lee 0 y luego 1; P1 escribe una vez). Se cumple.
-b) Incorrecta. Al revés: la estricta es la más fuerte y es la que se incumple.
+E: La correcta es la a). La consistencia fuerte (linealizabilidad) exige que las operaciones parezcan atómicas y respeten el orden del tiempo real: en el instante 2 la escritura ya había terminado, así que la lectura debía devolver 1, no 0. Se incumple. La secuencial solo exige un orden global que respete el orden de cada proceso: R(x)0, W(x)1, R(x)1 sirve (P2 lee 0 y luego 1; P1 escribe una vez). Se cumple.
+b) Incorrecta. Al revés: la fuerte es la más exigente y es la que se incumple.
 c) Incorrecta. La secuencial sí se cumple, porque existe un orden válido aunque no coincida con el tiempo real.
-d) Incorrecta. La estricta no se cumple: la segunda lectura devuelve 0 cuando la escritura ya había acabado.
-Fuente: Tanenbaum y van Steen, «Distributed Systems», cap. 7 (consistencia estricta y secuencial). Escenario propio.
-Verificación: deducida por IA
+d) Incorrecta. La fuerte no se cumple: la primera lectura devuelve 0 cuando la escritura ya había acabado.
+Fuente: Tema 7 (Replicación), diapositivas 26-27 (consistencia fuerte o linealizabilidad: respeta el orden en tiempo real; secuencial: orden global que respeta el de cada proceso). Escenario propio.
+Verificación: comprobada
 ---
 P: Un usuario cambia su foto de perfil y, al recargar la página justo después, ve la foto antigua porque la lectura la atendió otra réplica aún sin actualizar. ¿Qué garantía del cliente se ha incumplido?
 a) Lecturas monótonas (monotonic reads).
@@ -882,8 +882,8 @@ E: La correcta es la c). «Read your writes» garantiza que, después de que un 
 a) Incorrecta. Lecturas monótonas garantiza que, si un cliente ya leyó un valor, no vea después uno más antiguo en lecturas posteriores; aquí no hay una lectura previa que se retroceda.
 b) Incorrecta. Escrituras monótonas habla del orden en que se aplican las escrituras del mismo cliente, no de lo que se lee tras escribir.
 d) Incorrecta. Esa garantía asegura que una escritura se aplique después de las escrituras que el cliente había leído; aquí no se trata de eso.
-Fuente: Tanenbaum y van Steen, «Distributed Systems», cap. 7 (consistencia centrada en el cliente).
-Verificación: deducida por IA
+Fuente: Tema 7 (Replicación), diapositivas 31-32 (garantías de sesión: leer lo que se ha escrito).
+Verificación: comprobada
 ---
 P: Un cliente envía dos actualizaciones seguidas: primero «saldo = 100» y después «saldo = 150». Una réplica aplica la segunda y luego la primera, y se queda con 100. ¿Qué garantía del cliente se incumple?
 a) Escrituras monótonas (monotonic writes).
@@ -895,8 +895,8 @@ E: La correcta es la a). Escrituras monótonas garantiza que las escrituras de u
 b) Incorrecta. Es una garantía sobre lecturas; el problema aquí es el orden de aplicación de las escrituras.
 c) Incorrecta. «Read your writes» habla de lo que el cliente ve al leer después de escribir, no del orden en que se aplican sus escrituras en la réplica.
 d) Incorrecta. No es normal ni aceptable: las escrituras de un mismo cliente deben aplicarse en su orden, y la garantía de escrituras monótonas existe justo para exigirlo.
-Fuente: Tanenbaum y van Steen, «Distributed Systems», cap. 7 (escrituras monótonas).
-Verificación: deducida por IA
+Fuente: Tema 7 (Replicación), diapositiva 34 (escrituras monótonas).
+Verificación: comprobada
 ---
 P: En un foro replicado, Ana escribe un mensaje y Beto, que lo ha leído, responde. Una réplica muestra la respuesta de Beto sin el mensaje de Ana. ¿Qué garantía se rompe?
 a) Escrituras monótonas.
@@ -908,8 +908,8 @@ E: La correcta es la b). «Writes follow reads» asegura que una escritura hecha
 a) Incorrecta. Escrituras monótonas afecta a las escrituras de un mismo cliente entre sí; Ana y Beto son clientes distintos.
 c) Incorrecta. Lecturas monótonas habla de no ver versiones más viejas en lecturas sucesivas de un mismo cliente.
 d) Incorrecta. «Read your writes» se refiere a que un cliente vea sus propias escrituras; no a que se vea el mensaje al que responde otra persona.
-Fuente: Tanenbaum y van Steen, «Distributed Systems», cap. 7 (writes follow reads).
-Verificación: deducida por IA
+Fuente: Tema 7 (Replicación), diapositiva 35 (las escrituras siguen a las lecturas).
+Verificación: comprobada
 ---
 P: Un sistema replicado resuelve los conflictos con «gana la última escritura» (last write wins) según la hora de cada cliente. El cliente A escribe primero (en tiempo real), pero su reloj va adelantado y estampa la hora 100. Después escribe el cliente B, cuyo reloj va atrasado y estampa 90. ¿Qué valor se conserva?
 a) El de B, que fue el último en tiempo real.
@@ -947,8 +947,8 @@ E: La correcta es la c). El teorema CAP dice que, cuando hay una partición, hay
 a) Incorrecta. La partición ya existe; la tolerancia a particiones se mantiene porque el sistema sigue funcionando a pesar de ella.
 b) Incorrecta. La disponibilidad se mantiene: ambos centros responden.
 d) Incorrecta. El teorema afirma precisamente que, en presencia de una partición, no se pueden tener a la vez consistencia y disponibilidad.
-Fuente: Gilbert y Lynch, «Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services» (2002).
-Verificación: deducida por IA
+Fuente: Tema 7 (Replicación), diapositivas 21-23 (teorema CAP: C, A y P; en una partición hay que elegir entre C y A).
+Verificación: comprobada
 ---
 P: Un líder con 2 seguidores replica una escritura. El seguidor 1 confirma en 10 ms y el seguidor 2 en 80 ms. ¿Cuánto espera el líder antes de responder al cliente si espera la confirmación de la mayoría (él mismo y un seguidor), frente a si espera a todos (replicación síncrona)?
 a) Mayoría: 10 ms; todos: 80 ms.
@@ -1012,5 +1012,5 @@ E: La correcta es la a). Con replicación asíncrona, el líder confirma la escr
 b) Incorrecta. Eso sería la replicación síncrona: el líder esperaría a los seguidores antes de contestar. Aquí es asíncrona, por lo que no espera.
 c) Incorrecta. La escritura no se pierde, solo se retrasa en llegar al seguidor (aunque podría perderse si el líder cae antes de replicarla).
 d) Incorrecta. Los seguidores atienden lecturas normalmente, aunque con datos algo atrasados.
-Fuente: Coulouris, cap. 18 (replicación y consistencia); apuntes de replicación del Tema 7.
-Verificación: deducida por IA
+Fuente: Tema 7 (Replicación), diapositivas 15 y 20 (replicación asíncrona: latencia baja, consistencia débil, ventana de inconsistencia y lecturas obsoletas).
+Verificación: comprobada
