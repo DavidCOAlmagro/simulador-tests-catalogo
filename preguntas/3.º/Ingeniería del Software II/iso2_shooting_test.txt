@@ -1,0 +1,1967 @@
+% Banco de ISO II - Shooting Test (150 preguntas del grupo A01, curso 26/27).
+% Formato compatible con simulador-tests-catalogo (UTF-8, explicaciones en español).
+
+@titulo: ISO II - Shooting Test (L1.1 a L4.1)
+@tiempo: 45
+@penalizacion: 3
+@preguntas: 50
+
+T: Tema 1.1 - Software Process y Era de la IA
+---
+P: [A01-L11-Q01] What is the difference between price and cost?
+a) Cost is how much a company spends to produce a product (not including labour costs, hardware...) and price is what is charged to the vendor.
+b) There is no difference.
+c) Cost is how much a company spends to produce a product (including labour costs, hardware...) and price is what is charged to the client.
+d) Cost is how much a company spends to produce a product (not including labour costs, hardware...) and price is what is charged to the client.
+R: c
+E: La correcta es la c). El coste (cost) es todo lo que gasta la empresa para fabricar el producto (sueldos, hardware, licencias, etc.), mientras que el precio (price) es lo que se cobra finalmente al cliente.
+a) Incorrecta. El coste sí incluye mano de obra y hardware, y el precio se cobra al cliente, no al proveedor (vendor).
+b) Incorrecta. Son conceptos distintos: uno mide el gasto interno de producción y el otro el importe de venta al cliente.
+d) Incorrecta. Excluye erróneamente los costes de mano de obra y hardware, que forman parte esencial del coste real.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes (conceptos de proceso productivo y costes).
+Verificación: comprobada
+---
+P: [A01-L11-Q02] What is the difference between SE4AI and AI4SE?
+a) There is no difference.
+b) SE4AI is ISO exclusive, while AI4SE is GitHub exclusive.
+c) SE4AI applies AI to improve software engineering, while AI4SE applies Software Engineering to develop quality AI.
+d) SE4AI applies Software Engineering to develop quality AI, while AI4SE applies AI to improve software engineering.
+R: d
+E: La correcta es la d). SE4AI (Software Engineering for AI) aplica prácticas de Ingeniería del Software para construir sistemas de IA con calidad, mientras que AI4SE (AI for Software Engineering) usa la IA para mejorar el propio proceso de ingeniería del software.
+a) Incorrecta. Tienen sentidos opuestos según cuál de las dos disciplinas ayuda a la otra.
+b) Incorrecta. Ninguno de los dos conceptos es exclusivo de ISO ni de GitHub.
+c) Incorrecta. Invierte exactamente el significado de SE4AI y AI4SE.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositiva 4 (How AI connects with our profession).
+Verificación: comprobada
+---
+P: [A01-L11-Q03] Which one of these is not a life cycle model?
+a) Waterfall model.
+b) Incremental model.
+c) Unstructured model.
+d) All are incorrect.
+R: c
+E: La correcta es la c). Los tres modelos clásicos de ciclo de vida vistos en el tema son cascada (Waterfall), incremental (Incremental) y espiral (Spiral); no existe un «modelo no estructurado» como modelo de ciclo de vida.
+a) Incorrecta. El modelo en cascada sí es un modelo de ciclo de vida clásico (Royce, 1970).
+b) Incorrecta. El modelo incremental sí es un modelo de ciclo de vida (Lehman, 1984).
+d) Incorrecta. La opción c) identifica correctamente el que no es un modelo de ciclo de vida.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositivas 20-26 (Life Cycle Models).
+Verificación: comprobada
+---
+P: [A01-L11-Q04] What are the ordered steps for software development?
+a) Design, testing, requirements, coding, working software.
+b) Requirements, requirements analysis, design, coding, testing, working software.
+c) Requirements, coding, working software.
+d) Having a set of rigid steps limits us; we should improvise.
+R: b
+E: La correcta es la b). El flujo profesional ordenado parte de los requisitos, sigue con su análisis, pasa al diseño, luego a la codificación, después a las pruebas y desemboca en el software funcionando.
+a) Incorrecta. Empieza por diseño y pruebas antes de conocer los requisitos y escribir código.
+c) Incorrecta. Se salta el análisis, el diseño y las pruebas, cayendo en un enfoque improvisado («code and fix»).
+d) Incorrecta. Improvisar sin pasos definidos lleva a proyectos incontrolables y con baja calidad.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositiva 8 (How should you develop Software?).
+Verificación: comprobada
+---
+P: [A01-L11-Q05] What is the definition of a development methodology?
+a) Catalogue or structured collection of best practices describing the characteristics of an effective process.
+b) A reference framework containing the processes, activities, and tasks involved in the development of software, the commercial exploitation, and the maintenance of a software product from its very beginning to the end of its use.
+c) All of the above are correct.
+d) Set of philosophies, stages, procedures, rules, techniques, tools, documentation, and training concern that are to be used by Information Systems Developers.
+R: d
+E: La correcta es la d). Según Maddison (1983), una metodología de desarrollo es el conjunto de filosofías, fases, procedimientos, reglas, técnicas, herramientas, documentación y formación que usan los desarrolladores de sistemas de información.
+a) Incorrecta. Esa es la definición de modelo de referencia de procesos (Process Reference Model), no de metodología.
+b) Incorrecta. Esa es la definición de ciclo de vida del software según ISO 12207.
+c) Incorrecta. Ni a) ni b) definen una metodología de desarrollo.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositiva 34 (Development Methodologies).
+Verificación: comprobada
+---
+P: [A01-L11-Q06] Why Artificial Intelligence cannot be trusted?
+a) Because is going to leave us without job.
+b) Because it is not deterministic.
+c) Because it is inherently unable to process structured data.
+d) Because it requires continuous human manual programming for every output.
+R: b
+E: La correcta es la b). Los modelos de IA generativa no son deterministas: ante la misma entrada pueden producir salidas distintas o inventar detalles, por lo que no se puede confiar ciegamente en ellos sin verificación.
+a) Incorrecta. El impacto laboral no es el motivo técnico por el que sus resultados no sean fiables por sí solos.
+c) Incorrecta. La IA sí puede procesar datos estructurados (JSON, tablas, código, etc.).
+d) Incorrecta. Precisamente genera salidas automáticamente sin programar manualmente cada respuesta.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositivas 4 y 41-45 (IA en ingeniería del software).
+Verificación: comprobada
+---
+P: [A01-L11-Q07] Which characteristics are desirable for a methodology?
+a) Absence of formal documentation, flexible milestones, dynamic scope.
+b) High implementation cost, rigid vendor lock-in, tool independence.
+c) CASE tools, effective communications, existence of predefined rules.
+d) Easy training, no predefined rules, AI-driven.
+R: c
+E: La correcta es la c). Entre las características deseables de una metodología están las herramientas CASE (soporte automatizado), la comunicación efectiva y la existencia de reglas predefinidas.
+a) Incorrecta. La ausencia de documentación formal no figura como característica deseable.
+b) Incorrecta. Un coste alto de implantación y la dependencia rígida de un proveedor son inconvenientes, no ventajas.
+d) Incorrecta. La falta de reglas predefinidas contradice directamente uno de los requisitos deseables.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositiva 39 (Desirable characteristic for a Methodology).
+Verificación: comprobada
+---
+P: [A01-L11-Q08] What is the historic evolution of methodologies?
+a) Conventional, Structured, Object Oriented.
+b) Conventional, Iterative, Monolithic.
+c) Object Oriented, Agile, Conventional.
+d) All the answers are incorrect.
+R: a
+E: La correcta es la a). Atendiendo a la notación de análisis/diseño y al tratamiento de datos y procesos, la evolución histórica va de metodologías convencionales a estructuradas y después a orientadas a objetos.
+b) Incorrecta. «Monolithic» no forma parte de esa clasificación histórica.
+c) Incorrecta. El orden está invertido; las convencionales fueron las primeras, no las últimas.
+d) Incorrecta. La opción a) recoge exactamente las tres etapas de los apuntes.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositiva 36 (Historic evolution of methodologies).
+Verificación: comprobada
+---
+P: [A01-L11-Q09] What's the definition of AI-DLC?
+a) AI-DLC methodology doesn't exist.
+b) AI-DLC structures AI-assisted software development around explicit, persistent, and verificable specifications.
+c) AI-DLC delegates complete tasks to AI agents capable of planning, executing, and verifying their own results under human oversight.
+d) AI-DLC integrates AI as a central collaborator throughout the entire software lifecycle, not only during programming.
+R: d
+E: La correcta es la d). AI-DLC (AI-Driven Development Life Cycle) integra la IA como colaboradora central a lo largo de todo el ciclo de vida del software, no solo al programar.
+a) Incorrecta. Sí existe y se estudia dentro de las metodologías de la era de la IA.
+b) Incorrecta. Esa es la definición de SDD (Spec-Driven Development), no de AI-DLC.
+c) Incorrecta. Esa es la definición de Agentic SE (Ingeniería del Software Agéntica).
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositiva 42 (Methodologies in the AI Era: AI-DLC).
+Verificación: comprobada
+---
+P: [A01-L11-Q10] Which new methodologies have emerged in the AI Era?
+a) Vibe Coding.
+b) AI-DLC.
+c) Agentic SE.
+d) All the answers are correct.
+R: d
+E: La correcta es la d). En la era de la IA han surgido varias metodologías nuevas estudiadas en clase: Vibe Coding, AI-DLC, SDD y Agentic SE, por lo que todas las opciones anteriores son correctas.
+a) Incorrecta. Es verdadera, pero incompleta porque b) y c) también lo son.
+b) Incorrecta. Es verdadera, pero incompleta porque a) y c) también lo son.
+c) Incorrecta. Es verdadera, pero incompleta porque a) y b) también lo son.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositivas 41-45 (Methodologies in the AI Era).
+Verificación: comprobada
+---
+P: [A01-L11-Q11] What is the goal of a productive process?
+a) Produce software products with the highest possible level of quality, under budget, under plan, using the organizational resources in the most optimal way.
+b) Produce software products with minimal resources at the lowest quality possible in the most optimal way.
+c) Produce software products that run under budget, over plan using resources in an optimal way.
+d) Produce software with maximum use of resources, budget and plan.
+R: a
+E: La correcta es la a). El objetivo de un proceso productivo de software es entregar productos con la mayor calidad posible, dentro del presupuesto y del plazo planificado, aprovechando de forma óptima los recursos de la organización.
+b) Incorrecta. Nunca se busca la menor calidad posible, sino la máxima calidad alcanzable.
+c) Incorrecta. Ir fuera de plazo («over plan») incumple el objetivo de cumplir la planificación.
+d) Incorrecta. Usar el máximo de recursos y presupuesto no es óptimo; se busca eficiencia.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositivas 10-14 (Productive Process).
+Verificación: comprobada
+---
+P: [A01-L11-Q12] In the context of Life cycle what is process?
+a) A requirement intended to contribute to the achievement of one or more outcomes.
+b) Product used as input or generated as an output.
+c) Set of interrelated or interacting activities which transforms inputs into outputs.
+d) Stated way in which activities must be followed.
+R: c
+E: La correcta es la c). En el contexto del ciclo de vida, un proceso es un conjunto de actividades interrelacionadas o que interactúan para transformar entradas en salidas.
+a) Incorrecta. Esa es la definición de tarea (task).
+b) Incorrecta. Esa es la definición de artefacto o producto de trabajo (artifact).
+d) Incorrecta. Esa es la definición de metodología o procedimiento.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositivas 15-17 (Life Cycle Concepts).
+Verificación: comprobada
+---
+P: [A01-L11-Q13] Which one of is a disadvatage in the waterfall model?
+a) It is very flexible.
+b) It takes a long time in finishing all of the cycle.
+c) It reflects the development of the software.
+d) It does not require a Project Management structure.
+R: b
+E: La correcta es la b). Una desventaja principal del modelo en cascada es que tarda mucho en completar todo el ciclo y el cliente no recibe resultados valiosos hasta el final.
+a) Incorrecta. Al contrario, el modelo en cascada es rígido y poco flexible ante cambios.
+c) Incorrecta. En la práctica no refleja bien cómo evoluciona realmente el desarrollo de software.
+d) Incorrecta. Sí requiere una estructura formal de gestión de proyectos y documentación entre fases.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositivas 21-22 (Waterfall Model).
+Verificación: comprobada
+---
+P: [A01-L11-Q14] What project is it best to use a spiral life cycle model?
+a) Developing a game for a gaming console.
+b) A well understood project that is highly structured.
+c) Developing a mouse driver for an operating system.
+d) Monitoring sensors in a nuclear power plant.
+R: d
+E: La correcta es la d). El modelo en espiral pone la gestión de riesgos en el centro, por lo que es ideal para proyectos críticos y de alto riesgo como la monitorización de sensores en una central nuclear.
+a) Incorrecta. Un videojuego suele encajar mejor con modelos iterativos/incrementales o ágiles para validar jugabilidad pronto.
+b) Incorrecta. Un proyecto bien entendido y muy estructurado desde el inicio es el caso típico del modelo en cascada.
+c) Incorrecta. Un driver de ratón es un proyecto acotado de menor riesgo donde el coste del modelo en espiral no compensa.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositivas 25-26 y 40 (Spiral Model y Class Discussion Points).
+Verificación: comprobada
+---
+P: [A01-L11-Q15] Which one is a process model?
+a) IE 10
+b) CMMI
+c) ULII
+d) ISL 122
+R: b
+E: La correcta es la b). CMMI (Capability Maturity Model Integration) es un modelo de procesos reconocido, junto con estándares como ISO 12207, IEEE 1074 o Métrica v3.
+a) Incorrecta. «IE 10» no es un modelo de procesos (el estándar real es IEEE 1074).
+c) Incorrecta. «ULII» es un acrónimo inventado como distractor.
+d) Incorrecta. «ISL 122» es una distorsión del estándar real ISO 12207.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositivas 28-31 (Process Models).
+Verificación: comprobada
+---
+P: [A01-L11-Q16] In the hierarchy of a software process, what is the correct relationship between process, activity, and task?
+a) Activities are legal requirements that do not influence the outcome of a Process.
+b) A Task groups multiple Processes to transform inputs into outputs.
+c) Processes and Tasks are synonyms used interchangeably in development.
+d) A Process is composed of Activities, which in turn consist of Tasks.
+R: d
+E: La correcta es la d). La jerarquía estándar va de mayor a menor nivel: un proceso está formado por actividades, y cada actividad se compone de tareas concretas.
+a) Incorrecta. Las actividades no son meros requisitos legales y sí determinan directamente el resultado del proceso.
+b) Incorrecta. Invierte la jerarquía: las tareas son el nivel más pequeño, no agrupan procesos.
+c) Incorrecta. No son sinónimos; representan niveles distintos de descomposición del trabajo.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositivas 15-17 (Life Cycle Concepts).
+Verificación: comprobada
+---
+P: [A01-L11-Q17] When comparing development philosophies, what distinguishes object-oriented programming from structured programming?
+a) The final results are always unpredictable and cannot be controlled.
+b) It completely eliminates the need for a preliminary requirements analysis.
+c) Data and processes are handled together.
+d) Data and processes are treated completely separately.
+R: c
+E: La correcta es la c). En el enfoque orientado a objetos los datos (atributos) y los procesos (métodos) se tratan de forma conjunta dentro de los objetos, a diferencia del enfoque estructurado.
+a) Incorrecta. Resultados impredecibles y sin control caracterizan a las metodologías convencionales, no a la orientación a objetos.
+b) Incorrecta. El análisis de requisitos sigue siendo imprescindible en cualquier enfoque profesional.
+d) Incorrecta. Tratar datos y procesos por separado es precisamente la característica de la programación/metodología estructurada.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositiva 36 (Historic evolution of methodologies).
+Verificación: comprobada
+---
+P: [A01-L11-Q18] According to the ISO 12207-1 standard, how is the software life cycle defined?
+a) A framework containing the processes, activities, and tasks involved in development, operation, and maintenance.
+b) A set of automated tools that generate design documentation from source code.
+c) The period of time strictly elapsing between coding and unit testing.
+d) An agile methodology that prioritizes human interaction over processes and tools.
+R: a
+E: La correcta es la a). ISO 12207 define el ciclo de vida del software como un marco de referencia que reúne los procesos, actividades y tareas implicados en el desarrollo, explotación/operación y mantenimiento de un producto software desde su inicio hasta el fin de su uso.
+b) Incorrecta. Eso describe herramientas CASE o de ingeniería inversa, no el ciclo de vida.
+c) Incorrecta. El ciclo de vida abarca desde la concepción hasta la retirada del producto, no solo de codificación a pruebas unitarias.
+d) Incorrecta. Eso alude al Manifiesto Ágil, no a la definición de ciclo de vida de ISO 12207.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositiva 15 (Life Cycle Concept - ISO 12207).
+Verificación: comprobada
+---
+P: [A01-L11-Q19] What does the testing phase represent in the software development production process?
+a) The creation of database schemas and module architecture.
+b) The process of physically installing computers at the client's office.
+c) Verifying that the implemented software meets requirements and functions correctly.
+d) The initial drafting of the client's wishes before analyzing and verifying their feasibility.
+R: c
+E: La correcta es la c). La fase de pruebas (testing) comprueba que el software implementado cumple los requisitos y funciona correctamente antes de entregarlo.
+a) Incorrecta. Crear esquemas de base de datos y arquitectura corresponde a la fase de diseño.
+b) Incorrecta. Instalar equipos en casa del cliente pertenece al despliegue o infraestructura, no a las pruebas de software.
+d) Incorrecta. Recoger los deseos iniciales del cliente corresponde a la obtención y análisis de requisitos.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositivas 8 y 18 (Software Development Steps).
+Verificación: comprobada
+---
+P: [A01-L11-Q20] Which of the following statements does NOT define a Vibe Coding methodology:
+a) It enables rapid and flexible prototyping.
+b) It lowers technical barriers, enabling the creation of real software without mastering programming languages.
+c) The code is a direct consequence of the specification of a change in requirements or context.
+d) All the answers define a Vibe Coding methodology.
+R: c
+E: La correcta es la c). Que el código sea consecuencia directa de una especificación explícita de cambios de requisitos pertenece a SDD (Spec-Driven Development), no a Vibe Coding, que se basa en prompts conversacionales informales.
+a) Incorrecta. Sí define a Vibe Coding, que destaca por ser rápido y flexible para prototipos.
+b) Incorrecta. Sí es una característica de Vibe Coding al permitir construir software con lenguaje natural.
+d) Incorrecta. La opción c) corresponde a SDD, por lo que no todas definen Vibe Coding.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositivas 41 y 43 (Vibe Coding vs SDD).
+Verificación: comprobada
+---
+P: [A01-L11-Q21] Which statement describes the incremental model?
+a) A stage cannot begin until the previous one has been completely finished.
+b) The system is developed in small increments and is the result of integrating several components.
+c) Risks are assessed at the end of each completed cycle before going into the next one.
+d) Valuable results are obtained only at the end of the project.
+R: b
+E: La correcta es la b). En el modelo incremental el sistema se construye en pequeños incrementos funcionales que se van integrando progresivamente.
+a) Incorrecta. Eso describe al modelo en cascada, donde las fases son estrictamente secuenciales.
+c) Incorrecta. Evaluar riesgos al final de cada ciclo es la esencia del modelo en espiral.
+d) Incorrecta. Obtener resultados valiosos solo al final es una desventaja del modelo en cascada, no del incremental.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositivas 23-24 (Incremental Model).
+Verificación: comprobada
+---
+P: [A01-L11-Q22] Which of the following statements about the spiral model is correct?
+a) Risk identification and resolution are at the center of the model, and risks are assessed at the end of each completed cycle.
+b) All the requirements must be completely defined before starting the first cycle.
+c) It is especially recommended for low-risk projects because of its low cost.
+d) It does not allow going back to previous steps once a cycle has been completed.
+R: a
+E: La correcta es la a). En el modelo en espiral la identificación y resolución de riesgos ocupan el papel central y se evalúan al concluir cada ciclo antes de pasar al siguiente.
+b) Incorrecta. No exige cerrar todos los requisitos de antemano; evoluciona en ciclos.
+c) Incorrecta. Es justo al revés: no se recomienda para proyectos de bajo riesgo por su alto coste.
+d) Incorrecta. Precisamente una ventaja del modelo en espiral es que permite iteraciones rápidas y pasos atrás.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositivas 25-27 (Spiral Model).
+Verificación: comprobada
+---
+P: [A01-L11-Q23] Which option correctly matches a generic step of the software life cycle with its activities?
+a) Definition: software design, coding/hacking and software testing.
+b) Development: requirements analysis and software project planning.
+c) Deployment and Maintenance: corrective, adaptative, enhance and preventive maintenance.
+d) Definition: corrective, adaptative, enhance and preventive maintenance.
+R: c
+E: La correcta es la c). Los tres pasos genéricos son Definición (análisis de requisitos y planificación), Desarrollo (diseño, codificación y pruebas) y Despliegue y Mantenimiento (mantenimiento correctivo, adaptativo, perfectivo/mejora y preventivo).
+a) Incorrecta. Diseño, codificación y pruebas pertenecen a Desarrollo, no a Definición.
+b) Incorrecta. Análisis de requisitos y planificación pertenecen a Definición, no a Desarrollo.
+d) Incorrecta. Las tareas de mantenimiento pertenecen a Despliegue y Mantenimiento, no a Definición.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositiva 18 (Generic Steps of the Software Life Cycle).
+Verificación: comprobada
+---
+P: [A01-L11-Q24] Which one of the following is NOT a group of processes of the ISO 12207:2017 standard?
+a) Agreement processes.
+b) Organizational project-enabling processes.
+c) Technical management processes.
+d) Commercial exploitation processes.
+R: d
+E: La correcta es la d). Los cuatro grupos de procesos de ISO 12207:2017 son Agreement, Organizational project-enabling, Technical management y Technical processes; no existe un grupo llamado «Commercial exploitation processes».
+a) Incorrecta. Agreement processes (procesos de acuerdo) sí es uno de los cuatro grupos de ISO 12207:2017.
+b) Incorrecta. Organizational project-enabling processes sí es uno de los cuatro grupos del estándar.
+c) Incorrecta. Technical management processes sí es uno de los cuatro grupos del estándar.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositivas 31-32 (ISO 12207:2017).
+Verificación: comprobada
+---
+P: [A01-L11-Q25] Which option correctly matches each methodology of the AI Era with its main focus?
+a) AI-DLC = autonomous execution, SDD = process, Agentic SE = specification.
+b) AI-DLC = process, SDD = specification, Agentic SE = autonomous execution.
+c) AI-DLC = specification, SDD = autonomous execution, Agentic SE = process.
+d) They are three names for the same methodology.
+R: b
+E: La correcta es la b). AI-DLC se centra en integrar la IA en todo el proceso/ciclo de vida, SDD (Spec-Driven Development) se centra en especificaciones explícitas y verificables, y Agentic SE se centra en la ejecución autónoma mediante agentes bajo supervisión humana.
+a) Incorrecta. Asigna mal cada enfoque a su metodología.
+c) Incorrecta. Intercambia los focos de las tres metodologías.
+d) Incorrecta. Son tres enfoques distintos con focos complementarios.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositivas 42-45 (Methodologies in the AI Era).
+Verificación: comprobada
+---
+P: [A01-L11-Q26] What major issue may arise from relying exclusively on AI while developing a complex project?
+a) The project cannot be compiled or run in modern computers
+b) Fixing architectural flaws may consume more time and human effort than manual development
+c) Syntax errors may arise from weaker models, which halt the development
+d) Open source cloud providers will not approve AI generated code
+R: b
+E: La correcta es la b). Depender solo de la IA en proyectos complejos genera falta de decisiones arquitectónicas y mala trazabilidad, de modo que corregir los fallos de arquitectura puede costar más tiempo y esfuerzo humano que desarrollarlo manualmente.
+a) Incorrecta. El código generado por IA sí puede compilar y ejecutarse en ordenadores modernos.
+c) Incorrecta. Los errores de sintaxis son fáciles de detectar por el compilador y no son el problema estructural principal.
+d) Incorrecta. Los proveedores en la nube no prohíben de forma general el código generado por IA.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositiva 41 (Vibe Coding drawbacks y uso de IA).
+Verificación: comprobada
+---
+P: [A01-L11-Q27] Which one is NOT an advantage of the Incremental Model?
+a) It is easier to estimate the final cost of a project
+b) The final result is usually positive and valuable
+c) The end user is largely involved
+d) Immediate results can be frequently released to the end user
+R: a
+E: La correcta es la a). En el modelo incremental ocurre justo lo contrario: estimar el coste final total del proyecto resulta más difícil, no más fácil.
+b) Incorrecta. Sí es una ventaja listada en los apuntes para el modelo incremental.
+c) Incorrecta. La gran implicación del usuario final sí es una ventaja del modelo incremental.
+d) Incorrecta. Entregar resultados intermedios valiosos con frecuencia sí es una ventaja del modelo incremental.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositiva 24 (Incremental Model II).
+Verificación: comprobada
+---
+P: [A01-L11-Q28] What difficulty often arises when transitioning between cycles in the Spiral Model?
+a) Determining clear milestones to confirm readiness for the next cycle
+b) Refactoring code to comply with single-pass waterfall rules
+c) Inability to drop unwanted design alternatives early on
+d) Total lack of intermediate prototypes or working software
+R: a
+E: La correcta es la a). Una desventaja explícita del modelo en espiral es la dificultad para establecer hitos claros que determinen si el proyecto está listo para pasar al siguiente ciclo.
+b) Incorrecta. El modelo en espiral no exige adaptarse a reglas de cascada de una sola pasada.
+c) Incorrecta. Descartar pronto alternativas indeseadas es precisamente una ventaja del modelo en espiral.
+d) Incorrecta. El modelo en espiral sí trabaja con prototipos y entregables intermedios.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositiva 26 (Spiral Model II).
+Verificación: comprobada
+---
+P: [A01-L11-Q29] In which case the Vibe Coding methodology may be ideal?
+a) Maintenance after a complex project is finished
+b) Tracement of decisions and documentation
+c) Gathering ideas to develop a prototype
+d) None of the above
+R: c
+E: La correcta es la c). Vibe Coding es rápido y flexible, por lo que resulta ideal para explorar ideas y construir prototipos iniciales.
+a) Incorrecta. Su falta de mantenibilidad garantizada lo hace inadecuado para mantener sistemas complejos.
+b) Incorrecta. Precisamente uno de sus inconvenientes es la pobre trazabilidad de decisiones y documentación.
+d) Incorrecta. La opción c) es un caso de uso explícitamente indicado como ventaja en los apuntes.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositiva 41 (Vibe Coding).
+Verificación: comprobada
+---
+P: [A01-L11-Q30] Why standardization is considered important?
+a) It completely removes the need for documentation
+b) It restricts software from ever communicating with non-standard legacy systems
+c) Because it removes the need for quality assurance
+d) Standards propose proven concepts and industry best practices.
+R: d
+E: La correcta es la d). Los estándares internacionales (ISO, IEEE, W3C...) proponen conceptos probados y buenas prácticas de la industria que cada organización adapta a su propia realidad.
+a) Incorrecta. La estandarización no elimina la documentación; al contrario, suele definirla mejor.
+b) Incorrecta. Los estándares facilitan la interoperabilidad, no prohíben comunicarse con sistemas heredados.
+c) Incorrecta. No elimina el aseguramiento de la calidad, sino que ofrece marcos para aplicarlo.
+Fuente: Ingeniería del Software II, T.01.01 Software Engineering Processes, diapositiva 29 (Need for Standardization).
+Verificación: comprobada
+
+T: Tema 1.2 - Metodologías de Desarrollo (PUD y Scrum)
+---
+P: [A01-L12-Q01] In the context of Software Engineering, what is the meaning of MVP?
+a) Most Valuable Player.
+b) Minimum Viable Product.
+c) Maximum Viable Production.
+d) None of the above.
+R: b
+E: La correcta es la b). En Ingeniería del Software, MVP significa Minimum Viable Product (Producto Mínimo Viable): la versión mínima funcional para validar requisitos clave y obtener feedback real del cliente.
+a) Incorrecta. «Most Valuable Player» es un término deportivo, no de ingeniería del software.
+c) Incorrecta. No existe el término «Maximum Viable Production» en este contexto.
+d) Incorrecta. La opción b) recoge el significado exacto de MVP.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (y T.02.01 glosario).
+Verificación: comprobada
+---
+P: [A01-L12-Q02] What are the phases of UDP cycles?
+a) Definition, Development, Deployment, Maintenance.
+b) Requirements, Analysis, Design, Testing.
+c) Inception, Elaboration, Construction, Transition.
+d) Planning Meeting, Sprint, Review Meeting, Retrospective Meeting.
+R: c
+E: La correcta es la c). Cada ciclo del Proceso Unificado de Desarrollo (UDP/PUD) se divide en cuatro fases: Inicio (Inception), Elaboración (Elaboration), Construcción (Construction) y Transición (Transition).
+a) Incorrecta. Esos son los pasos genéricos del ciclo de vida del software, no las fases de UDP.
+b) Incorrecta. Esas son disciplinas técnicas (parte de RADIT), no las fases de un ciclo de UDP.
+d) Incorrecta. Esos son eventos y elementos propios de Scrum, no de UDP.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (fases del PUD).
+Verificación: comprobada
+---
+P: [A01-L12-Q03] Which characteristics define UDP?
+a) Sprint driven, self-organized and documentation driven.
+b) Plan driven, document centric and sequential.
+c) Test driven, self-organized and iterative and incremental nature.
+d) Use case driven, architecture centric, and iterative and incremental nature.
+R: d
+E: La correcta es la d). Las tres características definitorias del Proceso Unificado de Desarrollo (UDP) son: dirigido por casos de uso, centrado en la arquitectura, e iterativo e incremental.
+a) Incorrecta. «Sprint driven» y «self-organized» corresponden a Scrum, no a UDP.
+b) Incorrecta. «Sequential» describe al modelo en cascada; UDP es iterativo e incremental.
+c) Incorrecta. «Test driven» corresponde a TDD y «self-organized» a equipos ágiles como Scrum.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (características de UDP).
+Verificación: comprobada
+---
+P: [A01-L12-Q04] Which of the following is the correct definition of UDP?
+a) A way to focus software development through iterative and incremental cycles, with highly collaborative and self-organized teams.
+b) A generic framework that must be tailored, made up of the activities required to transform users' requirements into a software system.
+c) A brief description of a software functionality as perceived by the user.
+d) None of the above.
+R: b
+E: La correcta es la b). UDP (Unified Development Process) se define como un marco genérico que debe adaptarse a cada organización/proyecto y que agrupa las actividades necesarias para transformar requisitos de usuario en un sistema software.
+a) Incorrecta. Eso describe el enfoque de las metodologías ágiles (equipos autoorganizados y altamente colaborativos).
+c) Incorrecta. Esa es la definición de historia de usuario (User Story).
+d) Incorrecta. La opción b) es la definición textual de UDP en los apuntes.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (definición de UDP).
+Verificación: comprobada
+---
+P: [A01-L12-Q05] Which are the two development philosophies?
+a) Traditional/Heavyweight and Agile.
+b) Waterfall and Agile.
+c) Collaborative and Individual.
+d) Scrum and Unified Process.
+R: a
+E: La correcta es la a). Las metodologías de desarrollo se agrupan en dos grandes filosofías: tradicionales/pesadas (Traditional/Heavyweight, como UDP) y ágiles (Agile, como Scrum).
+b) Incorrecta. Cascada (Waterfall) es un modelo de ciclo de vida, no el nombre de toda la filosofía tradicional.
+c) Incorrecta. No son los dos nombres de las filosofías de desarrollo de software.
+d) Incorrecta. Scrum y UDP son metodologías concretas dentro de cada filosofía, no las filosofías en sí.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (Traditional vs Agile).
+Verificación: comprobada
+---
+P: [A01-L12-Q06] What does UDP stand for?
+a) Universal development process
+b) Unified development process
+c) Univised development process
+d) Under development partition
+R: b
+E: La correcta es la b). Las siglas UDP corresponden a Unified Development Process (Proceso Unificado de Desarrollo, PUD en español).
+a) Incorrecta. No es «Universal», sino «Unified».
+c) Incorrecta. «Univised» no es una palabra real ni corresponde a las siglas.
+d) Incorrecta. No tiene relación con particiones en desarrollo.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (PUD/UDP).
+Verificación: comprobada
+---
+P: [A01-L12-Q07] UDP is...?
+a) Not Architecture Centric
+b) Sprint Heavy
+c) Agile
+d) Use Case Driven
+R: d
+E: La correcta es la d). Una de las tres señas de identidad de UDP es ser «Use Case Driven» (dirigido por casos de uso).
+a) Incorrecta. UDP sí es centrado en la arquitectura (Architecture Centric).
+b) Incorrecta. Los sprints son de Scrum, no de UDP.
+c) Incorrecta. UDP pertenece a las metodologías tradicionales/pesadas, aunque sea iterativo e incremental.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (características de UDP).
+Verificación: comprobada
+---
+P: [A01-L12-Q08] What is not an estimation unit in agile planning?
+a) Planning points
+b) Story points
+c) Ideal time
+d) Real time
+R: a
+E: La correcta es la a). En planificación ágil se estima en puntos de historia (Story points), tiempo ideal (Ideal time) o tiempo real (Real time); «Planning points» no es una unidad de estimación estándar.
+b) Incorrecta. Story points sí es una unidad habitual de estimación ágil.
+c) Incorrecta. Ideal time (horas o días ideales) sí es una unidad válida de estimación.
+d) Incorrecta. Real time (tiempo real) sí figura entre las unidades de estimación ágil.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (Agile planning y estimación).
+Verificación: comprobada
+---
+P: [A01-L12-Q09] What is the length of a sprint?
+a) 4 weeks
+b) 1-6 weeks
+c) 1-4 weeks
+d) 6 weeks
+R: c
+E: La correcta es la c). En Scrum un sprint es una iteración corta de duración fija entre 1 y 4 semanas.
+a) Incorrecta. 4 semanas es el máximo habitual, pero un sprint puede durar menos (1, 2 o 3 semanas).
+b) Incorrecta. 6 semanas excede el rango estándar de 1 a 4 semanas.
+d) Incorrecta. 6 semanas es demasiado largo para un sprint estándar de Scrum.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (Scrum - Sprint).
+Verificación: comprobada
+---
+P: [A01-L12-Q10] Scrum is a…?
+a) Product development methodology
+b) Generic Software development methodology
+c) Software development methodology
+d) Generic project management methodology
+R: d
+E: La correcta es la d). En los apuntes se insiste en que Scrum es una metodología genérica de gestión de proyectos (aplicable a cualquier tipo de proyecto, no prescribe prácticas técnicas de programación).
+a) Incorrecta. Es más genérica: se define como gestión de proyectos, no solo desarrollo de productos.
+b) Incorrecta. No se limita exclusivamente al desarrollo de software.
+c) Incorrecta. No impone prácticas de ingeniería del software, sino gestión de proyectos.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (Scrum overview).
+Verificación: comprobada
+---
+P: [A01-L12-Q11] What does RADIT stand for?
+a) Requirements, Analysis, Design, Implementation, Testing.
+b) Risks, Architecture, Deployment, Integration, Testing.
+c) Requirements, Architecture, Development, Iteration, Transition.
+d) Review, Analysis, Deployment, Iteration, Tracking.
+R: a
+E: La correcta es la a). RADIT resume las cinco disciplinas técnicas centrales de UDP: Requirements (Requisitos), Analysis (Análisis), Design (Diseño), Implementation (Implementación) y Testing (Pruebas).
+b) Incorrecta. No incluye riesgos ni despliegue en ese acrónimo.
+c) Incorrecta. Mezcla disciplinas con fases (Transition) e iteraciones.
+d) Incorrecta. Review, Deployment y Tracking no son los términos de RADIT.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (disciplinas de UDP).
+Verificación: comprobada
+---
+P: [A01-L12-Q12] Who orders the User Stories in the Product Backlog?
+a) The Scrum Master.
+b) The Product Owner.
+c) The Development Team.
+d) The Stakeholders.
+R: b
+E: La correcta es la b). El Product Owner es el responsable del producto y del retorno de inversión (ROI), y por tanto quien prioriza y ordena las historias de usuario en el Product Backlog.
+a) Incorrecta. El Scrum Master facilita el proceso y protege al equipo, no prioriza el Product Backlog.
+c) Incorrecta. El equipo elige qué historias entran en el Sprint Backlog, pero el orden del Product Backlog es del PO.
+d) Incorrecta. Los stakeholders aportan necesidades y feedback, pero quien ordena el backlog es el Product Owner.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (roles de Scrum).
+Verificación: comprobada
+---
+P: [A01-L12-Q13] What is the Sprint Backlog?
+a) The complete list of requirements of the project.
+b) The list of defects found in the product.
+c) The subset of user stories from the Product Backlog to be developed in the sprint.
+d) The chart used to track the sprint.
+R: c
+E: La correcta es la c). El Sprint Backlog es el subconjunto de historias de usuario tomadas del Product Backlog (y sus tareas) que el equipo se compromete a completar durante el sprint actual.
+a) Incorrecta. La lista completa de requisitos del producto es el Product Backlog, no el Sprint Backlog.
+b) Incorrecta. No es un registro de defectos, sino el trabajo planificado para el sprint.
+d) Incorrecta. El gráfico de seguimiento del sprint es el burn-down chart.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (artefactos de Scrum).
+Verificación: comprobada
+---
+P: [A01-L12-Q14] Which Scrum role shields the team from external influences?
+a) Product Owner.
+b) Customer.
+c) Development Team.
+d) Scrum Master.
+R: d
+E: La correcta es la d). Una de las funciones clave del Scrum Master es proteger (escudar) al equipo de desarrollo frente a interferencias e influencias externas para que pueda trabajar centrado.
+a) Incorrecta. El Product Owner gestiona el producto y el Product Backlog, no hace de escudo operativo del equipo.
+b) Incorrecta. El cliente es un agente externo con intereses en el producto, no un rol interno protector.
+c) Incorrecta. El equipo de desarrollo construye el incremento; es precisamente quien recibe esa protección del Scrum Master.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (roles de Scrum - Scrum Master).
+Verificación: comprobada
+---
+P: [A01-L12-Q15] What is the typical maximum duration of a Daily Scrum meeting?
+a) Less than 15 minutes.
+b) 30 minutes.
+c) 1 hour.
+d) 2 hours.
+R: a
+E: La correcta es la a). La Daily Scrum es una reunión diaria breve, de pie, con una duración máxima inferior a 15 minutos, y no sirve para resolver problemas en profundidad.
+b) Incorrecta. 15-30 minutos es la duración típica de la Sprint Retrospective, no de la Daily.
+c) Incorrecta. Una hora es demasiado larga para una reunión diaria de sincronización.
+d) Incorrecta. Dos horas es la duración aproximada de la Sprint Review.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (reuniones de Scrum).
+Verificación: comprobada
+---
+P: [A01-L12-Q16] On what must Software Process rely?
+a) Qualified developers (for example, senior developer).
+b) Propietary tooling and automated compilers.
+c) Best practices (for example, ISO 12207).
+d) Artificial Intelligence.
+R: c
+E: La correcta es la c). El proceso software debe apoyarse en buenas prácticas contrastadas y estándares reconocidos (como ISO 12207), no depender únicamente de personas concretas o herramientas.
+a) Incorrecta. Depender solo de desarrolladores concretos hace el proceso frágil cuando cambia el personal.
+b) Incorrecta. Las herramientas propietarias no sustituyen a un buen proceso basado en buenas prácticas.
+d) Incorrecta. La IA puede asistir, pero no es la base sobre la que se sustenta un proceso software fiable.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (introducción a procesos y metodologías).
+Verificación: comprobada
+---
+P: [A01-L12-Q17] The Unified Development Process is a...?
+a) Process.
+b) Methodology.
+c) Programming Paradigm.
+d) None of the above.
+R: b
+E: La correcta es la b). Aunque lleve la palabra «Process» en el nombre, el Proceso Unificado de Desarrollo (UDP/PUD) es una metodología de desarrollo.
+a) Incorrecta. Es la trampa clásica del nombre: se llama «process», pero en la asignatura se clasifica como metodología.
+c) Incorrecta. Un paradigma de programación es por ejemplo la orientación a objetos, no UDP.
+d) Incorrecta. La opción b) es exactamente correcta.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (definición de UDP).
+Verificación: comprobada
+---
+P: [A01-L12-Q18] What does it mean that UDP is Use Case Driven?
+a) It is paramount to know what users need to develop Software Systems that best satisfy their expectations.
+b) Architecture and components are implemented first before identifying any user scenarios or functional requirements.
+c) Development progress is measured strictly by lines of code produced rather than user-facing functionality.
+d) Testing and quality assurance are completely deferred until after all implementation tasks are finished.
+R: a
+E: La correcta es la a). Que UDP sea dirigido por casos de uso significa que es fundamental conocer qué necesitan los usuarios para construir un sistema que satisfaga sus expectativas, usando los casos de uso como hilo conductor de todo el desarrollo.
+b) Incorrecta. Los casos de uso y escenarios de usuario se identifican desde el inicio, no después de programar la arquitectura.
+c) Incorrecta. El progreso se mide por casos de uso e incrementos funcionales, no por líneas de código.
+d) Incorrecta. En UDP se prueba en cada iteración, no se pospone todo al final.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (UDP Use Case Driven).
+Verificación: comprobada
+---
+P: [A01-L12-Q19] Which of these is an advantage of a controlled iterative process?
+a) Risk impact on Project is reduces to only one increment.
+b) Controlled iteration reduces the risk of not bringing the product to market on schedule.
+c) Controlled iteration accelerates the pace of the entire development effort because developers work more efficiently to obtain clear results in the short term.
+d) All the answers are correct.
+R: d
+E: La correcta es la d). Un proceso iterativo controlado acota el impacto de los riesgos a un único incremento, reduce el riesgo de no llegar a tiempo al mercado y acelera el ritmo del equipo al trabajar hacia objetivos claros a corto plazo.
+a) Incorrecta. Es correcta, pero incompleta porque b) y c) también son ventajas del proceso iterativo controlado.
+b) Incorrecta. Es correcta, pero incompleta porque a) y c) también lo son.
+c) Incorrecta. Es correcta, pero incompleta porque a) y b) también lo son.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (ventajas del proceso iterativo controlado).
+Verificación: comprobada
+---
+P: [A01-L12-Q20] Which meeting of the Sprint is the most important in Scrum?
+a) Daily meeting.
+b) Review meeting.
+c) Retrospective meeting.
+d) All the meetings have the same importance.
+R: c
+E: La correcta es la c). En Scrum se destaca la reunión de Retrospectiva (Retrospective meeting) como la más importante porque permite inspeccionar cómo ha trabajado el equipo y mejorar continuamente el proceso sprint tras sprint.
+a) Incorrecta. La Daily es importante para sincronizarse a diario, pero no es la que impulsa la mejora del proceso.
+b) Incorrecta. La Review inspecciona el incremento de producto, pero la mejora continua del equipo ocurre en la Retrospectiva.
+d) Incorrecta. En la asignatura se subraya explícitamente la primacía de la Retrospectiva.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (reuniones de Scrum - Retrospective).
+Verificación: comprobada
+---
+P: [A01-L12-Q21] Which is not an artifact created during project planning?
+a) The time invested in the project.
+b) The final deadline of the project.
+c) The required development toolchains.
+d) The estimated cost of the project.
+R: c
+E: La correcta es la c). Durante la planificación de proyecto se estiman el tiempo/esfuerzo, la fecha límite y el coste del proyecto; la selección detallada de toolchains de desarrollo no es uno de esos artefactos de planificación.
+a) Incorrecta. El esfuerzo o tiempo invertido sí forma parte de la planificación del proyecto.
+b) Incorrecta. La fecha final de entrega (deadline) sí se define en la planificación.
+d) Incorrecta. El coste estimado del proyecto sí es un resultado esencial de la planificación.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (Project Planning).
+Verificación: comprobada
+---
+P: [A01-L12-Q22] Which activities are primarily addressed during the Inception Phase of a software project?
+a) Designing the complete database schema and refactoring legacy modules.
+b) Identifying the most critical risks, estimating project cost, and developing a simplified use case model.
+c) Conducting full regression testing and writing final user documentation.
+d) Deploying the finished application to production servers and monitoring live traffic.
+R: b
+E: La correcta es la b). En la fase de Inicio (Inception) de UDP se identifican los riesgos más críticos, se estima el coste y la viabilidad del proyecto y se elabora un modelo simplificado de casos de uso (hito: objetivos del ciclo de vida).
+a) Incorrecta. El diseño completo de la base de datos corresponde a Elaboración/Construcción, no a Inicio.
+c) Incorrecta. Las pruebas de regresión completas y documentación final se hacen al final de Construcción y en Transición.
+d) Incorrecta. El despliegue en producción corresponde a la fase de Transición.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (UDP - Inception Phase).
+Verificación: comprobada
+---
+P: [A01-L12-Q23] Which statement describes the primary objectives and activities of the Transition Phase?
+a) Finalizing integration and deployment, training customers, providing support, and correcting post-delivery defects.
+b) Defining core user requirements, estimating project costs, and constructing the initial prototype.
+c) Designing the high-level software architecture and identifying the project's most critical technical risks.
+d) Writing the complete source code from scratch and selecting the development framework.
+R: a
+E: La correcta es la a). La fase de Transición de UDP se centra en poner el sistema en manos del usuario: cerrar integración y despliegue, versiones beta, formación a clientes, soporte y corrección de defectos tras la entrega.
+b) Incorrecta. Eso corresponde a la fase de Inicio (Inception).
+c) Incorrecta. Diseñar la arquitectura de alto nivel y mitigar riesgos técnicos críticos corresponde a Elaboración.
+d) Incorrecta. Escribir la mayor parte del código corresponde a la fase de Construcción.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (UDP - Transition Phase).
+Verificación: comprobada
+---
+P: [A01-L12-Q24] According to the concepts of predictability versus adaptability, when does adaptive planning become necessary in a project?
+a) When specialized roles are initially assigned to predict upcoming project tasks.
+b) When the team transitions from an agile framework to a traditional waterfall approach
+c) When factors such as requirement changes introduce variability that makes estimates and schedules unreliable.
+d) As the project advances and tasks begin to unfold almost exactly as planned.
+R: c
+E: La correcta es la c). La planificación adaptativa se vuelve necesaria cuando la variabilidad (por ejemplo, cambios frecuentes de requisitos) hace que las estimaciones y calendarios predictivos iniciales dejen de ser fiables.
+a) Incorrecta. Asignar roles para predecir tareas corresponde a la planificación predictiva, no a la adaptativa.
+b) Incorrecta. Pasar a cascada implicaría volver a un enfoque predictivo, no adaptativo.
+d) Incorrecta. Si todo sale casi igual que lo planeado, la planificación predictiva ya funciona sin necesidad de adaptarse.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (Predictability vs Adaptability).
+Verificación: comprobada
+---
+P: [A01-L12-Q25] In the Scrum agile framework, requirements are captured as:
+a) Fixed architectural specifications finalized before development begins.
+b) Elements contained in a list known as the "Product Backlog".
+c) Mandatory engineering and programming practices prescribed for developers.
+d) Separate documentation logs maintained by distributed, single-discipline teams.
+R: b
+E: La correcta es la b). En Scrum todos los requisitos del producto se recogen como elementos priorizados (normalmente historias de usuario) en una lista viva llamada Product Backlog.
+a) Incorrecta. En Scrum los requisitos no se congelan en especificaciones fijas antes de empezar.
+c) Incorrecta. Scrum no prescribe prácticas técnicas concretas de programación.
+d) Incorrecta. Los equipos Scrum son multifuncionales, no equipos aislados de una sola disciplina.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (Scrum - Product Backlog).
+Verificación: comprobada
+---
+P: [A01-L12-Q26] In Scrum, which meeting focuses on inspecting the increment and adapting the Product Backlog if necessary?
+a) Sprint Planning.
+b) Daily Scrum.
+c) Sprint Review.
+d) Sprint Retrospective.
+R: c
+E: La correcta es la c). La Sprint Review reúne al equipo y a los interesados al final del sprint para inspeccionar el incremento construido (demo) y adaptar el Product Backlog si hace falta.
+a) Incorrecta. La Sprint Planning sirve para planificar el trabajo que se hará en el sprint que empieza.
+b) Incorrecta. La Daily Scrum sirve para sincronizar el progreso diario del equipo.
+d) Incorrecta. La Sprint Retrospective inspecciona el proceso y la forma de trabajar del equipo, no el incremento de producto.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (Scrum - Sprint Review).
+Verificación: comprobada
+---
+P: [A01-L12-Q27] What is the main output of the Construction phase?
+a) Beta version.
+b) Initial working capability.
+c) Architecture baseline.
+d) Final release.
+R: b
+E: La correcta es la b). El hito y salida principal de la fase de Construcción de UDP es la capacidad operativa inicial (Initial working capability): un producto prácticamente terminado con los casos de uso acordados.
+a) Incorrecta. Las pruebas beta con usuarios corresponden a la fase de Transición.
+c) Incorrecta. La línea base de la arquitectura (Architecture baseline) es el hito de la fase de Elaboración.
+d) Incorrecta. La entrega final del producto (Final release) es el hito de la fase de Transición.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (hitos de las fases de UDP).
+Verificación: comprobada
+---
+P: [A01-L12-Q28] What is a key reason for prioritizing use cases in UDP?
+a) Ensuring the team writes documentation before programming.
+b) Addressing the most critical risks at an early stage of development.
+c) Guaranteeing that all use cases are implemented in the first iteration.
+d) Avoiding the creation of an architecture baseline.
+R: b
+E: La correcta es la b). En UDP se priorizan e implementan primero los casos de uso más críticos o de mayor riesgo para validar la arquitectura y eliminar pronto las amenazas principales del proyecto.
+a) Incorrecta. Priorizar casos de uso no tiene como objetivo escribir documentación antes de programar.
+c) Incorrecta. En un enfoque iterativo nunca se implementan todos los casos de uso en la primera iteración.
+d) Incorrecta. Al contrario, los casos de uso prioritarios ayudan a construir la línea base de la arquitectura.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (priorización de casos de uso en UDP).
+Verificación: comprobada
+---
+P: [A01-L12-Q29] Which discipline produces the Domain Model?
+a) Requirements.
+b) Business Modeling.
+c) Testing.
+d) Deployment.
+R: b
+E: La correcta es la b). En UDP, el Modelo del Dominio (Domain Model) es uno de los artefactos producidos por la disciplina de Modelado de Negocio (Business Modeling).
+a) Incorrecta. Requisitos produce la Visión, el Glosario y el Modelo de Casos de Uso.
+c) Incorrecta. Testing produce planes, casos e informes de prueba.
+d) Incorrecta. Deployment se encarga de empaquetar e instalar el sistema.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies, diapositivas 34 y 37 (disciplinas y artefactos de UDP).
+Verificación: comprobada
+---
+P: [A01-L12-Q30] What does it mean that UDP is architecture-centric?
+a) Architecture is defined only after coding is completed.
+b) Architecture guides iterations and evolves in parallel with use cases.
+c) Architecture is optional and used only for large systems.
+d) Architecture is replaced by user stories.
+R: b
+E: La correcta es la b). Que UDP sea centrado en la arquitectura significa que la arquitectura actúa como esqueleto que guía las iteraciones y evoluciona en paralelo junto con los casos de uso.
+a) Incorrecta. La arquitectura se define desde las primeras iteraciones (especialmente en Elaboración), nunca después de terminar de codificar.
+c) Incorrecta. La arquitectura es un pilar obligatorio de UDP, no algo opcional.
+d) Incorrecta. Las historias de usuario son de metodologías ágiles y no sustituyen a la arquitectura en UDP.
+Fuente: Ingeniería del Software II, T.01.02 Software Development Methodologies (UDP Architecture-Centric).
+Verificación: comprobada
+
+T: Tema 2.1 - Gestión de la Configuración (Configuration Management)
+---
+P: [A01-L21-Q01] What is the purpose of Configuration Management?
+a) Control and manage system elements and configurations during the life cycle.
+b) Managing coherence between a product and its associated configuration definition.
+c) Both A and B are correct.
+d) Neither A nor B are correct.
+R: c
+E: La correcta es la c). La Gestión de la Configuración (CM) busca tanto controlar y gestionar los elementos y configuraciones del sistema durante todo el ciclo de vida como mantener la coherencia entre el producto real y su definición de configuración.
+a) Incorrecta. Es verdadera, pero incompleta porque b) también forma parte del propósito de CM.
+b) Incorrecta. Es verdadera, pero incompleta porque a) también forma parte del propósito de CM.
+d) Incorrecta. Ambas definiciones son correctas según los estándares (ISO 12207 / IEEE 828).
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (propósito de la gestión de la configuración).
+Verificación: comprobada
+---
+P: [A01-L21-Q02] What are the basic activities of Configuration Management?
+a) Item Management, Baseline Management, Configuration Construction and Branching Management.
+b) Change Management, Version Management, Software System Construction, Release Management.
+c) Change Management, Baseline Management, Software configuration Construction and Branch release Management.
+d) Requisites Management, Design Construction, Implementation Management and Bug Management.
+R: b
+E: La correcta es la b). Según Sommerville (recogido en los apuntes), las cuatro actividades básicas de la Gestión de la Configuración son: gestión de cambios, gestión de versiones, construcción del sistema software y gestión de entregas (releases).
+a) Incorrecta. Sustituye gestión de cambios, versiones y releases por términos que no corresponden a las 4 actividades estándar.
+c) Incorrecta. Mezcla nombres reales con términos inventados («Branch release Management»).
+d) Incorrecta. Mezcla fases del desarrollo con gestión de errores, no las cuatro actividades de CM.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (4 actividades básicas de Sommerville).
+Verificación: comprobada
+---
+P: [A01-L21-Q03] What is the definition of branching?
+a) The creation of a new version from an existing baseline.
+b) The creation of a new codeline from an existing baseline.
+c) The creation of a new baseline from an existing codeline.
+d) The creation of a new baseline from an existing version.
+R: d
+E: La correcta es la d). En el glosario oficial del tema, branching (ramificación) se define literalmente como la creación de una nueva línea base (baseline) a partir de una versión existente.
+a) Incorrecta. Invierte los conceptos respecto a la definición del glosario del tema.
+b) Incorrecta. Habla de codeline desde baseline, no de la definición literal del glosario de la asignatura.
+c) Incorrecta. Habla de baseline desde codeline en vez de desde una versión existente.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management, diapositiva 14 (Glossary of concepts - Branching).
+Verificación: comprobada
+---
+P: [A01-L21-Q04] What is the difference between releases Alpha and Beta?
+a) Alpha phase of the release cycle is the first phase to begin software testing and Beta phase of the release cycle is a secondary phase to begin software testing.
+b) Alpha releases are those whose number versions are even and Beta releases number versions are odd.
+c) Alpha versions fix all issues found in Beta versions.
+d) Beta versions do not exist, they are called Sigma versions.
+R: a
+E: La correcta es la a). La fase Alpha es la primera fase de pruebas del ciclo de entregas (suele ser interna y puede ser inestable), mientras que la fase Beta es la segunda fase de pruebas, que empieza cuando las funcionalidades están completas y los fallos de Alpha corregidos.
+b) Incorrecta. Alpha y Beta no tienen ninguna relación con números de versión pares o impares.
+c) Incorrecta. Es al revés: la Beta llega después de corregir los fallos detectados en la Alpha.
+d) Incorrecta. Las versiones Beta sí existen y no se llaman «Sigma».
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Alpha y Beta releases).
+Verificación: comprobada
+---
+P: [A01-L21-Q05] In the Semantic Versioning, what is the Major?
+a) Version in which changes and additions do not break the compatibility with previous releases.
+b) Version in which changes and additions break the compatibility with previous releases.
+c) Version in which bug fixes that do not change the interface of a class are introduced.
+d) A and C are correct.
+R: b
+E: La correcta es la b). En Versionado Semántico (SemVer), el número MAJOR se incrementa cuando se introducen cambios incompatibles con versiones anteriores de la API pública.
+a) Incorrecta. Los cambios y añadidos compatibles con versiones anteriores incrementan el número MINOR, no el MAJOR.
+c) Incorrecta. Las correcciones de errores compatibles sin cambiar la interfaz incrementan el número PATCH.
+d) Incorrecta. Ni a) ni c) corresponden a MAJOR.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Semantic Versioning).
+Verificación: comprobada
+---
+P: [A01-L21-Q06] What is the format of semantic versioning?
+a) M.m.p
+b) M.p.m
+c) m.p
+d) p.m.M
+R: a
+E: La correcta es la a). El formato del Versionado Semántico es MAJOR.MINOR.PATCH (abreviado M.m.p o X.Y.Z).
+b) Incorrecta. Coloca Patch antes que Minor.
+c) Incorrecta. Omite el número Major.
+d) Incorrecta. Invierte completamente el orden estándar.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Semantic Versioning).
+Verificación: comprobada
+---
+P: [A01-L21-Q07] What is Software System Construction?
+a) Prepare the software for external delivery and track the versions of the system that were delivered for customer use.
+b) Track the different versions of the system components and ensure that changes made by different developers to the components do not interfere with each other.
+c) Tracking of requests for changes to the software by customers and developers.
+d) The process of assembling program components, data, and libraries and then compiling and linking them to create an executable system.
+R: d
+E: La correcta es la d). La construcción del sistema software (Software System Construction / System Building) consiste en ensamblar los componentes del programa, datos y librerías, compilarlos y enlazarlos para generar un sistema ejecutable.
+a) Incorrecta. Eso describe la gestión de entregas (Release Management).
+b) Incorrecta. Eso describe la gestión de versiones (Version Management).
+c) Incorrecta. Eso describe la gestión de cambios (Change Management).
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Software System Construction).
+Verificación: comprobada
+---
+P: [A01-L21-Q08] What is a build in the context of a name?
+a) A component of the operational version of the system that do not have a the capabilities of the final version.
+b) An operational version of the system or a component that incorporates a specific subset of the capabilities that the final version must have.
+c) It represents a milestone in each phase of development.
+d) To carry out the necessary steps to produce an instance of a product.
+R: b
+E: La correcta es la b). Como sustantivo («as a noun»), una «build» es una versión operativa del sistema o de un componente que incorpora un subconjunto específico de las capacidades que deberá tener la versión final.
+a) Incorrecta. Está mal formulada al decir que no tiene capacidades de la versión final en lugar de incorporar un subconjunto específico.
+c) Incorrecta. Representar un hito en una fase corresponde a una línea base (baseline).
+d) Incorrecta. Esa es la definición de «build» como verbo («to build»), no como sustantivo.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Glossary - Build).
+Verificación: comprobada
+---
+P: [A01-L21-Q09] What is a configuration management plan?
+a) Any person or group of persons designated to be responsible for ensuring that the activities of the CM are planned and executed,
+b) Aggregation of work products that are designed to be integrated into the configuration control and are treated as simple entities in the associated processes
+c) A set of versions of a software component and other configuration elements on which that component depends.
+d) A document that establishes the necessary elements to exercise configuration management.
+R: d
+E: La correcta es la d). El Plan de Gestión de la Configuración (Configuration Management Plan) es el documento que establece todos los elementos, normas y procedimientos necesarios para ejercer la gestión de la configuración en un proyecto.
+a) Incorrecta. Esa es la definición de Autoridad de Gestión de la Configuración (CM Authority).
+b) Incorrecta. Esa es la definición de Elemento de Configuración (Configuration Item).
+c) Incorrecta. Esa es la definición de Codeline (línea de código).
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Glossary - Configuration Management Plan).
+Verificación: comprobada
+---
+P: [A01-L21-Q10] In semantic versioning what is the function of Patch?
+a) A numerical representation of bug fixes that changes the interface of a class.
+b) A numerical representation of changes to the interface of a class.
+c) A numerical representation of bug fixes that do not change the interface of a class.
+d) A numerical representation of the dependencies.
+R: c
+E: La correcta es la c). El número PATCH en SemVer representa correcciones de errores (bug fixes) retrocompatibles que no modifican la interfaz pública de una clase o API.
+a) Incorrecta. Si cambia la interfaz pública, no es un simple Patch (sería Minor o Major según rompa o no compatibilidad).
+b) Incorrecta. Los cambios en la interfaz corresponden a Minor o Major, no a Patch.
+d) Incorrecta. Las dependencias no se codifican como el número Patch de la versión.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Semantic Versioning - Patch).
+Verificación: comprobada
+---
+P: [A01-L21-Q11] What is the primary purpose of a Configuration Control Board (CCB)?
+a) To compile and link software components to form an executable system.
+b) To evaluate and either accept or reject proposed changes to configuration items.
+c) To automatically assign semantic version numbers to software releases.
+d) To prepare installation programs for clients.
+R: b
+E: La correcta es la b). El Comité de Control de Configuración (CCB) es el órgano responsable de evaluar las peticiones de cambio sobre elementos de configuración y decidir si se aceptan o se rechazan.
+a) Incorrecta. Compilar y enlazar corresponde a la construcción del sistema (System Building).
+c) Incorrecta. La asignación de números SemVer sigue reglas de versionado, no es la función principal del CCB.
+d) Incorrecta. Preparar instaladores corresponde a la gestión de entregas (Release Management).
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Change Management - CCB).
+Verificación: comprobada
+---
+P: [A01-L21-Q12] What is a Configuration Management Database (CMDB)?
+a) A repository used to maintain configuration information, including the status and relationships of configuration items throughout their lifecycle.
+b) A document that specifies the functionality to be implemented in each software release.
+c) A tool used exclusively for compiling and linking program components.
+d) A collection of software versions distributed to different clients.
+R: a
+E: La correcta es la a). La CMDB (Configuration Management Database) es el repositorio donde se mantiene toda la información de configuración, incluido el estado y las relaciones entre los elementos de configuración durante su ciclo de vida.
+b) Incorrecta. Eso es un plan de entregas (Release Plan).
+c) Incorrecta. Eso describe una herramienta de construcción/compilación (build tool), no una CMDB.
+d) Incorrecta. Eso describe un conjunto de releases distribuidas, no el repositorio de metadatos y relaciones de configuración.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Glossary - CMDB).
+Verificación: comprobada
+---
+P: [A01-L21-Q13] What is the purpose of branching in software development?
+a) To prevent developers from creating different versions of the same component.
+b) To replace the need for version management tools.
+c) To enable independent lines of work and reduce conflicts between programmers.
+d) To ensure that every change to the software is immediately deployed to the production environment.
+R: c
+E: La correcta es la c). Ramificar (branching) permite crear líneas de trabajo independientes para que varios programadores desarrollen funcionalidades o correcciones en paralelo reduciendo los conflictos entre ellos.
+a) Incorrecta. Al contrario, permite precisamente trabajar con versiones divergentes de forma controlada.
+b) Incorrecta. El branching es una funcionalidad de las herramientas de control de versiones, no su sustituto.
+d) Incorrecta. Las ramas aíslan los cambios precisamente para no desplegarlos en producción antes de probarlos e integrarlos.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management, diapositivas 29-34 (Branching).
+Verificación: comprobada
+---
+P: [A01-L21-Q14] In Git Flow, what is the purpose of a hotfix branch?
+a) To develop new features that will be included in a future release.
+b) To fix critical defects detected in the production environment.
+c) To test all features before moving them to the development branch.
+d) Store configuration files independently of the source code.
+R: b
+E: La correcta es la b). En Git Flow, una rama `hotfix` se crea desde `master/main` para corregir urgentemente defectos graves/críticos detectados en producción y luego se fusiona en `master` y en `develop`.
+a) Incorrecta. Las funcionalidades nuevas se desarrollan en ramas `feature`.
+c) Incorrecta. Las pruebas previas a producción se hacen en la rama `release`.
+d) Incorrecta. Una rama `hotfix` no sirve para separar ficheros de configuración del código fuente.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Git Flow - hotfix).
+Verificación: comprobada
+---
+P: [A01-L21-Q15] What elements can be included in a software release?
+a) Only the system's executable code.
+b) Only the source code and its version history.
+c) Executable code, configuration files, data files, an installation program, and documentation.
+d) Only the configuration baseline and change requests approved by the CCB.
+R: c
+E: La correcta es la c). Una entrega (release) completa de software no es solo el ejecutable: puede incluir código ejecutable, ficheros de configuración, ficheros de datos, programa de instalación y documentación.
+a) Incorrecta. Es demasiado restrictiva; sin configuración, datos, instalador o documentación la entrega queda incompleta.
+b) Incorrecta. El historial de versiones es interno de desarrollo, no el paquete de entrega al cliente.
+d) Incorrecta. Las peticiones de cambio son registros de gestión interna, no el paquete instalable para el cliente.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Release Management).
+Verificación: comprobada
+---
+P: [A01-L21-Q16] What is a baseline in Configuration Management?
+a) A temporary version of a component that can be freely modified by any developer.
+b) An approved version of a configuration item, formally reviewed and fixed at a specific point in time, that can only be changed through formal change procedures.
+c) A set of tests that must be passed before a release is delivered to the customer.
+d) A document that lists all the people responsible for the configuration management activities.
+R: b
+E: La correcta es la b). Una línea base (baseline) es una versión de un elemento de configuración revisada y aprobada formalmente en un momento dado, que sirve de referencia y solo puede modificarse mediante procedimientos formales de control de cambios.
+a) Incorrecta. Una línea base no es temporal ni se puede modificar libremente sin control.
+c) Incorrecta. Un conjunto de pruebas es una test suite, no una línea base.
+d) Incorrecta. Ese documento corresponde al plan de gestión de la configuración o a la lista de responsables.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Glossary - Baseline).
+Verificación: comprobada
+---
+P: [A01-L21-Q17] The current version of a software product is 1.4.7. A new functionality compatible with the previous version is added to its public API. According to Semantic Versioning, what should the next version number be?
+a) 1.4.8
+b) 2.4.7
+c) 1.5.0
+d) 2.0.0
+R: c
+E: La correcta es la c). Al añadir una funcionalidad nueva compatible con la versión anterior se incrementa el número MINOR (de 4 a 5) y el PATCH se reinicia a 0, pasando de 1.4.7 a 1.5.0.
+a) Incorrecta. 1.4.8 sería solo una corrección de error (Patch), no una nueva funcionalidad.
+b) Incorrecta. Al subir Major habría que reiniciar Minor y Patch a 0, y además aquí no se rompe compatibilidad.
+d) Incorrecta. 2.0.0 se usaría solo si el cambio rompiera la compatibilidad con la versión anterior.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Semantic Versioning).
+Verificación: comprobada
+---
+P: [A01-L21-Q18] In Git Flow, what is the purpose of the release branch?
+a) To develop new functionalities in parallel without interfering with the main branch.
+b) To fix severe defects detected in the production environment.
+c) To store the code of each developer before it is reviewed.
+d) To prepare the pre-production version, testing it and correcting the detected defects before generating the production version.
+R: d
+E: La correcta es la d). En Git Flow, la rama `release` sirve para preparar la versión de preproducción: se prueba, se corrigen los defectos encontrados y, cuando está lista, se fusiona en `master` (producción) y de vuelta en `develop`.
+a) Incorrecta. Desarrollar funcionalidades nuevas en paralelo corresponde a las ramas `feature`.
+b) Incorrecta. Corregir defectos graves en producción corresponde a las ramas `hotfix`.
+c) Incorrecta. No es un almacén personal por desarrollador, sino la rama de estabilización previa a producción.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Git Flow - release branch).
+Verificación: comprobada
+---
+P: [A01-L21-Q19] Why do version control systems usually store only deltas (increments) between versions?
+a) To optimize storage space, since only the changes between consecutive versions are saved.
+b) To prevent developers from working on the same component at the same time.
+c) To automatically assign semantic version numbers to each change.
+d) To avoid the need for a Configuration Control Board.
+R: a
+E: La correcta es la a). Guardar solo deltas (diferencias o incrementos entre versiones consecutivas) optimiza el espacio de almacenamiento en lugar de duplicar el archivo completo en cada versión.
+b) Incorrecta. El trabajo concurrente se gestiona con ramas y bloqueos/fusiones, no mediante deltas.
+c) Incorrecta. Los deltas no asignan números de versionado semántico.
+d) Incorrecta. El CCB sigue siendo necesario para gobernar cambios formales; los deltas son solo una técnica de almacenamiento.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Glossary - Delta / Version Management).
+Verificación: comprobada
+---
+P: [A01-L21-Q20] What is a Minimum Viable Product (MVP)?
+a) A final version of the product that includes all the capabilities requested by the customer.
+b) A version of a product with the minimum but sufficient characteristics to determine if the most important customer requirements are satisfied and to obtain feedback from customers.
+c) An Alpha release that is not available to customers and may contain stability issues.
+d) A document that describes which portions of the system's functionality will be implemented in each release.
+R: b
+E: La correcta es la b). Un MVP (Producto Mínimo Viable) es una versión con las características mínimas pero suficientes para comprobar si se satisfacen los requisitos más importantes del cliente y recoger su feedback cuanto antes.
+a) Incorrecta. No incluye todas las capacidades finales, sino solo el conjunto mínimo esencial.
+c) Incorrecta. Eso describe una release Alpha, que no suele llegar a clientes; el MVP sí busca feedback real.
+d) Incorrecta. Ese documento es el Release Plan (plan de entregas).
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Glossary - MVP).
+Verificación: comprobada
+---
+P: [A01-L21-Q21] Who is responsible for evaluating, accepting, or rejecting proposed changes to configuration items in the change management process?
+a) Quality Assurance Team
+b) Lead Software Architect
+c) Configuration Control Board (CCB)
+d) The Product Owner exclusively
+R: c
+E: La correcta es la c). El Configuration Control Board (CCB) es el comité encargado de evaluar el impacto de las peticiones de cambio y aceptarlas o rechazarlas formalmente.
+a) Incorrecta. El equipo de QA verifica la calidad, pero no es el órgano decisor formal de cambios de configuración.
+b) Incorrecta. El arquitecto puede asesorar técnicamente, pero la decisión colegiada corresponde al CCB.
+d) Incorrecta. En gestión de la configuración formal la autoridad de decisión es el CCB, no exclusivamente el Product Owner.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Change Management - CCB).
+Verificación: comprobada
+---
+P: [A01-L21-Q22] In the Git Flow branching strategy, into which two branches must a completed release branch or hotfix branch be merged?
+a) master and develop
+b) develop and feature
+c) master and feature
+d) master and testing
+R: a
+E: La correcta es la a). En Git Flow, cuando se termina una rama `release` o una `hotfix`, siempre debe fusionarse tanto en `master` (para actualizar producción y etiquetar la versión) como en `develop` (para que las correcciones no se pierdan en futuros desarrollos).
+b) Incorrecta. Debe ir a `master` para pasar a producción, no a `feature`.
+c) Incorrecta. Debe sincronizarse con `develop`, no con ramas `feature` individuales.
+d) Incorrecta. Git Flow no tiene una rama permanente llamada `testing` como destino obligatorio.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Git Flow).
+Verificación: comprobada
+---
+P: [A01-L21-Q23] During the release cycle, which phase represents the secondary testing phase conducted after all code features are complete and bugs found during the earlier phase have been fixed?
+a) Release Alpha
+b) Minimum Viable Product (MVP)
+c) Release Candidate
+d) Release Beta
+R: d
+E: La correcta es la d). La Release Beta es la segunda fase de pruebas del ciclo de entregas, que comienza cuando todas las funcionalidades están completas y los defectos de la fase Alpha ya han sido corregidos.
+a) Incorrecta. Alpha es la primera fase de pruebas, no la secundaria.
+b) Incorrecta. El MVP es una versión mínima para obtener feedback temprano, no la fase secundaria de pruebas.
+c) Incorrecta. Release Candidate es una versión casi final posterior a la Beta, lista para publicarse si no salen fallos graves.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Release cycle - Beta).
+Verificación: comprobada
+---
+P: [A01-L21-Q24] In Git Flow, where should non-urgent defects detected in production be fixed?
+a) In a new hotfix branch branched directly from master
+b) Directly in the develop branch, to be released with the next version
+c) Exclusively in an active feature branch
+d) In the client support repository
+R: b
+E: La correcta es la b). En Git Flow, los defectos graves y urgentes de producción van a una rama `hotfix`, mientras que los defectos no urgentes se corrigen en `develop` para salir en la siguiente versión planificada.
+a) Incorrecta. `hotfix` se reserva únicamente para defectos críticos/urgentes en producción.
+c) Incorrecta. Las ramas `feature` son para desarrollar nuevas funcionalidades, no para arreglar bugs de producción.
+d) Incorrecta. Git Flow trabaja sobre las ramas del repositorio del proyecto, no en un repositorio aparte de soporte.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Git Flow).
+Verificación: comprobada
+---
+P: [A01-L21-Q25] According to the Semantic Versioning specification, how is build/construction metadata handled when determining version precedence?
+a) It takes the highest precedence
+b) It is sorted alphabetically
+c) It must be ignored
+d) It takes precedence only if it begins with numbers
+R: c
+E: La correcta es la c). Según SemVer, los metadatos de construcción (añadidos con `+`, por ejemplo `1.0.0+20130313`) deben ignorarse por completo al determinar qué versión tiene mayor precedencia.
+a) Incorrecta. Los metadatos de build nunca tienen mayor precedencia.
+b) Incorrecta. La ordenación alfabética/numérica se aplica a identificadores de pre-release (`-`), no a metadatos de build (`+`).
+d) Incorrecta. Empiecen por números o letras, los metadatos de build siempre se ignoran para la precedencia.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management, diapositivas 24-25 (Semantic Versioning - precedencia).
+Verificación: comprobada
+---
+P: [A01-L21-Q26] What defines a Configuration Management Authority according to the glossary of concepts?
+a) The automated tool responsible for compiling source code into releases.
+b) Any person or group of persons designated to be responsible for ensuring that the activities of the CM are planned and executed.
+c) The software vendor providing external libraries to the project.
+d) The client representative who submits change requests.
+R: b
+E: La correcta es la b). En el glosario de la asignatura, la Autoridad de Gestión de la Configuración es cualquier persona o grupo designado como responsable de asegurar que las actividades de CM se planifiquen y ejecuten correctamente.
+a) Incorrecta. Eso describe una herramienta de build o CI/CD, no una autoridad de CM.
+c) Incorrecta. Un proveedor de librerías externas no gestiona la configuración del proyecto.
+d) Incorrecta. Quien envía peticiones de cambio es un solicitante o stakeholder, no la autoridad de CM.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Glossary - Configuration Management Authority).
+Verificación: comprobada
+---
+P: [A01-L21-Q27] According to MMIS V.2, how many specific results (RPs) are defined for the Configuration Management process?
+a) 3 results
+b) 4 results
+c) 6 results
+d) 10 results
+R: c
+E: La correcta es la c). En MMIS v.2 (Pino, 2018), el proceso de Gestión de la Configuración define 6 resultados específicos (RPs): identificación de elementos, líneas base establecidas, cambios gestionados, estado disponible, auditorías realizadas y entregas controladas.
+a) Incorrecta. Son 6 resultados, no 3.
+b) Incorrecta. 4 es el número de actividades básicas según Sommerville, no los RPs de MMIS v.2.
+d) Incorrecta. 10 excede los 6 resultados definidos en MMIS v.2.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management, diapositiva 9 (MMIS v.2 - RPs de CM).
+Verificación: comprobada
+---
+P: [A01-L21-Q28] According to the Semantic Versioning specification, how must the version number be formatted for initial development?
+a) It must start with 0 (0.Y.Z).
+b) It must strictly be tagged as 1.0.0-beta.
+c) It must be represented solely by alphanumeric strings without dots.
+d) It must be labeled as X+1.0.0.
+R: a
+E: La correcta es la a). En SemVer, durante el desarrollo inicial la versión mayor debe ser 0 (`0.Y.Z`), indicando que la API pública todavía no se considera estable (`1.0.0` define la primera API pública estable).
+b) Incorrecta. No es obligatorio etiquetarla como `1.0.0-beta`; el desarrollo inicial usa la serie `0.Y.Z`.
+c) Incorrecta. SemVer exige siempre tres enteros no negativos separados por puntos (`X.Y.Z`).
+d) Incorrecta. `X+1.0.0` no es una regla para el desarrollo inicial.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Semantic Versioning - regla 4).
+Verificación: comprobada
+---
+P: [A01-L21-Q29] What is the main characteristic of customized software releases compared to massive software releases?
+a) They do not require version management tools.
+b) They are always labeled as Major Releases regardless of changes.
+c) They consist of special deliveries for each client, requiring the specific configuration of each client and all related information to be kept to generate customized software each time.
+d) They only deliver source code files and exclude configuration files.
+R: c
+E: La correcta es la c). Las entregas a medida (customized releases, como drivers o sistemas empotrados) se generan de forma específica para cada cliente, lo que exige conservar la configuración concreta y toda la información asociada de cada cliente para poder regenerar su software.
+a) Incorrecta. Al contrario, necesitan todavía más rigor en control de versiones y configuración para no mezclar variantes.
+b) Incorrecta. No tienen por qué ser siempre Major Releases.
+d) Incorrecta. Precisamente los ficheros de configuración por cliente son clave en este tipo de entregas.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Release Management - Massive vs Customized).
+Verificación: comprobada
+---
+P: [A01-L21-Q30] According to the Semantic Versioning specification, how can a pre-release version be represented?
+a) By adding an asterisk (*) followed by Roman numerals directly after the major version.
+b) By appending an underscore (_) and the build server timestamp at the end of the codeline.
+c) By attaching a dash (-) and a series of identifiers separated by dots immediately after the patch version.
+d) By enclosing the patch number inside square brackets.
+R: c
+E: La correcta es la c). En SemVer una versión de prelanzamiento (pre-release) se indica añadiendo un guion (`-`) seguido de identificadores separados por puntos justo después del número Patch (por ejemplo `1.0.0-alpha.1`).
+a) Incorrecta. SemVer no usa asteriscos ni números romanos.
+b) Incorrecta. El guion bajo y marcas de tiempo no son la sintaxis estándar de pre-release en SemVer.
+d) Incorrecta. SemVer no utiliza corchetes alrededor del número Patch.
+Fuente: Ingeniería del Software II, T.2.01 Configuration Management (Semantic Versioning - pre-release).
+Verificación: comprobada
+
+T: Tema 3 - Gestión de la Calidad (Producto y Proceso)
+---
+P: [A01-L31-Q01] Which one of the answers is not a characteristic of Quality?
+a) Multi dimensional
+b) Linked to commitments
+c) Has some restrictions
+d) Is absolute
+R: d
+E: La correcta es la d). Según Gillies (1992), la calidad NO es absoluta: depende del contexto, de los requisitos y del punto de vista del usuario.
+a) Incorrecta. La calidad sí es multidimensional (tiene múltiples características como fiabilidad, usabilidad, rendimiento...).
+b) Incorrecta. La calidad sí está ligada a compromisos (equilibrios entre características, plazo y coste).
+c) Incorrecta. La calidad sí tiene restricciones (presupuesto, tiempo, tecnología).
+Fuente: Ingeniería del Software II, T.03.01 Product Quality (características de la calidad, Gillies 1992).
+Verificación: comprobada
+---
+P: [A01-L31-Q02] What is the definition of quality provided by ISO 9000?
+a) Fitness for use
+b) Zero defects
+c) Extent to which a set of inherent characteristics meet requirements
+d) Economic loss that a product provokes to society from the time of issue
+R: c
+E: La correcta es la c). ISO 9000 define la calidad como el grado en que un conjunto de características inherentes cumple con los requisitos.
+a) Incorrecta. «Fitness for use» (adecuación al uso) es la definición de Juran.
+b) Incorrecta. «Zero defects» (cero defectos) es la definición de Crosby.
+d) Incorrecta. La pérdida económica que un producto provoca a la sociedad desde su entrega es la definición de Taguchi.
+Fuente: Ingeniería del Software II, T.03.01 Product Quality (definiciones de calidad).
+Verificación: comprobada
+---
+P: [A01-L31-Q03] What is the concept of quality control?
+a) Part of the Quality Management aimed at assuring trustworthiness or confidence that quality requirements will be met
+b) Part of the Quality Management aimed at meeting the quality requirement
+c) Part of the Quality Management aimed at assuring that the product will meet quality requirements
+d) To judge the quality
+R: b
+E: La correcta es la b). El Control de Calidad (Quality Control) es la parte de la gestión de la calidad orientada al cumplimiento efectivo de los requisitos de calidad.
+a) Incorrecta. Proporcionar confianza en que se cumplirán los requisitos de calidad es la definición de Aseguramiento de la Calidad (Quality Assurance).
+c) Incorrecta. «Assuring» corresponde al enfoque de aseguramiento, no a la definición textual de control de calidad en ISO 9000.
+d) Incorrecta. Juzgar la calidad es una frase vaga que no recoge la definición formal de Quality Control.
+Fuente: Ingeniería del Software II, T.03.01 Product Quality (Quality Control vs Quality Assurance).
+Verificación: comprobada
+---
+P: [A01-L31-Q04] What are the four stages in the continuous improvement cycle?
+a) Plan, Do, Check and Act
+b) Plan, Improve, Act and Test
+c) Test, Improve, Check and Change
+d) Justify, Clarify, Do, Change
+R: a
+E: La correcta es la a). El ciclo de mejora continua (ciclo de Deming o PDCA) consta de cuatro etapas: Plan (Planificar), Do (Hacer), Check (Verificar) y Act (Actuar).
+b) Incorrecta. Sustituye Do y Check por Improve y Test, que no son las etapas de PDCA.
+c) Incorrecta. No corresponde a las siglas PDCA.
+d) Incorrecta. Son términos inventados que no forman el ciclo PDCA.
+Fuente: Ingeniería del Software II, T.03.01 Product Quality (ciclo PDCA).
+Verificación: comprobada
+---
+P: [A01-L31-Q05] What are the five steps of quality assesment in ISO 25040?
+a) Work assessment, Design assessment requirement, Dress assessment, Improve assessment, End assessment
+b) Clear assessment, Plan assessment, Specify assessment, Improve assessment, Conduct assessment
+c) Establish assessment requirement, Specify assessment, Design assessment, Conduct the assessment, End assessment
+d) Establish assessment criteria, Plan assessment, Improve assessment, Work assessment, Summarize assessment
+R: c
+E: La correcta es la c). El proceso de evaluación de ISO 25040 tiene 5 actividades ordenadas: 1) Establecer los requisitos de evaluación, 2) Especificar la evaluación, 3) Diseñar la evaluación, 4) Ejecutar la evaluación y 5) Concluir la evaluación.
+a) Incorrecta. Incluye nombres inventados como «Work assessment» y «Dress assessment».
+b) Incorrecta. Cambia el orden y los nombres reales del proceso de ISO 25040.
+d) Incorrecta. No coincide con las cinco etapas oficiales de ISO 25040.
+Fuente: Ingeniería del Software II, T.03.01 Product Quality (ISO 25040 - proceso de evaluación).
+Verificación: comprobada
+---
+P: [A01-L31-Q06] Who defined quality as "Fitness for use"?
+a) Deming
+b) Crosby
+c) Juran
+d) Taguchi
+R: c
+E: La correcta es la c). Joseph Juran definió la calidad como «Fitness for use» (adecuación al uso), centrada en la perspectiva del consumidor.
+a) Incorrecta. Deming la asoció a cumplir requisitos con fiabilidad y mejora continua.
+b) Incorrecta. Crosby definió calidad como «cero defectos» y conformidad con requisitos.
+d) Incorrecta. Taguchi definió calidad en términos de la pérdida económica provocada a la sociedad.
+Fuente: Ingeniería del Software II, T.03.01 Product Quality (definiciones de calidad).
+Verificación: comprobada
+---
+P: [A01-L31-Q07] What is the definition of "Preventive Action" in Quality Management?
+a) Action taken to fix the root cause of a detected non conformity or any other undesirable situation
+b) Action taken to fix the root causes of a non conformance or any other potentially undesirable situation
+c) Action taken to render a defective product usable according to its intended purpose
+d) Action taken on a non-conforming product to prevent its unintended use
+R: b
+E: La correcta es la b). Una Acción Preventiva (Preventive Action) elimina la causa raíz de una no conformidad potencial (todavía no ocurrida) o de cualquier situación potencialmente indeseable.
+a) Incorrecta. Eliminar la causa raíz de una no conformidad ya detectada es una Acción Correctiva (Corrective Action).
+c) Incorrecta. Hacer usable un producto defectuoso según su propósito previsto es una Reparación (Repair).
+d) Incorrecta. Actuar sobre un producto no conforme para impedir su uso no previsto es Desecho/Descarte (Scrap / Disposal).
+Fuente: Ingeniería del Software II, T.03.01 Product Quality (conceptos ISO 9000 de gestión de calidad).
+Verificación: comprobada
+---
+P: [A01-L31-Q08] Which action is taken on a non-conforming product to prevent its unintended use?
+a) Repair
+b) Correction
+c) Preventive Action
+d) Scrap / Disposal
+R: d
+E: La correcta es la d). El Desecho o Descarte (Scrap / Disposal) es la acción que se aplica sobre un producto no conforme para evitar que se utilice de forma indebida.
+a) Incorrecta. Repair (reparación) busca que el producto defectuoso sea aceptable/usable para su propósito.
+b) Incorrecta. Correction (corrección) elimina una no conformidad detectada, sin desechar el producto.
+c) Incorrecta. Preventive Action elimina la causa de una no conformidad potencial antes de que ocurra.
+Fuente: Ingeniería del Software II, T.03.01 Product Quality (conceptos ISO 9000).
+Verificación: comprobada
+---
+P: [A01-L31-Q09] Which division of the ISO/IEC 25000 family of standards corresponds to the "Quality model division"?
+a) ISO/IEC 2501n
+b) ISO/IEC 2502n
+c) ISO/IEC 2503n
+d) ISO/IEC 2504n
+R: a
+E: La correcta es la a). En la familia SQuaRE (ISO/IEC 25000), la división `2501n` corresponde a los modelos de calidad (como ISO/IEC 25010 para calidad del producto software).
+b) Incorrecta. `2502n` es la división de medición de la calidad (Quality Measurement).
+c) Incorrecta. `2503n` es la división de requisitos de calidad (Quality Requirements).
+d) Incorrecta. `2504n` es la división de evaluación de la calidad (Quality Evaluation, donde está 25040).
+Fuente: Ingeniería del Software II, T.03.01 Product Quality (familia ISO/IEC 25000 SQuaRE).
+Verificación: comprobada
+---
+P: [A01-L31-Q10] Which standards are associated with evaluating or modeling the quality of "Processes" rather than "Products"?
+a) ISO 25010 / 25040
+b) ISO 33000 / CMMI
+c) ISO 2502n / 2503n
+d) ISO 9000 / ISO 2500n
+R: b
+E: La correcta es la b). La calidad de los procesos software se modela y evalúa con estándares y modelos como ISO 33000 (antes ISO 15504) y CMMI.
+a) Incorrecta. ISO 25010 y 25040 evalúan y modelan la calidad del producto software, no del proceso.
+c) Incorrecta. Las divisiones 2502n y 2503n pertenecen a SQuaRE para calidad del producto.
+d) Incorrecta. ISO 2500n gestiona la familia SQuaRE de calidad del producto.
+Fuente: Ingeniería del Software II, T.03.01 Product Quality y T.03.02 Software Process Quality.
+Verificación: comprobada
+---
+P: [A01-L31-Q11] Which concept is defined as the global intentions and orientation of an organization relative to quality, as expressed by the Top-Management?
+a) Quality policy
+b) Quality plan
+c) Quality management system
+d) Quality assurance
+R: a
+E: La correcta es la a). La Política de Calidad (Quality Policy) recoge las intenciones globales y la orientación de una organización respecto a la calidad, expresadas formalmente por la alta dirección (Top-Management).
+b) Incorrecta. El Plan de Calidad especifica qué procedimientos y recursos se aplican a un proyecto o producto concreto.
+c) Incorrecta. El Sistema de Gestión de Calidad es el conjunto de procesos para dirigir y controlar la organización respecto a la calidad.
+d) Incorrecta. El Aseguramiento de Calidad se orienta a dar confianza en el cumplimiento de los requisitos de calidad.
+Fuente: Ingeniería del Software II, T.03.01 Product Quality (conceptos ISO 9000).
+Verificación: comprobada
+---
+P: [A01-L31-Q12] Which term is defined as the failure to fulfill a requirement associated with an intended use?
+a) Conformance
+b) Correction
+c) Quality characteristic
+d) Defect
+R: d
+E: La correcta es la d). Un Defecto (Defect) se define en gestión de la calidad como el incumplimiento de un requisito asociado a un uso previsto o especificado.
+a) Incorrecta. Conformance (conformidad) es justo lo contrario: cumplir un requisito.
+b) Incorrecta. Correction es la acción de eliminar una no conformidad detectada.
+c) Incorrecta. Una característica de calidad es un atributo inherente del producto que se mide.
+Fuente: Ingeniería del Software II, T.03.01 Product Quality (conceptos ISO 9000).
+Verificación: comprobada
+---
+P: [A01-L31-Q13] In the car example, what is a "requirement" for each quality characteristic?
+a) A single fixed value that every product must reach exactly
+b) A range of acceptable values (Min <= Mean <= Max), where values out of the range are considered defects
+c) A value together with a measurement unit
+d) The percentage weight that each user type gives to the characteristic
+R: b
+E: La correcta es la b). En el ejemplo del coche visto en clase, un requisito para cada característica de calidad se expresa como un rango de valores aceptables (Min <= Media <= Max), de modo que cualquier valor fuera de ese rango se considera un defecto.
+a) Incorrecta. En la práctica no se exige un único número exacto sin tolerancia, sino un intervalo aceptable.
+c) Incorrecta. Un valor con unidad de medida es el resultado de una medición, no el requisito.
+d) Incorrecta. El porcentaje de peso refleja la importancia que da cada tipo de usuario a esa característica, no el rango de validez.
+Fuente: Ingeniería del Software II, T.03.01 Product Quality (ejemplo del coche - medición y requisitos).
+Verificación: comprobada
+---
+P: [A01-L31-Q14] Which statement correctly relates the definitions of quality with their point of view?
+a) "Fitness for use" is the manufacturer's view (how the good is built) and "Meeting requirements / Zero defects" is the consumer's view (how the good is used)
+b) Both "Fitness for use" and "Meeting requirements / Zero defects" represent the manufacturer's view
+c) "Fitness for use" is the consumer's view (how the good is used) and "Meeting requirements / Zero defects" is the manufacturer's view (how the good is built)
+d) Both "Fitness for use" and "Meeting requirements / Zero defects" represent the consumer's view
+R: c
+E: La correcta es la c). «Fitness for use» (Juran) refleja el punto de vista del consumidor (si el producto le sirve para su uso), mientras que «cumplir requisitos / cero defectos» (Crosby) refleja el punto de vista del fabricante (cómo está construido).
+a) Incorrecta. Invierte exactamente los dos puntos de vista.
+b) Incorrecta. «Fitness for use» es la perspectiva del consumidor, no del fabricante.
+d) Incorrecta. «Cero defectos» es la perspectiva del fabricante, no del consumidor.
+Fuente: Ingeniería del Software II, T.03.01 Product Quality (puntos de vista de la calidad).
+Verificación: comprobada
+---
+P: [A01-L31-Q15] A user assigns these weights to the characteristics of a product: Speed 50%, Consumption 30% and Security 20%. The product scores 80 in Speed, 60 in Consumption and 50 in Security. What is the weighted mean that determines the level of quality perceived by that user?
+a) 63.3
+b) 190
+c) 72
+d) 68
+R: d
+E: La correcta es la d). La media ponderada se calcula multiplicando cada puntuación por su peso y sumando: 0,50 × 80 + 0,30 × 60 + 0,20 × 50 = 40 + 18 + 10 = 68.
+a) Incorrecta. 63,3 es la media aritmética simple (80+60+50)/3, que ignora los pesos asignados por el usuario.
+b) Incorrecta. 190 es la suma directa 80+60+50 sin ponderar ni dividir.
+c) Incorrecta. 72 no coincide con la suma ponderada 40 + 18 + 10.
+Fuente: Ingeniería del Software II, T.03.01 Product Quality (cálculo de calidad percibida ponderada).
+Verificación: comprobada
+---
+P: [A01-L31-Q16] Which term is defined as the action and effect of obtaining a value representing a quality characteristic?
+a) Quality model
+b) Quality control
+c) Measurement
+d) Quality characteristic
+R: c
+E: La correcta es la c). La Medición (Measurement) es la acción y efecto de obtener un valor que representa una característica de calidad concreta.
+a) Incorrecta. Un modelo de calidad define el conjunto de características y subcaracterísticas, no la acción de obtener el valor.
+b) Incorrecta. El control de calidad busca cumplir los requisitos, no es la definición de medir.
+d) Incorrecta. La característica de calidad es el atributo que se mide, no la acción de medirlo.
+Fuente: Ingeniería del Software II, T.03.01 Product Quality (medición de la calidad).
+Verificación: comprobada
+---
+P: [A01-L31-Q17] In the ISO 25010 quality model, which characteristic includes the sub-characteristics Maturity, Availability, Fault tolerance and Recovery capacity?
+a) Security
+b) Reliability
+c) Maintainability
+d) Compatibility
+R: b
+E: La correcta es la b). En ISO 25010, la característica Fiabilidad (Reliability) engloba las cuatro subcaracterísticas: Madurez (Maturity), Disponibilidad (Availability), Tolerancia a fallos (Fault tolerance) y Capacidad de recuperación (Recoverability).
+a) Incorrecta. Seguridad incluye confidencialidad, integridad, no repudio, responsabilidad y autenticidad.
+c) Incorrecta. Mantenibilidad incluye modularidad, reusabilidad, analizabilidad, modificabilidad y testeabilidad.
+d) Incorrecta. Compatibilidad incluye coexistencia e interoperabilidad.
+Fuente: Ingeniería del Software II, T.03.01 Product Quality (modelo ISO/IEC 25010).
+Verificación: comprobada
+---
+P: [A01-L31-Q18] In process assessment, what is the difference between a capability assessment and a maturity assessment?
+a) Capability gives a score at process level (e.g., Requirements Management), while maturity has the overall organization as its scope
+b) Capability has the overall organization as its scope, while maturity gives a score at process level
+c) Capability measures the quality of the product, while maturity measures the quality of the process
+d) There is no difference; both terms mean the same
+R: a
+E: La correcta es la a). En evaluación de procesos, la Capacidad (Capability) asigna una puntuación a un proceso concreto (por ejemplo, Gestión de Requisitos), mientras que la Madurez (Maturity) evalúa a toda la organización en su conjunto.
+b) Incorrecta. Invierte el alcance de capacidad y madurez.
+c) Incorrecta. Ambas evalúan procesos, no la calidad del producto.
+d) Incorrecta. Tienen alcances claramente distintos (proceso individual frente a organización completa).
+Fuente: Ingeniería del Software II, T.03.02 Software Process Quality (Capability vs Maturity).
+Verificación: comprobada
+---
+P: [A01-L31-Q19] In the ISO 33000 process assessment levels, which level describes a process that "is defined according to a standard model"?
+a) Level 2 - Managed
+b) Level 3 - Established
+c) Level 4 - Predictable
+d) Level 5 - Optimizing
+R: b
+E: La correcta es la b). En ISO 33000, el Nivel 3 (Established / Establecido) describe un proceso que ya está definido de acuerdo con un modelo estándar de la organización.
+a) Incorrecta. El Nivel 2 (Managed / Gestionado) implica que el proceso y sus productos se planifican, controlan y mantienen, pero aún no se basan en un estándar organizativo.
+c) Incorrecta. El Nivel 4 (Predictable / Predecible) opera dentro de límites cuantitativos definidos usando datos históricos.
+d) Incorrecta. El Nivel 5 (Optimizing / Optimizado) implica mejora continua alineada con los objetivos de negocio.
+Fuente: Ingeniería del Software II, T.03.02 Software Process Quality, diapositivas 17-19 (niveles de ISO 33000).
+Verificación: comprobada
+---
+P: [A01-L31-Q20] How is the overall maturity level of an organization obtained from the capability levels of its evaluated processes?
+a) It is the average of the capability levels of all processes
+b) It is the highest level reached by any of the processes
+c) It is the capability level of the most important process
+d) It is the highest level reached by ALL the processes
+R: d
+E: La correcta es la d). El nivel de madurez global de una organización es el nivel más alto que alcanzan TODOS los procesos evaluados (es decir, el mínimo de los niveles de capacidad individuales).
+a) Incorrecta. No se calcula haciendo la media aritmética; un solo proceso por debajo impide subir de nivel de madurez.
+b) Incorrecta. Que un único proceso tenga nivel alto no otorga ese nivel de madurez a toda la empresa.
+c) Incorrecta. No depende solo de un proceso «más importante», sino de todos los procesos evaluados para ese nivel.
+Fuente: Ingeniería del Software II, T.03.02 Software Process Quality (cálculo del nivel de madurez).
+Verificación: comprobada
+---
+P: [A01-L31-Q21] In the MMIS 2.0 certification maintenance process, when do the renewal audits take place?
+a) At the first year
+b) At the second year
+c) At the third year
+d) Every six months
+R: c
+E: La correcta es la c). En el ciclo de mantenimiento de la certificación MMIS 2.0 (AENOR-AQCLab), las auditorías de seguimiento son el 1.º y 2.º año y la auditoría de renovación (renewal audit) tiene lugar al tercer año.
+a) Incorrecta. En el primer año se realiza auditoría de seguimiento, no de renovación.
+b) Incorrecta. En el segundo año se realiza auditoría de seguimiento, no de renovación.
+d) Incorrecta. Las auditorías no son semestrales.
+Fuente: Ingeniería del Software II, T.03.02 Software Process Quality (certificación MMIS 2.0).
+Verificación: comprobada
+---
+P: [A01-L31-Q22] What is the difference between a Preventive Action and a Corrective Action in Quality Management?
+a) A preventive action fixes a detected non-conformity, while a corrective action renders a defective product usable
+b) A preventive action fixes the root causes of a potential non-conformance, while a corrective action fixes the root cause of a detected non-conformity
+c) A preventive action disposes of a non-conforming product, while a corrective action measures quality characteristics
+d) A preventive action is executed by the customer, while a corrective action is executed by top management
+R: b
+E: La correcta es la b). La acción preventiva ataca la causa raíz de una no conformidad potencial (antes de que ocurra), mientras que la acción correctiva ataca la causa raíz de una no conformidad ya detectada (para que no se repita).
+a) Incorrecta. Hacer usable un producto defectuoso es una reparación, no una acción correctiva.
+c) Incorrecta. Desechar un producto no conforme es Scrap/Disposal, y medir características es Measurement.
+d) Incorrecta. La diferencia radica en si el problema es potencial o detectado, no en quién la ejecuta.
+Fuente: Ingeniería del Software II, T.03.01 Product Quality (Preventive vs Corrective Action).
+Verificación: comprobada
+---
+P: [A01-L31-Q23] What is the difference between Capability and Maturity assessments?
+a) Capability evaluates the overall organization, while Maturity evaluates a single process
+b) Capability gets a score at a process level, while Maturity assesses the overall organization
+c) Capability applies only to software products, while Maturity applies only to hardware
+d) Capability is measured using ISO 25010, while Maturity is measured using ISO 9000
+R: b
+E: La correcta es la b). La evaluación de Capacidad puntúa un proceso individual, mientras que la evaluación de Madurez evalúa la organización completa.
+a) Incorrecta. Invierte los significados de capacidad y madurez.
+c) Incorrecta. Ambas se aplican a procesos de ingeniería del software, no a separar software y hardware.
+d) Incorrecta. Ambas pertenecen a la evaluación de procesos (ISO 33000 / CMMI), no a ISO 25010 (producto).
+Fuente: Ingeniería del Software II, T.03.02 Software Process Quality (Capability vs Maturity).
+Verificación: comprobada
+---
+P: [A01-L31-Q24] Which of the following is NOT one of the four principles of Process Improvement goals?
+a) Define the process
+b) Measure the process
+c) Outsource the process
+d) Control the process
+R: c
+E: La correcta es la c). Los cuatro principios de la mejora de procesos son: definir el proceso, medir el proceso, controlar el proceso y mejorar el proceso; subcontratar («Outsource») no es uno de ellos.
+a) Incorrecta. Definir el proceso sí es uno de los cuatro principios.
+b) Incorrecta. Medir el proceso sí es uno de los cuatro principios.
+d) Incorrecta. Controlar el proceso sí es uno de los cuatro principios.
+Fuente: Ingeniería del Software II, T.03.02 Software Process Quality (Process Improvement goals).
+Verificación: comprobada
+---
+P: [A01-L31-Q25] What is the difference between Quality Control and Quality Assurance?
+a) Quality Control aims at meeting the quality requirements, while Quality Assurance aims at providing confidence that quality requirements will be met
+b) Quality Control is executed by the customer, while Quality Assurance is executed by external auditors
+c) Quality Control focuses on continuous improvement, while Quality Assurance focuses on disposing of defective products
+d) Quality Control is defined by ISO 33000, while Quality Assurance is defined by CMMI
+R: a
+E: La correcta es la a). Según ISO 9000, el Control de Calidad se centra en cumplir los requisitos de calidad, mientras que el Aseguramiento de la Calidad se centra en proporcionar confianza en que esos requisitos se cumplirán.
+b) Incorrecta. Ambos forman parte de la gestión de la calidad interna de la organización, no se distinguen así por quién los ejecuta.
+c) Incorrecta. La mejora continua es Quality Improvement y el descarte es Scrap/Disposal.
+d) Incorrecta. Ambos conceptos proceden de ISO 9000, no de ISO 33000 frente a CMMI.
+Fuente: Ingeniería del Software II, T.03.01 Product Quality (Quality Control vs Quality Assurance).
+Verificación: comprobada
+---
+P: [A01-L31-Q26] According to the motivation principles for software quality, what determines the quality of a product?
+a) The number of developers involved in the project
+b) The quality of the process used to develop it
+c) The budget assigned to testing activities
+d) The maturity level of the customers
+R: b
+E: La correcta es la b). Según los principios de Humphrey vistos en clase, la calidad de un producto software está fuertemente determinada por la calidad del proceso utilizado para desarrollarlo.
+a) Incorrecta. Añadir más desarrolladores no garantiza calidad por sí mismo.
+c) Incorrecta. Las pruebas solo eliminan una parte de los defectos; el presupuesto de pruebas por sí solo no determina toda la calidad.
+d) Incorrecta. Lo determinante es la calidad y madurez del proceso de la organización desarrolladora, no la del cliente.
+Fuente: Ingeniería del Software II, T.03.02 Software Process Quality (principios de Humphrey).
+Verificación: comprobada
+---
+P: [A01-L31-Q27] Which of the following is an example of a Process Reference Model?
+a) ISO 15504
+b) SCAMPI
+c) ISO 12207
+d) CBA-IPI
+R: c
+E: La correcta es la c). ISO 12207 es un Modelo de Referencia de Procesos (catálogo de buenas prácticas de ciclo de vida del software).
+a) Incorrecta. ISO 15504 (actualmente ISO 33000) es un modelo/estándar de evaluación de procesos, no de referencia.
+b) Incorrecta. SCAMPI es un método de evaluación (appraisal) para CMMI.
+d) Incorrecta. CBA-IPI también es un método de evaluación de procesos.
+Fuente: Ingeniería del Software II, T.03.02 Software Process Quality (modelos de referencia vs evaluación).
+Verificación: comprobada
+---
+P: [A01-L31-Q28] Which statement best describes the purpose of an Assessment Model in process improvement?
+a) It defines software quality characteristics
+b) It enables assessing process capability and organizational maturity
+c) It specifies customer quality requirements
+d) It replaces the software development process
+R: b
+E: La correcta es la b). Un Modelo de Evaluación (Assessment Model, como ISO 33000/15504) sirve para evaluar la capacidad de los procesos individuales y la madurez de la organización.
+a) Incorrecta. Definir las características de calidad del producto software es función de un modelo de calidad de producto (ISO 25010).
+c) Incorrecta. Especificar requisitos de calidad del cliente corresponde a ISO 2503n, no a un modelo de evaluación de procesos.
+d) Incorrecta. Nunca sustituye al proceso de desarrollo; solo lo evalúa para mejorarlo.
+Fuente: Ingeniería del Software II, T.03.02 Software Process Quality (Assessment Models).
+Verificación: comprobada
+---
+P: [A01-L31-Q29] Which capability level in ISO 33000 describes a process that is continuously improved to fulfill key business goals?
+a) Level 2 - Managed
+b) Level 3 - Established
+c) Level 4 - Predictable
+d) Level 5 - Optimizing
+R: d
+E: La correcta es la d). En ISO 33000, el Nivel 5 (Optimizing / Optimizado) corresponde a un proceso que se mejora continuamente para cumplir los objetivos clave de negocio.
+a) Incorrecta. Nivel 2 (Managed) significa gestionado (planificado, monitorizado y controlado).
+b) Incorrecta. Nivel 3 (Established) significa definido según un modelo estándar organizativo.
+c) Incorrecta. Nivel 4 (Predictable) significa controlado cuantitativamente dentro de límites predecibles.
+Fuente: Ingeniería del Software II, T.03.02 Software Process Quality, diapositivas 17-19 (niveles de ISO 33000).
+Verificación: comprobada
+---
+P: [A01-L31-Q30] Which statement about Capability assessment is correct?
+a) It evaluates the maturity of the entire organization
+b) It assigns a score to a specific process
+c) It measures only software product quality
+d) It is calculated as the average maturity of all organizations
+R: b
+E: La correcta es la b). La evaluación de Capacidad (Capability assessment) evalúa y asigna una puntuación de nivel a un proceso concreto.
+a) Incorrecta. Evaluar a toda la organización corresponde a la evaluación de Madurez (Maturity).
+c) Incorrecta. Evalúa procesos, no la calidad del producto software.
+d) Incorrecta. No es ningún promedio entre organizaciones.
+Fuente: Ingeniería del Software II, T.03.02 Software Process Quality (Capability assessment).
+Verificación: comprobada
+
+T: Tema 4 - Gestión de Pruebas (Testing Management)
+---
+P: [A01-L41-Q01] Which term is defined as the deviation regarding the expected, required behaviour of the system (detected by users)?
+a) Error
+b) Defect or bug
+c) Failure
+d) Test case
+R: c
+E: La correcta es la c). Un Fallo (Failure) es la desviación respecto al comportamiento esperado y requerido del sistema que perciben o detectan los usuarios.
+a) Incorrecta. Un Error es una equivocación humana cometida por un ingeniero de software.
+b) Incorrecta. Un Defecto o bug es el problema introducido en el artefacto/código que perciben los testers durante las pruebas.
+d) Incorrecta. Un Caso de prueba (Test case) es un conjunto de entradas, precondiciones y resultados esperados para probar el sistema.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (Error, Defect y Failure).
+Verificación: comprobada
+---
+P: [A01-L41-Q02] What is an "oracle" in software testing?
+a) An agent (human or machine) that decides if a program behaves adequately for a given data set and provides a verdict "pass"/"failure"
+b) A set of input values, pre-conditions, expected results and post-conditions with a concrete goal
+c) One or more test cases with common data and purpose that are executed all together
+d) The degree in which certain parts of the system have been subjected to testing
+R: a
+E: La correcta es la a). En pruebas de software, un Oráculo (Oracle) es un agente (persona o programa) que decide si el sistema se ha comportado adecuadamente para unos datos de entrada y emite un veredicto «pasa» (pass) o «falla» (failure).
+b) Incorrecta. Esa es la definición de Caso de prueba (Test case).
+c) Incorrecta. Esa es la definición de Suite de pruebas (Test suite).
+d) Incorrecta. Esa es la definición de Cobertura (Coverage).
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (conceptos básicos - Oracle).
+Verificación: comprobada
+---
+P: [A01-L41-Q03] When is decision coverage met?
+a) When every condition is evaluated to true and false at least once
+b) When every condition and decision are evaluated to true and false at least once
+c) When every condition is true and false and the whole truth table for the decision is considered
+d) When a decision is evaluated to true and false at least once
+R: d
+E: La correcta es la d). La Cobertura de Decisiones (Decision coverage) se cumple cuando cada decisión (cada `if` completo, por ejemplo) se evalúa tanto a verdadero como a falso al menos una vez.
+a) Incorrecta. Eso describe la Cobertura de Condiciones (Condition coverage).
+b) Incorrecta. Eso describe la Cobertura de Condición/Decisión (Condition/Decision coverage).
+c) Incorrecta. Evaluar toda la tabla de verdad corresponde a la Cobertura Múltiple de Condiciones (Multiple condition coverage).
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (criterios de cobertura).
+Verificación: comprobada
+---
+P: [A01-L41-Q04] What does the "heavy variant" of the boundary values strategy take?
+a) Only the boundary values of the current equivalence class
+b) The boundary values of the current and adjacent equivalence classes, plus the next and previous values to the boundary ones of the current equivalence class
+c) Specific values where failure is suspected based on the test engineer's experience
+d) One single value of each equivalence class, assuming the program behaves the same for all of them
+R: b
+E: La correcta es la b). La variante pesada (heavy variant) de valores límite toma los límites de la clase de equivalencia actual y de las adyacentes, más los valores inmediatamente anterior y posterior a los límites de la clase actual.
+a) Incorrecta. Dejaría fuera los valores de las clases adyacentes y los contiguos.
+c) Incorrecta. Seleccionar valores sospechosos por experiencia corresponde a Error guessing (conjetura de errores).
+d) Incorrecta. Elegir un único representante por clase corresponde a la estrategia básica de particiones de equivalencia.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (valores límite - variante pesada).
+Verificación: comprobada
+---
+P: [A01-L41-Q05] What is the two-fold goal of mutation testing?
+a) To detect failures in production and to fix them before the Warranty Law applies
+b) To measure statement coverage and decision coverage of the source code
+c) To design new test suites and to assess the quality of the existing test suites
+d) To let the customer define acceptance tests using the Given-When-Then pattern
+R: c
+E: La correcta es la c). Las pruebas de mutación (mutation testing) tienen un doble objetivo: diseñar nuevas suites de pruebas y evaluar la calidad (capacidad de detección) de las suites ya existentes.
+a) Incorrecta. La mutación se hace en desarrollo/pruebas sobre copias del código, no para detectar fallos en producción.
+b) Incorrecta. Para cobertura de sentencias y decisiones se usan herramientas de cobertura estructural, no mutantes.
+d) Incorrecta. Given-When-Then pertenece a BDD y las pruebas de aceptación iniciales con cliente a ATDD/ABDD.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (Mutation Testing).
+Verificación: comprobada
+---
+P: [A01-L41-Q06] According to the lesson, how should testing be understood?
+a) As a task to verify that programs work well and have quality
+b) As a destructive task aimed at finding failures, assuming that there are always failures
+c) As a task to prove that a program does nothing that it is not supposed to do
+d) As a constructive task to guarantee that no failures remain before the release
+R: b
+E: La correcta es la b). En el tema se recalca que probar debe entenderse como una tarea «destructiva» cuyo objetivo es encontrar fallos, partiendo de la premisa de que siempre existen fallos ocultos.
+a) Incorrecta. Probar no demuestra que un programa funcione bien ni que tenga calidad por sí solo.
+c) Incorrecta. Es imposible probar exhaustivamente que un programa nunca hará nada indebido.
+d) Incorrecta. Ninguna batería de pruebas puede garantizar que no quede ningún fallo antes de la entrega.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (principios y mentalidad de pruebas).
+Verificación: comprobada
+---
+P: [A01-L41-Q07] Which testing level is executed by the customer who contracted the software production, is typically a manual black-box test, and allows accepting the software (so the developer is paid) or rejecting it and demanding corrections (Warranty Law)?
+a) Unit tests
+b) Integration tests
+c) System tests
+d) Acceptance tests
+R: d
+E: La correcta es la d). Las pruebas de aceptación (Acceptance tests) las ejecuta el cliente que contrató el software, normalmente como pruebas manuales de caja negra, para aceptar el producto (y pagar) o rechazarlo exigiendo correcciones.
+a) Incorrecta. Las pruebas unitarias las hacen los desarrolladores sobre clases/métodos individuales (habitualmente caja blanca).
+b) Incorrecta. Las pruebas de integración verifican cómo encajan los módulos según la arquitectura.
+c) Incorrecta. Las pruebas de sistema prueban el sistema completo en su entorno antes de la aceptación por el cliente.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (niveles de prueba - Acceptance tests).
+Verificación: comprobada
+---
+P: [A01-L41-Q08] When is Modified Condition/Decision Coverage (MC/DC) met?
+a) When every possible value of a condition determines the output of the decision at least once, with the minimum number of test cases
+b) When every condition and decision are evaluated to true and false at least once
+c) When every condition is true and false and the whole truth table for the decision is considered
+d) When every program statement is executed at least once
+R: a
+E: La correcta es la a). MC/DC (Modified Condition/Decision Coverage) exige que cada condición demuestre por sí sola que puede cambiar el resultado de la decisión al menos una vez, logrando esto con el mínimo número de casos de prueba (normalmente n+1).
+b) Incorrecta. Eso es Condition/Decision coverage simple, más débil que MC/DC.
+c) Incorrecta. Probar toda la tabla de verdad (2^n casos) corresponde a Multiple Condition Coverage.
+d) Incorrecta. Ejecutar cada sentencia al menos una vez es Statement Coverage.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (cobertura MC/DC).
+Verificación: comprobada
+---
+P: [A01-L41-Q09] Given the parameters A = {1, 2, 3}, B = {4, 5} and C = {6, 7, 8, 9}, what is the minimum number of test cases needed to achieve "each choice" (each use) coverage?
+a) 2
+b) 3
+c) 4
+d) 24
+R: c
+E: La correcta es la c). En la estrategia «each choice» (o «each use») cada valor de cada parámetro debe aparecer al menos una vez, por lo que el mínimo de casos viene dado por el tamaño del dominio más grande: max(|A|=3, |B|=2, |C|=4) = 4.
+a) Incorrecta. Con 2 casos faltarían valores de A (tiene 3) y de C (tiene 4).
+b) Incorrecta. Con 3 casos no se pueden cubrir los 4 valores del parámetro C.
+d) Incorrecta. 24 = 3 × 2 × 4 es el número de casos de «todas las combinaciones» (producto cartesiano), no de «each choice».
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (combinación de valores - Each Choice).
+Verificación: comprobada
+---
+P: [A01-L41-Q10] Which statement describes Test-Driven Development (TDD)?
+a) It works at a higher abstraction level and defines features with the Given-When-Then pattern
+b) It drives the design and creation of the software starting from the tests, which favors low dependency coupling
+c) It starts by defining acceptance tests from the business goals of the customer
+d) It generates copies of the original software with small mutations to assess the test suite
+R: b
+E: La correcta es la b). TDD (Test-Driven Development) guía el diseño y la creación del software escribiendo primero las pruebas (ciclo Red-Green-Refactor), lo que favorece un bajo acoplamiento entre componentes y pruebas de regresión continuas.
+a) Incorrecta. Definir features con el patrón Given-When-Then a más alto nivel es BDD (Behavior-Driven Development).
+c) Incorrecta. Empezar definiendo pruebas de aceptación con el cliente según objetivos de negocio es ATDD/ABDD.
+d) Incorrecta. Generar copias mutadas del código para medir la suite es Mutation Testing.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (TDD, BDD y ABDD).
+Verificación: comprobada
+---
+P: [A01-L41-Q11] What is the goal of testing Management?
+a) To demonstrate a program works well
+b) To find failures before releasing to production
+c) To find solutions for a more effective program
+d) To demonstrate a program has quality
+R: b
+E: La correcta es la b). El objetivo de la gestión de pruebas es encontrar fallos antes de lanzar el software a producción, no demostrar que funciona perfectamente.
+a) Incorrecta. Las pruebas nunca pueden demostrar ausencia total de fallos ni que el programa funciona siempre bien.
+c) Incorrecta. Optimizar algoritmos o buscar soluciones es tarea de diseño/implementación, no el objetivo principal del testing.
+d) Incorrecta. Probar por sí solo no demuestra calidad; detecta defectos para poder corregirlos antes de entregar.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (objetivos de las pruebas).
+Verificación: comprobada
+---
+P: [A01-L41-Q12] What is the goal of the MINIMAX function?
+a) Maximize the quality of the program and minimize the time spent developing
+b) Maximize the development time and minimize the amount of errors made by developers
+c) Maximize test effectiveness and minimize time invested in testing
+d) Maximize time invested in development and minimize time invested in planning
+R: c
+E: La correcta es la c). El criterio MINIMAX en pruebas busca maximizar la efectividad de las pruebas (detectar el máximo número de defectos) mientras se minimiza el tiempo y esfuerzo invertido en probar (mínimo número de casos).
+a) Incorrecta. MINIMAX en este tema se aplica al equilibrio entre efectividad y tiempo de pruebas, no al tiempo de desarrollo.
+b) Incorrecta. Nadie busca maximizar el tiempo de desarrollo.
+d) Incorrecta. No tiene relación con maximizar desarrollo y minimizar planificación.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (criterio MINIMAX).
+Verificación: comprobada
+---
+P: [A01-L41-Q13] What do we look at during black-box/functional tests?
+a) The input
+b) The code
+c) The program
+d) The output
+R: d
+E: La correcta es la d). En las pruebas de caja negra o funcionales no se inspecciona el código interno: se suministran entradas y nos fijamos en la salida (output) producida para comprobar si coincide con lo esperado según la especificación.
+a) Incorrecta. Las entradas las diseñamos nosotros para estimular el sistema, pero lo que observamos y verificamos es la salida.
+b) Incorrecta. Inspeccionar el código interno corresponde a las pruebas de caja blanca o estructurales.
+c) Incorrecta. El interior del programa se trata como una caja opaca cuyo contenido no se mira en caja negra.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (Black-box vs White-box testing).
+Verificación: comprobada
+---
+P: [A01-L41-Q14] What is error guessing?
+a) Selecting specific values where failure is suspected based on experience
+b) Predicting what errors will occur during development under the planning phase
+c) Selecting specific functions to test where predicted errors should occur
+d) Predicting what values a process should result in
+R: a
+E: La correcta es la a). La conjetura de errores (Error guessing) es una técnica de selección de valores de prueba que consiste en elegir valores concretos donde el ingeniero sospecha que puede haber fallos basándose en su experiencia (por ejemplo, 0, null, cadenas vacías, años bisiestos).
+b) Incorrecta. No consiste en predecir errores de gestión durante la fase de planificación.
+c) Incorrecta. Se aplica a elegir valores de entrada concretos, no solo a escoger funciones.
+d) Incorrecta. Predecir el resultado esperado corresponde a definir el oráculo, no a error guessing.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (técnicas de selección de valores - Error guessing).
+Verificación: comprobada
+---
+P: [A01-L41-Q15] In the context of testing management, what is a failure?
+a) Deviation regarding the expected, required behavior of the system that is detected by users
+b) Error doing any activity concerning software perceived by the testers
+c) Mistake made by a person, in this context a software engineer
+d) A high number of defects found during testing, perceived by the testers
+R: a
+E: La correcta es la a). Un fallo (failure) es una desviación respecto al comportamiento esperado o requerido del sistema que percibe el usuario.
+b) Incorrecta. Un problema percibido por los testers en una actividad o artefacto software es un defecto (defect/bug).
+c) Incorrecta. La equivocación cometida por una persona (el ingeniero) es un error.
+d) Incorrecta. Un fallo no es una acumulación de defectos, sino una desviación observable del comportamiento esperado.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (Error, Defect y Failure).
+Verificación: comprobada
+---
+P: [A01-L41-Q16] What is the difference between a defect (bug) and a failure?
+a) A defect is a mistake made by a software engineer, while a failure is perceived by testers
+b) A defect is perceived by testers during software activities, while a failure is a deviation from expected behavior detected by users
+c) A defect only occurs in production, while a failure only occurs during unit testing
+d) A defect is an invalid input value, while a failure is an incorrect oracle verdict
+R: b
+E: La correcta es la b). En la terminología del tema, el defecto (bug) es lo que perciben los testers durante las actividades de software, mientras que el fallo (failure) es la desviación del comportamiento esperado detectada por los usuarios.
+a) Incorrecta. La equivocación humana del ingeniero es el error, no el defecto.
+c) Incorrecta. Invierte el momento: los defectos se introducen en desarrollo y los fallos se manifiestan ante el usuario.
+d) Incorrecta. No son una entrada inválida ni un error del oráculo.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (Error, Defect y Failure).
+Verificación: comprobada
+---
+P: [A01-L41-Q17] What is the role of an Oracle in software testing?
+a) To automatically generate random test cases for a given module
+b) To divide the input domain into disjoint equivalence classes
+c) To decide if a program behaves adequately for a given data set and provide a "pass" or "failure" verdict
+d) To refactor code after a failing test passes in TDD
+R: c
+E: La correcta es la c). El Oráculo tiene la función de decidir si el programa se ha comportado correctamente ante un conjunto de datos y devolver el veredicto «pass» o «failure».
+a) Incorrecta. Generar casos aleatorios es una estrategia de generación de pruebas, no el rol del oráculo.
+b) Incorrecta. Dividir el dominio de entrada corresponde a la técnica de particiones de equivalencia.
+d) Incorrecta. Refactorizar tras pasar una prueba en rojo es el tercer paso del ciclo TDD, no el oráculo.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (Oracle).
+Verificación: comprobada
+---
+P: [A01-L41-Q18] Which statement about test coverage is true?
+a) Achieving 100% coverage guarantees that the covered code is completely free of errors
+b) Satisfying Condition Coverage automatically implies satisfying Decision Coverage
+c) Modified Condition/Decision Coverage (MC/DC) requires testing the entire truth table of all conditions
+d) High coverage with an error-free test suite serves as a guarantee of system quality and is sometimes included in contracts
+R: d
+E: La correcta es la d). Una cobertura alta acompañada de una suite sin errores sirve como garantía práctica de calidad del sistema y a menudo se incluye como cláusula en contratos de desarrollo.
+a) Incorrecta. Ni siquiera un 100 % de cobertura garantiza que el código esté libre de errores.
+b) Incorrecta. Cobertura de condiciones no implica cobertura de decisiones (ni al revés); por eso existe la cobertura combinada condición/decisión.
+c) Incorrecta. Probar toda la tabla de verdad corresponde a Multiple Condition Coverage, mientras que MC/DC usa el mínimo de casos.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (Test Coverage).
+Verificación: comprobada
+---
+P: [A01-L41-Q19] How is the Mutation Score calculated in mutation testing?
+a) (Total mutants / Killed mutants) * 100
+b) (Killed mutants / (Total mutants - Equivalent mutants)) * 100
+c) ((Total mutants - Killed mutants) / Equivalent mutants) * 100
+d) (Equivalent mutants / (Total mutants - Killed mutants)) * 100
+R: b
+E: La correcta es la b). La puntuación de mutación (Mutation Score) mide el porcentaje de mutantes no equivalentes que la suite consigue matar: `Killed mutants / (Total mutants - Equivalent mutants) * 100`. Los mutantes equivalentes se restan del denominador porque producen el mismo comportamiento que el programa original y ningún test puede matarlos.
+a) Incorrecta. Invierte numerador y denominador y no descuenta los mutantes equivalentes.
+c) Incorrecta. Divide los mutantes vivos entre los equivalentes, lo que carece de sentido.
+d) Incorrecta. Pone los equivalentes en el numerador en lugar de restarlos del total.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (Mutation Score).
+Verificación: comprobada
+---
+P: [A01-L41-Q20] Which pattern is typically used to define features in Behavior-Driven Development (BDD)?
+a) Arrange-Act-Assert
+b) Red-Green-Refactor
+c) Given-When-Then
+d) Input-Process-Output
+R: c
+E: La correcta es la c). En BDD (Behavior-Driven Development) los escenarios y funcionalidades (features) se describen en lenguaje legible usando el patrón Given-When-Then (Dado-Cuando-Entonces).
+a) Incorrecta. Arrange-Act-Assert es un patrón habitual para estructurar pruebas unitarias en código.
+b) Incorrecta. Red-Green-Refactor es el ciclo iterativo de TDD.
+d) Incorrecta. Input-Process-Output es un esquema genérico de procesamiento, no el patrón de BDD.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (BDD - Given-When-Then).
+Verificación: comprobada
+---
+P: [A01-L41-Q21] According to the V-Model for testing, which development phase corresponds horizontally to Integration Testing?
+a) Requirement Analysis
+b) System Design
+c) Architecture Design
+d) Module Design
+R: c
+E: La correcta es la c). En el modelo en V del tema, las pruebas de integración se corresponden horizontalmente con el Diseño de la Arquitectura (Architecture Design), ya que verifican cómo encajan los módulos de la arquitectura.
+a) Incorrecta. El análisis de requisitos se corresponde horizontalmente con las pruebas de aceptación.
+b) Incorrecta. El diseño del sistema se corresponde horizontalmente con las pruebas de sistema.
+d) Incorrecta. El diseño de módulos se corresponde horizontalmente con las pruebas unitarias.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing, diapositiva 16 (V-Model for testing).
+Verificación: comprobada
+---
+P: [A01-L41-Q22] Which of the following is a system test subtype related to the software product quality characteristics proposed in ISO 25010?
+a) Unit test
+b) Stress test
+c) Mutation test
+d) Pairwise test
+R: b
+E: La correcta es la b). Las pruebas de estrés (Stress test), junto con recuperación, seguridad y rendimiento, son subtipos de pruebas de sistema directamente ligados a características de calidad de ISO 25010.
+a) Incorrecta. Las pruebas unitarias son otro nivel de prueba (el más bajo), no un subtipo de pruebas de sistema.
+c) Incorrecta. Las pruebas de mutación son una técnica de evaluación de suites de prueba, no un subtipo de pruebas de sistema.
+d) Incorrecta. Pairwise es una estrategia de combinación de parámetros de entrada.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (System tests y relación con ISO 25010).
+Verificación: comprobada
+---
+P: [A01-L41-Q23] How does the "Anti-random" test case combination strategy select the next test case to visit?
+a) By randomly ordering parameters whose values are pending to be chosen
+b) By taking into account constraints, order, and weight between pairs
+c) By computing the Cartesian product of all parameter values
+d) By choosing the test case that is "most different" from previous ones based on the Hamming distance of their binary code
+R: d
+E: La correcta es la d). La estrategia antialeatoria (Anti-random) elige en cada paso el caso de prueba «más diferente» respecto a los ya ejecutados, midiendo la distancia mediante la distancia de Hamming sobre su representación binaria.
+a) Incorrecta. Ordenar parámetros al azar para cubrir pares corresponde a la idea de AETG o pruebas aleatorias.
+b) Incorrecta. Tener en cuenta restricciones, orden y pesos entre pares corresponde a PROW.
+c) Incorrecta. Calcular el producto cartesiano corresponde a la estrategia de todas las combinaciones (All combinations).
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (combinación de valores - Anti-random).
+Verificación: comprobada
+---
+P: [A01-L41-Q24] In mutation testing, which of the following is an example of a "Statement level" mutation?
+a) Modifying parameter values
+b) Changing conditional operators
+c) Removing statements or changing arithmetic operators
+d) Changing control flow statements
+R: c
+E: La correcta es la c). En los operadores de mutación de nivel de sentencia (Statement level) se incluyen ejemplos como eliminar sentencias o cambiar operadores aritméticos.
+a) Incorrecta. Modificar valores de parámetros corresponde a mutaciones a nivel de valores/interfaces, no de sentencia.
+b) Incorrecta. Cambiar operadores condicionales corresponde a mutaciones a nivel de decisión/condición.
+d) Incorrecta. Cambiar sentencias de flujo de control pertenece a otro tipo de mutación (nivel de decisión/flujo).
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing, diapositiva 47 (tipos de mutaciones - Statement level).
+Verificación: comprobada
+---
+P: [A01-L41-Q25] Which test-based methodology starts the development process by having the customer define acceptance tests in terms of business goals?
+a) Acceptance-Behavior-Driven Development (ABDD)
+b) Test-Driven Development (TDD)
+c) Behavior-Driven Development (BDD)
+d) Pairwise-Driven Development (PDD)
+R: a
+E: La correcta es la a). En ABDD (o ATDD, Acceptance-Behavior-Driven Development) el proceso arranca con el cliente definiendo las pruebas de aceptación desde el principio en términos de objetivos de negocio.
+b) Incorrecta. TDD trabaja a nivel técnico de desarrollador escribiendo pruebas unitarias antes del código.
+c) Incorrecta. BDD describe el comportamiento con escenarios Given-When-Then, sin el enfoque específico de partida en pruebas de aceptación contractuales de negocio de ABDD.
+d) Incorrecta. «Pairwise-Driven Development» no es una metodología del temario (Pairwise es una estrategia combinatoria).
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing, diapositiva 53 (ABDD).
+Verificación: comprobada
+---
+P: [A01-L41-Q26] What is the purpose of the Traceability Matrix in the context of acceptance testing?
+a) To measure the statement and decision coverage of the source code automatically
+b) To determine whether every functional requirement has been implemented and tested
+c) To calculate the mutation score of an existing test suite
+d) To generate random test case combinations using the Hamming distance
+R: b
+E: La correcta es la b). La Matriz de Trazabilidad (Traceability Matrix) relaciona requisitos con implementación y casos de prueba para verificar si todos y cada uno de los requisitos funcionales han sido implementados y probados.
+a) Incorrecta. La cobertura de código se mide con herramientas como JaCoCo, no con la matriz de trazabilidad.
+c) Incorrecta. El mutation score se calcula ejecutando mutantes del código.
+d) Incorrecta. La distancia de Hamming se usa en la estrategia combinatoria Anti-random.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (Acceptance testing - Traceability Matrix).
+Verificación: comprobada
+---
+P: [A01-L41-Q27] What does the "lightweight variant" of the boundary values strategy take into account?
+a) Only the boundary values of the current equivalence class
+b) The boundary values of the current equivalence class and the adjacent equivalence classes
+c) The boundary values of the current and adjacent equivalence classes, plus the next and previous values to the boundary ones of the current equivalence class
+d) Specific values where failure is suspected based on the test engineer's experience
+R: b
+E: La correcta es la b). La variante ligera (lightweight variant) de valores límite toma los valores frontera de la clase de equivalencia actual y los de las clases de equivalencia adyacentes.
+a) Incorrecta. Si solo tomara los de la clase actual no comprobaría el salto hacia las clases adyacentes.
+c) Incorrecta. Añadir además los valores anterior y siguiente a los límites de la clase actual corresponde a la variante pesada (heavy variant).
+d) Incorrecta. Elegir valores por experiencia corresponde a Error guessing.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (valores límite - variante ligera).
+Verificación: comprobada
+---
+P: [A01-L41-Q28] Which of the following is considered a disadvantage of mutation testing?
+a) It provides a quantitative measure of test suite quality
+b) It is expensive and time-consuming because a large number of mutants must be generated and executed
+c) It helps identify weaknesses in existing test suites
+d) It can be used to calculate the Mutation Score
+R: b
+E: La correcta es la b). La principal desventaja de las pruebas de mutación es que resultan caras y consumen mucho tiempo porque hay que generar y ejecutar una enorme cantidad de mutantes contra toda la suite.
+a) Incorrecta. Ofrecer una medida cuantitativa de la calidad de la suite es una ventaja, no una desventaja.
+c) Incorrecta. Detectar puntos débiles de la suite existente es una ventaja clave de la mutación.
+d) Incorrecta. Calcular el Mutation Score es un beneficio práctico de la técnica, no un inconveniente.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (ventajas y desventajas de Mutation Testing).
+Verificación: comprobada
+---
+P: [A01-L41-Q29] What are integration tests primarily focused on?
+a) The internal execution path of a single method in isolation
+b) Software architecture, verifying that tested units work correctly when integrated with other classes
+c) Checking whether the system behaves appropriately with its environment, hardware, and networks
+d) Acceptance and validation executed exclusively by the customer who contracted the software
+R: b
+E: La correcta es la b). Las pruebas de integración se centran en la arquitectura del software y comprueban que las unidades ya probadas funcionan correctamente al integrarse e interactuar con otras clases o módulos.
+a) Incorrecta. Probar el flujo interno de un método aislado corresponde a las pruebas unitarias.
+c) Incorrecta. Comprobar el comportamiento con el entorno, hardware y redes corresponde a las pruebas de sistema.
+d) Incorrecta. La validación final ejecutada por el cliente corresponde a las pruebas de aceptación.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (niveles de prueba - Integration tests).
+Verificación: comprobada
+---
+P: [A01-L41-Q30] What do we look at during white-box or structural tests?
+a) The output produced by the system
+b) The internal structure and executed parts of the program
+c) The user's perception of failures in production
+d) The business goals defined by the customer
+R: b
+E: La correcta es la b). En las pruebas de caja blanca o estructurales (white-box) nos fijamos en la estructura interna del código fuente y en qué partes del programa (sentencias, decisiones, condiciones, caminos) se ejecutan.
+a) Incorrecta. Fijarse solo en la salida sin mirar el código corresponde a las pruebas de caja negra (funcionales).
+c) Incorrecta. La percepción de fallos en producción por el usuario no es el objeto de la caja blanca.
+d) Incorrecta. Los objetivos de negocio del cliente guían las pruebas de aceptación o ABDD, no las estructurales.
+Fuente: Ingeniería del Software II, T.4 Gestión de Testing (White-box vs Black-box testing).
+Verificación: comprobada
