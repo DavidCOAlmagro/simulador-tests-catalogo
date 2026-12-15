@@ -1,0 +1,293 @@
+% Banco de preguntas del laboratorio de Arquitectura de Computadores:
+% Primera prueba de laboratorio — Modelo Roofline y Vectorización SIMD (curso 2026/27).
+% Basado en la prueba resuelta del 6 de octubre de 2026 y en los notebooks del Lab 1 y Lab 2.
+
+@titulo: ARCO Lab - Roofline y SIMD
+@tiempo: 30
+@penalizacion: 0
+@preguntas: 15
+
+% ======================================================================
+% LAB 1 - Modelo Roofline y Vectorización SIMD (Prueba oficial)
+% ======================================================================
+---
+T: Lab 1 - Modelo Roofline
+P: Dado el siguiente bucle orientado a procesar vectores en memoria principal:
+```
+for (size_t i = 0; i < N; i++) {
+    D[i] = A[i] * 2.5f + B[i] * C[i] + 1.0f;
+}
+```
+Asumiendo que A, B, C y D son punteros a vectores de tipo float (4 bytes por elemento) no residentes en caché y que el compilador no genera instrucciones vectorizadas, ¿cuál es la Intensidad Operacional (OI) teórica de este algoritmo?
+a) 0.1875 FLOPs/Byte
+b) 0.250 FLOPs/Byte
+c) 0.333 FLOPs/Byte
+d) 0.0833 FLOPs/Byte
+R: b
+E: La correcta es la b). En cada iteración se realizan 4 operaciones en coma flotante (dos multiplicaciones y dos sumas: A[i]*2.5f, B[i]*C[i], su suma y +1.0f) y se transfieren 4 elementos float (lecturas de A[i], B[i], C[i] y escritura de D[i]), es decir, 4 × 4 = 16 bytes. La intensidad operacional es OI = 4 FLOPs / 16 Bytes = 0.250 FLOPs/Byte.
+a) Incorrecta. 0.1875 saldría de dividir 3 FLOPs entre 16 bytes, olvidando una de las cuatro operaciones flotantes del cuerpo del bucle.
+c) Incorrecta. 0.333 saldría de dividir 4 FLOPs entre 12 bytes, olvidando contar la escritura en D[i] o una de las lecturas.
+d) Incorrecta. 0.0833 corresponde a 1 FLOP / 12 bytes (una suma simple de vectores C[i] = A[i] + B[i]), no a este bucle.
+Fuente: Primera prueba de laboratorio ARCO 26-27 (6 de octubre de 2026), pregunta 1.
+Verificación: comprobada
+---
+T: Lab 1 - Modelo Roofline
+P: Un servidor posee las siguientes especificaciones técnicas:
+- Procesador: 1 Socket con 8 núcleos ejecutando a 3.0 GHz.
+- Unidades SIMD: 2 Unidades FMA de 256 bits (AVX2) por núcleo (8 floats/vector).
+- Ancho de banda DRAM: Configuración Quad-Channel DDR4 con un ancho de banda teórico de 102.4 GB/s.
+¿Cuál es el Ridge Point exacto de este sistema?
+a) 3.00 FLOPs/Byte
+b) 15.00 FLOPs/Byte
+c) 7.50 FLOPs/Byte
+d) 30.00 FLOPs/Byte
+R: c
+E: La correcta es la c). El rendimiento pico de cómputo es: 8 núcleos × 3.0 GHz × 2 unidades FMA × 8 floats × 2 FLOPs por FMA = 768 GFLOP/s. El Ridge Point (punto de inflexión del Roofline) es el cociente entre el rendimiento pico y el ancho de banda de memoria: 768 / 102.4 = 7.50 FLOPs/Byte.
+a) Incorrecta. 3.00 no corresponde al cociente con el rendimiento pico completo; omite varios factores de las unidades SIMD/FMA.
+b) Incorrecta. 15.00 es el doble del valor real, como si hubiese 4 unidades FMA por núcleo o el doble de núcleos.
+d) Incorrecta. 30.00 multiplica el resultado real por cuatro y no coincide con los datos del servidor.
+Fuente: Primera prueba de laboratorio ARCO 26-27 (6 de octubre de 2026), pregunta 2.
+Verificación: comprobada
+---
+T: Lab 1 - Modelo Roofline
+P: En una gráfica del Modelo Roofline, el sistema base R1 tiene un techo horizontal de 100 GFLOPS y un Ridge Point de 5.0 FLOP/B. Tras una actualización (sistema R2), la recta oblicua de memoria permanece exactamente igual, pero el techo horizontal sube a 200 GFLOPS y el Ridge Point se desplaza a 10.0 FLOP/B. ¿Qué modificación de hardware justifica exactamente el paso de R1 a R2?
+a) Se duplicó la velocidad de la memoria RAM (DRAM Bandwidth), manteniendo los núcleos de CPU intactos.
+b) Se duplicó el número de núcleos de cómputo (o unidades FMA) sin alterar el subsistema de memoria DRAM.
+c) Se redujo el tamaño de la memoria caché L3, forzando más accesos a RAM.
+d) Se habilitaron páginas de memoria de 1 GB (Huge Pages) mejorando la traducción de direcciones TLB.
+R: b
+E: La correcta es la b). En el Roofline, la recta horizontal representa el rendimiento pico de cómputo y la recta oblicua representa el ancho de banda de la memoria DRAM. Que la recta oblicua no cambie indica que la DRAM sigue igual, y que el techo horizontal pase de 100 a 200 GFLOPS (duplicando también el Ridge Point de 5 a 10) significa que se ha duplicado la capacidad de cómputo.
+a) Incorrecta. Duplicar el ancho de banda de RAM subiría la recta oblicua hacia arriba/izquierda manteniendo el techo horizontal en 100 GFLOPS, justo lo contrario de lo observado.
+c) Incorrecta. Reducir la caché L3 no duplica el rendimiento pico teórico del procesador ni cambia el techo horizontal a 200 GFLOPS.
+d) Incorrecta. Las Huge Pages reducen fallos en la TLB, pero no duplican la capacidad pico de cálculo del procesador.
+Fuente: Primera prueba de laboratorio ARCO 26-27 (6 de octubre de 2026), pregunta 3 (Figura 1).
+Verificación: comprobada
+---
+T: Lab 1 - Modelo Roofline
+P: En un gráfico Roofline se representan tres versiones de la multiplicación de matrices (C = A × B): Escalar (IJK, 15 GFLOPS), Reordenado (IKJ, 65 GFLOPS) y Vectorizado con Intrínsecas (AVX2, 145 GFLOPS). Las tres se alinean verticalmente sobre el mismo valor en el eje X (16.0 FLOP/B), pero obtienen valores muy distintos en el eje Y. ¿Por qué ocurre esto?
+a) Porque el compilador convierte automáticamente las tres versiones al mismo código binario, pero la medición de tiempo sufrió ruido del sistema.
+b) Porque las tres versiones ejecutan el mismo número teórico de operaciones flotantes (2N³) y mueven la misma cantidad teórica de datos desde memoria, pero IKJ y AVX2 mejoran el rendimiento efectivo al reducir los fallos de caché y aumentar los FLOPs/ciclo.
+c) Es un error experimental; las versiones vectorizadas deberían desplazarse hacia la derecha en el eje X al procesar 8 elementos simultáneamente.
+d) Porque el eje X representa la frecuencia del reloj del procesador y el eje Y representa el consumo energético en Watts.
+R: b
+E: La correcta es la b). El eje X es la intensidad aritmética teórica del algoritmo (FLOPs por byte), que depende del número de operaciones (2N³) y de los datos teóricos movidos: es la misma para las tres versiones. El eje Y es el rendimiento real obtenido (GFLOPS), que sube drásticamente al mejorar la localidad de caché (IKJ) y explotar el paralelismo SIMD (AVX2).
+a) Incorrecta. Los tres códigos generan binarios completamente distintos y la diferencia de 15 a 145 GFLOPS no es ruido de medición.
+c) Incorrecta. Vectorizar con AVX2 procesa 8 floats por instrucción, pero el cociente FLOPs/Byte teórico sigue siendo el mismo, así que el punto sube en vertical (eje Y), no se desplaza a la derecha (eje X).
+d) Incorrecta. En el modelo Roofline el eje X es la intensidad aritmética (FLOPs/Byte) y el eje Y es el rendimiento (GFLOPS), no frecuencia ni vatios.
+Fuente: Primera prueba de laboratorio ARCO 26-27 (6 de octubre de 2026), pregunta 4 (Figura 2).
+Verificación: comprobada
+---
+T: Lab 1 - Localidad y Caché
+P: Al comparar las versiones escalar tradicional IJK y reordenada IKJ para la multiplicación de matrices N × N:
+```
+// Version IJK                  // Version IKJ
+for (i=0; i<N; i++)             for (i=0; i<N; i++)
+  for (j=0; j<N; j++)             for (k=0; k<N; k++)
+    for (k=0; k<N; k++)             for (j=0; j<N; j++)
+      C[i][j] += A[i][k]*B[k][j];     C[i][j] += A[i][k]*B[k][j];
+```
+¿Cuál es la razón fundamental por la cual la versión IKJ logra una aceleración respecto a IJK?
+a) La versión IKJ accede a la matriz B y a la matriz C con un paso (stride) de 1 en el bucle más interno, garantizando excelente localidad espacial y minimizando fallos de línea de caché.
+b) La versión IKJ reduce el número total de operaciones de suma flotante a la mitad (O(N²)).
+c) La versión IJK fuerza al procesador a ejecutar accesos indirectos a través de punteros de memoria no alineados.
+d) La versión IKJ elimina por completo los accesos a la memoria RAM, almacenando las matrices enteras dentro de los registros del procesador.
+R: a
+E: La correcta es la a). En C las matrices se guardan por filas (row-major). En IKJ el bucle interno recorre j, por lo que B[k][j] y C[i][j] avanzan por posiciones contiguas (stride 1) y A[i][k] es constante en ese bucle. En IJK, B[k][j] salta una fila entera (stride N) en cada iteración de k, provocando multitud de fallos de caché.
+b) Incorrecta. Ambas versiones hacen exactamente las mismas N³ multiplicaciones y N³ sumas (O(N³)).
+c) Incorrecta. IJK no usa accesos indirectos ni punteros desalineados; su problema es recorrer B por columnas (mal patrón espacial).
+d) Incorrecta. Las matrices N × N grandes no caben en los registros de la CPU; IKJ sigue accediendo a memoria, pero aprovechando mucho mejor las líneas de caché.
+Fuente: Primera prueba de laboratorio ARCO 26-27 (6 de octubre de 2026), pregunta 5.
+Verificación: comprobada
+---
+T: Lab 1 - Vectorización SIMD
+P: Se compila un código en C que contiene una reducción de suma flotante dentro de un bucle (sum += A[i]). Al usar únicamente -O3 -mavx2, GCC no logra vectorizar el bucle. ¿Qué flag de compilación es estrictamente necesario añadir y por qué?
+a) -ftree-vectorize, porque activa el analizador sintáctico de bucles.
+b) -march=native, porque transforma automáticamente los tipos float a double.
+c) -ffast-math, porque permite al compilador reasociar las sumas de punto flotante, violando temporalmente el estándar estricto IEEE 754 para permitir la acumulación vectorial en paralelo.
+d) -Wall, para desactivar las advertencias de desbordamiento de punteros.
+R: c
+E: La correcta es la c). La suma en coma flotante IEEE 754 no es estrictamente asociativa debido al redondeo ((a+b)+c puede diferir de a+(b+c)). Para vectorizar sum += A[i], el compilador necesita acumular 8 sumas parciales en paralelo y juntarlas al final, lo cual cambia el orden de las sumas. GCC solo permite esa reasociación con -ffast-math (o -fassociative-math).
+a) Incorrecta. -ftree-vectorize ya viene activado con -O3 y no activa un analizador sintáctico, ni levanta la restricción de asociatividad IEEE 754.
+b) Incorrecta. -march=native optimiza para la CPU local, pero nunca convierte tipos float en double ni permite reasociar sumas flotantes.
+d) Incorrecta. -Wall activa advertencias (warnings) de compilación; no las desactiva ni habilita la vectorización de reducciones.
+Fuente: Primera prueba de laboratorio ARCO 26-27 (6 de octubre de 2026), pregunta 6.
+Verificación: comprobada
+---
+T: Lab 1 - Modelo Roofline
+P: ¿Qué representa exactamente una gráfica del Modelo Roofline y cómo se interpretan sus fronteras?
+a) Representa el tiempo de cómputo frente al rendimiento, donde la línea horizontal representa el límite del procesador y la oblicua el límite de la memoria.
+b) Representa la intensidad aritmética frente al rendimiento, donde la línea horizontal representa el límite de la memoria y la oblicua el límite del procesador.
+c) Representa la intensidad aritmética frente al rendimiento, donde la línea horizontal representa el límite del procesador y la oblicua el límite de la memoria.
+d) Representa el tiempo de cómputo frente al rendimiento, donde la línea horizontal representa el límite de la memoria y la oblicua el límite del procesador.
+R: c
+E: La correcta es la c). El Roofline representa en el eje X la intensidad aritmética (FLOPs/Byte) y en el eje Y el rendimiento alcanzable (GFLOPS): min(Pico_CPU, BW_memoria × OI). La recta oblicua corresponde al techo de ancho de banda de memoria (zona memory-bound) y la recta horizontal al techo de cómputo del procesador (zona compute-bound).
+a) Incorrecta. El eje X no es el tiempo de cómputo, sino la intensidad aritmética (FLOPs/Byte).
+b) Incorrecta. Intercambia los dos techos: la línea horizontal es el límite del procesador (cómputo) y la oblicua el de la memoria.
+d) Incorrecta. Confunde tanto el eje X (no es tiempo) como el significado de ambas fronteras.
+Fuente: Primera prueba de laboratorio ARCO 26-27 (6 de octubre de 2026), pregunta 7.
+Verificación: comprobada
+---
+T: Lab 1 - Modelo Roofline
+P: En los laboratorios se enfatiza que para medir el ancho de banda real de la memoria DRAM no deben usarse arreglos pequeños (ej. 64 KB), sino barridos sobre estructuras de datos grandes (ej. 128 MB o superior). ¿Cuál es la razón técnica detrás de esta exigencia?
+a) Si el arreglo es de 64 KB, cabe completamente en las memorias caché (L1/L2), midiendo el ancho de banda ultra-rápido de la caché en lugar del bus de datos a la memoria RAM.
+b) Los arreglos pequeños desactivan las unidades SIMD/AVX2 de la CPU por razones de ahorro de energía.
+c) La precisión de los contadores de tiempo clock_gettime no es suficiente para medir arreglos pequeños.
+d) La memoria DRAM solo responde a peticiones de lectura si el tamaño de los datos supera el tamaño de página del sistema (4 KB).
+R: a
+E: La correcta es la a). Un arreglo de 64 KB cabe entero en la caché L1/L2; tras la primera pasada, todas las lecturas y escrituras se atienden desde la caché, obteniendo un ancho de banda artificialmente enorme que no refleja la DRAM. Usando estructuras mucho mayores que la caché L3 (como 128 MB), los datos se ven obligados a ir y venir de la RAM principal.
+b) Incorrecta. Las unidades SIMD/AVX2 funcionan igual con arrays pequeños; no se desactivan por tamaño.
+c) Incorrecta. Aunque un barrido corto tarda menos (y se suele repetir en un bucle), el motivo técnico fundamental es que 64 KB cabe en la caché.
+d) Incorrecta. La DRAM responde a cualquier acceso que falle en caché, independientemente de que el arreglo mida más o menos de 4 KB.
+Fuente: Primera prueba de laboratorio ARCO 26-27 (6 de octubre de 2026), pregunta 8.
+Verificación: comprobada
+---
+T: Lab 1 - Modelo Roofline
+P: Un perfilado de software revela que un kernel crítico posee una Intensidad Operacional OI = 0.04 FLOPs/Byte. La máquina objetivo tiene un Ridge Point de 4.50 FLOPs/Byte. Un desarrollador propone reescribir manualmente el código en ensamblador utilizando intrínsecas AVX-512 para acelerarlo. Como arquitecto de software, ¿cómo evalúa la propuesta del desarrollador?
+a) Excelente; AVX-512 cuadruplica el ancho del registro, lo que garantizará un speedup cercano a 4×.
+b) Incorrecta; la aplicación está severamente acotada por memoria (Memory-Bound). Aumentar la capacidad de cómputo no aportará ninguna mejora; se deben aplicar técnicas de reutilización de datos (como Cache Tiling/Blocking).
+c) Correcta; el Ridge Point indica que la memoria RAM está ociosa y el procesador saturado.
+d) Incorrecta; AVX-512 solo funciona con números enteros y no con punto flotante.
+R: b
+E: La correcta es la b). Como OI = 0.04 es muchísimo menor que el Ridge Point (4.50), el kernel cae muy a la izquierda en la zona acotada por memoria (memory-bound). El procesador está esperando datos de la RAM, así que añadir más capacidad de cálculo con AVX-512 no acelera nada; hay que aumentar la reutilización de datos en caché (tiling/blocking) para subir la OI.
+a) Incorrecta. Duplicar o cuadruplicar el ancho SIMD solo ayuda cuando el cuello de botella es el cómputo (compute-bound), no cuando limita la memoria.
+c) Incorrecta. Con OI < Ridge Point ocurre justo lo opuesto: la memoria está saturada y las unidades de cómputo ociosas.
+d) Incorrecta. AVX-512 opera perfectamente con punto flotante (float y double), además de enteros.
+Fuente: Primera prueba de laboratorio ARCO 26-27 (6 de octubre de 2026), pregunta 9.
+Verificación: comprobada
+---
+T: Lab 1 - Vectorización SIMD
+P: La instrucción intrínseca `_mm256_fmadd_ps(va, vb, vc)` realiza la operación R = A × B + C. ¿Qué ventaja microarquitectónica y funcional ofrece frente a ejecutar secuencialmente `_mm256_mul_ps` seguido de `_mm256_add_ps`?
+a) Ejecuta la multiplicación y la suma en una operación fusionada (mayor throughput), reduce la presión sobre los registros al no almacenar el resultado intermedio y realiza un solo redondeo IEEE 754 (mayor precisión).
+b) Duplica el tamaño de los registros YMM de 256 bits a 512 bits automáticamente.
+c) Evita el uso de la memoria caché L1 enviando el resultado directamente a la memoria principal.
+d) Permite trabajar con números enteros y flotantes dentro del mismo registro SIMD simultáneamente.
+R: a
+E: La correcta es la a). FMA (Fused Multiply-Add) combina multiplicación y suma en una sola instrucción: duplica el máximo de FLOPs por ciclo, evita necesitar un registro temporal para A × B y aplica un único redondeo al final en lugar de dos, mejorando la precisión numérica.
+b) Incorrecta. Los registros YMM siguen siendo de 256 bits (8 floats); FMA no cambia el ancho del registro.
+c) Incorrecta. Las instrucciones aritméticas SIMD operan entre registros y no se saltan la caché L1 para escribir en RAM.
+d) Incorrecta. `_mm256_fmadd_ps` opera exclusivamente sobre 8 flotantes de precisión simple (`ps` = packed single), no mezcla enteros y flotantes.
+Fuente: Primera prueba de laboratorio ARCO 26-27 (6 de octubre de 2026), pregunta 10.
+Verificación: comprobada
+---
+T: Lab 1 - Vectorización SIMD
+P: Un código que ha sido vectorizado manualmente utilizando instrucciones del tipo `__m256` implementa un bucle que realiza 2^9 iteraciones para procesar un array de 2^12 elementos y tiene una intensidad operacional conocida de 6 FLOPs/Byte. Ese mismo código se ha adaptado para que ahora utilice datos en punto flotante de doble precisión (`double`) en lugar de simple precisión (`float`). ¿Cuál será el límite superior en el nuevo bucle? ¿Y cuál es el nuevo valor de intensidad operacional?
+a) 2^9 y 3 FLOPs/Byte
+b) 2^9 y 12 FLOPs/Byte
+c) 2^10 y 3 FLOPs/Byte
+d) 2^10 y 12 FLOPs/Byte
+R: c
+E: La correcta es la c). En 256 bits caben 8 `float` (2^12 / 8 = 2^9 iteraciones), pero solo caben 4 `double` (64 bits cada uno), por lo que ahora hacen falta 2^12 / 4 = 2^10 iteraciones. Además, cada `double` ocupa el doble de bytes (8 frente a 4) para el mismo número de FLOPs, así que el denominador de la OI se duplica y la OI se divide entre 2: 6 / 2 = 3 FLOPs/Byte.
+a) Incorrecta. 2^9 iteraciones con 4 doubles por registro solo procesarían la mitad del array (2^11 elementos).
+b) Incorrecta. Falla tanto en el número de iteraciones (debe duplicarse a 2^10) como en la OI (al duplicar los bytes, la OI baja a la mitad, no se duplica).
+d) Incorrecta. Acertar el límite 2^10 no basta: pasar de float a double duplica los bytes transferidos, reduciendo la OI de 6 a 3, no subiéndola a 12.
+Fuente: Primera prueba de laboratorio ARCO 26-27 (6 de octubre de 2026), pregunta 11.
+Verificación: comprobada
+---
+T: Lab 1 - Vectorización SIMD
+P: Un procesador dispone de registros AVX2 de 256 bits capaces de operar con 8 valores float (32 bits) simultáneamente. Sin embargo, al ejecutar un benchmark de suma de vectores masiva (C[i] = A[i] + B[i]) vectorizado con AVX2, la aceleración real (speedup) medida frente a la versión escalar es de solo 1.8× y no 8.0×. ¿Cuál es la explicación técnica de este fenómeno?
+a) Las unidades SIMD de la CPU están defectuosas o limitadas por software a 32 bits.
+b) La suma vectorial tiene una intensidad aritmética extremadamente baja (0.083 FLOP/Byte); el kernel está limitado por el ancho de banda de la memoria RAM (Memory Wall), por lo que traer los datos desde DRAM es el cuello de botella principal, no la velocidad de cálculo de la CPU.
+c) El sistema operativo interrumpe la ejecución del código SIMD cada 8 iteraciones para limpiar los registros.
+d) Las instrucciones AVX2 tardan 8 veces más ciclos de reloj en ejecutarse que las instrucciones escalares convencionales.
+R: b
+E: La correcta es la b). En C[i] = A[i] + B[i] solo se hace 1 FLOP por cada 3 floats transferidos (12 bytes): OI = 1/12 ≈ 0.083 FLOP/Byte. Al ser un código masivo que no cabe en caché, el cuello de botella es el ancho de banda de la DRAM (memory-bound); la CPU podría sumar 8 veces más rápido, pero los datos no llegan a ese ritmo.
+a) Incorrecta. Las unidades AVX2 funcionan correctamente a 256 bits; simplemente pasan la mayor parte del tiempo esperando datos de memoria.
+c) Incorrecta. El sistema operativo no interrumpe el código SIMD cada 8 iteraciones.
+d) Incorrecta. Una suma AVX2 tiene latencia y throughput similares a la escalar; el motivo de no llegar a 8× es la memoria, no que tarde 8 veces más ciclos.
+Fuente: Primera prueba de laboratorio ARCO 26-27 (6 de octubre de 2026), pregunta 12.
+Verificación: comprobada
+---
+T: Lab 1 - Localidad y Caché
+P: En un diagrama Roofline, al optimizar un algoritmo mediante Cache Tiling / Blocking el punto de rendimiento se desplaza horizontalmente hacia la derecha (de OI = 0.2 FLOP/B a OI = 4.8 FLOP/B), acercándose a la zona acotada por cómputo. ¿Cómo logra el Cache Tiling este desplazamiento?
+a) Incrementa el número de operaciones flotantes (FLOPs) ejecutadas por el algoritmo sin cambiar los accesos a memoria.
+b) Aumenta el ancho de banda físico del bus de datos de la placa base.
+c) Convierte las instrucciones escalares en instrucciones AVX-512 de forma transparente al sistema operativo.
+d) Divide las matrices en bloques que caben en las cachés rápidas (L1/L2), eliminando lecturas/escrituras repetitivas a la DRAM. Esto reduce drásticamente los Bytes transferidos desde RAM (denominador de OI), desplazando el punto a la derecha hacia la zona acotada por cómputo.
+R: d
+E: La correcta es la d). El Cache Tiling (o blocking) parte los datos en sub-bloques pequeños que caben en L1/L2 para reutilizarlos muchas veces antes de expulsarlos. Así se realizan los mismos FLOPs (numerador) moviendo muchísimos menos bytes desde la RAM (denominador), lo que aumenta la OI y desplaza el punto a la derecha.
+a) Incorrecta. Hacer más FLOPs inútiles empeoraría el tiempo; el tiling mantiene los mismos FLOPs y reduce el tráfico a DRAM.
+b) Incorrecta. Una optimización de software nunca cambia el ancho de banda físico del hardware de la placa base.
+c) Incorrecta. El Cache Tiling es una transformación de bucles para la caché, no una conversión a instrucciones AVX-512.
+Fuente: Primera prueba de laboratorio ARCO 26-27 (6 de octubre de 2026), pregunta 13 (Figura 3).
+Verificación: comprobada
+---
+T: Lab 1 - Vectorización SIMD
+P: ¿Qué función cumple la directiva `__attribute__((optimize("no-tree-vectorize")))` colocada justo antes de una función en C/C++ (GCC)?
+a) Prevenir que el compilador aplique autovectorización, forzando la ejecución de instrucciones escalares puras.
+b) Acelerar el cálculo del bucle más interno de esa función.
+c) Garantizar que los datos se guarden en la memoria caché L1.
+d) Evitar errores de desbordamiento de memoria (buffer overflow).
+R: a
+E: La correcta es la a). Cuando se compila todo un benchmark con -O3 (que activa la autovectorización), este atributo de GCC desactiva únicamente la vectorización automática en la función de referencia escalar para poder comparar de forma justa la versión escalar pura contra la vectorizada.
+b) Incorrecta. Al impedir la vectorización, la función suele ir más lenta, no más rápida.
+c) Incorrecta. Es una directiva de optimización del compilador sobre vectorización, no controla la ubicación en caché L1.
+d) Incorrecta. No añade comprobaciones de límites ni previene desbordamientos de búfer.
+Fuente: Primera prueba de laboratorio ARCO 26-27 (6 de octubre de 2026), pregunta 14.
+Verificación: comprobada
+---
+T: Lab 1 - Vectorización SIMD
+P: Considere el siguiente bucle escalar en C para procesar N elementos de precisión simple (float, 32 bits):
+```
+for (size_t i = 0; i < N; i++) {
+    Y[i] = A[i] * 3.0f + B[i];
+}
+```
+Se desea vectorizar manualmente para x86_64 con AVX2 (256 bits) y FMA3. ¿Cuál de las siguientes implementaciones es la transformación más correcta?
+a)
+```
+size_t vec_len = N & ~((size_t)7);
+__m256 vfactor = _mm256_set1_ps(3.0f);
+for (size_t i = 0; i < vec_len; i += 8) {
+    __m256 va = _mm256_loadu_ps(&A[i]);
+    __m256 vb = _mm256_loadu_ps(&B[i]);
+    __m256 vy = _mm256_fmadd_ps(va, vfactor, vb);
+    _mm256_storeu_ps(&Y[i], vy);
+}
+for (size_t i = vec_len; i < N; i++) {
+    Y[i] = A[i] * 3.0f + B[i];
+}
+```
+b)
+```
+size_t vec_len = N / 8;
+__m256 vfactor = _mm256_set1_ps(3.0f);
+for (size_t i = 0; i < vec_len; i++) {
+    __m256 va = _mm256_loadu_ps(&A[i]);
+    __m256 vb = _mm256_loadu_ps(&B[i]);
+    __m256 vy = _mm256_fmadd_ps(va, vfactor, vb);
+    _mm256_storeu_ps(&Y[i], vy);
+}
+for (size_t i = vec_len; i < N; i++) {
+    Y[i] = A[i] * 3.0f + B[i];
+}
+```
+c)
+```
+__m256 vfactor = _mm256_set1_ps(3.0f);
+for (size_t i = 0; i < N; i += 8) {
+    __m256 va = _mm256_loadu_ps(&A[i]);
+    __m256 vb = _mm256_loadu_ps(&B[i]);
+    __m256 vy = _mm256_fmadd_ps(va, vfactor, vb);
+    _mm256_storeu_ps(&Y[i], vy);
+}
+```
+d)
+```
+size_t vec_len = N & ~((size_t)7);
+for (size_t i = 0; i < vec_len; i += 8) {
+    __m128 va = _mm_loadu_ps(&A[i]);
+    __m128 vb = _mm_loadu_ps(&B[i]);
+    __m128 vy = _mm_add_ps(_mm_mul_ps(va, _mm_set1_ps(3.0f)), vb);
+    _mm_storeu_ps(&Y[i], vy);
+}
+for (size_t i = vec_len; i < N; i++) {
+    Y[i] = A[i] * 3.0f + B[i];
+}
+```
+R: a
+E: La correcta es la a). `N & ~((size_t)7)` redondea N hacia abajo al mayor múltiplo de 8; el bucle principal avanza de 8 en 8 usando registros AVX2 de 256 bits (`__m256`) y FMA3 (`_mm256_fmadd_ps`), y el bucle escalar final procesa el resto de elementos (entre 0 y 7) sin salirse de memoria.
+b) Incorrecta. Avanza `i++` de uno en uno en lugar de `i += 8`, cargando bloques solapados en los primeros N/8 elementos y rehaciendo el resto en escalar.
+c) Incorrecta. Si N no es múltiplo de 8, la última iteración lee y escribe fuera de los límites de A, B e Y (buffer overflow).
+d) Incorrecta. Usa registros SSE de 128 bits (`__m128`, 4 floats) avanzando de 8 en 8 (se salta la mitad de los elementos) y además no utiliza FMA3.
+Fuente: Primera prueba de laboratorio ARCO 26-27 (6 de octubre de 2026), pregunta 15.
+Verificación: comprobada
