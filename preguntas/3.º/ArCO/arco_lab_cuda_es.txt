@@ -751,3 +751,191 @@ c) Incorrecta. El tamaño de bloque no tiene nada que ver: se usan tantos bloque
 d) Incorrecta. Tal cual está, da resultados erróneos.
 Fuente: Lab 9, extensión opcional («Food for thought»).
 Verificación: deducida por IA
+
+% ======================================================================
+% EXAMEN ESCRITO DE CUDA (2025-26) — Ampliación con preguntas reales
+% ======================================================================
+---
+T: Examen escrito CUDA - Test
+P: Una aplicación CUDA procesa un vector mediante dos kernels consecutivos en el stream por defecto: `kernel1<<<bloques, hilos>>>(d_A, d_B, N);` seguido de `kernel2<<<bloques, hilos>>>(d_B, d_A, N);` y al final copia `d_A` a `h_A`. ¿Qué afirmación es correcta?
+a) Los resultados intermedios (`d_B`) deben copiarse a la CPU antes de transferirlos nuevamente a la GPU para `kernel2`.
+b) Los resultados intermedios (`d_B`) pueden permanecer en la GPU hasta recuperar los resultados definitivos en la CPU.
+c) La memoria reservada para `d_B` debe liberarse y reservarse nuevamente entre ambos kernels.
+d) Los resultados intermedios deben recuperarse en la CPU antes del lanzamiento asíncrono del segundo kernel.
+R: b
+E: La correcta es la b). Como ambos kernels se ejecutan en el mismo stream por defecto de la GPU, `kernel2` espera automáticamente a que termine `kernel1` y lee `d_B` directamente de la memoria de la GPU, evitando transferencias intermedias innecesarias por PCIe.
+a) Incorrecta. Copiar `d_B` a la CPU y volver a subirlo a la GPU desperdicia tiempo de transferencia sin ninguna necesidad.
+c) Incorrecta. No hay que liberar ni volver a reservar `d_B`; de hecho, liberarlo destruiría los resultados intermedios antes de que `kernel2` los lea.
+d) Incorrecta. No hace falta recuperar `d_B` en la CPU entre lanzamientos: el orden en el stream por defecto garantiza que `kernel2` ve los datos ya escritos por `kernel1`.
+Fuente: Prueba escrita de laboratorio de CUDA (ARCO 25-26), pregunta 1.
+Verificación: comprobada
+---
+T: Examen escrito CUDA - Test
+P: Se desea generar un vector B de 512 elementos mediante el kernel `__global__ void generar(int *B) { int i = threadIdx.x; B[i] = i * i; }`. Se comparan dos lanzamientos: Configuración 1 `generar<<<1, 512>>>(d_B);` y Configuración 2 `generar<<<4, 128>>>(d_B);`. ¿Qué ocurre?
+a) Ambas configuraciones procesan todos los elementos porque lanzan 512 hilos en total.
+b) La segunda configuración procesa más elementos distintos porque distribuye los hilos entre varios bloques.
+c) La primera configuración procesa todo el vector y la segunda repite escrituras sobre algunas posiciones.
+d) La primera configuración repite escrituras sobre algunas posiciones y la segunda procesa todo el vector.
+R: c
+E: La correcta es la c). El kernel solo usa `threadIdx.x` y olvida sumar `blockIdx.x * blockDim.x`. Con `<<<1, 512>>>` hay un solo bloque y `threadIdx.x` recorre `0..511`, cubriendo todo el vector. Con `<<<4, 128>>>`, en los 4 bloques `threadIdx.x` solo va de `0` a `127`, así que todos los bloques escriben en `B[0..127]` y dejan `B[128..511]` sin procesar.
+a) Incorrecta. Aunque ambos lanzan 512 hilos, sin `blockIdx.x * blockDim.x` los bloques de la segunda configuración se solapan en los mismos índices.
+b) Incorrecta. Es al revés: la segunda configuración solo toca 128 posiciones distintas en lugar de 512.
+d) Incorrecta. Intercambia el comportamiento de ambas configuraciones: la que cubre todo el vector es la primera (`1 × 512`), no la segunda.
+Fuente: Prueba escrita de laboratorio de CUDA (ARCO 25-26), pregunta 2.
+Verificación: comprobada
+---
+T: Examen escrito CUDA - Test
+P: En una GPU que admite como máximo 1024 hilos por bloque se ejecuta `dim3 bloque(24, 48); dim3 malla(10, 10); procesar<<<malla, bloque>>>(d_A, d_B); cudaError_t error = cudaGetLastError();`. Suponiendo que el resto de límites se cumplen, ¿qué afirmación es correcta?
+a) El lanzamiento es válido porque ninguna dimensión del bloque (24 ni 48) supera individualmente los 1024 hilos.
+b) El lanzamiento es inválido porque el número total de hilos de toda la malla supera el límite permitido de 1024.
+c) El lanzamiento es válido porque CUDA ajusta automáticamente las dimensiones del bloque al límite permitido.
+d) El lanzamiento es inválido porque el producto de las dimensiones del bloque supera el límite permitido.
+R: d
+E: La correcta es la d). El límite de 1024 hilos por bloque se aplica al producto `bloque.x × bloque.y` (y `bloque.z`). Aquí `24 × 48 = 1152 > 1024`, por lo que el lanzamiento falla y `cudaGetLastError()` devuelve un error de configuración inválida.
+a) Incorrecta. No basta con que cada dimensión sea menor que 1024 por separado; el límite es el total de hilos del bloque (su producto).
+b) Incorrecta. La malla sí puede tener decenas de miles o millones de hilos; el límite de 1024 es por bloque, no para la malla entera.
+c) Incorrecta. CUDA nunca redimensiona ni corrige bloques automáticamente; el lanzamiento falla en silencio si no se comprueba el error.
+Fuente: Prueba escrita de laboratorio de CUDA (ARCO 25-26), pregunta 3.
+Verificación: comprobada
+---
+T: Examen escrito CUDA - Test
+P: Se propone este kernel para que cada elemento de `A` (salvo el primero) guarde la diferencia entre su valor original y el valor original del anterior:
+```
+__global__ void diferencias(int *A, int N) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i > 0 && i < N)
+        A[i] = A[i] - A[i - 1];
+}
+```
+Suponiendo suficientes hilos para cubrir `N`, ¿qué afirmación es correcta?
+a) El kernel es correcto porque cada hilo escribe en una posición diferente y utiliza una guarda.
+b) El kernel puede generar resultados incorrectos porque un hilo puede leer datos modificados por otro hilo.
+c) El kernel genera resultados incorrectos únicamente cuando `N` no es múltiplo del tamaño de bloque.
+d) El kernel es correcto porque los hilos realizan sus operaciones siguiendo el orden de sus índices.
+R: b
+E: La correcta es la b). El hilo `i` lee `A[i - 1]` al mismo tiempo que el hilo `i - 1` sobrescribe `A[i - 1]` en el mismo vector `A`. Como CUDA no garantiza el orden de ejecución entre hilos, existe una condición de carrera y el hilo `i` puede leer el valor ya modificado en vez del original. Hacen falta dos buffers separados (`in` y `out`).
+a) Incorrecta. Que cada hilo escriba en su casilla no evita la carrera si además lee una casilla que otro hilo está sobrescribiendo.
+c) Incorrecta. El problema ocurre para cualquier valor de `N` (sea múltiplo o no del bloque), porque es una dependencia de datos entre hilos vecinos.
+d) Incorrecta. CUDA no garantiza ningún orden de ejecución entre hilos ni bloques.
+Fuente: Prueba escrita de laboratorio de CUDA (ARCO 25-26), pregunta 4.
+Verificación: comprobada
+---
+T: Examen escrito CUDA - Test
+P: Una aplicación procesa una matriz de 13 columnas (ancho = 13) y 9 filas (alto = 9), almacenada fila a fila (row-major). El kernel se lanza con `dim3 bloque(4, 3); dim3 malla(4, 3);`. Para el hilo con `blockIdx.x = 2, blockIdx.y = 1, threadIdx.x = 1, threadIdx.y = 2`, ¿qué coordenadas globales `(x, y)` y qué índice lineal `i` le corresponden?
+a) Coordenadas (9, 5) e índice lineal 74.
+b) Coordenadas (9, 5) e índice lineal 54.
+c) Coordenadas (3, 3) e índice lineal 42.
+d) Coordenadas (9, 5) e índice lineal 89.
+R: a
+E: La correcta es la a). Aplicando las fórmulas 2D: `x = blockIdx.x * blockDim.x + threadIdx.x = 2 * 4 + 1 = 9`, `y = blockIdx.y * blockDim.y + threadIdx.y = 1 * 3 + 2 = 5`. Como la matriz se guarda fila a fila con ancho 13, el índice lineal es `i = y * ancho + x = 5 * 13 + 9 = 74`.
+b) Incorrecta. 54 sale de multiplicar `y` por el alto (`5 * 9 + 9 = 54`) en lugar de por el ancho (13).
+c) Incorrecta. (3, 3) suma los índices sin multiplicar por el tamaño del bloque (`blockDim`).
+d) Incorrecta. 89 sale de usar el ancho total de la malla de hilos (`4 * 4 = 16`, `5 * 16 + 9 = 89`) en vez del ancho real de la matriz (13).
+Fuente: Prueba escrita de laboratorio de CUDA (ARCO 25-26), pregunta 5.
+Verificación: comprobada
+---
+T: Examen escrito CUDA - Test
+P: Un programador mide tiempos así (con la GPU libre al empezar y sin `cudaDeviceSynchronize()` antes de `t1`):
+```
+double t0 = reloj();
+procesar<<<bloques, hilos>>>(d_A, d_B, N);
+double t1 = reloj();
+cudaMemcpy(h_B, d_B, bytes, cudaMemcpyDeviceToHost);
+double t2 = reloj();
+```
+El programador cree que `t1 - t0` mide el kernel y `t2 - t1` mide solo la transferencia. ¿Cuál es correcta?
+a) Ambas medidas son correctas porque el lanzamiento del kernel bloquea la CPU hasta su finalización.
+b) Ambas medidas son correctas porque la configuración del lanzamiento procesa todos los elementos.
+c) La primera medida puede infravalorar el tiempo del kernel y la segunda incluir parte de su ejecución.
+d) La primera medida incluye el tiempo de transferencia y la segunda mide el tiempo de cálculo del kernel.
+R: c
+E: La correcta es la c). El lanzamiento de un kernel es asíncrono: la CPU lee `t1` casi de inmediato sin esperar a que termine la GPU, por lo que `t1 - t0` infravalora el tiempo real del kernel. Luego `cudaMemcpy` (síncrona) tiene que esperar a que termine el kernel antes de copiar, así que `t2 - t1` absorbe el tiempo restante del kernel más la copia.
+a) Incorrecta. Lanzar un kernel no bloquea la CPU; es una operación asíncrona.
+b) Incorrecta. Que se cubran todos los elementos no hace que el reloj espere al kernel sin sincronización.
+d) Incorrecta. Invierte los papeles: la transferencia ocurre entre `t1` y `t2`, no entre `t0` y `t1`.
+Fuente: Prueba escrita de laboratorio de CUDA (ARCO 25-26), pregunta 6.
+Verificación: comprobada
+---
+T: Examen escrito CUDA - Rendimiento y bloques
+P: En una tabla de tiempos para 1.000.000 de elementos se obtiene: CPU secuencial = 80 ms, CPU OpenMP = 30 ms, GPU solo kernel = 4 ms, GPU con transferencias = 12 ms. ¿Cuál es la aceleración (speedup) de la GPU incluyendo transferencias respecto a la versión CPU paralela con OpenMP?
+a) 2,5×
+b) 6,67×
+c) 7,5×
+d) 20×
+R: a
+E: La correcta es la a). El speedup se calcula siempre como `T_referencia / T_GPU`. Aquí la referencia pedida es CPU OpenMP (30 ms) y el tiempo GPU incluyendo transferencias es 12 ms: `30 / 12 = 2,5×`.
+b) Incorrecta. 6,67× es `80 / 12`, que compara la GPU con transferencias frente a la CPU secuencial, no frente a OpenMP.
+c) Incorrecta. 7,5× es `30 / 4`, que compara solo el kernel (sin transferencias) frente a OpenMP.
+d) Incorrecta. 20× es `80 / 4`, que compara solo el kernel frente a la CPU secuencial.
+Fuente: Prueba escrita de laboratorio de CUDA (ARCO 25-26), pregunta 7(b).
+Verificación: comprobada
+---
+T: Examen escrito CUDA - Rendimiento y bloques
+P: En un problema de 1.000 elementos, la CPU secuencial tarda 0,08 ms, la GPU solo kernel tarda 0,04 ms y la GPU con transferencias tarda 0,25 ms. ¿Por qué gana el kernel solo (2×) pero pierde al contar las transferencias (0,32×)?
+a) Porque con 1.000 elementos el cálculo es muy pequeño y el coste fijo y el tiempo de copiar datos CPU ↔ GPU (0,21 ms) superan ampliamente al propio cálculo.
+b) Porque con 1.000 elementos CUDA ejecuta el kernel de forma secuencial en un solo hilo.
+c) Porque las copias entre CPU y GPU son más lentas cuanto más pequeño es el vector en bytes.
+d) Porque la GPU solo puede acelerar problemas cuyo tamaño sea potencia de dos.
+R: a
+E: La correcta es la a). Aunque el cálculo en sí es más rápido en la GPU (0,04 ms frente a 0,08 ms), mover los datos por el bus PCIe y arrancar las transferencias añade 0,21 ms de sobrecarga fija que hace que el tiempo total (0,25 ms) sea peor que el de la CPU.
+b) Incorrecta. La GPU sigue lanzando los hilos en paralelo; el problema es el coste de las transferencias frente a tan poco cálculo.
+c) Incorrecta. Copiar menos bytes no tarda más que copiar más bytes; lo que ocurre es que el coste fijo no se amortiza con tan poco cálculo.
+d) Incorrecta. CUDA funciona con cualquier tamaño de vector usando división por techo y guarda de límites.
+Fuente: Prueba escrita de laboratorio de CUDA (ARCO 25-26), pregunta 7(a).
+Verificación: comprobada
+---
+T: Examen escrito CUDA - Rendimiento y bloques
+P: Una aplicación ejecuta varios kernels consecutivos sobre los mismos datos manteniéndolos en la memoria de la GPU entre operaciones. ¿Cómo afecta esto a la diferencia entre el rendimiento del kernel y el rendimiento global?
+a) La diferencia aumenta porque cada kernel nuevo obliga a copiar otra vez los datos desde la CPU.
+b) La diferencia se reduce porque las transferencias CPU ↔ GPU se pagan solo al principio y al final, amortizándose entre mucho más cálculo.
+c) No afecta en absoluto, ya que el tiempo de transferencia siempre representa el mismo porcentaje del tiempo total.
+d) El rendimiento global pasa a ser mayor que el rendimiento del kernel solo.
+R: b
+E: La correcta es la b). Al mantener los datos residentes en la GPU entre kernels, se eliminan las copias intermedias por PCIe. El coste de las transferencias inicial y final se reparte entre el trabajo acumulado de todos los kernels, acercando el rendimiento global al del kernel solo.
+a) Incorrecta. Justo al contrario: mantener los datos en la GPU evita las copias intermedias.
+c) Incorrecta. Si el tiempo de cálculo crece al encadenar kernels mientras las transferencias no aumentan, su peso porcentual disminuye.
+d) Incorrecta. El tiempo global siempre incluye al menos el tiempo de los kernels más las copias inicial y final, así que el rendimiento global nunca supera al de solo kernels.
+Fuente: Prueba escrita de laboratorio de CUDA (ARCO 25-26), pregunta 7(c).
+Verificación: comprobada
+---
+T: Examen escrito CUDA - Rendimiento y bloques
+P: Un kernel procesa una imagen de 1024 × 1024 guardada fila a fila (row-major) comparando bloques A (32 × 8) y B (8 × 32), ambos de 256 hilos. ¿Qué afirmación es correcta sobre sus accesos a memoria y su tiempo de ejecución?
+a) B (8 × 32) es siempre más rápida porque lee 32 filas a la vez en una sola transacción.
+b) A (32 × 8) favorece accesos coalescentes al leer 32 píxeles contiguos de la misma fila por warp, mientras B salta cada 8 píxeles de fila; aun así, esto no basta para garantizar cuál tardará menos sin medir.
+c) A (32 × 8) y B (8 × 32) generan imágenes de salida diferentes por la distinta forma del bloque.
+d) A (32 × 8) garantiza matemáticamente menor tiempo de ejecución en cualquier GPU sin necesidad de medir.
+R: b
+E: La correcta es la b). Como los hilos de un warp (32 hilos) son consecutivos en `x` y la imagen es row-major, en A (`32 × 8`) los 32 hilos acceden a 32 posiciones contiguas de la misma fila (acceso coalescente), mientras en B (`8 × 32`) un warp abarca 4 filas distintas con saltos de 1024 elementos. Sin embargo, el tiempo real también depende de la caché y la arquitectura concreta de la GPU, por lo que hay que medir empíricamente.
+a) Incorrecta. Saltar entre filas dispersa los accesos en memoria en lugar de agruparlos en una sola transacción.
+c) Incorrecta. La geometría del bloque nunca cambia el resultado de una operación independiente por píxel, solo el tiempo.
+d) Incorrecta. Aunque A suele favorecer la coalescencia, los factores de caché y arquitectura impiden garantizarlo sin medición experimental.
+Fuente: Prueba escrita de laboratorio de CUDA (ARCO 25-26), pregunta 8(a) y 8(c).
+Verificación: comprobada
+---
+T: Examen escrito CUDA - Ejercicio de código
+P: Para transformar un bucle secuencial sobre `S` sensores (`for (int s = 0; s < S; s++)`, donde cada sensor recorre `M` muestras `datos[s * M + m] > umbral` y guarda la cuenta en `resultado[s]`) en un kernel 1D con un hilo por sensor, ¿qué transformación es correcta?
+a) Eliminar el bucle externo `s`, calcular `int s = blockIdx.x * blockDim.x + threadIdx.x;`, añadir `if (s < S)` y mantener dentro el bucle interno `m` que cuenta y escribe en `resultado[s]`.
+b) Eliminar el bucle interno `m` y mantener el bucle externo `s` para que cada hilo recorra todos los sensores.
+c) Usar `int s = threadIdx.x;` sin guarda, ya que los bloques 1D de 128 hilos cubren cualquier `S`.
+d) Proteger la escritura `resultado[s] = contador;` con `atomicAdd`, porque varios hilos escriben en el mismo `resultado[s]`.
+R: a
+E: La correcta es la a). Con un hilo por sensor, la malla 1D sustituye al bucle externo `s`: cada hilo calcula su índice global único `s`, comprueba la guarda `if (s < S)` y ejecuta el bucle interno sobre las `M` muestras de su sensor, escribiendo en su propia posición `resultado[s]` sin condición de carrera.
+b) Incorrecta. Si cada hilo ejecutara el bucle externo `s`, todos los hilos repetirían todo el trabajo y chocarían al escribir en `resultado`.
+c) Incorrecta. `threadIdx.x` solo cubre un bloque (0..127) y sin guarda los hilos sobrantes escribirían fuera de memoria.
+d) Incorrecta. Cada hilo tiene un índice `s` único y escribe exclusivamente en `resultado[s]`, así que nunca dos hilos escriben en la misma posición y no hace falta `atomicAdd`.
+Fuente: Prueba escrita de laboratorio de CUDA (ARCO 25-26), pregunta 9(a) y 9(c).
+Verificación: comprobada
+---
+T: Examen escrito CUDA - Ejercicio de código
+P: ¿Qué instrucciones lanzan correctamente desde la CPU el kernel `contarGPU(d_datos, d_resultado, S, M, umbral)` usando bloques 1D de 128 hilos y un hilo por cada uno de los `S` sensores?
+a) `int hilos = 128; int bloques = S / hilos; contarGPU<<<bloques, hilos>>>(d_datos, d_resultado, S, M, umbral);`
+b) `int hilos = 128; int bloques = (S + hilos - 1) / hilos; contarGPU<<<bloques, hilos>>>(d_datos, d_resultado, S, M, umbral);`
+c) `int hilos = 128; int bloques = (S + hilos - 1) / hilos; contarGPU<<<hilos, bloques>>>(d_datos, d_resultado, S, M, umbral);`
+d) `int hilos = 128; int bloques = (M + hilos - 1) / hilos; contarGPU<<<bloques, hilos>>>(d_datos, d_resultado, S, M, umbral);`
+R: b
+E: La correcta es la b). Para cubrir `S` sensores con bloques de 128 hilos se usa la división entera por techo `(S + 128 - 1) / 128`, y en la configuración `<<<bloques, hilos>>>` siempre va primero el número de bloques y segundo los hilos por bloque.
+a) Incorrecta. `S / hilos` trunca la división y deja sensores sin procesar cuando `S` no es múltiplo de 128.
+c) Incorrecta. Invierte el orden en `<<<hilos, bloques>>>` (si `bloques > 1024`, además fallaría el lanzamiento).
+d) Incorrecta. Calcula los bloques con `M` (muestras por sensor) en vez de `S` (número de sensores, que es el número de hilos necesarios).
+Fuente: Prueba escrita de laboratorio de CUDA (ARCO 25-26), pregunta 9(b).
+Verificación: comprobada
