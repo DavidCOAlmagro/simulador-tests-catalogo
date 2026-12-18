@@ -139,13 +139,13 @@ d) Incorrecta. El id es justo lo que aparece en los proxies indirectos (`mediaPr
 Fuente: deploy_en.pdf, §2; ice-manual.pdf, §3.5.2 (nota sobre ${server}.PrinterAdapter).
 Verificación: comprobada
 ---
-P: Se despliegan dos MediaProvider y ambos usan la identidad por defecto `mediaProvider0` (Spotifice.MediaProvider.Identity sin cambiar), declarada como objeto bien conocido en los dos adaptadores. ¿Qué problema hay?
+P: Se despliegan dos MediaProvider y ambos usan la identidad de provider.config (`Spotifice.MediaProvider.Identity = mediaProvider0`) sin cambiarla, declarada como objeto bien conocido en los dos adaptadores. ¿Qué problema hay?
 a) Cada instancia debe tener su propia identidad. Un objeto bien conocido se localiza solo por su identidad, así que dos objetos con la misma no pueden registrarse a la vez y el cliente no podría elegir con cuál trabajar.
 b) Ninguno: el registry reparte las invocaciones entre los dos.
 c) Solo falla si los dos providers están en el mismo nodo.
 d) Que el render no podrá reproducir pistas, porque el render solo acepta providers llamados mediaProvider0.
 R: a
-E: La correcta es la a). El enunciado pide que cada instancia tenga su propia identidad (Spotifice.MediaProvider.Identity y Spotifice.MediaRender.Identity). Un objeto bien conocido se localiza solo con su identidad (`mediaProvider1`), sin adaptador; si dos objetos tuvieran la misma, el proxy `mediaProvider0` sería ambiguo. IceGrid no acepta en una aplicación dos objetos bien conocidos con la misma identidad, y en cualquier caso el cliente no podría elegir provider, que es justo lo que pide el escenario 3.
+E: La correcta es la a). El enunciado pide que cada instancia tenga su propia identidad (Spotifice.MediaProvider.Identity y Spotifice.MediaRender.Identity). Un objeto bien conocido se localiza solo con su identidad (`mediaProvider1`), sin adaptador; si dos objetos tuvieran la misma, el proxy `mediaProvider0` sería ambiguo. IceGrid no acepta en una aplicación dos objetos bien conocidos con la misma identidad, y en cualquier caso el cliente no podría elegir provider, que es justo lo que pide el escenario 3. Ojo: si lo que se quiere son réplicas intercambiables con la misma identidad (ejercicio 7), el objeto bien conocido se declara una sola vez, en el grupo de réplicas, no en cada adaptador.
 b) Incorrecta. Repartir invocaciones entre varios servidores es lo que hace un grupo de réplicas, que se declara aparte (replica-group). Repetir una identidad no crea un grupo.
 c) Incorrecta. La identidad de un objeto bien conocido debe ser única en todo el registry, estén los servidores en el mismo nodo o no.
 d) Incorrecta. El render recibe el proxy del provider que se le pasa; no exige ningún nombre concreto.
