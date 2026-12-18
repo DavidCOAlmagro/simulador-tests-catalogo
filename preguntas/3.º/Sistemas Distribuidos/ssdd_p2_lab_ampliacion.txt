@@ -7,8 +7,8 @@
 % Las preguntas que se responden leyendo el código o el README de los ejemplos van como
 % «comprobada»; las que se apoyan en la documentación general de Ice, RabbitMQ o MQTT
 % (no incluida en el material) van como «deducida por IA».
-% Hueco conocido: no hay enunciado de Spotifice v3 y v4 en el material, así que no hay
-% preguntas propias de esas versiones.
+% Las preguntas propias de Spotifice v3 a v6 (ejercicios 3 a 7, ya con enunciado) están en
+% ssdd_p2_lab_spotifice.txt.
 
 @titulo: SSDD Lab - Prueba 2 (RabbitMQ, MQTT, Ice, IceGrid e IceStorm, ampliación)
 @tiempo: 20
@@ -221,18 +221,18 @@ d) Incorrecta. Mosquitto no cifra por defecto; y loop_forever gestiona la red, n
 Fuente: ssdd.examples, mqtt/README y subscriber.py.
 Verificación: comprobada
 ---
-P: En el ejemplo mqtt, un publicador manda lecturas cada segundo y, con el nivel de calidad de servicio por defecto (QoS 0, sin mensajes retenidos), un suscriptor se conecta y se suscribe 10 segundos después. ¿Recibe las lecturas de esos 10 segundos?
+P: En el ejemplo mqtt, `publisher-temperature.py` manda una lectura cada 2 segundos con las opciones por defecto (QoS 0, sin mensajes retenidos), y el suscriptor de `temperature/+` se conecta y se suscribe 10 segundos después. ¿Recibe las lecturas de esos 10 segundos?
 a) Sí: el broker las guarda todas.
 b) No: con QoS 0 y sin retener, el broker solo entrega los mensajes a los suscriptores que ya están suscritos cuando llegan.
 c) Sí, pero solo la última.
 d) Sí: el publicador las vuelve a enviar al suscribirse.
 R: b
-E: La correcta es la b). Con QoS 0 («como mucho una vez») el broker no almacena los mensajes para suscriptores que todavía no están. Si un mensaje no tiene a nadie suscrito, se descarta. La excepción serían los mensajes marcados como retenidos (`retain`), de los que el broker guarda el último de cada tema; aquí no se usan.
+E: La correcta es la b). La razón de fondo es que el suscriptor todavía no estaba suscrito: el broker reparte cada mensaje entre las suscripciones que existen cuando llega, y no guarda un histórico para suscriptores futuros (con QoS 0, «como mucho una vez», ni siquiera reintenta). Si un mensaje no tiene a nadie suscrito, se descarta. La excepción serían los mensajes marcados como retenidos (`retain`), de los que el broker guarda el último de cada tema; aquí no se usan.
 a) Incorrecta. El broker no guarda un histórico por defecto.
 c) Incorrecta. Guardaría solo la última lectura si el publicador usara `retain=True`, que en el ejemplo no se usa.
 d) Incorrecta. El publicador no sabe quién se suscribe ni cuándo; es el rasgo de desacoplamiento del modelo publicación-suscripción.
-Fuente: ssdd.examples, mqtt/publisher-humidity.py: publish() sin qos ni retain (por defecto QoS 0 y retain=False).
-Verificación: comprobada
+Fuente: ssdd.examples, mqtt/publisher-temperature.py: publish() sin qos ni retain (por defecto QoS 0 y retain=False) y `time.sleep(2)`. El comportamiento del broker sale de la especificación de MQTT, que no está en el material local.
+Verificación: deducida por IA
 ---
 P: ¿Qué comodín sirve para «exactamente una palabra o nivel» en los temas de MQTT y en las claves de un exchange topic de RabbitMQ (AMQP)?
 a) MQTT: `+` (con `/` como separador); RabbitMQ: `*` (con `.` como separador).
@@ -262,21 +262,21 @@ E: La correcta es la a). En Python las cadenas son inmutables, así que Ice no p
 b) Incorrecta. Python no tiene paso por referencia de cadenas; los out no se pasan como argumentos.
 c) Incorrecta. Devuelve ambos, retorno y out, no solo uno.
 d) Incorrecta. Slice sí admite out; es una de sus características.
-Fuente: Manual de Ice, mapeo de Slice a Python (operaciones con parámetros out).
-Verificación: deducida por IA
+Fuente: ice-3.7-docs/md/language-mappings_python-mapping_client-side-slice-to-python-mapping_python-mapping-for-operations.md («Out-Parameters in Python»: result tuple con el valor de retorno primero y los out después, en orden de declaración).
+Verificación: comprobada
 ---
 P: Una operación Slice está declarada como `void play() throws Error;`. Dentro del sirviente, un método lanza una excepción de Python que no es ninguna excepción de Slice (por ejemplo, un ZeroDivisionError). ¿Qué ve el cliente?
-a) Una excepción de Ice que indica que el servidor ha tenido un error inesperado (UnknownException), sin el detalle del tipo de Python.
+a) Una excepción de Ice que indica que el servidor ha tenido un error inesperado (UnknownException); el tipo ZeroDivisionError no llega como tal al cliente.
 b) Una excepción `Error` de Slice con el mensaje de Python.
 c) Nada: la invocación termina bien.
 d) El mismo ZeroDivisionError de Python, igual que en una llamada local.
 R: a
-E: La correcta es la a). A través de la red solo pueden viajar las excepciones declaradas en el Slice (en `throws`). Si el sirviente lanza otra cosa, el servidor Ice lo captura y responde al cliente con una excepción genérica de Ice (UnknownException o UnknownLocalException), sin los detalles de la excepción original.
+E: La correcta es la a). Por la red solo viajan como tales las excepciones definidas en Slice. Si el sirviente lanza una excepción cualquiera de Python, el runtime de Ice del servidor la captura y devuelve al cliente una `Ice.UnknownException` (como mucho con una descripción en texto). Ojo, es otro caso distinto de una excepción de usuario de Slice no declarada en `throws`: esa sí viaja, y el cliente lanza `UnknownUserException`.
 b) Incorrecta. Solo se envía como `Error` si el sirviente lanza esa clase de Slice; un error de Python no se convierte en ella.
 c) Incorrecta. La invocación falla; no termina bien.
 d) Incorrecta. El tipo ZeroDivisionError no existe para el cliente (que podría estar escrito en otro lenguaje) y no cruza la red.
-Fuente: Manual de Ice, excepciones de usuario y excepciones desconocidas (UnknownException).
-Verificación: deducida por IA
+Fuente: ice-3.7-docs/md/language-mappings_python-mapping_server-side-slice-to-python-mapping_raising-exceptions-in-python.md («If you throw an arbitrary Python run-time exception, the Ice run time catches the exception and then returns an UnknownException to the client»).
+Verificación: comprobada
 ---
 P: En Python, `ic.getProperties().getProperty("Spotifice.MediaProvider.Content")` se ejecuta sobre un fichero de configuración que no define esa propiedad. ¿Qué devuelve?
 a) Una cadena vacía; existe también `getPropertyWithDefault(clave, valor)` para dar un valor por defecto.
@@ -288,7 +288,7 @@ E: La correcta es la a). `getProperty` devuelve una cadena vacía si la propieda
 b) Incorrecta. Ice no lanza excepciones por propiedades que faltan; devuelve la cadena vacía.
 c) Incorrecta. No devuelve None, sino una cadena vacía.
 d) Incorrecta. El nombre de la propiedad no se devuelve como valor.
-Fuente: Documentación oficial de Ice 3.8 (zeroc-ice/ice-docs), clase Properties: getProperty devuelve una cadena vacía si la propiedad no está definida; existen las variantes WithDefault.
+Fuente: Properties.ice de Ice 3.7 (https://github.com/zeroc-ice/ice/blob/3.7/slice/Ice/Properties.ice: «If the property is not set, an empty string is returned»; getPropertyWithDefault devuelve el valor por defecto); spotifice_v0/media_provider.py (main() usa getPropertyWithDefault).
 Verificación: comprobada
 ---
 P: En Ice, la identidad `"media/track42"` (convertida con `Ice.stringToIdentity`), ¿qué nombre y categoría tiene?
@@ -310,11 +310,11 @@ b) Compila el fichero Slice.
 c) Cierra el adaptador y libera los sirvientes.
 d) Registra el adaptador en un servidor DNS.
 R: a
-E: La correcta es la a). Al crearse, el adaptador está en espera (holding): aún no despacha invocaciones a los sirvientes. Mientras tanto, los clientes que intenten conectar no son atendidos (en el manual, ConnectTimeoutException). `activate()` lo activa para que empiece a atender las peticiones de los clientes. Por eso los servidores llaman a `adapter.activate()` y después a `ic.waitForShutdown()` para quedarse atendiendo.
+E: La correcta es la a). Al crearse, el adaptador está en espera (holding): aún no procesa las peticiones que llegan, lo que permite registrar todos los sirvientes antes de empezar. `activate()` lo activa para que empiece a atender las peticiones de los clientes. Por eso los servidores llaman a `adapter.activate()` y después a `ic.waitForShutdown()` para quedarse atendiendo.
 b) Incorrecta. La compilación del Slice se hace aparte (con `slice2py` o `Ice.loadSlice`).
 c) Incorrecta. Cerrar el adaptador se hace con `deactivate()` o `destroy()`, no con `activate()`.
 d) Incorrecta. Ice no registra nada en DNS; el registro de adaptadores lo hace el Locator (IceGrid), si se configura.
-Fuente: Documentación oficial de Ice 3.8 (zeroc-ice/ice-docs), ejemplo del servidor Greeter en Python: adapter.activate() empieza a aceptar conexiones (antes, los clientes recibirían ConnectTimeoutException).
+Fuente: ice-3.7-docs/md/hello-world-application_writing-an-ice-application-with-python.md («The adapter is initially created in a holding state… The server starts to process incoming requests from clients as soon as the adapter is activated»).
 Verificación: comprobada
 ---
 P: Un cliente tiene un proxy directo (`mediaProvider0:tcp -h 127.0.0.1 -p 10000`) y el servidor está parado. Al invocar una operación, ¿qué excepción de Ice es la esperable?
@@ -380,7 +380,7 @@ b) Siempre la primera de la lista.
 c) Una al azar sin mirar nada.
 d) Por turnos estrictos, una vez cada réplica.
 R: a
-E: La correcta es la a). Los tipos de balanceo de IceGrid son: `round-robin` (por turnos), `random` (al azar), `ordered` (por la prioridad de la lista, primero la primera) y `adaptive` (según la carga que informan los nodos). En el adaptativo, el registry tiene en cuenta la carga de CPU de cada nodo y devuelve la réplica del nodo menos cargado.
+E: La correcta es la a). Los tipos de balanceo de IceGrid son: `round-robin` (por turnos), `random` (al azar), `ordered` (por la prioridad de la lista, primero la primera) y `adaptive` (según la carga que informan los nodos). En el adaptativo, el registry tiene en cuenta la carga que informa cada nodo (media de carga en Unix, uso de CPU en Windows) y devuelve la réplica del nodo menos cargado.
 b) Incorrecta. Eso es el tipo `ordered`: se usa la primera mientras esté viva.
 c) Incorrecta. Eso es el tipo `random`.
 d) Incorrecta. Eso es el tipo `round-robin`.
@@ -462,7 +462,7 @@ b) El nombre del fichero Slice.
 c) La dirección IP del servidor que quiere invocar.
 d) El identificador del adaptador del servidor.
 R: a
-E: La correcta es la a). `Ice.Default.Locator` es el proxy del Locator, que en IceGrid está en el registry con la identidad `IceGrid/Locator` y escucha en el puerto de cliente del registry (por defecto 4061). Con esa propiedad, el cliente sabe a quién preguntar para resolver los proxies indirectos del tipo `objeto @ adaptador`.
+E: La correcta es la a). `Ice.Default.Locator` es el proxy del Locator, que en IceGrid está en el registry con la identidad `IceGrid/Locator` y escucha en el puerto de cliente del registry (habitualmente 4061, el que usan los ejemplos del curso). Con esa propiedad, el cliente sabe a quién preguntar para resolver los proxies indirectos del tipo `objeto @ adaptador`.
 b) Incorrecta. El fichero Slice se usa al compilar o cargar, y no se pone en una propiedad del Locator.
 c) Incorrecta. Si el cliente supiera la dirección del servidor no haría falta el Locator; el Locator existe para no tener que saberla.
 d) Incorrecta. El identificador del adaptador va dentro del proxy indirecto, no en esta propiedad.
@@ -479,7 +479,7 @@ R: a
 E: La correcta es la a). Cada nodo necesita un directorio propio donde crea los ficheros de configuración de los servidores que arranca y los directorios de trabajo (según el descriptor). Por eso dos nodos en la misma máquina deben usar directorios `IceGrid.Node.Data` distintos.
 b) Incorrecta. IceGrid no copia los programas de los servidores a los nodos; los despliega el administrador (por ejemplo, con ansible).
 c) Incorrecta. La dirección de las invocaciones la dan los endpoints de los adaptadores, no esta propiedad.
-d) Incorrecta. La base de datos del registry se fija con `IceGrid.Registry.Data` (o la ruta de LMDB del registry), no con el directorio del nodo.
+d) Incorrecta. La base de datos del registry se fija con `IceGrid.Registry.LMDB.Path` en Ice 3.7 (`IceGrid.Registry.Data` era la propiedad de versiones antiguas), no con el directorio del nodo.
 Fuente: Manual de Ice, §3 (configuración de nodos IceGrid); ssdd_despliegue_icegrid.txt (varios nodos).
 Verificación: deducida por IA
 ---

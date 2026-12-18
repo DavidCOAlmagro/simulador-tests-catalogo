@@ -1,0 +1,1027 @@
+% Banco de ampliación del trabajo teórico de IceGrid (Sistemas Distribuidos, examen final).
+% Preguntas NUEVAS: no repiten enunciados de ssdd_despliegue_icegrid.txt, ssdd_p2_lab.txt
+% ni ssdd_p2_lab_ampliacion.txt. Cubren descriptores XML, balanceo, activación, proxies
+% indirectos y Locator, configuración de nodos y registry, replicación, fallos, IceBox,
+% icegridadmin, el Makefile/Ansible del ejemplo oficial y el ejercicio 7 de Spotifice.
+% Fuentes principales: documentación oficial de IceGrid de Ice 3.7 (ice-3.7-docs/md,
+% ficheros ice-services_icegrid_*.md y property-reference_icegrid.md), manual «Computación
+% distribuida con ZeroC Ice» (cap. 3) y los ficheros del ejemplo hello.ice/py/icegrid y
+% del enunciado e7 (enunciados/md/e7_es.txt). Las respuestas deducidas se marcan como
+% «deducida por IA».
+
+@titulo: SSDD Trabajo - IceGrid (ampliación)
+@preguntas: 60
+
+---
+T: Descriptores XML: id del adaptador
+P: Lee este fragmento. El adaptador no tiene atributo `id`. ¿Qué identificador de adaptador usa IceGrid?
+```
+<server id="Sala1" exe="./server" activation="on-demand">
+    <adapter name="SalaAdapter" endpoints="tcp"/>
+</server>
+```
+a) Uno construido a partir del id del servidor y del nombre del adaptador, único en la aplicación.
+b) El nombre del nodo seguido del nombre del adaptador.
+c) Ninguno: sin `id` el adaptador no puede usarse con proxies indirectos.
+d) Un UUID distinto que se genera en cada arranque.
+R: a
+E: La correcta es la a). Si el descriptor no pone `id` al adaptador, IceGrid construye uno combinando el id del servidor (Sala1) y el nombre del adaptador (SalaAdapter). Ese identificador tiene que ser único en toda la aplicación, y es el que aparece detrás de la @ en un proxy indirecto. Aun así, en los ejemplos del curso se escribe el id a mano como `${server}.PrinterAdapter`, para tenerlo claro.
+b) Incorrecta. El nodo no entra en el identificador por defecto. Se combinan el id del servidor y el nombre del adaptador.
+c) Incorrecta. Sí tiene identificador: el que construye IceGrid por defecto. Además, la activación bajo demanda necesita que el adaptador tenga identificador y esté registrado.
+d) Incorrecta. El identificador no es aleatorio: es el mismo en cada arranque, porque se calcula a partir del descriptor.
+Fuente: ice-services_icegrid_well-known-objects.md («Deploying Well-Known Objects»: si se omite el id del adaptador, IceGrid genera uno combinando el id del servidor y el nombre del adaptador); ice-services_icegrid_icegrid-xml-reference_adapter-descriptor-element.md (atributo `id`: «If not defined, a default value is constructed»; la columna «Yes» de esa tabla contradice el texto); e7_es.txt §2 y spotifice-e7.xml (el adaptador de las réplicas no lleva id); ice-services_icegrid_icegrid-server-activation.md («Requirements for Server Activation»).
+Verificación: comprobada
+
+---
+T: Descriptores XML: modo de activación por defecto
+P: Un `<server>` del descriptor no tiene el atributo `activation`. ¿Qué modo de activación usa IceGrid?
+a) always: el nodo lo arranca siempre y lo relanza si termina.
+b) manual: hay que arrancarlo explícitamente con icegridadmin, icegridgui o la API de administración.
+c) on-demand: lo arranca el nodo cuando un cliente pide un objeto suyo.
+d) session: solo se activa si un cliente lo reserva con una sesión.
+R: b
+E: La correcta es la b). Si el atributo `activation` no aparece, el servidor es de activación manual. Eso significa que el nodo no lo arranca por su cuenta: alguien tiene que ejecutar `server start` (o el equivalente en icegridgui).
+a) Incorrecta. always es un modo explícito; IceGrid lo usa solo si el descriptor lo pide.
+c) Incorrecta. on-demand también debe escribirse en el descriptor (`activation="on-demand"`).
+d) Incorrecta. session es un modo propio, que exige que el servidor esté asignado por una sesión.
+Fuente: ice-services_icegrid_icegrid-xml-reference_server-descriptor-element.md (atributo `activation`: «If not specified, manual activation is used by default»).
+Verificación: comprobada
+
+---
+T: Plantillas: parámetros obligatorios
+P: Un descriptor define esta plantilla y esta instancia:
+```
+<server-template id="Printer">
+    <parameter name="index"/>
+    <server id="PrinterServer${index}" exe="./server" activation="manual"/>
+</server-template>
+...
+<node name="node1">
+    <server-instance template="Printer"/>
+</node>
+```
+¿Qué ocurre al desplegar la aplicación?
+a) Se crea el servidor PrinterServer sin sustituir nada, porque el índice vale cadena vacía.
+b) Se crea PrinterServer${index} literalmente, con el nombre sin sustituir.
+c) IceGrid rechaza el despliegue: falta el valor de `index`, que es un parámetro sin valor por defecto.
+d) Se usa el valor 0 como índice por defecto.
+R: c
+E: La correcta es la c). Un parámetro declarado sin atributo `default` es obligatorio: cada `server-instance` debe dar un valor para él. Si falta, el descriptor no se puede instanciar y el despliegue falla.
+a) Incorrecta. IceGrid no inventa valores vacíos para los parámetros obligatorios; el error aparece al desplegar.
+b) Incorrecta. Los `${nombre}` se sustituyen al instanciar la plantilla. Si la instancia no da el valor, no hay sustitución posible y el despliegue falla.
+d) Incorrecta. No hay valor por defecto salvo que se declare con el atributo `default`.
+Fuente: ice-services_icegrid_icegrid-xml-reference_server-instance-descriptor-element.md («must provide a value for each parameter that does not have a default value»); ice-services_icegrid_icegrid-templates.md.
+Verificación: comprobada
+
+---
+T: Descriptores XML: variables y escapes
+P: En un descriptor aparecen estas dos variables:
+```
+<variable name="a" value="hi"/>
+<variable name="c" value="$$${a}"/>
+```
+¿Qué valor tiene `c`?
+a) `$${a}`, porque el doble signo de dólar se copia tal cual.
+b) Error: no se pueden usar varios símbolos `$` seguidos.
+c) `${a}`, porque el escape elimina la sustitución por completo.
+d) `$hi`: los dos primeros `$` se convierten en uno y el tercero inicia la referencia a `a`.
+R: d
+E: La correcta es la d). En IceGrid, `$$` delante de una referencia `${...}` se convierte en un único `$` y ese `$` no inicia ninguna referencia. Si tras eso queda `${a}`, sí se sustituye. Por eso `$$${a}` da `$hi`. Para obtener el texto literal `${abc}` hay que escribir `$${abc}`.
+a) Incorrecta. El `$$` no se copia tal cual: se reduce a un solo `$`.
+b) Incorrecta. Varios `$` seguidos son válidos; IceGrid los interpreta con las reglas de escape.
+c) Incorrecta. Eso sería lo que da `$${a}`. Con tres `$` el último sí se sustituye.
+Fuente: ice-services_icegrid_using-descriptor-variables-and-parameters.md (sección «Escaping a Variable»; ejemplo con b, c y d).
+Verificación: comprobada
+
+---
+T: Descriptores XML: sustitución en atributos
+P: Un descriptor tiene `<variable name="register" value="true"/>` y después un adaptador con `register-process=${register}`. ¿Qué ocurre?
+a) Falla: la sustitución solo se hace en valores de tipo cadena, y `register-process` espera un booleano.
+b) Funciona: la sustitución vale para cualquier atributo.
+c) Funciona solo si la variable se escribe en mayúsculas.
+d) Falla porque el nombre `register` está reservado por IceGrid.
+R: a
+E: La correcta es la a). Las variables de IceGrid solo se sustituyen dentro de valores de tipo cadena. El atributo `register-process` tiene que ser un booleano escrito directamente (`true` o `false`), así que la referencia `${register}` no vale.
+b) Incorrecta. La sustitución no se aplica a todos los tipos de valor: el manual de IceGrid lo excluye expresamente para valores que no son cadenas.
+c) Incorrecta. Las mayúsculas no cambian nada: la sustitución distingue entre mayúsculas y minúsculas, pero el problema es el tipo.
+d) Incorrecta. `register` no es un nombre reservado. Los reservados son como `${node}`, `${server}` o `${application}`.
+Fuente: ice-services_icegrid_using-descriptor-variables-and-parameters.md («Limitations», ejemplo de `register-process`).
+Verificación: comprobada
+
+---
+T: Descriptores XML: variable reservada de sesión
+P: ¿En qué modo de activación tiene sentido la variable reservada `${session.id}` dentro de un descriptor de servidor?
+a) Solo en el modo manual, para identificar al administrador que arranca el servidor.
+b) En el modo session, donde IceGrid la sustituye por el identificador de usuario de la sesión.
+c) En el modo on-demand, para que cada cliente reciba su propio proceso.
+d) En el modo always, para que cada reinicio tenga un identificador distinto.
+R: b
+E: La correcta es la b). El modo `session` reconoce una variable reservada extra, `${session.id}`, cuyo valor es el identificador de usuario de la sesión (o el nombre distinguido si la sesión usa SSL). Así un servidor puede lanzarse con una cuenta distinta según quién lo reserve.
+a) Incorrecta. En manual no existe sesión, así que la variable no tiene valor.
+c) Incorrecta. on-demand no crea un proceso por cliente; un servidor on-demand sigue siendo uno solo mientras está activo.
+d) Incorrecta. always no crea sesiones ni identificadores por reinicio.
+Fuente: ice-services_icegrid_icegrid-server-activation.md («Requirements for Server Activation»); ice-services_icegrid_using-descriptor-variables-and-parameters.md («Special Descriptor Variables»).
+Verificación: comprobada
+
+---
+T: Plantillas: plantilla por defecto
+P: Una aplicación tiene `import-default-templates` sin indicar. Después el administrador cambia el fichero de plantillas por defecto del registry (IceGrid.Registry.DefaultTemplates). ¿Qué pasa con la aplicación ya desplegada?
+a) Cambia al instante, porque la aplicación lee el fichero cada vez que arranca un servidor.
+b) El registry se reinicia solo y reaplica todas las plantillas.
+c) Nada: las plantillas se copian en la aplicación al importarlas, y el cambio no afecta a los descriptores que ya existen.
+d) El nodo vuelve a leer el fichero y reinicia los servidores que usan plantillas.
+R: c
+E: La correcta es la c). Cuando una aplicación importa las plantillas por defecto, IceGrid las copia dentro de su descriptor y las trata igual que las plantillas propias. Por eso cambiar el fichero después no tiene efecto en esa aplicación. Además, por defecto `import-default-templates` vale `false`, así que sin ese atributo no se importa nada.
+a) Incorrecta. La copia se hace al importar, no en cada arranque.
+b) Incorrecta. El registry no se reinicia ni reaplica nada por cambiar ese fichero.
+d) Incorrecta. Los nodos no leen el fichero de plantillas por defecto: lo lee el registry.
+Fuente: ice-services_icegrid_icegrid-templates.md («Default Templates»); ice-services_icegrid_icegrid-xml-reference_application-descriptor-element.md (`import-default-templates`).
+Verificación: comprobada
+
+---
+T: Plantillas: instanciación con icegridadmin
+P: Con icegridadmin ejecutas `server template instantiate Ripper Node3 EncoderServerTemplate index=3`. ¿Qué consigues?
+a) Un fichero XML nuevo con el servidor, que hay que copiar a mano a la carpeta del registry.
+b) Un error si el nodo Node3 no aparece en el XML de la aplicación.
+c) Un reinicio de toda la aplicación Ripper con los nuevos parámetros.
+d) Un servidor añadido a la base de datos del registry en el nodo Node3, con index=3 sustituido, aunque el XML de la aplicación no cambie.
+R: d
+E: La correcta es la d). La instancia se guarda en la base de datos del registry, así que el servidor existe aunque el fichero XML no se haya cambiado. El manual recomienda actualizar el XML después, para que el fichero y el registry no se desincronicen.
+a) Incorrecta. icegridadmin no genera ficheros XML: trabaja sobre el registry.
+b) Incorrecta. El nodo puede no estar en el XML: la instancia se crea en el registry con el nodo que se indique.
+c) Incorrecta. Crear una instancia no reinicia la aplicación; solo añade el servidor nuevo.
+Fuente: ice-services_icegrid_icegrid-templates.md («Using Templates with icegridadmin»).
+Verificación: comprobada
+
+---
+T: Balanceo de carga: n-replicas
+P: Un grupo de réplicas tiene cuatro adaptadores y el balanceo es `<load-balancing type="random" n-replicas="2"/>`. ¿Cuántos endpoints devuelve el Locator en una resolución?
+a) Los de como mucho dos adaptadores, elegidos al azar.
+b) Los de un único adaptador elegido al azar.
+c) Los de los cuatro adaptadores del grupo.
+d) Los de los dos adaptadores con menor prioridad, siempre los mismos.
+R: a
+E: La correcta es la a). `n-replicas` indica el número máximo de réplicas que incluye la respuesta del Locator: con 2, devuelve como mucho dos adaptadores. Como el tipo es `random`, los elige al azar.
+b) Incorrecta. Un único adaptador corresponde a n-replicas="1", que es el valor por defecto, no a n-replicas="2".
+c) Incorrecta. Esa sería la respuesta con n-replicas="0", que significa todos los adaptadores.
+d) Incorrecta. Elegir por prioridad es el tipo `ordered`, no `random`.
+Fuente: ice-services_icegrid_load-balancing.md («Number of replicas»; «Load Balancing Types»: random).
+Verificación: comprobada
+
+---
+T: Balanceo de carga: n-replicas="0"
+P: En un grupo de réplicas se escribe `<load-balancing type="round-robin" n-replicas="0"/>`. ¿Qué devuelve el Locator?
+a) Ningún endpoint: el valor 0 desactiva el grupo.
+b) Los endpoints de todos los adaptadores del grupo.
+c) Solo el endpoint del primer adaptador del descriptor.
+d) Los endpoints de los adaptadores de un único nodo.
+R: b
+E: La correcta es la b). Según la documentación, con `n-replicas` a 0 la respuesta incluye los endpoints de todos los adaptadores del grupo. Después, el runtime del cliente elige uno de esos endpoints para conectar.
+a) Incorrecta. El 0 no desactiva el grupo: significa «todos».
+c) Incorrecta. Eso sería n-replicas="1" con un orden fijo, no el significado de 0.
+d) Incorrecta. IceGrid no limita la respuesta a un nodo; el valor 0 se refiere al número de réplicas.
+Fuente: ice-services_icegrid_load-balancing.md («Number of replicas»: «If N is 0, the proxy contains the endpoints of all the object adapters»).
+Verificación: comprobada
+
+---
+T: Balanceo de carga: ordered y prioridades
+P: Un grupo de réplicas usa `type="ordered"`. Sus tres adaptadores tienen `priority` 2 (A), 0 (B) y 1 (C). Si el cliente pide todos los endpoints, ¿en qué orden llegan?
+a) A, B, C.
+b) C, B, A.
+c) B, C, A.
+d) Un orden aleatorio, porque ordered solo reordena cuando falla una réplica.
+R: c
+E: La correcta es la c). Con `ordered`, los endpoints se ordenan de menor a mayor valor de `priority`. Por eso B (0) va primero, después C (1) y al final A (2).
+a) Incorrecta. Ese es el orden de aparición en el descriptor, no el de prioridad.
+b) Incorrecta. Estaría en orden de prioridad descendente, justo al revés de lo que dice la documentación.
+d) Incorrecta. ordered no es aleatorio: es el tipo que sigue el orden de prioridad, y random es el que elige al azar.
+Fuente: ice-services_icegrid_icegrid-xml-reference_adapter-descriptor-element.md (atributo `priority`: «Endpoints are ordered from the smallest priority value to the highest»); ice-services_icegrid_load-balancing.md («Ordered»).
+Verificación: comprobada
+
+---
+T: Balanceo de carga: round-robin
+P: Un grupo de réplicas usa `type="round-robin"`. ¿Qué criterio usa el Locator para elegir las réplicas?
+a) Elige una réplica al azar en cada resolución.
+b) Devuelve las réplicas de los nodos menos cargados, según la carga que informan.
+c) Devuelve primero la réplica con mayor prioridad.
+d) Devuelve las réplicas menos usadas recientemente, sin mirar la carga de los nodos.
+R: d
+E: La correcta es la d). Round-robin devuelve las réplicas menos usadas recientemente, y no tiene en cuenta la carga del sistema. Cada réplica del registry mantiene su propia cuenta, como se verá en otra pregunta.
+a) Incorrecta. Elegir al azar es el tipo `random`.
+b) Incorrecta. Eso describe el tipo `adaptive`, que sí usa la carga que informan los nodos.
+c) Incorrecta. La prioridad solo se usa con el tipo `ordered`.
+Fuente: ice-services_icegrid_load-balancing.md («Load Balancing Types»: Round Robin, Adaptive, Ordered, Random).
+Verificación: comprobada
+
+---
+T: Balanceo de carga: adaptive y load-sample
+P: Un grupo de réplicas tiene `<load-balancing type="round-robin" load-sample="5"/>`. ¿Es válido?
+a) No: load-sample solo puede definirse si el tipo es adaptive.
+b) Sí: load-sample se puede usar con cualquier tipo de balanceo.
+c) Sí, pero se ignora, porque round-robin ya no usa intervalos de muestra.
+d) No: load-sample solo admite los valores 1 y 15.
+R: a
+E: La correcta es la a). El intervalo de muestra (`load-sample`) solo tiene sentido con el balanceo `adaptive`, que es el único que usa la carga que reportan los nodos. Además, los valores legales son 1, 5 y 15 minutos, así que el valor 5 sería correcto en un grupo adaptive.
+b) Incorrecta. La documentación dice que solo puede definirse con el tipo adaptive.
+c) Incorrecta. No se ignora: el descriptor no es válido.
+d) Incorrecta. Los valores legales son 1, 5 y 15. El problema es el tipo de balanceo, no el valor.
+Fuente: ice-services_icegrid_icegrid-xml-reference_load-balancing-descriptor-element.md (atributo `load-sample`: «It can only be defined if type is set to adaptive»).
+Verificación: comprobada
+
+---
+T: Balanceo de carga: nodos
+P: En el balanceo adaptive, el registry compara la carga de los nodos. ¿Qué atributo del descriptor de un nodo multiplica su carga para compararla con las demás?
+a) priority.
+b) load-factor.
+c) n-replicas.
+d) pwd.
+R: b
+E: La correcta es la b). `load-factor` es un número decimal que se multiplica por la carga media del nodo. Sirve para que un nodo más potente parezca menos cargado (con un factor menor) o para ajustar nodos de sistemas operativos distintos.
+a) Incorrecta. priority es un atributo de los adaptadores y solo lo usa el tipo ordered.
+c) Incorrecta. n-replicas indica cuántas réplicas se devuelven, no la carga de un nodo.
+d) Incorrecta. pwd es el directorio de trabajo de un servidor.
+Fuente: ice-services_icegrid_icegrid-xml-reference_node-descriptor-element.md (atributo `load-factor`).
+Verificación: comprobada
+
+---
+T: Objetos bien conocidos en grupos de réplicas
+P: Un grupo de réplicas declara `<object identity="mediaProvider" type="::Spotifice::MediaProvider"/>`. ¿A qué equivale el proxy `mediaProvider`?
+a) A un proxy directo que apunta al primer nodo del descriptor.
+b) A `mediaProvider@` seguido del nombre del primer adaptador del descriptor.
+c) A `mediaProvider@` seguido del identificador del grupo de réplicas.
+d) Es inválido: un objeto bien conocido no puede declararse en un grupo de réplicas.
+R: c
+E: La correcta es la c). La documentación pone un ejemplo: si el grupo `ReplicatedAdapter` declara el objeto `WellKnownObject`, el proxy `WellKnownObject` equivale a `WellKnownObject@ReplicatedAdapter`. Así el cliente pide solo la identidad y el Locator resuelve el grupo completo.
+a) Incorrecta. Un proxy de este tipo no lleva endpoints: es indirecto, y los endpoints los da el Locator.
+b) Incorrecta. El identificador que se usa es el del grupo, no el de un adaptador concreto.
+d) Incorrecta. Sí es válido: es justo el uso previsto de un grupo con objetos bien conocidos.
+Fuente: ice-services_icegrid_icegrid-xml-reference_replica-group-descriptor-element.md (ejemplo y texto: «WellKnownObject is equivalent to WellKnownObject@ReplicatedAdapter»).
+Verificación: comprobada
+
+---
+T: Objetos bien conocidos: atributo property
+P: ¿Dónde puede aparecer el atributo `property` de un elemento `object`?
+a) Dentro de un grupo de réplicas, para generar una propiedad con la identidad del grupo.
+b) Solo dentro de un nodo, para configurar el Locator.
+c) En cualquier sitio de la aplicación, porque es un atributo general.
+d) Solo dentro de un adaptador, para generar una propiedad con la identidad del objeto.
+R: d
+E: La correcta es la d). El atributo `property` genera una propiedad de configuración con la identidad del objeto (por ejemplo `Spotifice.MediaRender.Identity`). Esa propiedad solo tiene sentido en un servidor, y la documentación lo limita a los adaptadores.
+a) Incorrecta. En el grupo de réplicas no se admite `property`; solo los objetos de adaptadores pueden generar propiedades.
+b) Incorrecta. El nodo no tiene objetos bien conocidos: los declara un adaptador o un grupo.
+c) Incorrecta. La documentación lo restringe a los elementos de tipo adaptador.
+Fuente: ice-services_icegrid_icegrid-xml-reference_object-descriptor-element.md (atributo `property`: «only allowed if this object element is a child of an adapter element»).
+Verificación: comprobada
+
+---
+T: Membresía en grupos de réplicas
+P: El registry tiene `IceGrid.Registry.DynamicRegistration=1` y un servidor declara un adaptador con `replica-group="G"`, pero G no aparece en ningún descriptor. ¿Qué ocurre?
+a) El grupo G se crea automáticamente al declararse el adaptador, y el adaptador puede participar.
+b) El adaptador falla al activarse con un error de identidad.
+c) El adaptador se ignora y sus endpoints no se registran.
+d) El registry se detiene para evitar una configuración incoherente.
+R: a
+E: La correcta es la a). Con el registro dinámico activado, un grupo de réplicas se crea implícitamente en cuanto un adaptador declara que pertenece a él, y cualquier adaptador puede participar. Sin esa propiedad, el registry exige que la membresía esté definida de antemano en los descriptores.
+b) Incorrecta. El error de identidad no es el problema: la identidad del adaptador no cambia por el grupo.
+c) Incorrecta. El adaptador se registra; no se ignora.
+d) Incorrecta. El registry no se detiene: sigue funcionando y crea el grupo.
+Fuente: ice-services_icegrid_object-adapter-replication.md («Replica Group Membership»: DynamicRegistration).
+Verificación: comprobada
+
+---
+T: Proxies indirectos y Locator
+P: Un cliente usa el proxy `objeto@Grupo`, y el Locator le devuelve los endpoints de varias réplicas. ¿Qué endpoint usa el runtime de Ice para conectar?
+a) Siempre el primero de la lista, porque así lo fija la propiedad Ice.Default.EndpointSelection=ordered por defecto.
+b) Uno elegido al azar entre los devueltos.
+c) El de menor latencia medida en una prueba previa de ping.
+d) Todos a la vez, quedándose con la primera conexión que responda.
+R: b
+E: La correcta es la b). Según la documentación de balanceo, el runtime del cliente elige uno de los endpoints devueltos al azar al establecer la conexión. Esa conexión se mantiene, y las invocaciones siguientes van por ella sin volver a consultar al Locator.
+a) Incorrecta. El valor por defecto de Ice.Default.EndpointSelection es random, no ordered.
+c) Incorrecta. Ice no hace pruebas de latencia previas para elegir endpoints.
+d) Incorrecta. Ice no conecta a todos los endpoints a la vez: prueba uno cada vez.
+Fuente: ice-services_icegrid_load-balancing.md («The Ice run time in the client selects one of these endpoints at random»); ice-services_icegrid_object-adapter-replication.md.
+Verificación: comprobada
+
+---
+T: Query: réplicas de un objeto replicado
+P: Quieres hablar directamente con todas las réplicas de un objeto replicado. ¿Qué es lo recomendado?
+a) Llamar a `ice_getEndpoints()` sobre el proxy indirecto del grupo.
+b) Leer el fichero de la base de datos del registry.
+c) Invocar `findAllReplicas` en la interfaz IceGrid::Query, pasándole el proxy indirecto.
+d) Crear a mano un proxy directo por cada réplica.
+R: c
+E: La correcta es la c). El proxy indirecto no contiene endpoints, así que `ice_getEndpoints()` no sirve. La forma correcta es pedir al registry, mediante `findAllReplicas` de IceGrid::Query, la lista de proxies de todas las réplicas.
+a) Incorrecta. Un proxy indirecto no tiene endpoints, así que la llamada no devuelve las réplicas.
+b) Incorrecta. La base de datos del registry no está pensada para leerse a mano, y no es la vía de consulta.
+d) Incorrecta. Crear proxies a mano rompe la transparencia del Locator y no sigue las réplicas que se activan o caen.
+Fuente: ice-services_icegrid_load-balancing.md («Interacting with Object Replicas»).
+Verificación: comprobada
+
+---
+T: Query: findObjectByType
+P: Hay varios objetos registrados con el mismo tipo. ¿Qué devuelve `findObjectByType` con ese tipo?
+a) Siempre el primero que se registró.
+b) Una excepción, porque el tipo debe ser único.
+c) El que está en el nodo menos cargado.
+d) Uno elegido al azar entre los que tienen ese tipo.
+R: d
+E: La correcta es la d). La documentación dice que, si hay más de un objeto con el mismo tipo, el registry elige uno al azar. Si quieres el menos cargado, existe `findObjectByTypeOnLeastLoadedNode`.
+a) Incorrecta. No hay orden de registro: la elección es aleatoria.
+b) Incorrecta. Varios objetos pueden tener el mismo tipo, y no se lanza ninguna excepción por eso.
+c) Incorrecta. Elegir por carga es la función de findObjectByTypeOnLeastLoadedNode, no de findObjectByType.
+Fuente: ice-services_icegrid_well-known-objects.md («Querying Well-Known Objects»: findObjectByType).
+Verificación: comprobada
+
+---
+T: Query: findObjectByTypeOnLeastLoadedNode
+P: ¿Qué hace `findObjectByTypeOnLeastLoadedNode(tipo, muestra)`?
+a) Devuelve un objeto del tipo indicado que esté en el nodo menos cargado, usando el intervalo de muestra elegido (1, 5 o 15 minutos).
+b) Devuelve el objeto del tipo indicado con la identidad más corta.
+c) Devuelve el primer objeto que responde a un ping.
+d) Devuelve el objeto del tipo indicado con menos conexiones abiertas.
+R: a
+E: La correcta es la a). El registry considera la carga de los nodos donde están los objetos del tipo pedido. El argumento `muestra` elige el intervalo de la carga media (1, 5 o 15). Si no puede saber en qué nodo está un objeto, lo considera con carga 1.
+b) Incorrecta. La longitud de la identidad no influye en la elección.
+c) Incorrecta. El registry no hace pings a los objetos para elegir.
+d) Incorrecta. El registry no cuenta conexiones; usa la carga de los nodos.
+Fuente: ice-services_icegrid_well-known-objects.md y ice-services_icegrid_load-balancing.md (Query, findObjectByTypeOnLeastLoadedNode).
+Verificación: comprobada
+
+---
+T: Query: objeto no registrado
+P: Un cliente llama a `findObjectById` con una identidad que no está registrada en el registry. ¿Qué recibe?
+a) Una excepción ObjectNotExistException.
+b) Un proxy nulo.
+c) El proxy del Locator, para que el cliente siga preguntando.
+d) Una excepción de nodo, porque el registry consulta a los nodos.
+R: b
+E: La correcta es la b). La documentación dice que `findObjectById` devuelve un proxy nulo si no encuentra coincidencia. El cliente debe comprobar ese valor (por ejemplo, con checkedCast o una comparación con null) antes de usarlo.
+a) Incorrecta. No se lanza ObjectNotExistException: la operación devuelve null.
+c) Incorrecta. El registry no devuelve el proxy del Locator como respuesta.
+d) Incorrecta. La búsqueda la resuelve el propio registry sin consultar a los nodos.
+Fuente: ice-services_icegrid_well-known-objects.md («findObjectById»: «It returns a null proxy if no match was found»).
+Verificación: comprobada
+
+---
+T: Configuración: identidad del Locator
+P: En el registry aparece `IceGrid.InstanceName=DemoIceGrid`. ¿Cuál es la identidad del Locator?
+a) IceGrid/Locator.
+b) DemoIceGrid/IceGrid.
+c) DemoIceGrid/Locator.
+d) Locator/DemoIceGrid.
+R: c
+E: La correcta es la c). `IceGrid.InstanceName` cambia la categoría de las identidades de los objetos internos de IceGrid. Así el Locator pasa a llamarse `DemoIceGrid/Locator`, y los clientes deben usar esa identidad en su propiedad Ice.Default.Locator.
+a) Incorrecta. Es la identidad por defecto, que solo se usa si no se define InstanceName.
+b) Incorrecta. La categoría va delante de la barra, y el nombre del objeto va detrás: es `DemoIceGrid/Locator`.
+d) Incorrecta. Locator es el nombre del objeto, no la categoría, y el orden está invertido.
+Fuente: property-reference_icegrid.md (`IceGrid.InstanceName`).
+Verificación: comprobada
+
+---
+T: Configuración del nodo: nombres repetidos
+P: Dos procesos icegridnode con la misma propiedad `IceGrid.Node.Name=node1` intentan arrancar contra el mismo registry. ¿Qué pasa?
+a) Los dos funcionan y el registry reparte los servidores entre ambos.
+b) Los dos se reinician cada 30 segundos hasta que uno se detenga.
+c) Los dos se fusionan en un único nodo con la configuración del primero.
+d) El segundo se niega a arrancar, porque ya hay un nodo con ese nombre en ejecución.
+R: d
+E: La correcta es la d). Todos los nodos de un mismo registry deben tener nombres únicos, y un nodo no arranca si ya hay otro con el mismo nombre en ejecución. Por eso el nombre tiene que coincidir con el `<node name="...">` del descriptor.
+a) Incorrecta. El registry identifica cada nodo por su nombre, así que no puede tener dos iguales.
+b) Incorrecta. No hay reinicios periódicos: el segundo nodo simplemente no arranca.
+c) Incorrecta. Los nodos no se fusionan: cada proceso es un nodo independiente.
+Fuente: property-reference_icegrid.md (`IceGrid.Node.Name`: «a node refuses to start if there is a node with the same name running already»).
+Verificación: comprobada
+
+---
+T: Configuración del nodo: directorio de datos
+P: La propiedad `IceGrid.Node.Data=/tmp/icedata/node1` define el directorio de datos del nodo. ¿Qué subdirectorios crea el nodo dentro de él?
+a) distrib, servers y tmp.
+b) db, logs y cache.
+c) lmdb y config.
+d) media, playlists y users.
+R: a
+E: La correcta es la a). El nodo crea `distrib` (donde guarda los ficheros descargados con IcePatch2), `servers` (la configuración de cada servidor desplegado) y `tmp` (ficheros temporales). Por eso dos nodos en la misma máquina necesitan directorios de datos distintos.
+b) Incorrecta. Esos nombres no son los que usa IceGrid.
+c) Incorrecta. La base de datos LMDB la guarda el registry en IceGrid.Registry.LMDB.Path, no el nodo.
+d) Incorrecta. Son ficheros de la aplicación Spotifice, no subdirectorios que cree IceGrid.
+Fuente: property-reference_icegrid.md (`IceGrid.Node.Data`).
+Verificación: comprobada
+
+---
+T: Configuración del nodo: salida de los servidores
+P: Un nodo tiene `IceGrid.Node.Output=/var/log/ice`. ¿Qué pasa con la salida estándar y de error de los servidores que arranca?
+a) Se borra al terminar cada servidor.
+b) Se redirige a los ficheros `<id del servidor>.out` y `<id del servidor>.err` de ese directorio (por ejemplo, MediaProvider-1.err).
+c) Se envía al registry, que la guarda en su base de datos.
+d) Sigue yendo a la consola del nodo, porque la propiedad solo afecta al propio nodo.
+R: b
+E: La correcta es la b). Si se define `IceGrid.Node.Output`, el nodo redirige la salida estándar y de error de cada servidor a dos ficheros de esa carpeta con el id del servidor: la documentación los llama `server.out` y `server.err`, donde «server» es el id. Por eso el ejercicio 7 dice que el log de la réplica 1 está en `/tmp/icedata/node1/MediaProvider-1.err`. Si no se define, los servidores comparten la salida del propio proceso del nodo.
+a) Incorrecta. La salida no se borra: se guarda en esos ficheros.
+c) Incorrecta. El registry no guarda la salida de los servidores; se consulta con icegridadmin.
+d) Incorrecta. Es justo lo que pasa si la propiedad NO está definida: en ese caso la salida se comparte con la del nodo.
+Fuente: property-reference_icegrid.md (`IceGrid.Node.Output`: «named server.out and server.err in this directory»); e7_es.txt §5 (`/tmp/icedata/node1/MediaProvider-1.err`).
+Verificación: comprobada
+
+---
+T: Configuración del nodo: stderr a stdout
+P: Un nodo tiene `IceGrid.Node.RedirectErrToOut=1`. ¿Qué efecto tiene?
+a) Se desactiva toda la salida de los servidores.
+b) La salida estándar de cada servidor se redirige a su salida de error.
+c) La salida de error (stderr) de cada servidor se redirige a su salida estándar (stdout).
+d) Las dos salidas se guardan en un único fichero con el nombre del nodo.
+R: c
+E: La correcta es la c). Con un valor mayor que cero, el stderr de cada servidor pasa a su stdout. Es útil para ver todos los mensajes en un único canal al consultarlos con icegridadmin.
+a) Incorrecta. La salida sigue existiendo; solo cambia el canal por el que sale el texto de error.
+b) Incorrecta. El sentido es el contrario: stderr hacia stdout, no al revés.
+d) Incorrecta. Eso no lo hace esta propiedad; IceGrid.Node.Output es el que elige el directorio de ficheros.
+Fuente: property-reference_icegrid.md (`IceGrid.Node.RedirectErrToOut`).
+Verificación: comprobada
+
+---
+T: Configuración del registry: endpoints
+P: Un cliente necesita resolver proxies indirectos y consultar IceGrid::Query. ¿Qué conjunto de endpoints del registry usa?
+a) IceGrid.Registry.SessionManager.Endpoints.
+b) IceGrid.Registry.Server.Endpoints.
+c) IceGrid.Registry.Internal.Endpoints.
+d) IceGrid.Registry.Client.Endpoints.
+R: d
+E: La correcta es la d). Los endpoints de cliente (`Client.Endpoints`) son los que usan el Locator, Query, Registry, las sesiones y la administración. Son los que el cliente pone en su `Ice.Default.Locator`.
+a) Incorrecta. SessionManager.Endpoints es opcional y sirve para delegar la autenticación en un router Glacier2.
+b) Incorrecta. Server.Endpoints sirve para que los servidores registren sus adaptadores, no para que los clientes resuelvan proxies.
+c) Incorrecta. Internal.Endpoints lo usan los nodos y las réplicas del registry entre sí.
+Fuente: ice-services_icegrid_icegrid-server-reference_icegridregistry.md («Configuring Registry Endpoints»).
+Verificación: comprobada
+
+---
+T: Configuración del registry: endpoints obligatorios
+P: ¿Cuándo puede omitirse la propiedad `IceGrid.Registry.Internal.Endpoints`?
+a) Nunca: debe definirse aunque no se use ningún nodo ni ninguna réplica.
+b) Si no hay nodos, porque entonces el registry no necesita comunicarse internamente.
+c) Si el registry es una réplica esclava.
+d) Si se usa Glacier2 para autenticar las sesiones.
+R: a
+E: La correcta es la a). La documentación lo dice expresamente: esta propiedad debe definirse siempre, incluso si no se usan nodos ni réplicas. Junto con Client.Endpoints y Server.Endpoints, es una de las tres obligatorias del registry, además de la ruta de la base de datos.
+b) Incorrecta. Aunque no haya nodos, el registry exige la propiedad.
+c) Incorrecta. Una réplica esclava también necesita sus endpoints internos.
+d) Incorrecta. Glacier2 tiene sus propios endpoints opcionales; no sustituye a los internos.
+Fuente: ice-services_icegrid_icegrid-server-reference_icegridregistry.md («Internal.Endpoints … must be defined even if no nodes or replicas are being used»).
+Verificación: comprobada
+
+---
+T: Configuración del registry: base de datos
+P: Se configura `IceGrid.Registry.LMDB.Path=/opt/spotifice/registry` y ese directorio no existe. ¿Qué ocurre al arrancar el registry?
+a) El registry crea el directorio y lo rellena.
+b) El registry no arranca: el directorio debe existir antes de empezar (y estar vacío la primera vez).
+c) El registry lo crea solo en Windows, pero falla en Linux.
+d) El registry usa la ruta por defecto /var/lib/ice y no falla.
+R: b
+E: La correcta es la b). La documentación dice que el directorio de la base de datos debe existir: el registry no lo crea. La primera vez se le da un directorio vacío, porque el registry inicializa ahí su base de datos; en los arranques siguientes ya contiene esa base de datos. No hay que editar sus ficheros a mano.
+a) Incorrecta. El registry no crea ese directorio, según la propiedad documentada.
+c) Incorrecta. El comportamiento no depende del sistema operativo.
+d) Incorrecta. No hay una ruta por defecto que el registry use en su lugar.
+Fuente: property-reference_icegrid.md (`IceGrid.Registry.LMDB.Path`); ice-services_icegrid_icegrid-server-reference_icegridregistry.md («Configuring the Registry's Database Directory»).
+Verificación: comprobada
+
+---
+T: Configuración del registry: sesiones de nodo
+P: Un nodo deja de refrescar su sesión con el registry y `IceGrid.Registry.NodeSessionTimeout` vale 30 (el valor por defecto). ¿Qué ocurre?
+a) Los clientes con una conexión ya abierta a un servidor de ese nodo se desconectan de inmediato.
+b) El registry reinicia el nodo automáticamente.
+c) Tras el tiempo de espera, la sesión se destruye y los servidores de ese nodo dejan de estar disponibles para clientes nuevos.
+d) El nodo vuelve a registrarse solo, sin ninguna intervención.
+R: c
+E: La correcta es la c). Cada nodo tiene una sesión con el registry que tiene que refrescar periódicamente. Si no lo hace en el tiempo indicado, el registry la destruye y los servidores de ese nodo ya no se ofrecen a los clientes nuevos. Las conexiones que ya estaban abiertas siguen funcionando hasta que se corten.
+a) Incorrecta. Una conexión ya establecida no pasa por el registry, así que no se corta por este motivo.
+b) Incorrecta. El registry no reinicia nodos; solo cierra la sesión.
+d) Incorrecta. La documentación no dice que el nodo se reconecte solo en ese caso. Mientras no refresque su sesión, sus servidores siguen sin estar disponibles para clientes nuevos.
+Fuente: property-reference_icegrid.md (`IceGrid.Registry.NodeSessionTimeout`); ice-services_icegrid_registry-replication.md.
+Verificación: comprobada
+
+---
+T: Replicación del registry: nombre de réplica
+P: ¿Qué valor tiene `IceGrid.Registry.ReplicaName` por defecto, y qué consecuencia tiene?
+a) Vacío: el registry sin nombre se considera maestro sin restricciones.
+b) Main: es el nombre del maestro, y los esclavos deben llamarse Replica1, Replica2…
+c) Replica0: es el nombre del primer esclavo, y el maestro debe cambiarlo.
+d) Master: es el nombre reservado del maestro, así que una réplica esclava no puede llamarse así.
+R: d
+E: La correcta es la d). Si la propiedad no se define, el nombre de la réplica es `Master`, reservado para el maestro. Por eso el maestro puede omitir la propiedad, pero cada esclavo debe definir un nombre único distinto de Master.
+a) Incorrecta. El valor no es vacío: por defecto es Master.
+b) Incorrecta. El nombre por defecto es Master, no Main.
+c) Incorrecta. Replica0 no es ningún valor por defecto de IceGrid.
+Fuente: property-reference_icegrid.md (`IceGrid.Registry.ReplicaName`); ice-services_icegrid_registry-replication.md («Replicas»).
+Verificación: comprobada
+
+---
+T: Replicación del registry: modificaciones
+P: Hay un maestro y un esclavo del registry. ¿Puede el esclavo desplegar o actualizar una aplicación?
+a) No: las modificaciones se hacen siempre a través del maestro, y el esclavo solo admite operaciones administrativas de lectura.
+b) Sí, si el maestro no responde en ese momento.
+c) Sí, porque cada réplica tiene una copia independiente de la base de datos.
+d) Solo con icegridgui, que conecta directamente al esclavo.
+R: a
+E: La correcta es la a). El maestro distribuye los cambios a todos los esclavos activos. Los esclavos mantienen una copia sincronizada y pueden resolver proxies, pero las modificaciones del despliegue solo se hacen a través del maestro. Un esclavo solo admite administración de lectura.
+b) Incorrecta. Aunque el maestro no responda, el esclavo no pasa a ser maestro por eso: la promoción es un paso manual.
+c) Incorrecta. Las copias no son independientes: se sincronizan con el maestro.
+d) Incorrecta. La herramienta gráfica usa la misma interfaz, con las mismas restricciones.
+Fuente: ice-services_icegrid_registry-replication.md («Capabilities of a Registry Replica»).
+Verificación: comprobada
+
+---
+T: Replicación del registry: comunicación entre esclavos
+P: En una replicación maestro-esclavos del registry, ¿cómo se relacionan los esclavos entre sí?
+a) Se comunican por IceStorm para mantener sincronizado su estado.
+b) No están en contacto entre sí: solo el maestro conoce a todos los esclavos.
+c) Cada esclavo consulta a los demás antes de responder a un cliente.
+d) Se encuentran mediante la dirección de multidifusión del registry.
+R: b
+E: La correcta es la b). El maestro conoce a todos sus esclavos, pero los esclavos no están en contacto entre sí. Por eso, si el maestro cae, los esclavos siguen atendiendo peticiones de resolución, aunque sin poder desplegar cambios hasta que se promocione una nueva réplica maestra.
+a) Incorrecta. La sincronización es entre cada esclavo y el maestro, no entre esclavos ni mediante IceStorm.
+c) Incorrecta. Cada réplica responde sola a sus clientes; no hay consulta entre ellas.
+d) Incorrecta. El descubrimiento por multidifusión existe como opción de cliente (IceLocatorDiscovery), no es lo que describe la documentación de réplicas.
+Fuente: ice-services_icegrid_registry-replication.md («Capabilities of a Registry Replica»: «the slaves are not in contact with one another»).
+Verificación: comprobada
+
+---
+T: Replicación del registry: round-robin
+P: Hay varias réplicas del registry y un grupo usa round-robin. ¿Qué pasa con el estado del round-robin (las réplicas menos usadas recientemente)?
+a) Se comparte entre todas las réplicas por medio del maestro.
+b) Se guarda en la base de datos LMDB y se sincroniza cada minuto.
+c) No se comparte: cada réplica del registry mantiene su propia noción de los adaptadores menos usados recientemente.
+d) No existe en un registry replicado: el balanceo pasa a random.
+R: c
+E: La correcta es la c). La documentación advierte que la información de round-robin no se comparte entre réplicas del registry. Un cliente que consulta a réplicas distintas puede recibir órdenes diferentes, y eso hay que tenerlo en cuenta al diseñar el balanceo.
+a) Incorrecta. No se comparte por el maestro: cada réplica lleva su propia cuenta.
+b) Incorrecta. La base de datos no guarda ese contador y no se sincroniza por minutos.
+d) Incorrecta. El tipo de balanceo sigue siendo round-robin; lo que cambia es que cada réplica tiene su propia cuenta.
+Fuente: ice-services_icegrid_load-balancing.md («Round Robin»: la información no se comparte entre réplicas).
+Verificación: comprobada
+
+---
+T: Replicación del registry: administración de un esclavo
+P: Un esclavo se llama Slave1. ¿Con qué identidad se accede a su interfaz administrativa de solo lectura?
+a) IceGrid/Locator-Slave1.
+b) IceGrid/Slave1.
+c) IceGrid/Registry (es la del maestro, no la del esclavo).
+d) IceGrid/Registry-Slave1.
+R: d
+E: La correcta es la d). La identidad `IceGrid/Registry` corresponde al maestro. Para cada esclavo se usa `IceGrid/Registry-nombre`, con el nombre que tiene configurado la réplica. Por eso la identidad depende del nombre que se da a cada réplica en IceGrid.Registry.ReplicaName.
+a) Incorrecta. El Locator tiene su propia identidad (IceGrid/Locator), y no lleva el nombre de la réplica.
+b) Incorrecta. Falta la parte `Registry-`, que es la que identifica la réplica.
+c) Incorrecta. Esa identidad corresponde al maestro, no al esclavo, que es justo lo que se pregunta.
+Fuente: ice-services_icegrid_registry-replication.md («For programmatic access to a replica's administrative interface…»).
+Verificación: comprobada
+
+---
+T: Fallos: caída del registry
+P: Cae el registry maestro, y un cliente ya tenía una conexión abierta a un servidor. ¿Qué le pasa a esa conexión?
+a) Sigue funcionando sin interrupción, porque la conexión ya establecida no necesita al registry.
+b) Se corta de inmediato, porque el servidor depende del registry para mantenerla.
+c) El servidor se reinicia para restablecerla.
+d) El cliente pide al nodo un proxy nuevo para recuperarla.
+R: a
+E: La correcta es la a). Un cliente puede seguir usando una conexión ya abierta a un servidor sin interrupción. Lo que se ve afectado es todo lo que necesita hablar con el registry: resolver proxies nuevos, activar servidores bajo demanda o administrar la aplicación.
+b) Incorrecta. El registry no interviene en las invocaciones: solo resuelve direcciones.
+c) Incorrecta. El servidor no se reinicia por la caída del registry; sus procesos son de los nodos.
+d) Incorrecta. Sin registry, el cliente no puede pedir proxies nuevos. Por eso la replicación del registry existe.
+Fuente: ice-services_icegrid_registry-replication.md (introducción: «A client can continue to use an existing connection to a server without interruption»).
+Verificación: comprobada
+
+---
+T: Fallos: caída de una réplica con proxy indirecto
+P: Un cliente tiene el proxy `mediaProvider` de un grupo de tres réplicas, y la réplica con la que está conectado se cae. ¿Qué hace el runtime de Ice?
+a) Falla para siempre: el proxy indirecto no puede recuperarse.
+b) Consulta de nuevo al Locator para obtener endpoints, y puede conectar con otra réplica que siga activa.
+c) Espera 30 segundos y vuelve a intentar la misma conexión.
+d) El registry reenvía la invocación a otra réplica sin que el cliente lo note.
+R: b
+E: La correcta es la b). Cuando una invocación falla, el runtime vuelve a preguntar al Locator, que puede devolver otra réplica del grupo (los servidores deshabilitados se ignoran). Así el cliente puede conectar con otra réplica del grupo. Ojo: el registry no reenvía la invocación; solo resuelve direcciones.
+a) Incorrecta. Precisamente el proxy indirecto permite recuperarse al volver a preguntar al Locator.
+c) Incorrecta. No hay una espera fija: el runtime consulta de nuevo al Locator.
+d) Incorrecta. El registry no hace de intermediario en las invocaciones.
+Fuente: manual Computación distribuida con ZeroC Ice, §3.7 (si falla la petición, el cliente vuelve a contactar con el Locator); ice-services_icegrid_load-balancing.md (los servidores deshabilitados se ignoran en las resoluciones). La parte de «otra réplica» se deduce de ambas fuentes.
+Verificación: deducida por IA
+
+---
+T: Fallos: activación manual
+P: Un servidor tiene `activation="manual"` y su proceso termina por un fallo. ¿Qué hace el nodo?
+a) Lo relanza de inmediato, como con always.
+b) Lo relanza solo cuando un cliente pide un objeto suyo.
+c) Nada: solo se arranca de nuevo si alguien lo pide explícitamente con server start o desde una herramienta de administración.
+d) Lo relanza el registry tras 60 segundos.
+R: c
+E: La correcta es la c). La activación manual significa que el arranque lo decide siempre una persona. Solo always relanza el servidor al terminar, y on-demand lo arranca cuando un cliente lo pide. Un servidor manual que cae queda parado hasta que alguien lo arranque.
+a) Incorrecta. Eso es el comportamiento de always.
+b) Incorrecta. Eso es el comportamiento de on-demand, no de manual.
+d) Incorrecta. No hay ningún reinicio automático del registry en ese caso.
+Fuente: ice-services_icegrid_icegrid-server-activation.md («Server Activation Modes»).
+Verificación: comprobada
+
+---
+T: IceBox: dónde aparece un servicio
+P: ¿Dónde puede aparecer un elemento `service` en un descriptor de IceGrid?
+a) Directamente dentro de un `application`, sin contenedor.
+b) Dentro de un `adapter`, para asociarlo a un puerto.
+c) Dentro de un `node`, como si fuera un servidor más.
+d) Dentro de un `icebox` o dentro de una `service-template`.
+R: d
+E: La correcta es la d). Un servicio de IceBox vive dentro de un servidor IceBox (`icebox`). Para reutilizarlo, se define en una `service-template` y se instancia con `service-instance` dentro de un `icebox`.
+a) Incorrecta. Un servicio necesita el contenedor IceBox que lo carga.
+b) Incorrecta. Un adaptador puede estar dentro de un servicio, pero el servicio no puede estar dentro de un adaptador.
+c) Incorrecta. En un nodo se declaran servidores e iceboxes, no servicios sueltos.
+Fuente: ice-services_icegrid_icegrid-xml-reference_service-descriptor-element.md («may only appear as a child of an icebox element or a service-template element»).
+Verificación: comprobada
+
+---
+T: icegridadmin: actualizar una aplicación
+P: Has cambiado el XML de una aplicación ya desplegada y quieres aplicar los cambios sin borrarla. ¿Qué orden usas?
+a) `application update` con el fichero XML modificado.
+b) `application add` con el mismo fichero.
+c) `application patch` con el nombre de la aplicación.
+d) `server enable` para cada servidor de la aplicación.
+R: a
+E: La correcta es la a). `application update` compara el XML nuevo con el despliegue actual y actualiza la aplicación. `application add` falla si la aplicación ya existe. `application patch` se usa para la distribución de ficheros, no para cambiar la descripción.
+b) Incorrecta. `application add` crea una aplicación nueva, y falla si ya existe.
+c) Incorrecta. `patch` actualiza los ficheros distribuidos, no el descriptor.
+d) Incorrecta. `server enable` solo vuelve a permitir la activación de un servidor deshabilitado.
+Fuente: ice-services_icegrid_icegridadmin-command-line-tool.md («Application Commands»).
+Verificación: comprobada
+
+---
+T: icegridadmin: diferencias sin aplicar
+P: ¿Qué hace `application diff --servers printerapp.xml`?
+a) Aplica los cambios y reinicia los servidores afectados.
+b) Muestra las diferencias entre el XML y el despliegue actual, y la lista de servidores que se verían afectados, sin aplicar nada.
+c) Compara dos versiones de los ficheros distribuidos y los copia al nodo.
+d) Borra los servidores que no aparecen en el XML.
+R: b
+E: La correcta es la b). `diff` es una consulta: enseña lo que cambiaría y, con `--servers`, qué servidores se verían afectados. Es buena costumbre usarlo antes de `application update` para saber qué se va a reiniciar.
+a) Incorrecta. diff no aplica nada; el que aplica cambios es `update`.
+c) Incorrecta. diff compara descriptores, no ficheros distribuidos.
+d) Incorrecta. No borra nada: solo informa.
+Fuente: ice-services_icegrid_icegridadmin-command-line-tool.md («application diff»).
+Verificación: comprobada
+
+---
+T: icegridadmin: adaptadores y grupos
+P: ¿Qué orden muestra los endpoints de un grupo de réplicas llamado `Spotifice.MediaProviderGroup`?
+a) `node ping Spotifice.MediaProviderGroup`.
+b) `server state Spotifice.MediaProviderGroup`.
+c) `adapter endpoints Spotifice.MediaProviderGroup`.
+d) `object list Spotifice.MediaProviderGroup`.
+R: c
+E: La correcta es la c). El comando `adapter endpoints ID` muestra los endpoints de un adaptador o de un grupo de réplicas, porque ambos se identifican igual. Es una forma útil de comprobar qué réplicas están disponibles.
+a) Incorrecta. `node ping` comprueba que un nodo responde, no devuelve endpoints.
+b) Incorrecta. `server state` indica si un servidor está activo, no los endpoints de un grupo.
+d) Incorrecta. `object list` lista objetos bien conocidos por su identidad, no los endpoints de un grupo.
+Fuente: ice-services_icegrid_icegridadmin-command-line-tool.md («Adapter Commands»: «Show the endpoints of adapter or replica group ID»).
+Verificación: comprobada
+
+---
+T: icegridadmin: logs de un servidor
+P: Quieres ver las últimas 20 líneas de la salida de error del servidor `MediaProvider-1`. ¿Qué orden usas?
+a) `object find -t 20 stderr`.
+b) `server state -t 20 MediaProvider-1`.
+c) `node ping -t 20 MediaProvider-1`.
+d) `server show -t 20 MediaProvider-1 stderr`.
+R: d
+E: La correcta es la d). `server show` imprime el log o la salida de un servidor. La opción `-t N` (o `--tail N`) muestra las últimas N líneas, y `stderr` elige la salida de error. Para seguirla en directo se añadiría `-f`.
+a) Incorrecta. object find busca objetos bien conocidos por tipo; no lee salidas de servidores.
+b) Incorrecta. server state solo informa del estado (activo o inactivo), sin mostrar texto.
+c) Incorrecta. node ping comprueba un nodo, no un servidor, y no muestra logs.
+Fuente: ice-services_icegrid_icegridadmin-command-line-tool.md («Server Commands»: `server show`).
+Verificación: comprobada
+
+---
+T: icegridadmin: objetos por tipo
+P: ¿Qué encuentra la orden `object find ::Spotifice::MediaProvider`?
+a) Los objetos bien conocidos registrados con ese tipo.
+b) Los servidores que tienen ese tipo de interfaz.
+c) Los nodos que ejecutan ese tipo de servidor.
+d) Los adaptadores cuyo nombre contiene MediaProvider.
+R: a
+E: La correcta es la a). `object find TIPO` lista los objetos bien conocidos cuyo tipo coincide con el indicado, igual que haría la operación `findAllObjectsByType` de Query. Usa el tipo registrado, que por convención es el tipo Slice más derivado.
+b) Incorrecta. Los servidores no se buscan por tipo de interfaz con esa orden.
+c) Incorrecta. Los nodos no tienen tipo de interfaz.
+d) Incorrecta. La búsqueda es por tipo del objeto, no por nombre de adaptador.
+Fuente: ice-services_icegrid_icegridadmin-command-line-tool.md («Object Commands»: `object find TYPE`).
+Verificación: comprobada
+
+---
+T: Spotifice e7: resolución sin arroba
+P: En el ejercicio 7, MediaControl recibe en `Spotifice.MediaProvider.Proxy` solo la identidad `mediaProvider`, sin adaptador. ¿Por qué funciona?
+a) Porque el cliente usa un proxy directo construido con el puerto fijo del provider.
+b) Porque el objeto bien conocido está declarado dentro del grupo de réplicas, y el Locator resuelve la identidad sola.
+c) Porque el puerto 4061 es el de todos los providers a la vez.
+d) Porque Ice.Default.Locator no hace falta en ningún caso.
+R: b
+E: La correcta es la b). El descriptor declara `mediaProvider` como objeto bien conocido del grupo `Spotifice.MediaProviderGroup`. Por eso basta con la identidad: el Locator busca el grupo, elige réplicas según el balanceo y devuelve sus endpoints.
+a) Incorrecta. Con proxies directos no habría replicación ni balanceo; el ejercicio precisamente evita el puerto fijo.
+c) Incorrecta. El puerto 4061 es el del Locator del registry, no el de los providers.
+d) Incorrecta. El cliente de la aplicación sí necesita el Locator para resolver cualquier identidad sin dirección. Lo que no hace falta es configurarlo dentro de los servidores que arranca el nodo.
+Fuente: e7_es.txt §1 y §2 (enunciados/md/e7_es.txt); ice-services_icegrid_object-adapter-replication.md.
+Verificación: comprobada
+
+---
+T: Spotifice e7: configuración del Locator en los servidores
+P: En el ejercicio 7, ni MediaRender ni MediaProvider configuran explícitamente el Locator. ¿Quién les da la propiedad Ice.Default.Locator?
+a) El registry, mediante un fichero de propiedades global.
+b) Ice, que la busca en la red por multidifusión.
+c) El propio icegridnode, que la escribe en la configuración de cada servidor que arranca.
+d) Los propios ficheros de Python, que la leen de `users.json`.
+R: c
+E: La correcta es la c). El nodo genera la configuración de cada servidor que lanza, y en ella incluye Ice.Default.Locator apuntando al registry. Por eso los servidores no tienen que configurarla. Si el servidor no está en IceGrid, sí habría que ponerla a mano.
+a) Incorrecta. El registry no escribe ficheros de propiedades de los servidores: lo hace el nodo.
+b) Incorrecta. Ice no busca el Locator por multidifusión en este caso; lo define el nodo.
+d) Incorrecta. users.json contiene usuarios de la aplicación, no propiedades de Ice.
+Fuente: e7_es.txt §2 («Ninguno de los dos necesita configurar el locator»); ice-services_icegrid_icegrid-server-activation.md («Automating Endpoint Registration»).
+Verificación: comprobada
+
+---
+T: Spotifice e7: estado de las réplicas
+P: En el ejercicio 7, ¿por qué no son intercambiables las réplicas de MediaProvider al reproducir una pista?
+a) Porque cada réplica tiene un puerto distinto, y el render no sabe cuál usar.
+b) Porque ansible copia el contenido de forma distinta a cada nodo.
+c) Porque el render solo acepta providers con una identidad distinta cada uno.
+d) Porque StreamManager guarda el flujo abierto en la memoria de la réplica que lo atiende, y get_chunk solo funciona en esa misma réplica.
+R: d
+E: La correcta es la d). El estado de StreamManager (open_stream, get_chunk, close_stream) existe solo en la memoria de la réplica que lo creó. Si las invocaciones llegan a otra réplica, el flujo no existe allí. El enunciado pide analizar este problema antes de desplegar.
+a) Incorrecta. Los puertos no son el problema: el registry resuelve a qué adaptador llegar, y el estado es lo que se pierde.
+b) Incorrecta. ansible no decide el comportamiento de las réplicas en tiempo de ejecución.
+c) Incorrecta. En el ejercicio las réplicas comparten identidad a propósito, para que un grupo tenga un solo objeto lógico.
+Fuente: e7_es.txt §3 («Réplicas intercambiables», apartado Estado).
+Verificación: comprobada
+
+---
+T: Spotifice e7: requisitos de las réplicas
+P: Para que las tres réplicas del MediaProvider sean intercambiables, ¿qué deben compartir como mínimo?
+a) Su identidad (Spotifice.MediaProvider.Identity) y un contenido de ficheros idéntico.
+b) Su puerto TCP y su directorio de trabajo de pwd.
+c) Su nombre de nodo y su modo de activación.
+d) Su identificador de adaptador, que debe ser exactamente el mismo.
+R: a
+E: La correcta es la a). Las réplicas registran su sirviente con la misma identidad, para que el proxy replicado funcione con cualquiera de ellas. Además, el identificador de pista depende de los datos del fichero .mp3, así que el contenido debe coincidir para que un render pueda pedir la misma pista a otra réplica.
+b) Incorrecta. El puerto no tiene que coincidir: IceGrid asigna endpoints distintos y el registry los resuelve. El pwd sí coincide en el e7 (`/tmp/spotifice`), pero no es lo que hace intercambiables a las réplicas.
+c) Incorrecta. Cada réplica va en un nodo distinto, así que el nombre de nodo cambia por definición.
+d) Incorrecta. Cada adaptador tiene su propio identificador único en la aplicación; por eso el id se genera a partir del nombre del servidor.
+Fuente: e7_es.txt §3 («Identidad» y «Contenido»).
+Verificación: comprobada
+
+---
+T: Spotifice e7: round-robin con una sola réplica
+P: En el ejercicio 7, el grupo usa `round-robin` con `n-replicas="1"`. ¿Qué devuelve el Locator en cada resolución?
+a) Los endpoints de las tres réplicas a la vez.
+b) Solo una réplica, la que menos se ha usado recientemente.
+c) Una réplica al azar, siempre la misma durante toda la ejecución.
+d) Un error, porque round-robin necesita al menos dos réplicas.
+R: b
+E: La correcta es la b). Con `n-replicas="1"` la respuesta incluye un único adaptador, y round-robin elige el menos usado recientemente. Como el cliente guarda la conexión, el efecto práctico se ve en cuántas veces cambia de réplica: no en cada invocación.
+a) Incorrecta. Eso sería n-replicas="3" o "0".
+c) Incorrecta. No es siempre la misma: round-robin va rotando entre las réplicas.
+d) Incorrecta. Round-robin funciona con cualquier número de réplicas, incluida una.
+Fuente: ice-services_icegrid_load-balancing.md («Round Robin» y «Number of replicas»); e7_es.txt §1.
+Verificación: comprobada
+
+---
+T: Spotifice e7: reactivación
+P: En el ejercicio 7, la réplica MediaProvider-2 tiene `activation="always"`. Si su proceso muere, ¿qué pasa?
+a) El registry la borra de la aplicación.
+b) No se relanza: always solo sirve para arrancar al inicio del nodo.
+c) El nodo la relanza automáticamente, sin esperar a que un cliente la pida.
+d) Hay que reiniciar el registry para que vuelva a aparecer.
+R: c
+E: La correcta es la c). Con `always`, el nodo arranca el servidor cuando se inicia y lo vuelve a arrancar si termina. A diferencia de on-demand, no espera a que un cliente lo necesite.
+a) Incorrecta. El registry no borra servidores por fallar: la descripción de la aplicación sigue siendo la misma.
+b) Incorrecta. always también se relanza tras un fallo, no solo al iniciar el nodo.
+d) Incorrecta. El registry no tiene que reiniciarse: el nodo se encarga del servidor.
+Fuente: ice-services_icegrid_icegrid-server-activation.md («Activation Modes»: Always).
+Verificación: comprobada
+
+---
+T: Spotifice e7: caché del Locator
+P: En el experimento 6 del ejercicio 7 se añade al control `Spotifice.MediaProvider.Proxy.LocatorCacheTimeout=0` y `Spotifice.MediaProvider.Proxy.ConnectionCached=0`. ¿Qué son y qué efecto tienen?
+a) Propiedades de proxy estándar de Ice: se aplican al proxy que el control crea con `propertyToProxy`, desactivan la caché del Locator y de la conexión, y cada invocación del control puede acabar en una réplica distinta.
+b) Propiedades inventadas por el enunciado: Ice las ignora y hay que cambiar el código del control para usar `ice_locatorCacheTimeout`.
+c) Propiedades del registry: hacen que el Locator deje de aplicar el balanceo round-robin.
+d) Propiedades del nodo: obligan a reiniciar las réplicas en cada invocación.
+R: a
+E: La correcta es la a). Ice 3.7 define un grupo de «propiedades de proxy»: si `X` contiene un proxy, `X.LocatorCacheTimeout` y `X.ConnectionCached` configuran ese proxy igual que `ice_locatorCacheTimeout()` e `ice_connectionCached()`. Se aplican al crear el proxy con `ic.propertyToProxy("X")`, que es lo que hace `media_control.py`, así que no hay que tocar código. Con la caché a 0, cada invocación vuelve a resolver el proxy en el registry y a elegir conexión, y round-robin puede mandar cada una a una réplica distinta.
+b) Incorrecta. Son propiedades documentadas («Proxy Properties» de Ice 3.7), equivalentes a esos métodos del proxy.
+c) Incorrecta. Llevan el prefijo de la propiedad del proxy del control, no `IceGrid.Registry`. El registry sigue aplicando la misma política.
+d) Incorrecta. No tocan a los nodos ni reinician nada: solo cambian cómo el control resuelve y reutiliza su proxy.
+Fuente: e7_es.txt §4, experimento 6; archive.zeroc.com/ice/3.7/property-reference/proxy-properties (name.LocatorCacheTimeout, name.ConnectionCached); spotifice_v0/media_control.py (`ic.propertyToProxy(property)`); client-side-features_proxies_proxy-methods.md (`ice_locatorCacheTimeout`: 0 desactiva la caché).
+Verificación: comprobada
+
+---
+T: Spotifice e7: salida de los servidores
+P: En un nodo no se ha definido `IceGrid.Node.Output`. ¿Dónde va la salida estándar de un servidor que arranca ese nodo?
+a) Se descarta, porque IceGrid no guarda la salida de los servidores.
+b) Se guarda automáticamente en un fichero server.out dentro del directorio de trabajo del servidor.
+c) Se envía al registry para que la muestre icegridadmin.
+d) Se comparte con la salida estándar del propio proceso del nodo.
+R: d
+E: La correcta es la d). Sin `IceGrid.Node.Output`, los servidores comparten stdout y stderr con el proceso del nodo, salvo que el propio servidor fije `Ice.StdOut`/`Ice.StdErr` (como hace `printerapp.xml`). Para verla por separado hay que definir una de esas propiedades; después, `server show ID stdout|stderr` de icegridadmin lee esos ficheros.
+a) Incorrecta. La salida no se descarta: se comparte con el nodo.
+b) Incorrecta. No se crea ningún fichero `.out` de forma automática: eso solo pasa si el nodo tiene Output definido (y entonces va al directorio de Output, no al pwd).
+c) Incorrecta. El registry no guarda la salida de los servidores.
+Fuente: property-reference_icegrid.md (`IceGrid.Node.Output`); ice-services_icegrid_icegridadmin-command-line-tool.md.
+Verificación: comprobada
+
+---
+T: Ejemplo oficial: Makefile
+P: En el Makefile del ejemplo `hello.ice/py/icegrid`, el objetivo `load-app` ejecuta `application add printerapp.xml` y, si falla, `application update printerapp.xml`. ¿Para qué?
+a) Para crear la aplicación la primera vez y, si ya existe, actualizarla con el mismo XML.
+b) Para borrar la aplicación antes de crearla de nuevo.
+c) Para copiar el XML a los nodos con ansible.
+d) Para comprobar que el puerto 4061 está abierto.
+R: a
+E: La correcta es la a). `application add` crea la aplicación; falla si ya existe, y entonces el `||` del Makefile ejecuta `application update` sobre el mismo XML. Así el objetivo funciona tanto en el primer despliegue como en los siguientes.
+b) Incorrecta. El Makefile no borra la aplicación; la actualiza.
+c) Incorrecta. La copia de ficheros la hace el objetivo `deploy` con ansible, no `load-app`.
+d) Incorrecta. La comprobación del puerto se hace en `start-grid`, con un bucle sobre /dev/tcp.
+Fuente: hello.ice/py/icegrid/Makefile (objetivo `load-app`).
+Verificación: comprobada
+
+---
+T: Ejemplo oficial: arranque del grid
+P: En el objetivo `start-grid` del Makefile, ¿qué espera el script antes de arrancar node2?
+a) Que termine el despliegue con ansible.
+b) Que el puerto 4061 del registry acepte conexiones, porque node1 arranca el registry dentro de su proceso.
+c) Que pasen 60 segundos fijos, el valor por defecto de IceGrid.Node.WaitTime.
+d) Que exista el directorio /tmp/printer-py en el nodo 2.
+R: b
+E: La correcta es la b). El Makefile arranca node1 (que lleva el registry con `IceGrid.Node.CollocateRegistry=1`) y espera a que el puerto 4061 responda con un bucle `until` sobre /dev/tcp. Solo después arranca el resto de nodos, que necesitan el registry para registrarse.
+a) Incorrecta. El despliegue con ansible es un objetivo aparte (`deploy`), que no forma parte de start-grid.
+c) Incorrecta. No hay una espera fija: el script comprueba el puerto cada segundo.
+d) Incorrecta. /tmp/printer-py se crea en `deploy` (ansible), no en el arranque del grid.
+Fuente: hello.ice/py/icegrid/Makefile (objetivo `start-grid`); hello.ice/py/icegrid/node1.config (`IceGrid.Node.CollocateRegistry=1`).
+Verificación: comprobada
+
+---
+T: Ejemplo oficial: despliegue con Ansible
+P: En `deploy.yml`, ¿en qué orden hace las tareas el playbook?
+a) Copia la distribución, reactiva los servidores, desactiva los servidores y para los activos.
+b) Para los servidores sin desactivarlos, copia la distribución y arranca todos los servidores.
+c) Desactiva los servidores, para los activos, copia la distribución a cada nodo y vuelve a activar los servidores.
+d) Solo copia la distribución a los nodos, sin tocar los servidores.
+R: c
+E: La correcta es la c). El playbook deshabilita los servidores de la lista para que no se activen mientras se copian los ficheros, para los que están activos, copia la distribución a cada nodo y vuelve a habilitarlos. No los arranca: lo que arranca los servidores después es `start-servers` o la activación automática.
+a) Incorrecta. Reactivar antes de copiar haría que los servidores cargaran ficheros viejos o incompletos.
+b) Incorrecta. Sin deshabilitar, un servidor on-demand podría activarse durante la copia.
+d) Incorrecta. El playbook sí para y deshabilita los servidores antes de copiar.
+Fuente: hello.ice/py/icegrid/deploy.yml (comentarios y tareas) y ice-manual §3.5.1.
+Verificación: comprobada
+
+---
+T: Ejemplo oficial: servidores manuales
+P: En `printerapp.xml`, los servidores PrinterServer1 y PrinterServer2 usan `activation="manual"`. ¿Qué consecuencia tiene?
+a) Se arrancan solos cuando un cliente pide un objeto de su adaptador.
+b) Se arrancan al crear la aplicación, sin ninguna orden más.
+c) Se reinician cada vez que el nodo se reinicia.
+d) Hay que arrancarlos explícitamente, por ejemplo con el objetivo `start-servers` del Makefile.
+R: d
+E: La correcta es la d). Con activación manual el nodo no arranca el servidor por su cuenta. El Makefile lo hace con `server start PrinterServer1` y `server start PrinterServer2` en el objetivo `start-servers`. Para que se arranquen solos habría que usar on-demand o always.
+a) Incorrecta. Eso sería la activación on-demand.
+b) Incorrecta. Crear la aplicación no arranca procesos.
+c) Incorrecta. Manual no reinicia nada: un servidor parado sigue parado hasta que alguien lo arranque.
+Fuente: hello.ice/py/icegrid/printerapp.xml; hello.ice/py/icegrid/Makefile (objetivo `start-servers`); ice-manual §3.5.2.
+Verificación: comprobada
+
+---
+T: Ejemplo oficial: proxy del cliente
+P: El objetivo `run-client` del Makefile usa el proxy `printer1 -t -e 1.1 @ PrinterServer1.PrinterAdapter`. ¿Qué parte del proxy es el identificador del adaptador?
+a) PrinterServer1.PrinterAdapter.
+b) printer1.
+c) -t -e 1.1, que son las opciones de codificación del proxy.
+d) hello/client.py, que es el programa que lo usa.
+R: a
+E: La correcta es la a). En un proxy indirecto `identidad @ adaptador`, lo que va después de la @ es el identificador del adaptador. Aquí el adaptador se llama `PrinterServer1.PrinterAdapter`, porque el descriptor usa `${server}.PrinterAdapter` como id. Lo que va antes de la @ es la identidad del objeto, `printer1`.
+b) Incorrecta. printer1 es la identidad del objeto, no el adaptador.
+c) Incorrecta. Las opciones -t y -e son de codificación del proxy, y no forman parte del identificador del adaptador.
+d) Incorrecta. Es el programa cliente, no parte del proxy.
+Fuente: hello.ice/py/icegrid/Makefile (objetivo `run-client`); hello.ice/py/icegrid/printerapp.xml (adapter id="${server}.PrinterAdapter").
+Verificación: comprobada
+
+---
+T: Ejemplo oficial: Ansible en local
+P: En `inventory.ini` aparece `ansible_connection=local`. ¿Qué significa?
+a) Que Ansible usa Telnet en lugar de SSH.
+b) Que Ansible no usa SSH: ejecuta las tareas en la propia máquina donde se lanza el playbook.
+c) Que los ficheros se cifran antes de copiarse a los nodos.
+d) Que el intérprete de Python de los nodos está desactivado.
+R: b
+E: La correcta es la b). El manual explica que, como los dos nodos IceGrid de ejemplo están en el mismo ordenador, Ansible no necesita conectarse por SSH. En un despliegue real se cambia por `ansible_host=<dirección IP>` para cada nodo.
+a) Incorrecta. Ansible no usa Telnet en ningún caso de este ejemplo.
+c) Incorrecta. El cifrado no está en la configuración del inventario.
+d) Incorrecta. La línea ansible_python_interpreter indica qué Python usar, no lo desactiva.
+Fuente: hello.ice/py/icegrid/inventory.ini (comentario); ice-manual §3.5.1 (inventario de Ansible).
+Verificación: comprobada
+
+---
+T: Ejemplo oficial: servidor con salida redirigida
+P: El objetivo `show-server-out` del Makefile ejecuta `server show PrinterServer1 stdout -f`. ¿Qué hace la opción `-f`?
+a) Fuerza el reinicio del servidor cada vez que escribe algo.
+b) Filtra solo las líneas que contienen la letra f.
+c) Espera y muestra en directo el texto nuevo que el servidor escribe en su salida estándar.
+d) Muestra el fichero completo y lo borra al terminar.
+R: c
+E: La correcta es la c). La opción `-f` (follow) hace que icegridadmin siga el fichero de salida y muestre lo nuevo a medida que el servidor lo escribe, como `tail -f` en Linux. No reinicia nada ni borra nada.
+a) Incorrecta. -f no reinicia el servidor: solo sigue la salida.
+b) Incorrecta. -f no filtra por texto; es la opción de seguimiento.
+d) Incorrecta. El fichero no se borra, y la opción no lo muestra entero por defecto.
+Fuente: hello.ice/py/icegrid/Makefile (objetivo `show-server-out`); ice-services_icegrid_icegridadmin-command-line-tool.md (`server show`, opción `--follow`).
+Verificación: comprobada
+
+---
+T: Ejemplo oficial: identidades y adaptadores
+P: En el descriptor `printerapp.xml`, el adaptador de cada servidor tiene `id="${server}.PrinterAdapter"`. ¿Por qué se usa `${server}`?
+a) Para que los dos servidores tengan el mismo identificador y así se repartan la carga.
+b) Para que el puerto de cada servidor sea el mismo.
+c) Porque IceGrid exige que el identificador empiece por el nombre del ejecutable.
+d) Para que cada servidor tenga un identificador de adaptador distinto (PrinterServer1.PrinterAdapter y PrinterServer2.PrinterAdapter), que se puede usar en proxies indirectos.
+R: d
+E: La correcta es la d). `${server}` se sustituye por el id de cada servidor, así que el adaptador de cada uno tiene un identificador propio que sirve para proxies como `printer1 @ PrinterServer1.PrinterAdapter`. El nombre interno del adaptador (PrinterAdapter) es el mismo en ambos.
+a) Incorrecta. Si los identificadores fueran iguales, el registry no sabría a cuál de los dos se refiere un proxy indirecto.
+b) Incorrecta. El puerto no se fija con el identificador de adaptador; IceGrid asigna endpoints según el sistema.
+c) Incorrecta. El identificador no depende del ejecutable; depende del id del servidor.
+Fuente: hello.ice/py/icegrid/printerapp.xml; ice-services_icegrid_icegrid-xml-reference_adapter-descriptor-element.md (atributo `id`).
+Verificación: comprobada
+
+% ======================================================================
+% EJERCICIO 7 de Spotifice (IceGrid): movido desde ssdd_p2_lab_spotifice.txt, IceGrid no cae en lab
+% ======================================================================
+---
+T: Spotifice - Ej. 7 (IceGrid)
+P: En `spotifice-e7.xml`, las tres réplicas del MediaProvider tienen la misma identidad, `mediaProvider`. ¿Por qué?
+a) Para que el Locator no tenga que resolver nada
+b) Porque IceGrid exige una identidad por nodo
+c) Para ahorrar memoria en cada nodo
+d) Porque el proxy replicado se resuelve a cualquier réplica, y todas deben responder a la misma identidad; si no, las demás darían ObjectNotExistException
+R: d
+E: La correcta es la d). El cliente recibe endpoints de una réplica del grupo, pero usa la identidad del proxy. Si una réplica tuviera otra identidad, respondería ObjectNotExistException a una petición que sí es para ella.
+a) Incorrecta. El Locator sí resuelve el proxy replicado: la identidad común no lo evita.
+c) Incorrecta. La memoria no es el motivo: el problema es que el proxy se resuelve a cualquier réplica.
+b) Incorrecta. IceGrid no exige una identidad por nodo; lo que exige es que la réplica tenga la identidad que se pide.
+Fuente: e7_es.txt, apartado 3 (réplicas intercambiables: identidad).
+Verificación: comprobada
+
+---
+T: Spotifice - Ej. 7 (IceGrid)
+P: El grupo del ejercicio 7 usa `<load-balancing type="round-robin" n-replicas="1"/>`. ¿Qué devuelve el Locator a un cliente?
+a) Los endpoints de las tres réplicas
+b) Los endpoints de la réplica que tiene menos carga del nodo
+c) Los endpoints de una réplica: la menos invocada recientemente
+d) Los endpoints de una réplica elegida al azar
+R: c
+E: La correcta es la c). Round-robin elige la réplica menos invocada recientemente, y `n-replicas="1"` hace que la respuesta incluya solo una.
+a) Incorrecta. Con `n-replicas="1"` la respuesta incluye una sola réplica, no las tres.
+b) Incorrecta. La política que mira la carga del nodo es `adaptive`, no round-robin.
+d) Incorrecta. El azar es la política `random`, no round-robin.
+Fuente: e7_es.txt, apartado 1 (las cuatro políticas y el atributo n-replicas).
+Verificación: comprobada
+
+---
+T: Spotifice - Ej. 7 (IceGrid)
+P: Durante una reproducción, el render ya ha elegido una réplica. ¿Por qué no puede cambiar de réplica a mitad de una pista sin más?
+a) Porque `open_stream()` crea el flujo en la memoria de la réplica que lo atiende, y `get_chunk()` solo funciona si llega a esa misma réplica
+b) Porque Ice no permite cambiar la identidad de un proxy
+c) Porque IceStorm sincroniza los flujos entre réplicas
+d) Porque el Locator no tiene caché
+R: a
+E: La correcta es la a). El estado de los flujos no se comparte entre réplicas. Si la siguiente petición llega a otra réplica, esa no tiene el flujo abierto y `get_chunk()` falla.
+b) Incorrecta. La identidad no cambia: lo que cambia es la réplica que la atiende.
+c) Incorrecta. IceStorm no participa en los flujos de audio: las réplicas no comparten ese estado.
+d) Incorrecta. La caché del Locator es la que hace que la conexión se reutilice; no es la causa del problema.
+Fuente: e7_es.txt, apartado 3 (estado: el servidor con estado).
+Verificación: comprobada
+
+---
+T: Spotifice - Ej. 7 (IceGrid)
+P: En el ejercicio 7, ¿qué proxy de MediaProvider lee el control de su configuración?
+a) `mediaProvider0:tcp -p 10000`
+b) Solo la identidad del objeto bien conocido, `mediaProvider`, que el registry resuelve
+c) `mediaProvider@Spotifice.MediaProviderGroup`
+d) Ninguno: se usa IceStorm para localizar el provider
+R: b
+E: La correcta es la b). El enunciado indica que `Spotifice.MediaProvider.Proxy` contiene solo la identidad del objeto bien conocido replicado. El Locator resuelve esa identidad al grupo y devuelve endpoints de una réplica.
+a) Incorrecta. Ese es el proxy directo de una sola réplica, que no es el que usa el ejercicio 7.
+c) Incorrecta. Esa forma nombra el grupo, pero la configuración del control solo tiene la identidad.
+d) Incorrecta. En el ejercicio 7 el control no usa IceStorm para localizar providers: los localiza con el Locator.
+Fuente: e7_es.txt, apartado 2 (Spotifice.MediaProvider.Proxy).
+Verificación: comprobada
+
+---
+T: Spotifice - Ej. 7 (IceGrid)
+P: `bind_media_provider()` recibe un proxy del provider replicado. ¿Qué viaja realmente en esa invocación?
+a) Los endpoints de la réplica que ha elegido el control
+b) Una copia completa del provider
+c) El proxy replicado, sin endpoints fijos, y el render lo resuelve por su cuenta a través del registry
+d) El proxy de la réplica 1 siempre
+R: c
+E: La correcta es la c). El control pasa el proxy replicado, no una réplica concreta. El render lo resuelve la primera vez que lo invoca, a través del registry, y puede acabar en una réplica distinta de la que eligió el control.
+a) Incorrecta. El control no elige una réplica para pasarla al render; pasa el proxy del grupo.
+b) Incorrecta. Un proxy no es una copia del objeto: es una referencia remota.
+d) Incorrecta. La réplica 1 no tiene preferencia: el grupo decide por la política de balanceo.
+Fuente: e7_es.txt, apartado 2 («Lo que viaja en esa invocación es el proxy replicado»).
+Verificación: comprobada

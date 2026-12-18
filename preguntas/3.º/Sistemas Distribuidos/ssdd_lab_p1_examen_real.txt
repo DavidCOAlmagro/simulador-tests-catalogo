@@ -1,0 +1,161 @@
+% Examen real de Laboratorio, Parcial 1 (ordinario, curso 26/27), transcrito por David.
+% Las respuestas NO venían en las fotos: están deducidas por IA y comprobadas contra
+% spotifice_v0/*.ice, spotifice_v1.ice y spotifice_v2.ice, el código de media_provider.py,
+% media_render.py y media_control.py, y el manual del curso (ice-manual.pdf) cuando ha sido posible.
+% Las que dependían de la API de Python de Ice se han contrastado con la documentación oficial
+% de Ice 3.7 (ice-3.7-docs y el Slice de la rama 3.7). Ice no se ha podido ejecutar en el equipo.
+
+@titulo: SSDD Lab - Examen real Parcial 1 (26/27)
+@tiempo: 20
+@penalizacion: 3
+@preguntas: 10
+
+---
+T: Ice - API básica
+P: ¿Qué sentencia lee una propiedad de un fichero de configuración de Ice? (`ic` es el Ice::Communicator y `adapter` el Ice::ObjectAdapter)
+a) `Ice.getProperty("property.name")`
+b) `ic.getProperties().getProperty("property.name")`
+c) `Ice.Util.getProperty("property.name")`
+d) `adapter.getProperty("property.name")`
+R: b
+E: La correcta es la b). Las propiedades de configuración se piden al communicator: `ic.getProperties()` devuelve el objeto Properties y sobre él se llama a `getProperty` (o `getPropertyWithDefault`, que es lo que hace media_provider.py en su main()).
+a) Incorrecta. En Python no existe una función global `Ice.getProperty`: la configuración siempre se pide a través del communicator.
+c) Incorrecta. `Ice.Util` no es el lector de propiedades en Python; ese papel lo tiene el communicator.
+d) Incorrecta. El adaptador de objetos no guarda la configuración global: su trabajo es registrar sirvientes y atender los endpoints que tiene configurados.
+Fuente: spotifice_v0/media_provider.py (función main(): `properties = ic.getProperties()` y `properties.getPropertyWithDefault(...)`); Properties.ice de Ice 3.7 (https://github.com/zeroc-ice/ice/blob/3.7/slice/Ice/Properties.ice: getProperty devuelve cadena vacía si no está definida).
+Verificación: comprobada
+
+---
+T: Ice - API básica
+P: En ZeroC Ice, ¿cómo se llama el objeto local que recibe una invocación del cliente y se encarga de serializarla para enviarla por la red y de deserializar la respuesta?
+a) Sirviente
+b) Proxy
+c) `Ice.Current`
+d) Adaptador de objetos
+R: b
+E: La correcta es la b). El proxy es el representante local de un objeto remoto: el código del cliente llama a sus métodos, y el proxy convierte la llamada en un mensaje, la envía por red y convierte la respuesta de vuelta.
+a) Incorrecta. El sirviente es el objeto del lado del servidor que implementa la operación; el cliente nunca habla con él directamente.
+c) Incorrecta. `Ice.Current` es el parámetro que recibe el servidor con el contexto de la invocación (identidad, adaptador...). No serializa nada.
+d) Incorrecta. El adaptador de objetos está en el servidor: agrupa sirvientes y endpoints. No es el objeto local que usa el cliente.
+Fuente: ice-manual.pdf (capítulo de proxies y sirvientes); spotifice_v0/media_render.py (`current.id` dentro de play()).
+Verificación: comprobada
+
+---
+T: Ice - API básica
+P: Una vez obtenido el proxy de un objeto remoto, ¿qué hay que hacer para poder invocar sus operaciones de su interfaz?
+a) Invocarlo como si fuera una llamada local a una función
+b) Convertirlo con el molde comprobado de la clase de proxy generada, `checkedCast`
+c) Llamar al constructor del proxy pasándole la cadena (stringified proxy)
+d) Llamar a `Ice.waitForShutdown()`
+R: b
+E: La correcta es la b). `Spotifice.MediaRenderPrx.checkedCast(proxy)` pregunta al servidor si el objeto implementa esa interfaz y devuelve un proxy tipado (o None si no la implementa). Así el código puede llamar a `play()`, `load_track()`, etc.
+a) Incorrecta. Cada invocación viaja por red: no es una llamada local.
+c) Incorrecta. La cadena se convierte en proxy con `stringToProxy`, pero ese proxy aún no tiene el tipo de la interfaz; para eso está checkedCast.
+d) Incorrecta. `waitForShutdown` espera a que termine el servidor; no prepara ninguna invocación.
+Fuente: ice-manual.pdf (sección de checkedCast: «El molde comprobado no es más que una invocación de ice_isA()»).
+Verificación: comprobada
+
+---
+T: Spotifice - Ejercicio 1 (v1)
+P: En `spotifice_v1.ice`, `pause()`, `stop()` y `set_repeat()` están marcadas como `idempotent`, pero `previous()` no. ¿Por qué?
+a) Porque `previous()` puede lanzar BadReference y Slice no permite esa excepción en una operación idempotent
+b) Porque cada invocación retrocede en el histórico de pistas: invocarla dos veces no tiene el mismo efecto que invocarla una
+c) Porque `previous()` abre un flujo nuevo en el MediaProvider, y las operaciones que llaman a otros objetos remotos no pueden ser idempotent
+d) Porque `previous()` no devuelve ningún valor, y `idempotent` solo tiene sentido en consultas
+R: b
+E: La correcta es la b). Una operación idempotent puede repetirse sin cambiar el resultado: si el runtime no sabe si la primera llamada llegó, puede reintentarla. `previous()` no cumple eso, porque cada llamada cambia la pista actual retrocediendo una posición en el histórico.
+a) Incorrecta. Las excepciones no impiden ser idempotent: `open_stream` de v0 es idempotent y declara varias excepciones.
+c) Incorrecta. Llamar a otros objetos no impide ser idempotent: `load_track()` de v0 es idempotent y llama a `provider.get_track_info()`.
+d) Incorrecta. Una operación void puede ser idempotent (por ejemplo `stop()`); el valor de retorno no es lo que decide.
+Fuente: spotifice_v1.ice (`void previous() throws ...;` frente a `idempotent void pause() throws PlayerError;`); ice-manual.pdf (idempotencia).
+Verificación: comprobada
+
+---
+T: Spotifice - Ejercicio 1 (v1)
+P: `MediaRenderI.play(self, current=None)` llama a `self.provider.open_stream(current.id, self.current_track.id)`. ¿Qué es el primer argumento?
+a) La identidad del MediaControl que invocó play()
+b) La identidad del objeto MediaRender sobre el que se invocó play(), que el MediaProvider usa para distinguir el flujo de cada render
+c) El identificador de la conexión TCP
+d) El identificador del adaptador (`Spotifice.MediaRenderAdapter`)
+R: b
+E: La correcta es la b). `current.id` es la identidad del objeto al que se ha llamado (el render). El provider usa esa identidad como clave en `active_streams`, así que varios renders pueden reproducir a la vez.
+a) Incorrecta. El control no aparece en esa llamada: el render solo conoce el `current` de la invocación que recibe, que es la suya.
+c) Incorrecta. La conexión no tiene identidad en Ice; la identidad pertenece al objeto.
+d) Incorrecta. El nombre del adaptador es una propiedad de configuración; no es la identidad del objeto.
+Fuente: spotifice_v0/media_render.py (play(): `self.provider.open_stream(current.id, ...)`); spotifice_v0/media_provider.py (open_stream: `active_streams[str_render_id]`).
+Verificación: comprobada
+
+---
+T: Spotifice - Ejercicio 1 (v1)
+P: En `media_control.py`, `status = render.get_status()` y después `if status.state == XXX: render.play()`. ¿Qué expresión sustituye a XXX para comprobar que el render está en pausa?
+a) `Spotifice.PlaybackState.PAUSED`
+b) `"PAUSED"`
+c) `1`
+d) `"Spotifice.PlaybackState.PAUSED"`
+R: a
+E: La correcta es la a). `PlaybackState` es un enum de Slice. Python no tiene enums nativos, así que Ice genera una clase `PlaybackState` con un atributo por enumerador, y se compara con `Spotifice.PlaybackState.PAUSED` (módulo, enum y valor).
+b) Incorrecta. Un enumerador de Slice no es una cadena: comparar con "PAUSED" es siempre falso.
+c) Incorrecta. `status.state` es un objeto de la clase `PlaybackState`, no un entero, aunque PAUSED tenga el valor 1. Para comparar números habría que usar `status.state.value == 1`; lo correcto es comparar con el enumerador.
+d) Incorrecta. Igual que en b): la cadena con el nombre completo no es el valor del enum.
+Fuente: spotifice_v1.ice (`enum PlaybackState { PLAYING, PAUSED, STOPPED };`); ice-3.7-docs/md/language-mappings_python-mapping_client-side-slice-to-python-mapping_python-mapping-for-enumerations.md (ejemplo `if f1 == Fruit.Apple` y atributo `value`).
+Verificación: comprobada
+
+---
+T: Spotifice - Ejercicio 1 (v1)
+P: Un `media_control.py` que carga `spotifice_v1.ice` se conecta a un `media_render.py` que todavía carga `spotifice_v0.ice`. ¿Qué pasa con `render = Spotifice.MediaRenderPrx.checkedCast(ic.stringToProxy(render_str))` y después `render.pause()`?
+a) `checkedCast` devuelve None
+b) `checkedCast` tiene éxito (el objeto es de tipo `::Spotifice::MediaRender`), pero `pause()` lanza `Ice.OperationNotExistException`
+c) La conexión se rechaza con ProtocolException
+d) `pause()` no hace nada
+R: b
+E: La correcta es la b). `checkedCast` pregunta al servidor por el tipo `::Spotifice::MediaRender`, y ese tipo existe en v0 y en v1, así que la comprobación pasa. Pero `pause()` no existe en la interfaz que tiene el servidor (v0), y Ice responde con `OperationNotExistException`.
+a) Incorrecta. El tipo sí coincide: el id del tipo es el mismo en v0 y en v1. Lo que cambia es el conjunto de operaciones.
+c) Incorrecta. ProtocolException aparece por problemas de protocolo, no por tener versiones distintas del Slice.
+d) Incorrecta. Ice no ignora las operaciones que faltan: responde con una excepción.
+Fuente: ice-manual.pdf (sección checkedCast: con uncheckedCast el fallo se retrasa hasta la primera invocación, que falla con OperationNotExistException); spotifice_v0.ice y spotifice_v1.ice.
+Verificación: comprobada
+
+---
+T: Spotifice - Ejercicio 2 (v2)
+P: En `spotifice_v2.ice`, `next()` se declara `throws BadReference, IOError, PlayerError, StreamError, TrackError`. Un estudiante escribe en `MediaRenderI.next` `raise Spotifice.PlaylistError(reason="No playlist loaded")`, contra la especificación. ¿Qué recibe `media_control.py` al invocar `render.next()` sin playlist?
+a) PlaylistError, porque `throws` es solo documentación
+b) Spotifice.Error, porque Ice convierte la excepción en la clase base común
+c) `Ice.UnknownUserException`, porque `next()` no declara PlaylistError en su `throws`
+d) Ninguna: Ice descarta la excepción no declarada y devuelve la operación normalmente
+R: c
+E: La correcta es la c). Ice devuelve al cliente la excepción de usuario que lanza el servidor, pero el cliente solo puede reconstruir las que están en el `throws` de la operación. Si no lo está, lanza `Ice.UnknownUserException`.
+a) Incorrecta. `throws` no es solo documentación: define qué excepciones pueden llegar al cliente como tales.
+b) Incorrecta. Ice no sube a la clase base; el cliente recibe UnknownUserException.
+d) Incorrecta. Ice no descarta nada: la operación falla con una excepción.
+Fuente: spotifice_v2.ice (`void next() throws BadReference, IOError, PlayerError, StreamError, TrackError;`); ice-3.7-docs/md/language-mappings_python-mapping_server-side-slice-to-python-mapping_raising-exceptions-in-python.md (el cliente lanza UnknownUserException si recibe un tipo de excepción de usuario inesperado).
+Verificación: comprobada
+
+---
+T: Spotifice - Ejercicio 2 (v2)
+P: En el ejercicio 2, `MediaRenderI.load_playlist(self, playlist_id, current=None)` hace `self.ensure_provider_bound()` y después `playlist = self.provider.get_playlist(playlist_id)`. Si el MediaProvider lanza `PlaylistError("foo", "Playlist not found")` en `get_playlist()`, ¿qué recibe `media_control.py` al invocar `render.load_playlist("foo")`?
+a) `Spotifice.PlaylistError` con los mismos item y reason, porque se propaga desde el sirviente del render y `load_playlist()` la declara en su `throws`
+b) `Ice.UnknownUserException`, porque una excepción de usuario recibida de otro proceso no puede relanzarse desde un sirviente
+c) `Ice.UnknownException`, porque el render no la captura
+d) PlaylistError con item y reason vacíos
+R: a
+E: La correcta es la a). `load_playlist()` declara `PlaylistError` en su `throws`, así que la excepción llega al control con el mismo item ("foo") y el mismo motivo.
+b) Incorrecta. Un sirviente sí puede dejar pasar una excepción de usuario de otro proceso: el problema sería solo si no estuviera declarada.
+c) Incorrecta. UnknownException es para excepciones que no son de usuario. PlaylistError es de usuario y está declarada.
+d) Incorrecta. Ice conserva los campos de la excepción al serializarla; no los vacía.
+Fuente: spotifice_v2.ice (`idempotent void load_playlist(string playlist_id) throws BadReference, IOError, PlayerError, PlaylistError, StreamError, TrackError;`).
+Verificación: comprobada
+
+---
+T: Spotifice - Ejercicio 2 (v2)
+P: En el ejercicio 2, el MediaRender guarda en `self.playlist` el valor devuelto por `self.provider.get_playlist(playlist_id)`, que es de la clase Slice `Playlist`. Si después el MediaProvider añade una pista a la lista `track_ids` de su propio objeto Playlist, ¿lo vería el render?
+a) Sí, porque `get_playlist()` devuelve un proxy
+b) No, porque las instancias de clases Slice se transfieren por valor: el render tiene una copia local e independiente
+c) Sí, porque Ice mantiene sincronizadas las instancias de las clases en ambos procesos
+d) Solo si el render vuelve a hacer checkedCast
+R: b
+E: La correcta es la b). En Slice, `class Playlist` es un tipo de valor: al llegar por la red se reconstruye una copia en el cliente. Cambiar el original en el provider no cambia la copia del render.
+a) Incorrecta. Un proxy se devuelve para interfaces, no para clases. `get_playlist()` devuelve la copia de la clase.
+c) Incorrecta. Ice no sincroniza objetos entre procesos: cada copia es independiente.
+d) Incorrecta. checkedCast solo comprueba tipos de interfaces remotas; no actualiza copias de clases.
+Fuente: spotifice_v2.ice (`class Playlist {...}` y `idempotent Playlist get_playlist(...)`, sin asterisco); ice-manual.pdf §6.2 (los objetos remotos se pasan por referencia, viaja el proxy; los demás tipos se serializan y el receptor obtiene una copia independiente); ice-3.7-docs/md/language-mappings_python-mapping_client-side-slice-to-python-mapping_python-mapping-for-classes.md (las clases derivan de Ice.Value, no de Ice.ObjectPrx).
+Verificación: comprobada

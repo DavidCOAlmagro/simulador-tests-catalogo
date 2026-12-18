@@ -6,8 +6,8 @@
 % 4, 6 y 7) y los ejemplos del repositorio hello.ice (py-factory, py-container,
 % py-default-servant, icegrid-factory, py-icestorm, replica-group, replicated-registry).
 % Estilo del primer parcial de lab: preguntas de «¿qué pasa si…?» y trozos de código.
-% Las preguntas que aplican los patrones a Spotifice son supuestos (el enunciado del
-% ejercicio 3 no está disponible): van marcadas como «deducida por IA».
+% Las preguntas que aplican los patrones a Spotifice son supuestos propios: van marcadas como
+% «deducida por IA». Las de los ejercicios 3 a 7 con enunciado están en ssdd_p2_lab_spotifice.txt.
 
 @titulo: SSDD Lab - Prueba 2 (factorías, IceStorm, IceGrid)
 @tiempo: 25
@@ -509,7 +509,7 @@ b) Porque checkedCast no existe en Python.
 c) Porque uncheckedCast es más seguro.
 d) Porque el publicador es un proxy oneway y checkedCast solo funciona con oneway.
 R: a
-E: La correcta es la a). El publicador es un objeto especial que acepta cualquier invocación y la reenvía a los suscriptores. Si se le pregunta con checkedCast si es un Printer (ice_isA), dice que no. uncheckedCast no pregunta: simplemente da al proxy el tipo deseado.
+E: La correcta es la a). El publicador es un objeto especial que acepta cualquier invocación y la reenvía a los suscriptores. Como no implementa realmente la interfaz Printer, la comprobación de checkedCast (una invocación ice_isA) fallaría. uncheckedCast no pregunta: simplemente da al proxy el tipo deseado.
 b) Incorrecta. checkedCast sí existe en Python (se usa con el TopicManager).
 c) Incorrecta. Es al revés: checkedCast es el que comprueba el tipo. Aquí se usa uncheckedCast porque la comprobación fallaría.
 d) Incorrecta. checkedCast necesita respuesta, así que no funciona con proxies oneway; y el motivo aquí es el tipo, no el modo.
@@ -557,9 +557,9 @@ d) Solo invocaciones AMI.
 R: a
 E: La correcta es la a). Si una operación devolviera un valor, el canal tendría que juntar las respuestas de todos los suscriptores hacia un único publicador, lo que no tiene sentido. Por eso solo se propagan operaciones sin retorno, enviadas como oneway o datagram.
 b) Incorrecta. El canal no devuelve respuestas de los suscriptores.
-c) Incorrecta. Twoway implicaría esperar respuesta, justo lo que IceStorm evita.
+c) Incorrecta. La restricción es sobre la operación (void, sin parámetros out ni excepciones de usuario), no sobre exigir twoway. De hecho, la documentación oficial de Ice 3.7 permite al publicador invocar oneway o twoway, y a los suscriptores recibir en twoway; pero nunca se devuelve al publicador la respuesta de un suscriptor.
 d) Incorrecta. AMI es una forma de invocar en el cliente, no una restricción de IceStorm.
-Fuente: ice-manual.pdf, capítulo 4.
+Fuente: ice-manual.pdf, capítulo 4 («Los canales solo pueden propagar invocaciones oneway o datagram, es decir, que no tengan valores de retorno»); ice-services_icestorm_icestorm-concepts.md («must have void return type, cannot have out-parameters, and cannot raise user exceptions»).
 Verificación: comprobada
 ---
 P: Un canal de IceStorm se usa para eventos de la interfaz Printer. Por error, se suscribe un objeto que implementa otra interfaz. ¿Qué ocurre al publicar un evento?
@@ -568,11 +568,11 @@ b) El suscriptor ignora el evento y sigue suscrito.
 c) El canal convierte el evento a la interfaz del suscriptor.
 d) El publicador recibe la excepción del suscriptor.
 R: a
-E: La correcta es la a). El canal reenvía la invocación (por ejemplo, write()) a todos sus suscriptores. Si un suscriptor no tiene esa operación, falla, y IceStorm lo saca del canal. Por eso hay que crear canales distintos para cada interfaz.
+E: La correcta es la a). El canal reenvía la invocación (por ejemplo, write()) a todos sus suscriptores. Si un suscriptor no tiene esa operación, falla, y IceStorm lo saca del canal. Por eso hay que crear canales distintos para cada interfaz. Es lo que dice el manual del curso, y se cumple cuando el suscriptor recibe en twoway (el modo de los ejemplos del curso): si se hubiera suscrito con un proxy oneway, IceStorm no se enteraría del fallo y seguiría enviándole eventos (documentación de Ice 3.7, modos de entrega).
 b) Incorrecta. No lo ignora: la invocación falla.
 c) Incorrecta. IceStorm reenvía la invocación tal cual; no traduce entre interfaces.
 d) Incorrecta. Publicador y suscriptor están desacoplados: el publicador no se entera de los fallos de los suscriptores.
-Fuente: ice-manual.pdf, capítulo 4.
+Fuente: ice-manual.pdf, capítulo 4 («elevará una excepción y el canal lo des-suscribirá inmediatamente»); ice-services_icestorm_icestorm-delivery-modes.md (con suscriptor oneway IceStorm no detecta este fallo).
 Verificación: comprobada
 ---
 P: ¿Qué objeto de IceStorm permite listar, crear y destruir canales, y dónde residen los canales?

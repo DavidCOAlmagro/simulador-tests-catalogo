@@ -745,7 +745,12 @@ b) Pidiendo cada fragmento al provider con get_chunk() cuando lo necesita.
 c) El provider le envía los fragmentos por push a través de IceStorm.
 d) Descarga la pista entera del provider antes de empezar a reproducir.
 R: b
-E: Usa una función read_chunk (creada por chunk_reader en el render) que invoca provider.get_chunk(render_id, tamaño) cada vez que GStreamer necesita datos (señal need-data del appsrc). Es un modelo pull. Si get_chunk lanza IOError, read_chunk devuelve None y el reproductor aborta el stream.
+E: La correcta es la b). El render pasa a GstPlayer el método `read_chunk` del render, con `partial(self.read_chunk, self.provider, current.id)`. GstPlayer lo llama en `on_need_data` cada vez que GStreamer necesita datos (señal need-data del appsrc), y `read_chunk` invoca `provider.get_chunk(render_id, tamaño)`. Es un modelo pull: el reproductor pide, el provider responde. Si `read_chunk` devuelve None, el reproductor aborta el stream (ABORTED); si devuelve un fragmento vacío, termina la pista (EXHAUSTED).
+a) Incorrecta. El reproductor no lee ficheros del disco: los datos le llegan siempre del provider mediante `get_chunk()`.
+c) Incorrecta. IceStorm no se usa para transmitir audio: solo sirve para eventos del ejercicio 5 y del 6.
+d) Incorrecta. La pista no se descarga entera antes de reproducirla: los fragmentos se piden uno a uno cuando hacen falta.
+Fuente: spotifice_v0/media_render.py (play(): `self.player.play(partial(self.read_chunk, self.provider, current.id))`) y spotifice_v0/gst_player.py (on_need_data).
+Verificación: comprobada
 ---
 P: ¿Qué hace media_control.py en su main()?
 a) Arranca el provider y el render en dos hilos y espera a que terminen.
