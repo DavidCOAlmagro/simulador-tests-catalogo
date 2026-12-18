@@ -1,4 +1,4 @@
-% Banco de preguntas de la Prueba 2 de laboratorio (Spotifice, ejercicios 3 a 7; no está confirmado si e7 entra).
+% Banco de preguntas de la Prueba 2 de laboratorio (Spotifice, ejercicios 3 a 6; e7 (IceGrid) está en el banco del trabajo teórico).
 % Formato del examen real de Lab P1 (ver EXAMEN_L1_FORMATO.md): fragmentos de código, «qué recibe / qué ocurre»,
 % y trampas de comportamiento de Ice. Las interfaces son las de spotifice_v3.ice a spotifice_v6.ice tal como
 % aparecen en los enunciados de e3 a e7. Las preguntas que dependen solo de la API de Python de Ice (que no está
@@ -785,85 +785,7 @@ Fuente: e6_es.txt, apartado 2.3.
 Verificación: comprobada
 
 % ======================================================================
-% EJERCICIO 7: despliegue y replicación con IceGrid (spotifice-e7.xml)
-% ======================================================================
----
-T: Spotifice - Ej. 7 (IceGrid)
-P: En `spotifice-e7.xml`, las tres réplicas del MediaProvider tienen la misma identidad, `mediaProvider`. ¿Por qué?
-a) Para que el Locator no tenga que resolver nada
-b) Porque IceGrid exige una identidad por nodo
-c) Para ahorrar memoria en cada nodo
-d) Porque el proxy replicado se resuelve a cualquier réplica, y todas deben responder a la misma identidad; si no, las demás darían ObjectNotExistException
-R: d
-E: La correcta es la d). El cliente recibe endpoints de una réplica del grupo, pero usa la identidad del proxy. Si una réplica tuviera otra identidad, respondería ObjectNotExistException a una petición que sí es para ella.
-a) Incorrecta. El Locator sí resuelve el proxy replicado: la identidad común no lo evita.
-c) Incorrecta. La memoria no es el motivo: el problema es que el proxy se resuelve a cualquier réplica.
-b) Incorrecta. IceGrid no exige una identidad por nodo; lo que exige es que la réplica tenga la identidad que se pide.
-Fuente: e7_es.txt, apartado 3 (réplicas intercambiables: identidad).
-Verificación: comprobada
-
----
-T: Spotifice - Ej. 7 (IceGrid)
-P: El grupo del ejercicio 7 usa `<load-balancing type="round-robin" n-replicas="1"/>`. ¿Qué devuelve el Locator a un cliente?
-a) Los endpoints de las tres réplicas
-b) Los endpoints de la réplica que tiene menos carga del nodo
-c) Los endpoints de una réplica: la menos invocada recientemente
-d) Los endpoints de una réplica elegida al azar
-R: c
-E: La correcta es la c). Round-robin elige la réplica menos invocada recientemente, y `n-replicas="1"` hace que la respuesta incluya solo una.
-a) Incorrecta. Con `n-replicas="1"` la respuesta incluye una sola réplica, no las tres.
-b) Incorrecta. La política que mira la carga del nodo es `adaptive`, no round-robin.
-d) Incorrecta. El azar es la política `random`, no round-robin.
-Fuente: e7_es.txt, apartado 1 (las cuatro políticas y el atributo n-replicas).
-Verificación: comprobada
-
----
-T: Spotifice - Ej. 7 (IceGrid)
-P: Durante una reproducción, el render ya ha elegido una réplica. ¿Por qué no puede cambiar de réplica a mitad de una pista sin más?
-a) Porque `open_stream()` crea el flujo en la memoria de la réplica que lo atiende, y `get_chunk()` solo funciona si llega a esa misma réplica
-b) Porque Ice no permite cambiar la identidad de un proxy
-c) Porque IceStorm sincroniza los flujos entre réplicas
-d) Porque el Locator no tiene caché
-R: a
-E: La correcta es la a). El estado de los flujos no se comparte entre réplicas. Si la siguiente petición llega a otra réplica, esa no tiene el flujo abierto y `get_chunk()` falla.
-b) Incorrecta. La identidad no cambia: lo que cambia es la réplica que la atiende.
-c) Incorrecta. IceStorm no participa en los flujos de audio: las réplicas no comparten ese estado.
-d) Incorrecta. La caché del Locator es la que hace que la conexión se reutilice; no es la causa del problema.
-Fuente: e7_es.txt, apartado 3 (estado: el servidor con estado).
-Verificación: comprobada
-
----
-T: Spotifice - Ej. 7 (IceGrid)
-P: En el ejercicio 7, ¿qué proxy de MediaProvider lee el control de su configuración?
-a) `mediaProvider0:tcp -p 10000`
-b) Solo la identidad del objeto bien conocido, `mediaProvider`, que el registry resuelve
-c) `mediaProvider@Spotifice.MediaProviderGroup`
-d) Ninguno: se usa IceStorm para localizar el provider
-R: b
-E: La correcta es la b). El enunciado indica que `Spotifice.MediaProvider.Proxy` contiene solo la identidad del objeto bien conocido replicado. El Locator resuelve esa identidad al grupo y devuelve endpoints de una réplica.
-a) Incorrecta. Ese es el proxy directo de una sola réplica, que no es el que usa el ejercicio 7.
-c) Incorrecta. Esa forma nombra el grupo, pero la configuración del control solo tiene la identidad.
-d) Incorrecta. En el ejercicio 7 el control no usa IceStorm para localizar providers: los localiza con el Locator.
-Fuente: e7_es.txt, apartado 2 (Spotifice.MediaProvider.Proxy).
-Verificación: comprobada
-
----
-T: Spotifice - Ej. 7 (IceGrid)
-P: `bind_media_provider()` recibe un proxy del provider replicado. ¿Qué viaja realmente en esa invocación?
-a) Los endpoints de la réplica que ha elegido el control
-b) Una copia completa del provider
-c) El proxy replicado, sin endpoints fijos, y el render lo resuelve por su cuenta a través del registry
-d) El proxy de la réplica 1 siempre
-R: c
-E: La correcta es la c). El control pasa el proxy replicado, no una réplica concreta. El render lo resuelve la primera vez que lo invoca, a través del registry, y puede acabar en una réplica distinta de la que eligió el control.
-a) Incorrecta. El control no elige una réplica para pasarla al render; pasa el proxy del grupo.
-b) Incorrecta. Un proxy no es una copia del objeto: es una referencia remota.
-d) Incorrecta. La réplica 1 no tiene preferencia: el grupo decide por la política de balanceo.
-Fuente: e7_es.txt, apartado 2 («Lo que viaja en esa invocación es el proxy replicado»).
-Verificación: comprobada
-
-% ======================================================================
-% TEORÍA DE ICE RELACIONADA CON LOS EJERCICIOS 3 A 7
+% TEORÍA DE ICE RELACIONADA CON LOS EJERCICIOS 3 A 6
 % ======================================================================
 ---
 T: Ice - Excepciones e invocación
