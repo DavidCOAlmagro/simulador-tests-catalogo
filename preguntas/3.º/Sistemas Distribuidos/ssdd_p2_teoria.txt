@@ -1,3 +1,12 @@
+% Banco de teoría de SSDD para la Prueba 2 (temas 5 Tiempo y estados globales, 6 Coordinación y acuerdo, 7 Replicación).
+% Reúne los cinco bancos anteriores; la cabecera de cada uno se conserva como comentario.
+
+@titulo: SSDD - Prueba 2 (temas 5 a 7)
+@tiempo: 40
+@penalizacion: 3
+@preguntas: 20
+
+% ##### Origen: ssdd_p2_teoria.txt #####
 % Banco de teoría de Sistemas Distribuidos para la Prueba 2 (segundo parcial).
 % Temas: tiempo y estados globales (relojes físicos y lógicos, cortes, instantáneas),
 % coordinación y acuerdo (exclusión mutua, elección, multidifusión, consenso) y
@@ -8,13 +17,6 @@
 % propios (diagramas en texto) se han calculado a mano y van como «deducida por IA».
 % La comunicación indirecta (RabbitMQ, pub/sub) entró este curso en la Prueba 1 y
 % está en ssdd_p1.txt.
-
-@titulo: SSDD - Prueba 2 (teoría)
-@tiempo: 40
-@penalizacion: 3
-@preguntas: 20
-@reparto: Tiempo=7; Coordinación=7; Replicación=6
-
 % ======================================================================
 % TIEMPO Y ESTADOS GLOBALES
 % ======================================================================
@@ -1056,3 +1058,2219 @@ c) Incorrecta. 2f + 1 hace falta en replicación activa frente a fallos arbitrar
 d) Incorrecta. 3f + 1 es lo que hace falta para el consenso bizantino.
 Fuente: Coulouris, cap. 18.3 (replicación pasiva: f + 1 réplicas para f fallos de parada).
 Verificación: deducida por IA
+
+% ##### Origen: ssdd_p2_teoria_ampliacion.txt #####
+% Ampliación del banco de teoría de Sistemas Distribuidos para la Prueba 2 (segundo parcial).
+% Temas: 5 Tiempo y estados globales, 6 Coordinación y acuerdo, 7 Replicación.
+% Complementa a ssdd_p2_teoria.txt sin repetir sus preguntas: aquí hay (1) preguntas de
+% los exámenes de la Prueba 2 de 14/15 y 15/16 con su solución oficial, y (2) problemas
+% numéricos y escenarios calculados a mano (relojes de Lamport y vectoriales, Cristian,
+% Berkeley, NTP, cortes, Chandy-Lamport, Ricart-Agrawala, anillo, Bully, Paxos, Raft,
+% quórums, modelos de consistencia). Las cuentas se han repasado con un script de Python.
+% Las preguntas que no vienen de un solucionario van como «deducida por IA» y citan
+% a Coulouris, Dollimore y Kindberg, «Distributed Systems: Concepts and Design».
+% ======================================================================
+% TIEMPO Y ESTADOS GLOBALES
+% ======================================================================
+---
+T: Tiempo y estados globales
+P: Un cliente implementa el algoritmo de Cristian y tiene configurados 3 servidores de tiempo. Hace una petición a cada uno en el mismo instante y obtiene tres respuestas. ¿Qué tiempo utiliza para sincronizarse?
+a) La media de las tres respuestas, para minimizar el error.
+b) La respuesta de un único servidor: la que minimiza el error (la de menor tiempo de ida y vuelta).
+c) La última respuesta recibida, por ser la más actual.
+R: b
+E: La correcta es la b). En el algoritmo de Cristian el cliente pregunta la hora a un servidor y estima la hora actual como la que dice el servidor más la mitad del tiempo de ida y vuelta (RTT). El error de esa estimación crece con el RTT: cuanto más rápida fue la consulta, más fiable es el resultado. Por eso, si hay varias respuestas, se queda con la de menor RTT y no mezcla las demás.
+a) Incorrecta. Hacer la media mezclaría estimaciones buenas con otras peores (de consultas más lentas), y empeoraría la mejor. No es lo que hace el algoritmo.
+c) Incorrecta. Que una respuesta llegue la última no la hace más precisa: lo que importa es lo que tardó en ir y volver, no el orden de llegada.
+Fuente: Examen SSDD 14/15, Prueba 2, pregunta 8 (solución oficial).
+Verificación: comprobada
+---
+P: ¿Qué relación existe entre el reloj físico y el reloj lógico dentro de un mismo computador?
+a) El reloj lógico tiene aproximadamente la mitad de deriva que el físico.
+b) El reloj lógico es mucho más preciso, porque puede interpolar valores entre dos ticks del reloj físico.
+c) Al reloj lógico se le aplica una restricción sobre el valor máximo de sesgo.
+d) No existe ninguna relación entre ambos relojes.
+R: d
+E: La correcta es la d). Un reloj lógico (como el de Lamport) es solo un contador que aumenta con los eventos y con los mensajes recibidos. No mide segundos ni se apoya en el oscilador de cuarzo del reloj físico: se puede implementar sin mirar el reloj físico para nada. Sirve para ordenar eventos, no para saber qué hora es.
+a) Incorrecta. La deriva es una propiedad de los relojes físicos (cuánto se adelantan o atrasan). Un contador lógico no tiene deriva.
+b) Incorrecta. El reloj lógico no tiene resolución en tiempo real: no interpola nada entre ticks. Solo cuenta eventos.
+c) Incorrecta. El sesgo (skew) es la diferencia entre dos relojes físicos. No se aplica al reloj lógico.
+Fuente: Examen SSDD 15/16, Prueba 2, pregunta 9 (solución oficial).
+Verificación: comprobada
+---
+P: Un conjunto de computadores se ha sincronizado con el algoritmo de Berkeley. Pocos segundos después se ve que el reloj de uno de ellos se está adelantando. ¿Cuál es la causa más probable?
+a) Hay un proceso en ese computador que ha enviado o recibido muchos eventos.
+b) Su oscilador de cuarzo tiene un defecto y trabaja a una frecuencia mayor de lo normal.
+c) Ese computador se comunica con el servidor por una línea de alta latencia.
+d) Probablemente es un efecto aleatorio.
+R: b
+E: La correcta es la b). Un reloj físico se adelanta si su oscilador de cuarzo va más rápido de lo normal: es la deriva (drift). La sincronización solo pone el reloj en hora en un momento dado; después el reloj vuelve a separarse según su deriva, por eso hay que repetirla de vez en cuando.
+a) Incorrecta. El número de eventos o mensajes que maneja un proceso no cambia la velocidad del reloj físico. Eso afectaría, en todo caso, a un reloj lógico.
+c) Incorrecta. La latencia de la línea afecta a la precisión de la sincronización (el error al ajustar), pero no hace que el reloj se adelante después de ajustado.
+d) Incorrecta. Un adelanto sistemático no es aleatorio: es la deriva del cristal.
+Fuente: Examen SSDD 15/16, Prueba 2, pregunta 10 (solución oficial).
+Verificación: comprobada
+---
+P: Completa la frase sobre los cortes consistentes: «Dado un conjunto de parejas de eventos causa-efecto…»
+a) Si el corte incluye la causa, debe incluir también la consecuencia.
+b) El corte debe incluir obligatoriamente todas las causas, pero ninguna de las consecuencias.
+c) Si el corte incluye la consecuencia, debe incluir también la causa.
+d) Si la consecuencia precede a un tercer evento, debe incluirlo también si es un mensaje saliente.
+R: c
+E: La correcta es la c). Un corte es una «foto» de qué eventos de cada proceso han ocurrido ya. Es consistente si no hay efectos sin causa: por ejemplo, si el corte contiene la recepción de un mensaje, también tiene que contener su envío. Lo contrario sí se permite: puede estar el envío sin la recepción (el mensaje está en tránsito).
+a) Incorrecta. Está al revés: incluir la causa no obliga a incluir la consecuencia. Un mensaje enviado y todavía no recibido es un estado perfectamente posible.
+b) Incorrecta. Un corte puede incluir causas y también consecuencias, siempre que cada consecuencia lleve su causa.
+d) Incorrecta. Esa condición no forma parte de la definición de corte consistente; la definición solo habla de causas y consecuencias.
+Fuente: Examen SSDD 15/16, Prueba 2, pregunta 11 (solución oficial).
+Verificación: comprobada
+---
+P: Sobre los relojes vectoriales en un grupo de N procesos, ¿cuál de estas afirmaciones es correcta?
+a) Cada vector incluye el identificador del propio proceso como n-ésimo componente.
+b) El reloj tiene un componente por cada proceso del grupo.
+c) Al recibir un mensaje de otro proceso se actualizan todos los valores del vector local sumándoles 1.
+d) Un reloj vectorial tiene un único número, igual que el de Lamport, pero más grande.
+R: b
+E: La correcta es la b). El reloj vectorial de cada proceso es un vector de N números: el componente i cuenta cuántos eventos conoce el proceso que han ocurrido en el proceso i. Por eso crece con el tamaño del grupo (es su principal inconveniente) y por eso permite saber si dos eventos son concurrentes.
+a) Incorrecta. El vector no guarda el identificador del proceso, sino contadores; el proceso solo usa su identificador para saber qué posición es la suya.
+c) Incorrecta. Al recibir se toma el máximo componente a componente entre el vector local y el del mensaje, y luego se incrementa solo la posición propia. No se suma 1 a todos.
+d) Incorrecta. Con un único número (Lamport) no se puede distinguir si dos eventos son concurrentes; esa es justo la razón de usar un vector.
+Fuente: Examen SSDD 15/16, Prueba 2, pregunta 12 (solución oficial).
+Verificación: comprobada
+---
+P: Con Cristian, un cliente envía la petición cuando su reloj marca 10:00:00,000 y recibe la respuesta cuando marca 10:00:00,120. El servidor contestó que su hora era 10:00:05,000. Suponiendo que ida y vuelta tardan lo mismo, ¿qué hora pone el cliente en su reloj?
+a) 10:00:05,000
+b) 10:00:05,060
+c) 10:00:05,120
+d) 10:00:05,240
+R: b
+E: La correcta es la b). El tiempo de ida y vuelta (RTT) es 120 − 0 = 120 ms. Si ida y vuelta duran lo mismo, la respuesta tardó 60 ms en llegar. Cuando el cliente la recibe, la hora real es la que dijo el servidor más ese tiempo: 5,000 + 0,060 = 10:00:05,060.
+a) Incorrecta. Es la hora que dijo el servidor, pero ya está «vieja»: han pasado 60 ms desde que la dijo hasta que llegó.
+c) Incorrecta. Sumaría el RTT completo (120 ms). El mensaje solo viajó la mitad del RTT desde el servidor hasta el cliente.
+d) Incorrecta. Sumaría dos veces el RTT; no tiene sentido en este algoritmo.
+Fuente: Tema 5 (Tiempo y estados globales), diapositivas 18-19 (algoritmo de Cristian, hora = T_S + RTT/2). Cálculo propio.
+Verificación: comprobada
+---
+P: En el mismo escenario de Cristian (RTT = 120 ms), se sabe que el tiempo mínimo de un mensaje de ida (o de vuelta) es de 20 ms. ¿Cuál es la precisión de la estimación, es decir, el error máximo?
+a) ±120 ms
+b) ±60 ms
+c) ±40 ms
+d) ±20 ms
+R: c
+E: La correcta es la c). La fórmula de Cristian es ±(RTT/2 − mín), donde mín es el tiempo mínimo de un mensaje. Aquí RTT/2 = 60 y mín = 20, así que el error máximo es ±(60 − 20) = ±40 ms. Razón: el mensaje de respuesta tardó, como mínimo, 20 ms y, como máximo, 120 − 20 = 100 ms; la estimación usa 60, que se equivoca como mucho en 40 ms hacia cada lado.
+a) Incorrecta. Es el RTT entero; el error nunca es tan grande si se conoce el mínimo.
+b) Incorrecta. Es RTT/2, el error que se tendría si el mínimo fuese 0. Aquí sí conocemos un mínimo de 20 ms y se descuenta.
+d) Incorrecta. Es el propio valor mínimo, no el error. El error es RTT/2 menos ese mínimo.
+Fuente: Coulouris, cap. 14.3 (precisión del algoritmo de Cristian: ±(RTT/2 − mín)). Cálculo propio. Las diapositivas 18-19 dan la estimación T_S + RTT/2, pero no el error máximo.
+Verificación: deducida por IA
+---
+P: Berkeley con 3 nodos. El maestro (nodo 1) marca las 3:00, el nodo 2 marca las 3:25 y el nodo 3 las 2:50. ¿Qué correcciones (en minutos) deben aplicar los nodos 1, 2 y 3, respectivamente?
+a) +5, −20, +15
+b) 0, −25, +10
+c) +25, 0, +35
+d) +5, +20, −15
+R: a
+E: La correcta es la a). El maestro calcula la media de los tres relojes. Tomando como referencia 3:00: diferencias 0, +25 y −10; media = (0 + 25 − 10) / 3 = +5, o sea, hora media 3:05. Cada nodo recibe lo que le falta para llegar a 3:05: nodo 1: 3:05 − 3:00 = +5; nodo 2: 3:05 − 3:25 = −20; nodo 3: 3:05 − 2:50 = +15.
+b) Incorrecta. Toma como referencia la hora del maestro (3:00), pero Berkeley no sincroniza con el maestro, sino con la media de todos (incluido el maestro).
+c) Incorrecta. Mezcla las diferencias con respecto al nodo más atrasado (2:50) y no con la hora media.
+d) Incorrecta. Tiene el signo cambiado en los nodos 2 y 3: el nodo 2 va adelantado y hay que retrasarlo (−20), el 3 va atrasado y hay que adelantarlo (+15).
+Fuente: Tema 5 (Tiempo y estados globales), diapositivas 21-22 (algoritmo de Berkeley; el ejemplo 3:00, 3:25, 2:50 da +5, −20, +15).
+Verificación: comprobada
+---
+P: Berkeley con 4 nodos y tolerancia de 5 minutos. El maestro marca las 10:00 y los otros marcan 10:02, 09:58 y 11:30. El maestro descarta las lecturas que se separan más de 5 minutos de las demás. ¿Qué hora media calcula?
+a) 10:00
+b) 10:22
+c) 10:07
+d) 10:30
+R: a
+E: La correcta es la a). El reloj de 11:30 se aleja más de 5 minutos de los demás (probablemente está averiado) y se descarta. Con los otros tres: diferencias respecto a 10:00 de 0, +2 y −2; media = 0, o sea, la hora media es 10:00. Después el maestro envía a cada nodo el ajuste que necesita (incluido el nodo de 11:30, que recibe −90 para volver a 10:00).
+b) Incorrecta. Es la media de los cuatro relojes (0 + 2 − 2 + 90 = 90 minutos entre 4 = 22,5 min, es decir, unas 10:22). No se descarta el valor erróneo, y por eso sale un resultado contaminado.
+c) Incorrecta. No corresponde a ninguna media razonable de estos datos.
+d) Incorrecta. Quedaría a medio camino de la hora del reloj averiado (11:30), que justamente se descarta; no es la media de ningún grupo de relojes de este problema.
+Fuente: Coulouris, cap. 14.3 (Berkeley: se ignoran los relojes con lecturas anómalas). Cálculo propio. Las diapositivas 21-22 describen Berkeley (media de los desfases) pero no descartar lecturas anómalas.
+Verificación: deducida por IA
+---
+P: En NTP, un cliente envía una petición y anota t1 = 100 ms (cuando la envía). El servidor la recibe en t2 = 160 ms y contesta en t3 = 162 ms (ambos tiempos medidos con el reloj del servidor). El cliente recibe la respuesta en t4 = 130 ms (reloj del cliente). ¿Cuál es el desfase (offset) estimado del reloj del servidor respecto al cliente, θ = ((t2 − t1) + (t3 − t4)) / 2?
+a) 28 ms
+b) 32 ms
+c) 46 ms
+d) 92 ms
+R: c
+E: La correcta es la c). θ = ((160 − 100) + (162 − 130)) / 2 = (60 + 32) / 2 = 46 ms. Significa que el reloj del servidor va 46 ms por delante del cliente. Comprobación: el viaje de ida dura unos 14 ms, así que cuando el servidor recibe la petición, el reloj del cliente marcaría 114 y el del servidor 160: diferencia 46.
+a) Incorrecta. 28 ms es el retardo de red (delay), no el desfase. Se calcula como (t4 − t1) − (t3 − t2) = 30 − 2.
+b) Incorrecta. Es solo el segundo sumando (t3 − t4); falta sumar el primero y dividir entre dos.
+d) Incorrecta. Es la suma sin dividir entre 2: el desfase es la media de las dos diferencias.
+Fuente: Coulouris, cap. 14.3 (NTP: desfase y retardo de un par de mensajes). Cálculo propio. La diapositiva 20 solo dice que NTP aplica Cristian; las fórmulas de desfase y retardo no están en las diapositivas.
+Verificación: deducida por IA
+---
+P: Con los mismos datos de NTP (t1 = 100, t2 = 160, t3 = 162, t4 = 130, en ms), ¿cuál es el retardo (delay) de ida y vuelta de la red, δ = (t4 − t1) − (t3 − t2)?
+a) 28 ms
+b) 30 ms
+c) 14 ms
+d) 2 ms
+R: a
+E: La correcta es la a). Desde que el cliente envía hasta que recibe pasan t4 − t1 = 30 ms. De ellos, el servidor estuvo t3 − t2 = 2 ms procesando, así que la red solo ha consumido 30 − 2 = 28 ms entre la ida y la vuelta (14 ms cada trayecto, si son simétricos).
+b) Incorrecta. 30 ms es el tiempo total medido por el cliente, que incluye los 2 ms de proceso del servidor.
+c) Incorrecta. 14 ms es el retardo de un solo trayecto (la mitad del delay), no el de ida y vuelta.
+d) Incorrecta. 2 ms es lo que tarda el servidor en contestar, no la red.
+Fuente: Coulouris, cap. 14.3 (NTP). Cálculo propio. La diapositiva 20 solo dice que NTP aplica Cristian; las fórmulas de desfase y retardo no están en las diapositivas.
+Verificación: deducida por IA
+---
+P: Dos relojes tienen una deriva máxima de 10⁻⁵ s/s respecto al tiempo real (cada uno puede ir un poco rápido o lento). Se quiere que el sesgo entre ambos no pase de 10 ms. Como mucho, ¿cada cuánto hay que sincronizarlos?
+a) Cada 1000 s
+b) Cada 500 s
+c) Cada 100 s
+d) Cada 5000 s
+R: b
+E: La correcta es la b). En el peor caso, un reloj se adelanta a razón de ρ y el otro se atrasa a razón de ρ, así que se separan a 2ρ por segundo. Para que el sesgo no pase de δ hay que sincronizar como mucho cada δ / (2ρ) = 0,010 / (2 · 10⁻⁵) = 500 s.
+a) Incorrecta. Es δ / ρ = 1000 s: se olvida de que los dos relojes pueden derivar en sentidos opuestos, lo que duplica la velocidad de separación.
+c) Incorrecta. Sincronizaría más veces de las necesarias; la cota pedida es la más larga permitida, 500 s.
+d) Incorrecta. Se pasaría muy por encima del límite: tras 5000 s el sesgo llegaría a unos 100 ms.
+Fuente: Coulouris, cap. 14.3 (intervalo de sincronización δ/2ρ). Cálculo propio. Las diapositivas 16-17 dan la cota de deriva ρ, pero no la fórmula del intervalo de sincronización.
+Verificación: deducida por IA
+---
+P: Un reloj de cuarzo tiene una deriva constante de 2 · 10⁻⁶ s/s (se adelanta 2 microsegundos cada segundo). Si no se sincroniza nunca, ¿cuánto se habrá adelantado tras un día (86 400 s)?
+a) Unos 17,3 ms
+b) Unos 172,8 ms
+c) Unos 1,73 s
+d) Unos 2 s
+R: b
+E: La correcta es la b). El error acumulado es la deriva por el tiempo transcurrido: 2 · 10⁻⁶ s/s × 86 400 s = 0,1728 s = 172,8 ms.
+a) Incorrecta. Se queda un factor 10 por debajo; saldría si la deriva fuese 2 · 10⁻⁷.
+c) Incorrecta. Se pasa un factor 10; saldría con una deriva de 2 · 10⁻⁵.
+d) Incorrecta. Es 2 microsegundos tomados como segundos: una confusión de unidades, que da una cifra imposible.
+Fuente: Tema 5 (Tiempo y estados globales), diapositivas 11 y 16 (deriva de los relojes de cuarzo, ~10⁻⁶ s/s). Cálculo propio.
+Verificación: comprobada
+---
+P: Tres procesos ejecutan estos eventos (todos los relojes de Lamport empiezan en 0; las flechas son mensajes):
+```
+P1:  a: local     b: envía m1 a P2     c: local
+P2:  d: local     e: recibe m1         f: envía m2 a P3
+P3:  g: recibe m2 h: local
+```
+¿Cuánto vale el reloj de Lamport del evento h?
+a) 4
+b) 5
+c) 6
+d) 7
+R: c
+E: La correcta es la c). Reglas: en un evento local o de envío se suma 1; al recibir, se toma el máximo entre el reloj local y el del mensaje y se suma 1. P1: a = 1, b = 2 (m1 viaja con 2), c = 3. P2: d = 1; e recibe m1: máx(1, 2) + 1 = 3; f = 4 (m2 viaja con 4). P3: g recibe m2: máx(0, 4) + 1 = 5; h = 6.
+a) Incorrecta. Sería el valor de f; no tiene en cuenta que g y h vienen después de f en la cadena causal.
+b) Incorrecta. Es el valor de g, el evento anterior a h. Falta sumar 1 por el evento local h.
+d) Incorrecta. Ningún evento llega a 7: la cadena causal más larga hasta h es a → b → e → f → g → h, que tiene 6 eventos. Este valor cuenta uno de más.
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 26 (regla del reloj de Lamport). Escenario propio.
+Verificación: comprobada
+---
+P: En el mismo escenario (a, b, c en P1; d, e, f en P2; g, h en P3; m1 de b a e y m2 de f a g) los relojes de Lamport valen L(c) = 3 y L(f) = 4. ¿Qué se puede afirmar?
+a) c sucedió antes que f en sentido causal (c → f), porque 3 < 4.
+b) Con solo los relojes de Lamport no se puede afirmar que c → f; mirando el diagrama, c y f son concurrentes.
+c) f sucedió antes que c (f → c), porque está más a la derecha en el diagrama.
+d) c y f son el mismo evento porque sus valores son consecutivos.
+R: b
+E: La correcta es la b). El reloj de Lamport cumple «si a → b entonces L(a) < L(b)», pero no al revés: L(a) < L(b) no demuestra que a → b. Aquí c está en P1 y f en P2, y no hay ningún camino de mensajes de c a f (P1 solo envía m1 con b, antes de c). Son concurrentes: con relojes vectoriales se vería (3,0,0) frente a (2,3,0).
+a) Incorrecta. Es el error típico: el contrario de la propiedad de Lamport no es cierto. Un valor menor no implica causalidad.
+c) Incorrecta. La posición en el dibujo no define el orden causal; solo cuentan los eventos del mismo proceso y los mensajes.
+d) Incorrecta. Son eventos distintos (de procesos distintos); tener valores consecutivos no significa nada.
+Fuente: Tema 5 (Tiempo y estados globales), diapositivas 27 y 31 (L(e) < L(e') no implica e → e'). Escenario propio.
+Verificación: comprobada
+---
+P: En el mismo escenario con relojes vectoriales (orden de componentes: P1, P2, P3), ¿cuál es el vector del evento e (P2 recibe m1)? Recuerda que b = (2,0,0) y d = (0,1,0).
+a) (2,1,0)
+b) (2,2,0)
+c) (1,2,0)
+d) (3,2,0)
+R: b
+E: La correcta es la b). Al recibir, se hace el máximo componente a componente entre el vector local, d = (0,1,0), y el del mensaje, b = (2,0,0): da (2,1,0). Después se incrementa la posición propia (la de P2): (2,2,0).
+a) Incorrecta. Es el máximo, pero falta sumar 1 en la posición de P2 por el propio evento de recepción.
+c) Incorrecta. Usa el vector de a (1,0,0) en lugar del de b (2,0,0): el mensaje m1 lo envía b, no a.
+d) Incorrecta. Usa el vector de c (3,0,0), que es posterior al envío de m1 y por tanto no viaja en el mensaje.
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 32 (regla de los relojes vectoriales). Escenario propio.
+Verificación: comprobada
+---
+P: Con el mismo escenario (vectores: a=(1,0,0), b=(2,0,0), c=(3,0,0), d=(0,1,0), e=(2,2,0), f=(2,3,0), g=(2,3,1), h=(2,3,2)), ¿cuál de estas afirmaciones es cierta?
+a) a → d
+b) c → g
+c) b → g
+d) h → g
+R: c
+E: La correcta es la c). V(b) = (2,0,0) es menor o igual que V(g) = (2,3,1) componente a componente y distinto, así que b → g. Se ve también en el diagrama: b envía m1, e lo recibe, f va después de e en P2 y envía m2, que recibe g.
+a) Incorrecta. a = (1,0,0) y d = (0,1,0): cada uno tiene una componente mayor que el otro, así que son concurrentes.
+b) Incorrecta. c = (3,0,0) y g = (2,3,1): c tiene más en P1 y g más en P2 y P3. Son concurrentes: c ocurre después de enviar m1 y nunca influye en nadie.
+d) Incorrecta. h = (2,3,2) es posterior a g = (2,3,1) en P3 (g → h), no al revés.
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 35 (comparación de relojes vectoriales). Escenario propio.
+Verificación: comprobada
+---
+P: Dos eventos tienen relojes vectoriales V(x) = (2,3,1) y V(y) = (2,2,4). ¿Qué relación hay entre ellos?
+a) x → y (x sucede antes que y).
+b) y → x (y sucede antes que x).
+c) Son concurrentes.
+d) Son el mismo evento.
+R: c
+E: La correcta es la c). Para que x → y haría falta que todos los componentes de V(x) fueran ≤ los de V(y) y alguno menor. Aquí la segunda componente de x (3) es mayor que la de y (2), pero la tercera de x (1) es menor que la de y (4). Ninguno es menor o igual que el otro en todas las posiciones, así que son concurrentes.
+a) Incorrecta. Falla en la segunda componente: 3 > 2, así que x no puede haber ocurrido antes que y.
+b) Incorrecta. Falla en la tercera componente: 4 > 1, así que y tampoco precede a x.
+d) Incorrecta. Si fueran el mismo evento tendrían vectores iguales.
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 35 (comparación de relojes vectoriales: concurrentes si ninguno es ≤ al otro). Cálculo propio.
+Verificación: comprobada
+---
+P: El proceso P2 tiene el reloj vectorial (3,5,1) y recibe un mensaje que lleva el vector (4,2,2). ¿Cuál es su reloj vectorial tras la recepción? (orden de componentes: P1, P2, P3)
+a) (4,5,2)
+b) (3,6,1)
+c) (4,6,2)
+d) (7,7,3)
+R: c
+E: La correcta es la c). Primero se hace el máximo componente a componente: máx(3,4) = 4, máx(5,2) = 5, máx(1,2) = 2, es decir (4,5,2). Después, por el evento de recepción, se suma 1 a la posición propia (la de P2): (4,6,2).
+a) Incorrecta. Es el máximo, pero falta incrementar la posición de P2 por el evento de recepción.
+b) Incorrecta. Solo incrementa la posición propia, sin mezclar lo que sabe el emisor.
+d) Incorrecta. Suma los vectores en lugar de tomar el máximo; así el reloj crecería de forma exagerada y perdería su significado.
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 32 (regla de recepción: máximo componente a componente y +1 en la propia). Cálculo propio.
+Verificación: comprobada
+---
+P: Para construir un orden total con relojes de Lamport se desempata por el identificador del proceso. Hay dos eventos: x con reloj 5 en el proceso P2, e y con reloj 5 en el proceso P1. ¿Cuál va primero en el orden total?
+a) x, porque P2 llegó después.
+b) y, porque con el mismo valor de reloj gana el identificador menor (P1).
+c) Son iguales y no se pueden ordenar.
+d) Se ordenan al azar en cada ejecución.
+R: b
+E: La correcta es la b). El orden total se define comparando primero el reloj de Lamport y, si coinciden, el identificador del proceso: (5, P1) va antes que (5, P2). Así todos los procesos ordenan de la misma manera cualquier pareja de eventos, aunque sean concurrentes.
+a) Incorrecta. No importa «quién llegó después»: el criterio es el identificador (menor primero), no el orden de llegada.
+c) Incorrecta. Precisamente el desempate sirve para que dos eventos con el mismo reloj queden ordenados.
+d) Incorrecta. Un orden total debe ser el mismo en todos los procesos y en todas las ejecuciones; nada se deja al azar.
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 29 (relojes lógicos totalmente ordenados: (T, i) con desempate por identificador). Cálculo propio.
+Verificación: comprobada
+---
+P: Dos procesos: P1 ejecuta a1, a2 (envía m a P2) y a3; P2 ejecuta b1, b2 (recibe m) y b3. Un corte indica cuántos eventos de cada proceso incluye (de 0 a 3 en cada uno). ¿Cuántos cortes consistentes hay?
+a) 16
+b) 12
+c) 10
+d) 8
+R: b
+E: La correcta es la b). En total hay 4 × 4 = 16 cortes posibles (de 0 a 3 eventos por proceso). Son inconsistentes los que incluyen b2 (la recepción de m) sin incluir a2 (su envío): P2 con 2 o 3 eventos y P1 con 0 o 1 evento, 2 × 2 = 4 cortes. Quedan 16 − 4 = 12 consistentes.
+a) Incorrecta. Son todos los cortes posibles, incluyendo los 4 en los que aparece la recepción de m sin su envío.
+c) Incorrecta. Resta de más: solo hay 4 cortes inconsistentes, no 6.
+d) Incorrecta. Resta la mitad de los cortes, pero solo 4 de 16 son inconsistentes.
+Fuente: Tema 5 (Tiempo y estados globales), diapositivas 37-38 (corte consistente: si incluye un evento, incluye todo lo que ocurrió antes). Cálculo propio.
+Verificación: comprobada
+---
+P: Dos procesos independientes (no se envían ningún mensaje) ejecutan 3 eventos cada uno. ¿Cuántos estados globales distintos puede haber en la retícula de estados (contando el estado inicial y el final)?
+a) 9
+b) 16
+c) 6
+d) 20
+R: b
+E: La correcta es la b). Un estado global es una pareja (eventos ya ejecutados por P1, eventos ya ejecutados por P2), con cada valor entre 0 y 3. Como no hay mensajes, todas las parejas son consistentes: 4 × 4 = 16 estados.
+a) Incorrecta. 3 × 3 = 9 no cuenta el estado «0 eventos» de cada proceso; hay 4 posibilidades (0, 1, 2 o 3) por proceso.
+c) Incorrecta. 6 = 3 + 3 es el total de eventos, no el de estados globales.
+d) Incorrecta. No hay forma de llegar a 20 con dos procesos de 3 eventos sin mensajes; los estados forman una cuadrícula 4 × 4.
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 50 (retícula de estados globales consistentes). Cálculo propio.
+Verificación: comprobada
+---
+P: Dos procesos P1 y P2 se pasan dinero. Al principio P1 tiene 500 y P2 tiene 300. P2 envía 30 a P1 (le quedan 270). A continuación P1 inicia un snapshot de Chandy-Lamport: anota su estado (500) y envía un marcador por el canal hacia P2. P2 recibe el marcador (primera vez), anota su estado y envía un marcador por el canal hacia P1, detrás del mensaje de 30. ¿Qué anota el snapshot para el canal de P2 a P1 y cuánto suma en total?
+a) El canal vacío; total 770.
+b) El canal con el mensaje de 30; total 800.
+c) El canal con el mensaje de 30; total 830.
+d) El canal vacío; total 800.
+R: b
+E: La correcta es la b). P1 ya había anotado su estado (500) cuando le llega el mensaje de 30 por el canal de P2, y todavía no ha llegado el marcador por ese canal. Según el algoritmo, todo lo que llega por un canal después de anotar el estado propio y antes del marcador de ese canal es parte del estado del canal. Por eso el canal guarda {30}. El total es 500 (P1) + 270 (P2) + 30 (canal) = 800, el dinero que había al principio: el snapshot es consistente.
+a) Incorrecta. Un canal vacío haría que los 30 desaparecieran del recuento: P2 ya los había descontado y P1 todavía no los había anotado, y el total sería 770.
+c) Incorrecta. El canal sí lleva {30}, pero el total sería 830: el dinero se contaría dos veces; la suma correcta es 500 + 270 + 30 = 800.
+d) Incorrecta. Es una combinación imposible: con el canal vacío la suma sería 500 + 270 = 770, no 800. Para que el total sea 800 hacen falta los 30 que iban por el canal.
+Fuente: Tema 5 (Tiempo y estados globales), diapositivas 39-41 y 44-46 (algoritmo de Chandy y Lamport; el ejemplo de la diapositiva 46 es del mismo tipo). Escenario propio.
+Verificación: comprobada
+---
+P: En un sistema de 5 procesos conectados todos con todos con canales unidireccionales, se ejecuta el algoritmo de Chandy-Lamport y todos los procesos terminan anotando su estado. ¿Cuántos mensajes marcador se envían en total?
+a) 5
+b) 10
+c) 20
+d) 25
+R: c
+E: La correcta es la c). Cada proceso, al anotar su estado, envía un marcador por cada uno de sus canales de salida (uno hacia cada otro proceso): 4 marcadores por proceso. En total, 5 × 4 = 20 marcadores, uno por canal. Es el mismo número que de canales: N(N − 1).
+a) Incorrecta. Sería un marcador por proceso; pero cada uno tiene que enviar uno por cada canal de salida.
+b) Incorrecta. Es N(N − 1)/2, que contaría cada pareja de procesos una sola vez; pero cada pareja tiene dos canales (uno en cada sentido).
+d) Incorrecta. N² incluiría un canal de cada proceso consigo mismo, que no existe.
+Fuente: Tema 5 (Tiempo y estados globales), diapositivas 39-40 (cada proceso envía un marcador por cada canal de salida; con N procesos y canales entre todos, N·(N−1)). Cálculo propio.
+Verificación: comprobada
+---
+P: ¿Por qué el algoritmo de Chandy-Lamport necesita canales FIFO (los mensajes llegan en el orden en que se enviaron)?
+a) Para que el marcador separe sin dudas los mensajes enviados antes de anotar el estado de los enviados después.
+b) Para que los mensajes no se pierdan nunca.
+c) Para que todos los procesos anoten su estado exactamente a la vez.
+d) Para que no haga falta ningún marcador.
+R: a
+E: La correcta es la a). El marcador se envía por el canal justo después de anotar el estado. Si el canal es FIFO, todo lo que llega antes del marcador fue enviado antes de que el emisor anotara su estado, y lo que llega después fue enviado después. Eso permite decidir qué mensajes pertenecen al estado del canal. Sin FIFO, un mensaje podría adelantar al marcador y el snapshot sería incorrecto.
+b) Incorrecta. FIFO habla del orden, no de la fiabilidad; el algoritmo supone además que los canales no pierden mensajes, pero es otra condición.
+c) Incorrecta. Los procesos anotan su estado en momentos distintos, cuando les llega el primer marcador; no hace falta (ni se puede) sincronizarlos.
+d) Incorrecta. Los marcadores son la base del algoritmo; FIFO es lo que les da sentido.
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 39 (canales FIFO y marcadores en el algoritmo de Chandy y Lamport).
+Verificación: comprobada
+---
+P: Dos procesos independientes ejecutan un evento cada uno (P1: x; P2: y), así que la retícula tiene los estados S00, S10 (solo x ejecutado), S01 (solo y ejecutado) y S11. El predicado φ solo es cierto en S10. ¿Qué valen «posiblemente(φ)» y «definitivamente(φ)»?
+a) (falso, falso)
+b) (falso, verdadero)
+c) (verdadero, falso)
+d) (verdadero, verdadero)
+R: c
+E: La correcta es la c). «Posiblemente(φ)» es cierto si existe alguna ejecución consistente que pase por un estado donde φ se cumple: la ejecución S00 → S10 → S11 pasa por S10, así que es cierto. «Definitivamente(φ)» exige que todas las ejecuciones pasen por un estado con φ: la ejecución S00 → S01 → S11 evita S10, así que es falso.
+a) Incorrecta. Existe un camino que pasa por S10, luego «posiblemente» sí es cierto.
+b) Incorrecta. Si «definitivamente» fuera cierto, «posiblemente» también lo sería (si todas las ejecuciones lo cumplen, alguna lo cumple). Es una combinación imposible.
+d) Incorrecta. «Definitivamente» no se cumple, porque hay una ejecución que evita S10 pasando por S01.
+Fuente: Tema 5 (Tiempo y estados globales), diapositivas 50-52 (retícula y algoritmo de Marzullo y Neiger: posiblemente / definitivamente).
+Verificación: comprobada
+
+% ======================================================================
+% COORDINACIÓN Y ACUERDO
+% ======================================================================
+---
+T: Coordinación y acuerdo
+P: Un UAV (dron) tiene cuatro rotores, cada uno controlado por un proceso (P2 a P5) que corre en su placa. El proceso P1, en la placa central, calcula la potencia y todos los rotores deben ponerse exactamente en el valor que calcule P1; si no, el dron se vuelve inestable. Las placas se comunican por WiFi. ¿Qué problema de coordinación es este?
+a) Consenso.
+b) Generales bizantinos.
+c) Consistencia.
+R: b
+E: La correcta es la b). El problema de los generales bizantinos es: un comandante (P1) manda un valor a los demás (los rotores) y todos deben acabar actuando con el mismo valor, aunque haya fallos. En el dron, P1 hace de comandante y todos los rotores deben aplicar exactamente la potencia que P1 ordena.
+a) Incorrecta. En el consenso todos los procesos proponen un valor y tienen que ponerse de acuerdo en uno. Aquí solo P1 decide el valor y los demás lo siguen.
+c) Incorrecta. La consistencia es una propiedad de los datos replicados; el enunciado no habla de réplicas, sino de que todos ejecuten la orden del comandante.
+Fuente: Examen SSDD 15/16, Prueba 2, pregunta 3 (solución oficial).
+Verificación: comprobada
+---
+P: En un sistema con 4 procesos y un recurso compartido R, en el instante 0 nadie quiere R y en el instante 1 el proceso P1 pide acceso. Sin fallos y contando mensajes, ¿cuál de estos algoritmos de exclusión mutua es el mejor, según el examen?
+a) Servidor central.
+b) Anillo de testigo (P2→P3→P4→P1→P2, con el testigo en P3).
+c) Ricart y Agrawala (el hardware soporta multicast).
+R: a
+E: La correcta es la a). Con servidor central, P1 manda una petición, el servidor responde con el permiso y al salir P1 manda un aviso de liberación: 3 mensajes, sin importar cuántos procesos haya. Es el que menos mensajes necesita.
+b) Incorrecta. En el anillo el testigo circula todo el rato aunque nadie lo pida (consume mensajes sin necesidad), y P1 tendría que esperar a que le llegue (P3→P4→P1).
+c) Incorrecta. Aunque haya multicast, hay que enviar la petición a todos y esperar la respuesta de los N − 1 demás procesos: 1 multicast + 3 respuestas, más que con el servidor, y siempre dependiendo de todos.
+Fuente: Examen SSDD 15/16, Prueba 2, pregunta 4 (solución oficial). Explicación del recuento: Coulouris, cap. 15.2.
+Verificación: comprobada
+---
+P: La utilización eficiente del ancho de banda en multidifusión (multicast) es máxima cuando está soportada por el hardware.
+a) Verdadero.
+b) Falso.
+c) No hay ninguna relación entre el soporte hardware y la eficiencia del multicast.
+R: a
+E: La correcta es la a). Si la red soporta multicast (por ejemplo, IP multicast sobre Ethernet), el emisor envía un solo paquete y la red lo copia a todos los miembros del grupo. Sin ese soporte hay que enviar una copia por receptor (N mensajes), que gasta más ancho de banda.
+b) Incorrecta. Al revés: sin el hardware el emisor tiene que repetir el envío para cada destinatario.
+c) Incorrecta. Sí hay relación directa: el soporte hardware evita las copias duplicadas en la red.
+Fuente: Examen SSDD 15/16, Prueba 2, pregunta 2 (solución oficial).
+Verificación: comprobada
+---
+P: En un sistema de 7 procesos con Ricart y Agrawala y multicast por hardware, ¿cuántos mensajes hacen falta para que un proceso entre en la sección crítica (sin contar los de salida)?
+a) 6
+b) 7
+c) 12
+d) 14
+R: b
+E: La correcta es la b). El proceso que quiere entrar envía una sola petición por multicast (1 mensaje) y espera la respuesta de los otros N − 1 = 6 procesos: 1 + 6 = 7 mensajes. Sin multicast hardware serían 6 + 6 = 12 (2(N − 1)).
+a) Incorrecta. Serían solo las 6 respuestas; falta contar el mensaje de petición por multicast.
+c) Incorrecta. Es 2(N − 1) = 12, que es el coste sin multicast por hardware (6 peticiones separadas y 6 respuestas).
+d) Incorrecta. 14 = 2N; no sale de ningún caso de este algoritmo.
+Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 23 (Ricart y Agrawala: con multicast entrar cuesta N mensajes, 1 petición y N−1 respuestas). Cálculo propio.
+Verificación: comprobada
+---
+P: Ricart y Agrawala con tres procesos. P1 y P2 quieren entrar a la vez y están en estado WANTED, con marcas de tiempo (T=8, P1) y (T=5, P2). P3 está en RELEASED. ¿Qué ocurre?
+a) P1 entra primero, porque su identificador es menor.
+b) P2 entra primero: P1 responde enseguida a P2 y P2 guarda en cola la petición de P1 hasta salir.
+c) Los dos entran a la vez, porque P3 responde a ambos.
+d) Ninguno entra: se produce un interbloqueo porque los dos están esperando.
+R: b
+E: La correcta es la b). Cuando un proceso en WANTED recibe una petición, compara marcas: si la petición ajena es más antigua (menor marca, y en caso de empate menor identificador), responde ya; si la suya es más antigua, la guarda. P1 recibe (5,P2) frente a su (8,P1): la ajena es más antigua, así que responde. P2 recibe (8,P1) frente a su (5,P2): la suya es más antigua, así que la pone en cola. P3 (RELEASED) responde a ambos. P2 junta las 2 respuestas y entra; al salir contesta a P1, que entonces entra.
+a) Incorrecta. El identificador solo se usa para desempatar cuando las marcas de tiempo son iguales; aquí 5 < 8 decide.
+c) Incorrecta. Eso rompería la exclusión mutua (seguridad). P2 retiene su respuesta a P1 mientras tenga la prioridad.
+d) Incorrecta. No hay interbloqueo: justo la comparación de marcas hace que uno de los dos (el de la petición más antigua) pueda avanzar.
+Fuente: Tema 6 (Coordinación y acuerdo), diapositivas 15-22 (Ricart y Agrawala: se pospone la respuesta si se está WANTED con marca menor). Escenario propio.
+Verificación: comprobada
+---
+P: Exclusión mutua en anillo con 6 procesos (P1→P2→P3→P4→P5→P6→P1). El testigo está en P4 (que no lo necesita) y P2 quiere entrar en la sección crítica. ¿Cuántos mensajes de testigo se envían hasta que P2 lo recibe?
+a) 2
+b) 3
+c) 4
+d) 6
+R: c
+E: La correcta es la c). El testigo solo circula en un sentido: P4 → P5 → P6 → P1 → P2. Son 4 envíos (P4 a P5, P5 a P6, P6 a P1 y P1 a P2). Como todos los procesos intermedios no lo quieren, se limitan a reenviarlo.
+a) Incorrecta. Serían los envíos si fuese en sentido contrario (P4 → P3 → P2); pero el anillo solo va en un sentido.
+b) Incorrecta. Se queda un salto corto: de P4 a P2 siguiendo el sentido del anillo hay 4 saltos.
+d) Incorrecta. Es dar una vuelta completa (N); el testigo se detiene en P2 antes de completarla.
+Fuente: Tema 6 (Coordinación y acuerdo), diapositivas 11-13 (anillo con testigo; entrar cuesta entre 0 y n mensajes). Escenario propio.
+Verificación: comprobada
+---
+P: En un sistema de 16 procesos, el algoritmo de Maekawa usa subconjuntos de votación de tamaño √N. Sin contención, ¿cuántos mensajes se necesitan en total para entrar y salir de la sección crítica (3 · √N)?
+a) 12
+b) 15
+c) 30
+d) 48
+R: a
+E: La correcta es la a). √16 = 4. Con subconjuntos de tamaño 4, el proceso envía peticiones a los demás miembros de su subconjunto y recibe sus votos (2√N mensajes), y al salir manda una liberación a cada uno (√N). En total 3√N = 3 × 4 = 12 mensajes. Con Ricart y Agrawala (sin multicast) serían 2(N − 1) = 30.
+b) Incorrecta. Es N − 1 = 15, el número de procesos a los que habría que preguntar sin usar subconjuntos.
+c) Incorrecta. Es 2(N − 1) = 30, el coste de entrada de Ricart y Agrawala sin multicast; Maekawa lo reduce.
+d) Incorrecta. 48 = 3N; no tiene nada que ver con el tamaño del subconjunto.
+Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 28 (Maekawa: 2√N para entrar y √N para salir, 3√N en total). Cálculo propio.
+Verificación: comprobada
+---
+P: Algoritmo del abusón (Bully) con 5 procesos P1..P5 (gana el identificador mayor). P5, el coordinador, ha caído. P2 es el primero que lo detecta e inicia una elección. Cada proceso vivo inicia su propia elección solo una vez, los mensajes enviados al proceso caído también se cuentan, y se cuentan las respuestas (mensajes «answer») y el mensaje final de coordinador. ¿Cuántos mensajes se envían en total?
+a) 7
+b) 9
+c) 12
+d) 15
+R: c
+E: La correcta es la c). P2 envía ELECCIÓN a P3, P4 y P5 (3). P3 y P4 contestan con un answer (2) y cada uno inicia su propia elección: P3 envía a P4 y P5 (2) y P4 le contesta con un answer (1); P4 envía a P5 (1) y nadie le contesta. P4 gana y envía COORDINADOR a P1, P2 y P3 (3). Total: 3 + 2 + 2 + 1 + 1 + 3 = 12.
+a) Incorrecta. Cuenta solo una parte de los mensajes (por ejemplo, olvida las elecciones que inician P3 y P4 al recibir la de P2).
+b) Incorrecta. No encaja con ningún orden de los mensajes: faltan mensajes de elecciones o respuestas (answer).
+d) Incorrecta. Se pasa: cuenta de más (por ejemplo, haría que P4 enviase la elección dos veces, cuando cada proceso solo la inicia una vez).
+Fuente: Tema 6 (Coordinación y acuerdo), diapositivas 46-47 (Bully: mensajes election, answer y coordinator). El recuento sigue las reglas indicadas en el enunciado. Cálculo propio.
+Verificación: comprobada
+---
+P: Mismo sistema (Bully, 5 procesos, P5 caído), pero ahora el primero en detectar el fallo es P4, el vivo con mayor identificador. ¿Cuántos mensajes se envían hasta que todos conocen al coordinador (contando el mensaje a P5, que no responde)?
+a) 2
+b) 4
+c) 7
+d) 12
+R: b
+E: La correcta es la b). P4 envía ELECCIÓN solo a los procesos con identificador mayor: P5 (1 mensaje), que no responde. Como nadie le contesta, P4 se proclama coordinador y envía COORDINADOR a P1, P2 y P3 (3 mensajes). Total: 1 + 3 = 4. Es el mejor caso del algoritmo.
+a) Incorrecta. Se olvidaría de que hay que avisar de que P4 es el nuevo coordinador a los tres procesos con identificador menor.
+c) Incorrecta. Contaría los mensajes de una elección más larga, como si P4 recibiese mensajes de otros procesos; en este caso nadie más inicia elección.
+d) Incorrecta. Es el peor caso (el de la pregunta anterior, cuando la elección la empieza P2).
+Fuente: Tema 6 (Coordinación y acuerdo), diapositivas 46-47 (Bully: mensajes election, answer y coordinator). Cálculo propio.
+Verificación: comprobada
+---
+P: En el algoritmo del abusón, el antiguo coordinador P5 (el de mayor identificador) se recupera y se reincorpora al sistema, que ya tenía un nuevo coordinador (P4). ¿Qué ocurre?
+a) Nada: P4 sigue siendo coordinador mientras no falle.
+b) P5 comprueba que nadie tiene un identificador mayor (si inicia una elección, nadie le contesta) y se proclama coordinador, sustituyendo a P4.
+c) P4 expulsa a P5 del sistema.
+d) Todos los procesos deben reiniciar para elegir a un nuevo coordinador.
+R: b
+E: La correcta es la b). En el algoritmo del abusón siempre gana el proceso vivo con mayor identificador. Según las diapositivas, el proceso que sabe que tiene el identificador mayor envía directamente el mensaje de coordinador a todos los procesos con identificador menor; si en su lugar inicia una elección, nadie le contesta (no hay mayores) y llega al mismo resultado. De ahí el nombre «abusón» (bully): el mayor siempre se impone.
+a) Incorrecta. Eso ocurriría en otros algoritmos, pero en este el proceso de mayor identificador recupera el puesto en cuanto vuelve.
+c) Incorrecta. Ningún proceso expulsa a otro; el mensaje que se envía es de elección, no de expulsión.
+d) Incorrecta. No hace falta reiniciar nada: basta con una elección.
+Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 47 (el proceso que sabe que tiene el identificador mayor envía coordinator a todos los menores).
+Verificación: comprobada
+---
+P: Elección en anillo de Chang y Roberts con 5 procesos. La elección la inicia justo el proceso con el identificador mayor. ¿Cuántos mensajes se envían en total hasta que todos conocen al coordinador (mejor caso)?
+a) 5
+b) 10
+c) 14
+d) 15
+R: b
+E: La correcta es la b). El mensaje de elección del proceso mayor da la vuelta completa al anillo sin que nadie lo sustituya: 5 mensajes. Al volver a él, sabe que ha ganado y envía el mensaje de coordinador, que da otra vuelta: 5 mensajes más. Total 2N = 10.
+a) Incorrecta. Es solo la primera vuelta (la elección); falta la vuelta del mensaje que anuncia al coordinador.
+c) Incorrecta. Es 3N − 1 = 14, el peor caso (cuando el que inicia la elección es el siguiente al mayor en el anillo).
+d) Incorrecta. 3N = 15 no corresponde a ningún caso; el peor caso es 3N − 1.
+Fuente: Tema 6 (Coordinación y acuerdo), diapositivas 31 y 45 (Chang y Roberts: peor caso 3n−1 = n−1 + n + n; mejor caso, quien inicia es el mayor: 2n). Cálculo propio.
+Verificación: comprobada
+---
+P: En un grupo de multidifusión, P1 envía m1 y luego m2. P2 recibe m1 y, ya entregado m1, envía m3. P3 entrega los mensajes en este orden: m3, m1, m2. ¿Qué ordenación incumple?
+a) FIFO y causal.
+b) Solo la causal.
+c) Solo la FIFO.
+d) Ninguna de las dos.
+R: b
+E: La correcta es la b). FIFO exige que los mensajes del mismo emisor se entreguen en el orden en que los envió: P1 mandó m1 y luego m2, y P3 entrega m1 y luego m2: se cumple. La ordenación causal, además, exige respetar «sucede antes»: m1 → m3 (P2 envió m3 después de entregar m1), pero P3 entrega m3 antes que m1: se incumple.
+a) Incorrecta. FIFO no se incumple: m1 llega antes que m2, como los mandó P1. El mensaje m3 es de otro emisor y FIFO no lo ordena respecto a los de P1.
+c) Incorrecta. Es justo al revés: FIFO se cumple y la causal no.
+d) Incorrecta. La causal sí se incumple, porque m3 depende causalmente de m1 y se entrega antes.
+Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 65 (ordenación FIFO, causal y total en multidifusión). Escenario propio.
+Verificación: comprobada
+---
+P: P1 envía a un grupo m1 y después m2. Todos los procesos del grupo entregan primero m2 y luego m1. ¿Qué ordenación cumple esta entrega?
+a) Total, pero no FIFO.
+b) FIFO, pero no total.
+c) FIFO y total.
+d) Ninguna.
+R: a
+E: La correcta es la a). La ordenación total solo pide que todos los procesos entreguen los mensajes en el mismo orden, sea cual sea: todos entregan m2 y luego m1, así que se cumple. La ordenación FIFO pide respetar el orden de envío de cada emisor: P1 envió m1 antes que m2, y aquí se entrega m2 antes, así que no se cumple.
+b) Incorrecta. Al revés: no cumple FIFO (m2 se entrega antes que m1) y sí cumple la total (todos coinciden).
+c) Incorrecta. No es FIFO: se invierte el orden de dos mensajes del mismo emisor.
+d) Incorrecta. La ordenación total sí se cumple, porque todos entregan en el mismo orden.
+Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 65 (ordenación total frente a FIFO).
+Verificación: comprobada
+---
+P: En una multidifusión fiable, ¿cómo se llama la propiedad que dice «si un proceso correcto entrega el mensaje m, entonces todos los procesos correctos del grupo acaban entregando m»?
+a) Integridad.
+b) Validez.
+c) Acuerdo.
+d) Ordenación total.
+R: c
+E: La correcta es la c). El acuerdo (agreement) es esa propiedad: todos los procesos correctos entregan los mismos mensajes, aunque el emisor falle a mitad del envío. Evita que unos reciban el mensaje y otros no.
+a) Incorrecta. La integridad dice que un proceso correcto entrega un mensaje como máximo una vez y que ese mensaje fue enviado de verdad por alguien.
+b) Incorrecta. La validez dice que, si un proceso correcto envía un mensaje, acaba entregándoselo a sí mismo.
+d) Incorrecta. La ordenación total es otra propiedad (el orden de entrega es el mismo en todos), no la de «todos entregan lo mismo».
+Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 61 (multidifusión fiable: integridad, validez, acuerdo y acuerdo uniforme).
+Verificación: comprobada
+---
+P: En un sistema síncrono pueden fallar por parada (crash) hasta f = 2 procesos. ¿Cuántas rondas necesita como mínimo el algoritmo de consenso con difusión repetida?
+a) 2
+b) 3
+c) 4
+d) 6
+R: b
+E: La correcta es la b). El algoritmo de consenso síncrono con f fallos por parada necesita f + 1 rondas: 2 + 1 = 3. La razón es que con f fallos puede haber como mucho f rondas «estropeadas» (una por fallo); la ronda adicional garantiza una ronda en la que nadie falla y todos los procesos correctos acaban con los mismos valores.
+a) Incorrecta. Con solo f rondas podría fallar un proceso en cada una de ellas y quedar sin una ronda «limpia».
+c) Incorrecta. 4 rondas serían f + 2; más de lo necesario.
+d) Incorrecta. 6 = 3f; es una cifra del problema bizantino (N ≥ 3f + 1 procesos), no de las rondas del consenso con paradas.
+Fuente: Coulouris, cap. 15.5 (consenso en sistemas síncronos: f + 1 rondas). No aparece en las diapositivas del Tema 6.
+Verificación: deducida por IA
+---
+P: Un sistema tiene 10 procesos y puede haber procesos bizantinos (que mienten o se comportan de forma arbitraria). ¿Cuántos procesos bizantinos como máximo puede tolerar un acuerdo en un sistema síncrono (N ≥ 3f + 1)?
+a) 2
+b) 3
+c) 4
+d) 5
+R: b
+E: La correcta es la b). La condición es N ≥ 3f + 1. Con f = 3 hacen falta 3 · 3 + 1 = 10 procesos: justo los que hay. Con f = 4 harían falta 13.
+a) Incorrecta. Con 10 procesos se aguanta más de 2 bizantinos (con 2 bastarían 7).
+c) Incorrecta. f = 4 necesita N ≥ 13; con 10 procesos no se puede.
+d) Incorrecta. Es N/2, que sería la tolerancia en un caso con otras hipótesis (como los fallos por parada con mayoría); con bizantinos el límite es un tercio.
+Fuente: Coulouris, cap. 15.5 (generales bizantinos, N ≥ 3f + 1). Las diapositivas 69-78 resuelven 4 generales con 1 traidor, pero no enuncian N ≥ 3f + 1.
+Verificación: deducida por IA
+---
+P: Hay tres generales (un comandante y dos tenientes) y uno de ellos puede ser traidor. En un sistema síncrono con mensajes orales (sin firmas), ¿se puede garantizar el acuerdo?
+a) Sí, siempre que se repita el mensaje.
+b) No: con N = 3 y f = 1 no se cumple N ≥ 3f + 1, y no existe solución.
+c) Sí, porque N = 3 es mayor que f = 1.
+d) Solo si hay mensajes con retardo cero.
+R: b
+E: La correcta es la b). El resultado de Pease, Shostak y Lamport dice que sin firmas hacen falta al menos 3f + 1 procesos para tolerar f bizantinos; con f = 1, serían 4. Con 3 procesos un teniente no puede distinguir si miente el comandante o el otro teniente, y no hay forma de que todos los leales acaben de acuerdo.
+a) Incorrecta. Repetir el mensaje no ayuda: el traidor puede mentir igual en cada repetición.
+c) Incorrecta. No basta con que N sea mayor que f: el requisito es N ≥ 3f + 1.
+d) Incorrecta. El problema no es el retardo (el sistema ya es síncrono), sino que no se puede saber quién miente.
+Fuente: Coulouris, cap. 15.5 (generales bizantinos; imposibilidad con N ≤ 3f). Las diapositivas 69-78 resuelven 4 generales con 1 traidor, pero no tratan el caso de 3.
+Verificación: deducida por IA
+---
+P: En Paxos con 5 aceptadores (acceptors), ¿cuántos de ellos deben responder para que un proponente consiga un quórum, y cuántos fallos por parada tolera el sistema?
+a) 3 respuestas; tolera 2 fallos.
+b) 2 respuestas; tolera 3 fallos.
+c) 5 respuestas; tolera 0 fallos.
+d) 4 respuestas; tolera 1 fallo.
+R: a
+E: La correcta es la a). Paxos usa un quórum de mayoría: más de la mitad de los aceptadores, es decir, 3 de 5. Dos mayorías siempre comparten al menos un aceptador, y eso garantiza que no se decidan dos valores distintos. Si fallan 2, quedan 3 aceptadores, que forman todavía una mayoría: se toleran f = 2 fallos con N = 2f + 1 = 5.
+b) Incorrecta. 2 de 5 no es mayoría: dos grupos de 2 podrían decidir valores distintos sin compartir ningún aceptador.
+c) Incorrecta. Exigir los 5 haría que un solo fallo detuviera el protocolo; Paxos se diseña justo para evitarlo.
+d) Incorrecta. 4 de 5 es más de lo necesario y toleraría solo 1 fallo; la mayoría basta con 3.
+Fuente: Lamport, «Paxos Made Simple» (quórums de mayoría); apuntes de consenso del Tema 6.
+Verificación: deducida por IA
+---
+P: Un proponente de Paxos quiere proponer el valor «Z» con el número de propuesta n = 7. Envía prepare(7) y recibe promesas de 3 aceptadores: A1 no ha aceptado nada, A2 informa de que aceptó (n = 3, «X») y A3 de que aceptó (n = 5, «Y»). ¿Qué valor debe enviar en la fase de aceptación (accept)?
+a) «Z», porque es el que él quería proponer.
+b) «X», por ser el primero que se aceptó.
+c) «Y», porque tiene el mayor número de propuesta entre los valores ya aceptados.
+d) Cualquiera de los tres.
+R: c
+E: La correcta es la c). En la fase 1 los aceptadores informan del último valor que aceptaron. Si alguno ha aceptado ya algo, el proponente está obligado a adoptar el valor con el mayor número de propuesta de entre los que le cuentan (aquí «Y», con n = 5) y proponerlo con su número, accept(7, «Y»). Así, si algún valor pudo haberse decidido ya, el nuevo proponente lo respeta.
+a) Incorrecta. Solo podría proponer su propio valor si ningún aceptador hubiera aceptado nada antes. Aquí hay valores aceptados y debe respetarlos.
+b) Incorrecta. «X» tiene un número menor (3 < 5): es la propuesta más antigua, no la más reciente.
+d) Incorrecta. No hay libertad: la regla es obligatoria y garantiza la seguridad (que no se decidan dos valores distintos).
+Fuente: Lamport, «Paxos Made Simple» (fase 1b/2a).
+Verificación: deducida por IA
+---
+P: Un aceptador de Paxos ha prometido (promise) ignorar las propuestas con número menor que 6. Después le llega accept(5, «V»). ¿Qué hace?
+a) Lo acepta, porque «V» es un valor nuevo.
+b) Lo rechaza (o lo ignora), porque 5 es menor que el número que había prometido.
+c) Lo acepta y olvida la promesa.
+d) Reinicia el protocolo con n = 5.
+R: b
+E: La correcta es la b). La promesa de la fase 1 es: «no aceptaré ninguna propuesta con número menor que 6». Una propuesta con n = 5 es menor, así que el aceptador la rechaza. De esta forma las propuestas viejas no pueden pisar a las nuevas.
+a) Incorrecta. Que el valor sea nuevo no importa; lo que cuenta es el número de propuesta frente a la promesa hecha.
+c) Incorrecta. Si olvidara su promesa se perdería la seguridad: podría aceptar una propuesta antigua que contradiga una decisión posterior.
+d) Incorrecta. El aceptador no reinicia nada; solo rechaza, y es el proponente quien, si quiere, vuelve a intentarlo con un número mayor.
+Fuente: Lamport, «Paxos Made Simple» (condición de aceptación).
+Verificación: deducida por IA
+---
+P: En Raft, un clúster tiene 5 nodos y uno de ellos pasa a ser candidato. ¿Cuántos votos (incluido el suyo propio) necesita para convertirse en líder?
+a) 2
+b) 3
+c) 4
+d) 5
+R: b
+E: La correcta es la b). Para ser líder hace falta la mayoría de los nodos: más de la mitad de 5, es decir, 3 votos. El candidato se vota a sí mismo, así que necesita 2 votos más.
+a) Incorrecta. 2 de 5 no es mayoría; dos candidatos distintos podrían conseguir cada uno 2 votos y haber dos líderes en el mismo término.
+c) Incorrecta. 4 es más de lo necesario y el sistema aguantaría menos fallos de los posibles.
+d) Incorrecta. Exigir unanimidad impediría elegir líder en cuanto cayera un solo nodo.
+Fuente: Ongaro y Ousterhout, «In Search of an Understandable Consensus Algorithm» (Raft), §5.2.
+Verificación: deducida por IA
+---
+P: En Raft, un candidato C tiene en su registro (log) la última entrada con término 3 e índice 5. Un nodo V tiene su última entrada con término 4 e índice 2. C le pide el voto a V (en un término nuevo). ¿Qué hace V?
+a) Se lo da, porque el registro de C es más largo.
+b) Se lo niega, porque el registro de V está más actualizado (la última entrada es de un término mayor).
+c) Se lo da siempre: un nodo vota al primer candidato que se lo pide.
+d) Se lo niega siempre, porque V ya tenía otro líder.
+R: b
+E: La correcta es la b). Raft solo concede el voto a un candidato cuyo registro esté al menos tan actualizado como el propio. «Más actualizado» se decide primero por el término de la última entrada (el mayor gana) y solo si coincide por la longitud. V tiene término 4 > 3, así que su registro es más reciente y no vota a C. Eso asegura que un líder nunca pierda entradas ya confirmadas.
+a) Incorrecta. La longitud solo se compara si los términos de la última entrada son iguales; aquí el término manda y es mayor en V.
+c) Incorrecta. Vota al primero que se lo pide solo si su registro cumple la condición anterior; no se concede sin comprobarlo.
+d) Incorrecta. No se niega por tener ya un líder: la negativa se debe a que el registro de C está desactualizado.
+Fuente: Ongaro y Ousterhout, Raft, §5.4.1 (restricción de elección).
+Verificación: deducida por IA
+---
+P: Un líder de Raft en un clúster de 5 nodos ha replicado una entrada en su propio registro y en 2 seguidores (los otros 2 nodos aún no la tienen). ¿Qué ocurre con la entrada?
+a) Está confirmada (committed), porque ya está en la mayoría de los nodos (3 de 5).
+b) No está confirmada: hace falta que esté en los 5 nodos.
+c) No está confirmada: hace falta que esté en 4 nodos.
+d) Se descarta, porque 2 nodos no la tienen.
+R: a
+E: La correcta es la a). Una entrada se confirma cuando el líder la ha replicado en la mayoría de los nodos. Aquí está en el líder y en 2 seguidores: 3 de 5 es mayoría. A partir de ese momento el líder puede aplicarla a su máquina de estados y responder al cliente, y los otros 2 nodos la recibirán cuando se pongan al día.
+b) Incorrecta. Si se exigieran los 5 nodos, un solo fallo bloquearía el sistema; Raft se conforma con la mayoría.
+c) Incorrecta. 4 de 5 no es la condición; la mayoría de 5 es 3.
+d) Incorrecta. Los nodos que no la tienen la recibirán después; no es motivo para descartarla.
+Fuente: Ongaro y Ousterhout, Raft, §5.3 (replicación del registro).
+Verificación: deducida por IA
+---
+P: ¿Para qué usa Raft temporizadores de elección (election timeouts) con valores aleatorios distintos en cada nodo?
+a) Para que un solo seguidor suela quedarse sin recibir latidos antes que los demás y gane la elección sin empates (evitar votos divididos).
+b) Para que los relojes de todos los nodos estén sincronizados.
+c) Para que el líder pueda replicar más rápido.
+d) Para que cada nodo conozca su identificador.
+R: a
+E: La correcta es la a). Un seguidor que no recibe latidos del líder durante su timeout se hace candidato. Si todos los timeouts fueran iguales, varios nodos se presentarían a la vez, se repartirían los votos y nadie lograría la mayoría. Con valores aleatorios, normalmente uno salta antes, gana los votos y se hace líder antes de que los demás se presenten.
+b) Incorrecta. Raft no necesita relojes sincronizados; usa términos (números de época) para ordenar los acontecimientos.
+c) Incorrecta. La velocidad de replicación depende de la red y de los latidos, no de los timeouts de elección.
+d) Incorrecta. Los identificadores se asignan en la configuración del clúster, no con los temporizadores.
+Fuente: Ongaro y Ousterhout, Raft, §5.2 (elección de líder).
+Verificación: deducida por IA
+---
+P: Un clúster Raft tiene 7 nodos. ¿Cuántos nodos pueden caer (por parada) sin que el clúster deje de poder elegir líder y confirmar entradas?
+a) 2
+b) 3
+c) 4
+d) 6
+R: b
+E: La correcta es la b). Hace falta la mayoría para elegir líder y confirmar: 4 de 7. Si caen 3, quedan 4 nodos vivos, que son mayoría. Si cayeran 4, solo quedarían 3 y el clúster se detendría. Con N = 2f + 1 nodos se toleran f fallos: 7 = 2 · 3 + 1.
+a) Incorrecta. Tolera más de 2: el clúster sigue funcionando con 4 nodos vivos.
+c) Incorrecta. Con 4 caídos solo quedan 3 de 7, que no es mayoría y el clúster no puede avanzar.
+d) Incorrecta. Con un solo nodo vivo no hay mayoría; Raft no es válido con un 6 de 7 caídos.
+Fuente: Ongaro y Ousterhout, Raft, §5 (N = 2f + 1).
+Verificación: deducida por IA
+
+% ======================================================================
+% REPLICACIÓN Y CONSISTENCIA
+% ======================================================================
+---
+T: Replicación y consistencia
+P: Un servicio se replica en 3 servidores, cada uno caído un 10 % del tiempo y de forma independiente. El servicio solo funciona si hay al menos 2 servidores vivos (quórum de mayoría). ¿Cuál es su disponibilidad?
+a) 0,999
+b) 0,972
+c) 0,9
+d) 0,99
+R: b
+E: La correcta es la b). Cada servidor está vivo con probabilidad 0,9 y caído con 0,1. Hay al menos 2 vivos si están vivos los 3 (0,9³ = 0,729) o si están vivos exactamente 2 (hay 3 formas: 3 · 0,9² · 0,1 = 0,243). Suma: 0,729 + 0,243 = 0,972.
+a) Incorrecta. 0,999 = 1 − 0,1³ es la disponibilidad si basta con un solo servidor vivo; aquí se exige mayoría, que es más difícil.
+c) Incorrecta. 0,9 sería la disponibilidad de un único servidor; la replicación con quórum mejora ese valor.
+d) Incorrecta. 0,99 no sale de sumar los casos favorables (3 vivos: 0,729 y 2 vivos: 0,243); es una cifra redondeada sin base en el cálculo.
+Fuente: Coulouris, cap. 18.1 (disponibilidad de servicios replicados). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Un servicio se replica en 5 servidores, cada uno caído un 20 % del tiempo y de forma independiente. Basta con que haya al menos uno vivo para que el servicio responda. ¿Qué disponibilidad tiene?
+a) 0,99968
+b) 0,8
+c) 0,99936
+d) 0,9984
+R: a
+E: La correcta es la a). El servicio falla solo si los 5 están caídos a la vez: 0,2⁵ = 0,00032. La disponibilidad es 1 − 0,00032 = 0,99968.
+b) Incorrecta. 0,8 es la disponibilidad de un solo servidor; no aprovecha las réplicas.
+c) Incorrecta. Resultaría de calcular mal la potencia (0,2⁵ no es 0,00064).
+d) Incorrecta. Corresponde a usar 4 réplicas (1 − 0,2⁴ = 0,9984): se ha olvidado una réplica.
+Fuente: Coulouris, cap. 18.1 (disponibilidad de servicios replicados). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Con los mismos 5 servidores (cada uno caído un 20 % del tiempo, independientes), ahora el servicio exige mayoría (al menos 3 vivos). ¿Qué disponibilidad se obtiene?
+a) 0,99968
+b) 0,8
+c) 0,94208
+d) 0,32768
+R: c
+E: La correcta es la c). Hay que sumar la probabilidad de tener exactamente 3, 4 o 5 vivos (con 0,8 de que cada uno esté vivo): 3 vivos: 10 · 0,8³ · 0,2² = 0,2048; 4 vivos: 5 · 0,8⁴ · 0,2 = 0,4096; 5 vivos: 0,8⁵ = 0,32768. Total: 0,2048 + 0,4096 + 0,32768 = 0,94208. Exigir mayoría reduce la disponibilidad respecto a pedir solo un servidor vivo.
+a) Incorrecta. Es la disponibilidad cuando basta con uno vivo; con mayoría es menor.
+b) Incorrecta. Es la de un único servidor; con 5 réplicas y mayoría es algo mayor (0,942).
+d) Incorrecta. Es la probabilidad de que estén vivos los 5; falta sumar los casos de 3 y de 4 vivos.
+Fuente: Coulouris, cap. 18.1 (disponibilidad de servicios replicados). Cálculo propio.
+Verificación: deducida por IA
+---
+P: En un sistema de 6 réplicas con quórums de lectura R y de escritura W, se exige W > N/2 y R + W > N. ¿Qué configuración es válida?
+a) W = 3 y R = 3.
+b) W = 4 y R = 3.
+c) W = 4 y R = 2.
+d) W = 2 y R = 5.
+R: b
+E: La correcta es la b). Con N = 6: W debe ser mayor que 3 (W ≥ 4) y R + W debe ser mayor que 6. W = 4 y R = 3 da 7 > 6: se cumplen las dos. Así dos escrituras siempre coinciden en alguna réplica, y toda lectura coincide con la última escritura.
+a) Incorrecta. W = 3 no es mayor que N/2 = 3, y R + W = 6 no es mayor que 6. Incumple las dos condiciones.
+c) Incorrecta. W = 4 sí cumple la primera, pero R + W = 6 no es mayor que 6: una lectura podría no tocar ninguna réplica con la última escritura.
+d) Incorrecta. R + W = 7 > 6 se cumple, pero W = 2 no es mayor que 3: dos escrituras podrían ir a grupos de réplicas distintos y no verse entre sí.
+Fuente: Tema 7 (Replicación), diapositivas 39 y 41 (quórums: W > N/2 y R + W > N). Cálculo propio.
+Verificación: comprobada
+---
+P: Con N = 5 réplicas y un quórum de lectura R = 3 y de escritura W = 3, ¿cuántas réplicas pueden estar caídas para que sigan siendo posibles tanto las lecturas como las escrituras?
+a) 1
+b) 2
+c) 3
+d) 4
+R: b
+E: La correcta es la b). Con N − 2 = 3 réplicas vivas todavía se puede reunir un quórum de 3, tanto para leer como para escribir. Si cayeran 3, solo quedarían 2 vivas y no se podría formar ningún quórum de 3. En general se toleran N − W fallos para escribir y N − R para leer: aquí 5 − 3 = 2.
+a) Incorrecta. Aguanta más: con 2 caídas todavía quedan 3 réplicas vivas, justo las del quórum.
+c) Incorrecta. Con 3 caídas solo hay 2 vivas, que no llegan al quórum de 3.
+d) Incorrecta. Con 4 caídas solo queda una réplica viva; no se pueden leer ni escribir quórums de 3.
+Fuente: Tema 7 (Replicación), diapositiva 39 (quórums: W > N/2 y R + W > N). Cálculo propio.
+Verificación: comprobada
+---
+P: Un sistema con N = 5 réplicas usa W = 4 y R = 2 (R + W = 6 > 5 y W > N/2). Caen 2 réplicas. ¿Qué pasa?
+a) Se pueden leer y escribir con normalidad.
+b) No se puede escribir (solo quedan 3 y se necesitan 4), pero sí se puede leer (se necesitan 2).
+c) No se puede leer, pero sí escribir.
+d) No se puede leer ni escribir.
+R: b
+E: La correcta es la b). Quedan 3 réplicas vivas. Para escribir hacen falta W = 4, así que las escrituras se bloquean. Para leer bastan R = 2, que sí se reúnen, y las lecturas siguen funcionando (con el último valor escrito antes de la caída, que es el que se había confirmado en 4 réplicas).
+a) Incorrecta. Con solo 3 vivas no se alcanza el quórum de escritura de 4.
+c) Incorrecta. Es al revés: el quórum de lectura es el pequeño (2) y el de escritura el grande (4).
+d) Incorrecta. La lectura sí puede completarse con 2 de las 3 réplicas vivas.
+Fuente: Tema 7 (Replicación), diapositiva 39 (quórums: W > N/2 y R + W > N). Cálculo propio.
+Verificación: comprobada
+---
+P: Con N = 3 réplicas y quórums R = 1 y W = 1, ¿por qué se pueden obtener lecturas obsoletas?
+a) Porque R + W = 2 no supera a N = 3: el quórum de lectura puede no incluir ninguna réplica que tenga la última escritura.
+b) Porque W = 1 es mayor que N/2.
+c) Porque las réplicas leen siempre del disco.
+d) Porque con R = 1 se lee de la réplica que haya escrito el cliente.
+R: a
+E: La correcta es la a). Para asegurar que toda lectura ve la última escritura hace falta que los quórums se solapen: R + W > N. Con R + W = 2 y N = 3, una escritura puede ir a la réplica 1 y la lectura a la réplica 2, que aún no se ha enterado: se obtiene un valor viejo.
+b) Incorrecta. W = 1 no es mayor que N/2 = 1,5; de hecho esa condición tampoco se cumple, y por eso dos escrituras pueden no verse entre sí.
+c) Incorrecta. El origen de los datos (disco o memoria) no es la causa; es la falta de solape entre quórums.
+d) Incorrecta. El cliente no tiene por qué leer de la réplica en la que escribió; con R = 1 se elige una réplica cualquiera.
+Fuente: Tema 7 (Replicación), diapositiva 41 (R = 1 y W = 1: consistencia eventual, lecturas obsoletas) y 39 (R + W > N).
+Verificación: comprobada
+---
+P: Se usa ROWA (Read One, Write All) con 5 réplicas: se lee de una y se escribe en las 5. ¿Cuál es su principal inconveniente?
+a) Las lecturas son lentas porque hay que consultar las 5 réplicas.
+b) Una sola réplica caída impide completar cualquier escritura.
+c) Las lecturas pueden devolver valores obsoletos.
+d) Las escrituras no se propagan a ninguna réplica.
+R: b
+E: La correcta es la b). Como la escritura debe llegar a todas las réplicas (W = N), basta con que una esté caída o inalcanzable para que no se pueda escribir (hay que esperar o fallar). A cambio, las lecturas son muy rápidas, porque cualquier réplica tiene el último dato.
+a) Incorrecta. Es lo contrario: se lee de una sola réplica, así que las lecturas son rápidas.
+c) Incorrecta. Todas las réplicas reciben cada escritura, así que cualquiera tiene el valor más reciente: R + W = 1 + 5 > 5.
+d) Incorrecta. Las escrituras llegan a todas las réplicas; ese es justo el significado de «Write All».
+Fuente: Coulouris, cap. 18 (réplicas y quórums, caso ROWA). Cálculo propio.
+Verificación: deducida por IA
+---
+P: Un cliente lee con R = 2 de un sistema con N = 3 réplicas y W = 2. Las réplicas contienen: la 1 la versión 5, la 2 la versión 5 y la 3 la versión 4 (le faltó la última escritura). El cliente consulta las réplicas 2 y 3. ¿Qué devuelve?
+a) La versión 4, porque es la que dice la última réplica que respondió.
+b) La versión 5, porque entre las réplicas consultadas elige la que tiene la versión mayor.
+c) Un error, porque las dos réplicas no coinciden.
+d) La versión 4, porque es la que tiene la mayoría de réplicas.
+R: b
+E: La correcta es la b). En un sistema con quórums la lectura consulta a R réplicas y devuelve el valor de mayor versión. Como R + W = 4 > 3, al menos una de las dos consultadas tiene la última escritura (la 2, con la versión 5). El cliente puede además reparar la réplica 3 (read repair) mandándole la versión 5.
+a) Incorrecta. El orden de respuesta no importa; se compara la versión de los datos, no quién responde último.
+c) Incorrecta. Que no coincidan es normal y se resuelve eligiendo la versión mayor; no es un error.
+d) Incorrecta. No se vota por mayoría de réplicas sino por la versión más reciente; además, de las 3 réplicas, 2 tienen la versión 5.
+Fuente: Tema 7 (Replicación), diapositiva 39 (todo quórum de lectura y de escritura contiene al menos una réplica actualizada). Cálculo propio.
+Verificación: comprobada
+---
+P: ¿Qué requisito principal tiene la replicación activa (máquina de estados replicada), en la que todas las réplicas ejecutan todas las peticiones?
+a) Que las operaciones sean deterministas y todas las réplicas las reciban en el mismo orden.
+b) Que haya un solo primario y los demás sean copias de seguridad que no ejecutan nada.
+c) Que las réplicas usen relojes físicos distintos para desempatar.
+d) Que cada cliente hable solo con una réplica y no con el grupo.
+R: a
+E: La correcta es la a). En la replicación activa todas las réplicas arrancan en el mismo estado y ejecutan las mismas operaciones. Para que acaben en el mismo estado, las operaciones deben dar el mismo resultado en todas (ser deterministas: nada de números aleatorios o de hora actual sin más) y deben ejecutarse en el mismo orden (por eso se usa multidifusión con ordenación total).
+b) Incorrecta. Eso describe la replicación pasiva (primario y respaldos): solo el primario ejecuta y los respaldos reciben el estado.
+c) Incorrecta. Los relojes físicos no sirven para ordenar las peticiones; se usa un orden total en la entrega.
+d) Incorrecta. Al contrario: el cliente envía la petición a todas las réplicas (o a un sistema que la difunde a todas).
+Fuente: Coulouris, cap. 18.3 (replicación activa y pasiva). Ojo: en las diapositivas del Tema 7 (diap. 12 y 19) «activa» se usa en sentido más amplio (réplicas activas, varios escritores); aquí se pide la definición clásica de máquina de estados.
+Verificación: deducida por IA
+---
+P: Se tiene este historial de operaciones sobre una variable x (inicialmente vacía). P1 escribe x = 1. P2 lee x = 1 y después escribe x = 2. P3 lee x = 2 y después lee x = 1.
+```
+P1: W(x)1
+P2:         R(x)1  W(x)2
+P3:                        R(x)2  R(x)1
+```
+¿Cumple la consistencia causal?
+a) Sí: las dos escrituras vienen de procesos distintos.
+b) No: W(x)1 precede causalmente a W(x)2 (P2 lo leyó antes de escribir), pero P3 las ve en orden inverso.
+c) Sí: P3 lee valores que existen.
+d) No: P2 no puede leer x antes de que P3 lo lea.
+R: b
+E: La correcta es la b). La consistencia causal exige que las escrituras relacionadas causalmente se vean en el mismo orden en todos los procesos. P2 leyó x = 1 antes de escribir x = 2, así que W(x)1 → W(x)2. P3 ve primero 2 y luego 1, es decir, el orden inverso: la consistencia causal se incumple (y la secuencial también).
+a) Incorrecta. Que sean procesos distintos no las hace independientes: la lectura de P2 las relaciona.
+c) Incorrecta. Leer valores que existen no basta; hay que respetar el orden de las escrituras relacionadas.
+d) Incorrecta. No hay ninguna restricción entre cuándo leen P2 y P3; el fallo está en el orden en que P3 ve las dos escrituras.
+Fuente: Tema 7 (Replicación), diapositiva 28 (consistencia causal: las escrituras relacionadas causalmente se ven en el mismo orden). Escenario propio.
+Verificación: comprobada
+---
+P: Historial sobre x: P1 escribe W(x)1 y P2 escribe W(x)2 (independientes, sin leer nada antes). P3 lee x = 1 y luego x = 2. P4 lee x = 2 y luego x = 1.
+```
+P1: W(x)1
+P2: W(x)2
+P3:        R(x)1  R(x)2
+P4:        R(x)2  R(x)1
+```
+¿Qué se puede decir?
+a) Cumple la consistencia causal pero no la secuencial.
+b) Cumple la secuencial pero no la causal.
+c) No cumple ninguna de las dos.
+d) Cumple las dos.
+R: a
+E: La correcta es la a). W(x)1 y W(x)2 son concurrentes (nadie leyó una antes de escribir la otra), así que la consistencia causal no exige un orden concreto y cada proceso puede verlas en uno distinto: se cumple. La consistencia secuencial, en cambio, exige un único orden global que todos vean: P3 necesita (1, 2) y P4 necesita (2, 1). Ningún orden único sirve para los dos: no se cumple.
+b) Incorrecta. La secuencial es más fuerte que la causal: lo que cumple la secuencial cumple también la causal; no puede ser al revés.
+c) Incorrecta. La causal sí se cumple, porque las escrituras no están relacionadas.
+d) Incorrecta. La secuencial se incumple porque P3 y P4 ven las dos escrituras en órdenes distintos.
+Fuente: Tema 7 (Replicación), diapositivas 27-28 (consistencia secuencial y causal). Escenario propio.
+Verificación: comprobada
+---
+P: P1 escribe x = 1 y termina la escritura en el instante 1 (tiempo real). P2 lee x en el instante 2 y obtiene 0; en el instante 3 vuelve a leer y obtiene 1. ¿Qué consistencia cumple?
+a) Cumple la consistencia secuencial pero no la fuerte (linealizabilidad).
+b) Cumple la fuerte (linealizabilidad) pero no la secuencial.
+c) No cumple ninguna de las dos.
+d) Cumple las dos.
+R: a
+E: La correcta es la a). La consistencia fuerte (linealizabilidad) exige que las operaciones parezcan atómicas y respeten el orden del tiempo real: en el instante 2 la escritura ya había terminado, así que la lectura debía devolver 1, no 0. Se incumple. La secuencial solo exige un orden global que respete el orden de cada proceso: R(x)0, W(x)1, R(x)1 sirve (P2 lee 0 y luego 1; P1 escribe una vez). Se cumple.
+b) Incorrecta. Al revés: la fuerte es la más exigente y es la que se incumple.
+c) Incorrecta. La secuencial sí se cumple, porque existe un orden válido aunque no coincida con el tiempo real.
+d) Incorrecta. La fuerte no se cumple: la primera lectura devuelve 0 cuando la escritura ya había acabado.
+Fuente: Tema 7 (Replicación), diapositivas 26-27 (consistencia fuerte o linealizabilidad: respeta el orden en tiempo real; secuencial: orden global que respeta el de cada proceso). Escenario propio.
+Verificación: comprobada
+---
+P: Un usuario cambia su foto de perfil y, al recargar la página justo después, ve la foto antigua porque la lectura la atendió otra réplica aún sin actualizar. ¿Qué garantía del cliente se ha incumplido?
+a) Lecturas monótonas (monotonic reads).
+b) Escrituras monótonas (monotonic writes).
+c) Leer lo que se ha escrito (read your writes).
+d) Las escrituras siguen a las lecturas (writes follow reads).
+R: c
+E: La correcta es la c). «Read your writes» garantiza que, después de que un cliente escriba, sus lecturas posteriores vean esa escritura (o algo más reciente). Aquí el usuario escribe la foto y su lectura siguiente muestra la vieja. Una solución típica es leer de la misma réplica donde se escribió.
+a) Incorrecta. Lecturas monótonas garantiza que, si un cliente ya leyó un valor, no vea después uno más antiguo en lecturas posteriores; aquí no hay una lectura previa que se retroceda.
+b) Incorrecta. Escrituras monótonas habla del orden en que se aplican las escrituras del mismo cliente, no de lo que se lee tras escribir.
+d) Incorrecta. Esa garantía asegura que una escritura se aplique después de las escrituras que el cliente había leído; aquí no se trata de eso.
+Fuente: Tema 7 (Replicación), diapositivas 31-32 (garantías de sesión: leer lo que se ha escrito).
+Verificación: comprobada
+---
+P: Un cliente envía dos actualizaciones seguidas: primero «saldo = 100» y después «saldo = 150». Una réplica aplica la segunda y luego la primera, y se queda con 100. ¿Qué garantía del cliente se incumple?
+a) Escrituras monótonas (monotonic writes).
+b) Lecturas monótonas (monotonic reads).
+c) Leer lo que se ha escrito (read your writes).
+d) Ninguna: invertir el orden de las escrituras es un comportamiento normal en un sistema replicado.
+R: a
+E: La correcta es la a). Escrituras monótonas garantiza que las escrituras de un mismo cliente se apliquen en el orden en que las hizo en todas las réplicas. Aquí una réplica invierte el orden y deja el valor viejo (100) en lugar del último (150).
+b) Incorrecta. Es una garantía sobre lecturas; el problema aquí es el orden de aplicación de las escrituras.
+c) Incorrecta. «Read your writes» habla de lo que el cliente ve al leer después de escribir, no del orden en que se aplican sus escrituras en la réplica.
+d) Incorrecta. No es normal ni aceptable: las escrituras de un mismo cliente deben aplicarse en su orden, y la garantía de escrituras monótonas existe justo para exigirlo.
+Fuente: Tema 7 (Replicación), diapositiva 34 (escrituras monótonas).
+Verificación: comprobada
+---
+P: En un foro replicado, Ana escribe un mensaje y Beto, que lo ha leído, responde. Una réplica muestra la respuesta de Beto sin el mensaje de Ana. ¿Qué garantía se rompe?
+a) Escrituras monótonas.
+b) Las escrituras siguen a las lecturas (writes follow reads).
+c) Lecturas monótonas.
+d) Leer lo que se ha escrito.
+R: b
+E: La correcta es la b). «Writes follow reads» asegura que una escritura hecha después de leer un valor se aplique en las réplicas después de las escrituras que dieron ese valor. La respuesta de Beto (escritura) sigue a su lectura del mensaje de Ana, así que en toda réplica el mensaje de Ana debe estar antes que la respuesta.
+a) Incorrecta. Escrituras monótonas afecta a las escrituras de un mismo cliente entre sí; Ana y Beto son clientes distintos.
+c) Incorrecta. Lecturas monótonas habla de no ver versiones más viejas en lecturas sucesivas de un mismo cliente.
+d) Incorrecta. «Read your writes» se refiere a que un cliente vea sus propias escrituras; no a que se vea el mensaje al que responde otra persona.
+Fuente: Tema 7 (Replicación), diapositiva 35 (las escrituras siguen a las lecturas).
+Verificación: comprobada
+---
+P: Un sistema replicado resuelve los conflictos con «gana la última escritura» (last write wins) según la hora de cada cliente. El cliente A escribe primero (en tiempo real), pero su reloj va adelantado y estampa la hora 100. Después escribe el cliente B, cuyo reloj va atrasado y estampa 90. ¿Qué valor se conserva?
+a) El de B, que fue el último en tiempo real.
+b) El de A, porque tiene la marca de tiempo mayor, aunque se escribió antes.
+c) Los dos valores, siempre.
+d) Ninguno de los dos: se descartan.
+R: b
+E: La correcta es la b). Last write wins compara las marcas de tiempo, no el orden real. Como el reloj de A está adelantado (100) y el de B atrasado (90), la escritura de A parece «posterior» y se conserva, perdiendo la de B que fue la más reciente. Es un riesgo de usar relojes físicos sin sincronizar bien.
+a) Incorrecta. Sería lo correcto si los relojes estuvieran sincronizados, pero el sistema solo ve las marcas 100 y 90.
+c) Incorrecta. Con esa política solo se queda uno; guardar todos los valores en conflicto es lo que hacen otros sistemas con relojes vectoriales.
+d) Incorrecta. No se descarta ninguno: gana el de la marca mayor.
+Fuente: Coulouris, cap. 14 y 18 (sincronización de relojes y replicación). Escenario propio.
+Verificación: deducida por IA
+---
+P: En un sistema tipo Dynamo, una clave tiene dos versiones con relojes vectoriales D1 = [(A,2)] y D2 = [(A,1),(B,1)]. ¿Qué relación hay entre ellas?
+a) D1 es posterior a D2 y puede descartarla.
+b) D2 es posterior a D1 y puede descartarla.
+c) Son concurrentes: hay un conflicto que debe resolverse (por el sistema o por el cliente).
+d) Son idénticas.
+R: c
+E: La correcta es la c). D1 tiene más en A (2 > 1) y D2 tiene algo que D1 no conoce (B:1). Ninguna es ≥ que la otra en todas las posiciones, así que son concurrentes (ramas divergentes de una misma clave). El sistema no puede descartar ninguna sin perder información, y se devuelven ambas para que alguien las fusione.
+a) Incorrecta. Para descartar D2 haría falta que D1 fuera mayor o igual en todos sus componentes; D1 no conoce lo que B escribió.
+b) Incorrecta. Para descartar D1 haría falta que D2 fuera mayor o igual en todo; pero D2 tiene A = 1, menos que el 2 de D1.
+d) Incorrecta. Los vectores son distintos y no son equivalentes.
+Fuente: DeCandia et al., «Dynamo: Amazon's Highly Available Key-value Store» (SOSP 2007), §4.4 (versionado con relojes vectoriales).
+Verificación: deducida por IA
+---
+P: Dos centros de datos con réplicas de una base de datos se quedan incomunicados (partición de red), pero cada uno sigue aceptando lecturas y escrituras de sus clientes. Según el teorema CAP, ¿qué propiedad se está sacrificando?
+a) La tolerancia a particiones.
+b) La disponibilidad.
+c) La consistencia (las dos mitades pueden divergir).
+d) Ninguna: CAP permite tener las tres a la vez.
+R: c
+E: La correcta es la c). El teorema CAP dice que, cuando hay una partición, hay que elegir entre consistencia y disponibilidad. Si los dos centros siguen atendiendo escrituras sin poder hablar entre sí, mantienen la disponibilidad (AP), pero las réplicas pueden quedar con datos distintos: se sacrifica la consistencia.
+a) Incorrecta. La partición ya existe; la tolerancia a particiones se mantiene porque el sistema sigue funcionando a pesar de ella.
+b) Incorrecta. La disponibilidad se mantiene: ambos centros responden.
+d) Incorrecta. El teorema afirma precisamente que, en presencia de una partición, no se pueden tener a la vez consistencia y disponibilidad.
+Fuente: Tema 7 (Replicación), diapositivas 21-23 (teorema CAP: C, A y P; en una partición hay que elegir entre C y A).
+Verificación: comprobada
+---
+P: Un líder con 2 seguidores replica una escritura. El seguidor 1 confirma en 10 ms y el seguidor 2 en 80 ms. ¿Cuánto espera el líder antes de responder al cliente si espera la confirmación de la mayoría (él mismo y un seguidor), frente a si espera a todos (replicación síncrona)?
+a) Mayoría: 10 ms; todos: 80 ms.
+b) Mayoría: 80 ms; todos: 10 ms.
+c) Mayoría: 0 ms; todos: 10 ms.
+d) Mayoría y todos: 80 ms.
+R: a
+E: La correcta es la a). Con 3 nodos, la mayoría son 2: el líder más un seguidor. Responde en cuanto contesta el más rápido (10 ms). Si espera a todos, tiene que esperar al más lento (80 ms). La replicación asíncrona respondería casi al instante (0 ms de espera de réplicas), a costa de poder perder la escritura si el líder cae antes de replicarla.
+b) Incorrecta. Está invertido: esperar a menos réplicas es más rápido, no más lento.
+c) Incorrecta. Esperar la mayoría sí exige al menos una confirmación de un seguidor, así que la espera no es nula (0 ms sería la asíncrona).
+d) Incorrecta. Si siempre esperase 80 ms no habría ventaja en usar mayoría; la mayoría evita esperar al más lento.
+Fuente: Coulouris, cap. 18 (replicación síncrona frente a asíncrona; quórums). Cálculo propio.
+Verificación: deducida por IA
+---
+P: En una replicación con primario y respaldos, una partición de red hace que el respaldo crea que el primario ha caído y se proclame primario, mientras el primario original sigue vivo para sus clientes. ¿Qué problema aparece?
+a) Cerebro dividido (split brain): hay dos primarios aceptando escrituras que luego divergen.
+b) Ventana de inconsistencia: nada más que un retardo en propagarse.
+c) Lectura obsoleta.
+d) Ninguno: el sistema se autocorrige.
+R: a
+E: La correcta es la a). El split brain ocurre cuando dos nodos creen ser el primario a la vez y cada uno acepta escrituras. Al curarse la partición, los datos han divergido y no hay una forma automática de unirlos. Para evitarlo se exige mayoría para ser primario (quórum), como hacen Raft o Paxos.
+b) Incorrecta. La ventana de inconsistencia es el tiempo en que una réplica tarda en ponerse al día; no implica dos primarios.
+c) Incorrecta. Una lectura obsoleta es un efecto de una réplica retrasada, no el resultado de que haya dos líderes.
+d) Incorrecta. Nada lo corrige solo: hay que prevenirlo con una mayoría o resolver los conflictos después.
+Fuente: Coulouris, cap. 18 (replicación pasiva y fallos de red).
+Verificación: deducida por IA
+---
+P: Un sistema con réplicas eventualmente consistentes lee de varias réplicas, detecta que una tiene un valor antiguo y se lo actualiza al terminar la lectura. ¿Cómo se llama esta técnica?
+a) Reparación de lectura (read repair).
+b) Conmutación por error (failover).
+c) Escritura bizantina.
+d) Sincronización de relojes.
+R: a
+E: La correcta es la a). Read repair significa aprovechar una lectura que contacta con varias réplicas para detectar las que están atrasadas y corregirlas en el momento, con el valor más reciente. Así las réplicas convergen sin esperar a un proceso aparte.
+b) Incorrecta. El failover es pasar a otra réplica cuando falla la principal; no actualiza datos atrasados.
+c) Incorrecta. «Escritura bizantina» no es una técnica de reparación; los fallos bizantinos son un tipo de fallo.
+d) Incorrecta. Sincronizar relojes no actualiza datos; es otro problema (Tema 5).
+Fuente: DeCandia et al., Dynamo (SOSP 2007), §4.7 (anti-entropía y reparación).
+Verificación: deducida por IA
+---
+P: ¿Por qué los algoritmos como Raft o Paxos necesitan 2f + 1 réplicas para tolerar f fallos por parada, y no solo f + 1 como la replicación pasiva con detector perfecto?
+a) Porque no se puede distinguir un nodo caído de uno lento: hay que decidir con una mayoría para que dos grupos separados no tomen decisiones contradictorias.
+b) Porque cada réplica necesita una copia de seguridad.
+c) Porque los relojes físicos de las réplicas deben ser pares.
+d) Porque cada fallo necesita dos mensajes.
+R: a
+E: La correcta es la a). En un sistema asíncrono no hay un detector de fallos perfecto: un nodo que no contesta puede estar caído o solo lento. Si se decidiera con f + 1, dos mitades aisladas podrían decidir cosas distintas. Con una mayoría (f + 1 de 2f + 1) cualquier par de grupos comparte un nodo y no pueden decidir cosas contradictorias; además siguen funcionando con f nodos caídos.
+b) Incorrecta. No se trata de copias de seguridad, sino de poder formar una mayoría.
+c) Incorrecta. Los relojes no intervienen en esta cuenta; Raft y Paxos no dependen de relojes sincronizados.
+d) Incorrecta. El número de mensajes no determina el número de réplicas.
+Fuente: Ongaro y Ousterhout, Raft, §2 y §5; Lamport, «Paxos Made Simple».
+Verificación: deducida por IA
+---
+P: En un sistema líder/seguidores con replicación asíncrona, un cliente escribe en el líder y a continuación lee de un seguidor. ¿Qué puede ocurrir?
+a) La lectura puede devolver el valor anterior, porque el seguidor todavía no ha recibido la escritura (lectura obsoleta).
+b) La lectura siempre devuelve el valor nuevo, porque el líder espera a los seguidores.
+c) La escritura se pierde siempre.
+d) El seguidor rechaza todas las lecturas.
+R: a
+E: La correcta es la a). Con replicación asíncrona, el líder confirma la escritura al cliente sin esperar a los seguidores, que reciben el cambio un poco más tarde (ventana de inconsistencia). Si el cliente lee de un seguidor en ese intervalo, ve el valor viejo. Una forma de evitarlo es leer del líder (o exigir quórum de lectura).
+b) Incorrecta. Eso sería la replicación síncrona: el líder esperaría a los seguidores antes de contestar. Aquí es asíncrona, por lo que no espera.
+c) Incorrecta. La escritura no se pierde, solo se retrasa en llegar al seguidor (aunque podría perderse si el líder cae antes de replicarla).
+d) Incorrecta. Los seguidores atienden lecturas normalmente, aunque con datos algo atrasados.
+Fuente: Tema 7 (Replicación), diapositivas 15 y 20 (replicación asíncrona: latencia baja, consistencia débil, ventana de inconsistencia y lecturas obsoletas).
+Verificación: comprobada
+
+% ##### Origen: ssdd_p2_teoria_diapositivas.txt #####
+% Preguntas de teoría de Sistemas Distribuidos para la Prueba 2 basadas en las diapositivas oficiales
+% del curso 26/27 (Tema 5 Tiempo y estados globales, Tema 6 Coordinación y acuerdo, Tema 7 Replicación).
+% Cubren puntos que las diapositivas destacan y que los otros bancos de P2 no tenían. Las cuentas se
+% han hecho a mano y se han repasado con un script de Python. Cada Fuente cita el tema y la diapositiva.
+% ======================================================================
+% TIEMPO Y ESTADOS GLOBALES
+% ======================================================================
+---
+T: Tiempo y estados globales
+P: ¿Qué diferencia hay entre el tiempo atómico internacional (TAI) y el tiempo universal coordinado (UTC)?
+a) UTC se basa en TAI, pero se le añaden o quitan «segundos intercalares» (leap seconds) a intervalos irregulares para que no se separe de la rotación de la Tierra.
+b) TAI se basa en la rotación de la Tierra y UTC en relojes atómicos de cesio.
+c) Son lo mismo con otro nombre: marcan siempre exactamente la misma hora.
+d) UTC solo lo emiten los satélites y TAI solo las emisoras de radio terrestres.
+R: a
+E: La correcta es la a). El TAI cuenta segundos con relojes atómicos (un segundo son 9 192 631 770 periodos de una transición del cesio 133), por lo que tiende a separarse poco a poco de la hora astronómica, la que sigue la rotación de la Tierra. El UTC es el estándar internacional que regula los relojes: parte del TAI y le añade o quita segundos intercalares para seguir de cerca la hora astronómica.
+b) Incorrecta. Está al revés: la hora astronómica sigue la rotación de la Tierra, y el TAI se basa en relojes atómicos.
+c) Incorrecta. No marcan lo mismo: por los segundos intercalares, el TAI va varios segundos por delante del UTC (en las diapositivas, 37 s).
+d) Incorrecta. El UTC se emite por varias vías, tanto estaciones de radio (DCF77, WWV, MSF) como satélites. No hay ese reparto.
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 14 (estándares de tiempo: TAI y UTC).
+Verificación: comprobada
+---
+P: En las diapositivas del curso, ¿qué son el sesgo (clock skew) y la deriva (clock drift)?
+a) Sesgo: diferencia instantánea entre las lecturas de dos relojes. Deriva: diferencia entre las frecuencias de dos relojes.
+b) Sesgo: diferencia entre las frecuencias de dos relojes. Deriva: diferencia instantánea entre sus lecturas.
+c) Los dos son la diferencia entre la hora de un reloj y el UTC, medida en momentos distintos.
+d) Sesgo es el retraso de los mensajes en la red y deriva es el número de mensajes que se pierden.
+R: a
+E: La correcta es la a). El sesgo (skew) es lo que ves si comparas dos relojes en un instante t: la diferencia entre sus lecturas. La deriva (drift) es que sus frecuencias no coinciden, y por eso el sesgo va creciendo con el tiempo. Por esa razón dos computadores acaban dando medidas distintas y hay que sincronizarlos cada cierto tiempo.
+b) Incorrecta. Están cambiados: la frecuencia es de la deriva y la diferencia de lecturas en un instante es del sesgo.
+c) Incorrecta. Ni el sesgo ni la deriva se definen respecto al UTC; hablan de dos relojes cualesquiera entre sí.
+d) Incorrecta. Los retrasos y las pérdidas de mensajes son propiedades de la red, no de los relojes.
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 11 (sesgo y deriva de los relojes).
+Verificación: comprobada
+---
+P: Tres procesos ejecutan estos eventos (los relojes de Lamport empiezan en 0; las flechas son mensajes):
+```
+P1:  a: local     b: envía m1 a P2     c: recibe m3 de P3
+P2:  d: recibe m1 e: envía m2 a P3     f: local
+P3:  g: local     h: recibe m2         i: envía m3 a P1
+```
+¿Cuánto vale el reloj de Lamport del evento c?
+a) 5
+b) 6
+c) 7
+d) 8
+R: c
+E: La correcta es la c). Regla de Lamport: antes de cada evento el reloj local suma 1, y al recibir un mensaje primero se toma el máximo entre el reloj local y el que trae el mensaje, y después se suma 1. P1: a = 1 y b = 2 (m1 lleva 2). P2: d = máx(0, 2) + 1 = 3, e = 4 (m2 lleva 4) y f = 5. P3: g = 1, h = máx(1, 4) + 1 = 5 e i = 6 (m3 lleva 6). Por último, c = máx(2, 6) + 1 = 7.
+a) Incorrecta. Es el valor de f y de h; no tiene en cuenta que c recibe m3, que lleva 6.
+b) Incorrecta. Es el valor del mensaje m3 (el de i), pero al recibirlo hay que sumar 1 más.
+d) Incorrecta. Se pasa: suma 1 de más en alguna de las recepciones.
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 26 (regla del reloj lógico de Lamport). Escenario propio.
+Verificación: comprobada
+---
+P: En el mismo escenario (a, b, c en P1; d, e, f en P2; g, h, i en P3; m1 de b a d, m2 de e a h y m3 de i a c), con relojes vectoriales (orden de componentes: P1, P2, P3), ¿cuánto vale el vector del evento c?
+a) (3, 2, 3)
+b) (3, 3, 3)
+c) (2, 2, 3)
+d) (3, 2, 2)
+R: a
+E: La correcta es la a). Regla vectorial: antes de un evento, el proceso suma 1 a su propia componente; al recibir, toma el máximo componente a componente entre su vector y el del mensaje y después suma 1 a la suya. Así: a = (1,0,0), b = (2,0,0); d = (2,1,0), e = (2,2,0), f = (2,3,0); g = (0,0,1), h = máx((0,0,1), (2,2,0)) + 1 en P3 = (2,2,2) e i = (2,2,3). Al recibir m3, P1 tiene (2,0,0): máximo con (2,2,3) = (2,2,3), y se suma 1 a la primera componente: c = (3,2,3).
+b) Incorrecta. La segunda componente es 3 solo en f (P2 ha hecho 3 eventos), pero m3 solo informa de los 2 primeros eventos de P2 (hasta e).
+c) Incorrecta. Falta sumar 1 a la componente de P1 por el propio evento de recepción.
+d) Incorrecta. La tercera componente no puede ser 2: m3 viene de i, que es el tercer evento de P3.
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 32 (reglas de los relojes vectoriales). Escenario propio.
+Verificación: comprobada
+---
+P: En el mismo escenario con vectores V(f) = (2,3,0) y V(i) = (2,2,3), ¿qué relación hay entre los eventos f (P2) e i (P3)?
+a) f → i (f ocurrió antes que i).
+b) i → f (i ocurrió antes que f).
+c) Son concurrentes (f || i).
+d) Son el mismo evento.
+R: c
+E: La correcta es la c). Se comparan componente a componente. f tiene 3 en la segunda componente y i solo 2, así que V(f) no es menor o igual que V(i). Además i tiene 3 en la tercera y f tiene 0, así que V(i) tampoco es menor o igual que V(f). Si ningún vector es menor o igual que el otro, los eventos son concurrentes: no hay ninguna cadena de mensajes entre ellos (m2 sale de e, antes de f, y llega a h, antes de i).
+a) Incorrecta. Para f → i haría falta V(f) ≤ V(i), pero 3 > 2 en la segunda componente.
+b) Incorrecta. Para i → f haría falta V(i) ≤ V(f), pero 3 > 0 en la tercera componente.
+d) Incorrecta. Son eventos de procesos distintos y sus vectores son distintos.
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 35 (comparación de relojes vectoriales). Escenario propio.
+Verificación: comprobada
+---
+P: Se usa el reloj de Lamport con desempate por identificador de proceso (orden total, (T, i)). Cuatro eventos tienen estas marcas: x = (4, P3), y = (4, P1), z = (3, P2) y w = (5, P1). ¿En qué orden total quedan?
+a) z, y, x, w
+b) z, x, y, w
+c) y, z, x, w
+d) w, x, y, z
+R: a
+E: La correcta es la a). Se ordena primero por el valor del reloj (3, 4, 4, 5) y, cuando coincide, por el identificador del proceso (el menor va antes). z (3) va el primero; después empatan y y x con 4 y gana y porque P1 < P3; por último w (5). Orden: z, y, x, w.
+b) Incorrecta. Coloca x antes que y, pero con el mismo reloj debe ir antes el de identificador menor (P1, es decir, y).
+c) Incorrecta. y tiene reloj 4 y z tiene 3: z debe ir antes.
+d) Incorrecta. Es el orden inverso (de mayor a menor reloj).
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 29 (relojes lógicos totalmente ordenados). Escenario propio.
+Verificación: comprobada
+---
+P: P1 ejecuta e1, e2 (envía m a P2) y e3. P2 ejecuta f1, f2 (recibe m) y f3. ¿Cuál de estos cortes (los eventos que incluye cada proceso) NO es consistente?
+a) P1 = {e1, e2, e3} y P2 = {} (vacío).
+b) P1 = {e1, e2} y P2 = {f1, f2}.
+c) P1 = {e1} y P2 = {f1, f2}.
+d) P1 = {} (vacío) y P2 = {f1}.
+R: c
+E: La correcta es la c). Un corte es consistente si, por cada evento que incluye, también incluye todos los que ocurrieron antes. En c) está f2 (la recepción de m) pero no e2 (el envío de m, que ocurrió antes): el corte contiene un mensaje recibido que, según el corte, nadie había enviado todavía.
+a) Incorrecta. Es consistente: P2 no ha hecho nada y los envíos de P1 no dependen de nadie.
+b) Incorrecta. Es consistente: incluye la recepción f2 y también el envío e2.
+d) Incorrecta. Es consistente: f1 es un evento local, que no depende de ningún evento de P1.
+Fuente: Tema 5 (Tiempo y estados globales), diapositivas 37-38 (cortes consistentes e inconsistentes). Escenario propio.
+Verificación: comprobada
+---
+P: Un monitor recibe el estado local s1 de P1 con reloj vectorial V(s1) = (2,1) y el estado s2 de P2 con V(s2) = (3,3). Aplica la condición de estado global consistente (CGS): V(si)[i] ≥ V(sj)[i] para todo i, j. ¿Es consistente esa pareja de estados?
+a) No: V(s1)[1] = 2 es menor que V(s2)[1] = 3, es decir, P2 ha visto más eventos de P1 de los que incluye el estado de P1.
+b) Sí, porque V(s2) es mayor que V(s1) en las dos componentes.
+c) Sí, porque la suma de las componentes de los dos vectores es la misma.
+d) No: V(s2)[2] = 3 es mayor que V(s1)[2] = 1.
+R: a
+E: La correcta es la a). La condición CGS pide que cada proceso conozca más de sus propios eventos que cualquier otro: V(si)[i] debe ser mayor o igual que V(sj)[i]. Aquí V(s1)[1] = 2 < V(s2)[1] = 3: el estado de P2 depende de 3 eventos de P1, pero el estado de P1 solo incluye 2. Ese corte contiene un efecto sin su causa, luego es inconsistente.
+b) Incorrecta. Que un vector sea mayor que el otro no vuelve consistente el estado; lo que se mira es la propia componente de cada proceso.
+c) Incorrecta. La suma de componentes no tiene nada que ver con la condición CGS.
+d) Incorrecta. Esa comparación es correcta (3 ≥ 1) y es precisamente la que sí se cumple; lo que falla es la comparación de la componente de P1.
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 54 (condición CGS). Escenario propio.
+Verificación: comprobada
+---
+P: P1 ejecuta a1 (envía m1 a P2) y a2 (recibe m2 de P2). P2 ejecuta b1 (envía m2 a P1) y b2 (recibe m1 de P1). ¿Cuántos estados globales consistentes tiene la retícula (contando el inicial y el final)?
+a) 9
+b) 7
+c) 6
+d) 4
+R: b
+E: La correcta es la b). Un estado se anota (i, j) = número de eventos hechos por P1 y por P2. Hay 9 combinaciones (i y j de 0 a 2). No son consistentes (2,0): P1 habría recibido m2 sin que P2 la haya enviado; ni (0,2): P2 habría recibido m1 sin que P1 la haya enviado. Quedan 9 − 2 = 7: (0,0), (1,0), (0,1), (1,1), (2,1), (1,2) y (2,2).
+a) Incorrecta. Serían los 9 estados si los procesos fueran independientes; aquí los mensajes descartan dos.
+c) Incorrecta. Se descartan demasiados: (2,1) y (1,2) sí son consistentes, porque el envío ocurre antes de la recepción en ambos.
+d) Incorrecta. Cuenta solo los estados «de los extremos»; hay muchos más.
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 50 (retícula de estados globales consistentes). Escenario propio.
+Verificación: comprobada
+---
+P: Un predicado global es «estable» cuando, una vez que es verdadero en un estado, sigue siéndolo en todos los estados alcanzables desde él. ¿Cuál de estos es un ejemplo de predicado estable, según las diapositivas?
+a) «Un objeto es basura» (recolección de basura).
+b) «El valor de una variable es mayor que 10».
+c) «Un proceso está esperando un mensaje».
+d) «El reloj de un proceso marca un número par».
+R: a
+E: La correcta es la a). En las diapositivas el ejemplo de predicado estable es la recolección de basura: cuando un objeto deja de estar referenciado (es basura), sigue siéndolo para siempre. Los otros ejemplos de las diapositivas son: interbloqueo (propiedad de seguridad, safety) y terminación (propiedad de vivacidad, liveness).
+b) Incorrecta. Una variable puede volver a bajar de 10 y el predicado dejaría de ser cierto.
+c) Incorrecta. El proceso puede dejar de esperar cuando le llegue el mensaje; no se mantiene.
+d) Incorrecta. El reloj sigue avanzando y pasa de par a impar; no es estable.
+Fuente: Tema 5 (Tiempo y estados globales), diapositiva 51 (predicados globales: estabilidad, seguridad y vivacidad).
+Verificación: comprobada
+---
+P: En el algoritmo de Chandy y Lamport, P2 ya ha guardado su estado. Después recibe por el canal de entrada desde P1 los mensajes m1 y m2 y, a continuación, el marcador de P1. ¿Qué anota P2 como estado de ese canal?
+a) Los mensajes m1 y m2: los que llegaron por ese canal después de guardar su estado y antes del marcador.
+b) El canal vacío.
+c) Solo m2, el último antes del marcador.
+d) Todos los mensajes que P1 ha enviado a P2 desde que empezó la ejecución.
+R: a
+E: La correcta es la a). Cuando un proceso que ya ha guardado su estado recibe un marcador por un canal, anota como estado del canal el conjunto de mensajes recibidos por él desde que guardó su estado. Son mensajes que P1 envió antes de su marcador y que P2 todavía no había recibido al guardar: estaban «en tránsito» y forman parte de la instantánea.
+b) Incorrecta. El canal se anota vacío cuando el marcador es lo primero que llega por él (si P2 guarda su estado justo al recibirlo), no en este caso.
+c) Incorrecta. Se anotan todos los mensajes recibidos entre medias, no solo el último.
+d) Incorrecta. Los mensajes recibidos antes de guardar el estado ya están reflejados en el estado de P2; no se vuelven a anotar en el canal.
+Fuente: Tema 5 (Tiempo y estados globales), diapositivas 40-41 (regla de recepción de marcadores del algoritmo de Chandy y Lamport).
+Verificación: comprobada
+
+% ======================================================================
+% COORDINACIÓN Y ACUERDO
+% ======================================================================
+---
+T: Coordinación y acuerdo
+P: En el algoritmo de exclusión mutua con servidor central, sin contención, ¿cuántos mensajes cuesta que un proceso entre y salga de la sección crítica?
+a) 2
+b) 3
+c) 4
+d) 2(N − 1)
+R: b
+E: La correcta es la b). Para entrar, el proceso manda una petición (request) al servidor y este le responde con el permiso (grant): 2 mensajes. Al salir, devuelve el permiso con un mensaje de liberación (release): 1 mensaje más. En total son 3, sin importar el número de procesos.
+a) Incorrecta. Son solo los de entrada (petición y permiso); falta el mensaje de salida.
+c) Incorrecta. Se pasa: no hay ningún mensaje extra de confirmación.
+d) Incorrecta. 2(N − 1) es el coste de entrar con Ricart y Agrawala, que sí depende del número de procesos.
+Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 10 (análisis del servidor central: 2 mensajes para entrar y 1 para salir).
+Verificación: comprobada
+---
+P: Sin fallos, ¿cuál de los tres requisitos de la exclusión mutua distribuida (seguridad, vivacidad y orden) no cumplen ni el algoritmo del servidor central ni el del anillo?
+a) El orden: la entrada no se concede necesariamente en el orden «sucede antes» de las peticiones.
+b) La seguridad: puede haber dos procesos a la vez en la sección crítica.
+c) La vivacidad: puede haber inanición.
+d) Los cumplen los tres.
+R: a
+E: La correcta es la a). En ambos algoritmos hay seguridad (el permiso o el testigo es único) y vivacidad (sin fallos, todas las peticiones acaban atendidas), pero no cumplen el orden: si la petición de un proceso ocurrió antes que la de otro, no se garantiza que se atienda antes (en el servidor, un mensaje puede llegar al servidor en otro orden; en el anillo, el testigo pasa por donde le toca). Ricart y Agrawala sí cumple los tres, gracias a los relojes lógicos.
+b) Incorrecta. La seguridad sí se cumple: solo quien tiene el permiso (servidor) o el testigo (anillo) puede entrar.
+c) Incorrecta. La vivacidad sí se cumple en ausencia de fallos: no hay inanición ni interbloqueo.
+d) Incorrecta. El orden no se cumple en estos dos algoritmos, según las diapositivas.
+Fuente: Tema 6 (Coordinación y acuerdo), diapositivas 3, 10 y 13 (requisitos y análisis del servidor central y del anillo).
+Verificación: comprobada
+---
+P: Con Ricart y Agrawala en un sistema de 10 procesos y sin multicast por hardware (cada petición se envía por separado), ¿cuántos mensajes cuesta entrar a la sección crítica?
+a) 10
+b) 9
+c) 18
+d) 20
+R: c
+E: La correcta es la c). El proceso envía una petición a cada uno de los otros N − 1 = 9 procesos (9 mensajes) y recibe una respuesta de cada uno (9 mensajes): 2(N − 1) = 18. Con multicast por hardware, la petición sería un solo mensaje y el total sería N = 10.
+a) Incorrecta. Es el coste con multicast por hardware (1 petición y 9 respuestas), no sin él.
+b) Incorrecta. Son solo las respuestas (o solo las peticiones); faltan las otras 9.
+d) Incorrecta. Sería 2N, pero el proceso no se envía mensajes a sí mismo: son N − 1 destinatarios.
+Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 23 (análisis de Ricart y Agrawala: 2(N−1), o N con multicast). Cálculo propio.
+Verificación: comprobada
+---
+P: ¿Por qué el algoritmo de Maekawa puede caer en interbloqueo (deadlock)?
+a) Si todos los procesos piden entrar a la vez, cada uno puede haber conseguido el voto de otro solicitante distinto y quedan esperando en ciclo los votos que ya están dados.
+b) Porque los subconjuntos de votación no tienen ningún proceso en común.
+c) Porque usa un servidor central que puede caerse.
+d) Porque los relojes lógicos de los procesos se desincronizan.
+R: a
+E: La correcta es la a). Cada proceso vota solo a una petición a la vez (voted = TRUE) y deja las demás en cola. Si los procesos piden a la vez, puede ocurrir que P1 espere un voto que tiene dado P2, P2 espere uno que tiene dado P3 y P3 espere uno que tiene dado P1: un ciclo de espera. La mejora de Sanders (1987) encola las peticiones pendientes en orden «sucede antes» para evitarlo.
+b) Incorrecta. Al revés: el algoritmo exige que cualquier pareja de subconjuntos tenga algún proceso en común, que es lo que garantiza la exclusión mutua.
+c) Incorrecta. Maekawa no tiene servidor central; los votos los dan los propios procesos.
+d) Incorrecta. Maekawa no usa relojes lógicos (por eso no ordena las peticiones y puede haber ciclos).
+Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 28 (Maekawa puede caer en interbloqueo; actualización de Sanders).
+Verificación: comprobada
+---
+P: Con N = 16 procesos y sin contención, ¿qué algoritmo envía menos mensajes por entrada a la sección crítica: Maekawa (3√N) o Ricart y Agrawala sin multicast (2(N − 1))?
+a) Maekawa: 12 frente a 30.
+b) Ricart y Agrawala: 12 frente a 30 de Maekawa.
+c) Los dos envían lo mismo.
+d) Maekawa: 48 frente a 30.
+R: a
+E: La correcta es la a). Maekawa usa 3√N = 3 · 4 = 12 mensajes (2√N para entrar y √N para salir). Ricart y Agrawala usa 2(N − 1) = 2 · 15 = 30. Las diapositivas señalan que 3√N < 2(N − 1) cuando N > 4, así que con 16 procesos gana Maekawa.
+b) Incorrecta. Está invertido: 12 es el coste de Maekawa, no el de Ricart y Agrawala.
+c) Incorrecta. Los costes (12 y 30) son distintos.
+d) Incorrecta. 48 sería 3N, que no es la fórmula; la de Maekawa es 3√N.
+Fuente: Tema 6 (Coordinación y acuerdo), diapositivas 23 y 28 (coste de Ricart y Agrawala y de Maekawa). Cálculo propio.
+Verificación: comprobada
+---
+P: Elección en anillo de Chang y Roberts. El proceso P3 ya es participante en la elección cuando recibe un mensaje de elección con el identificador 2 (menor que el suyo). ¿Qué hace?
+a) No lo reenvía: ya participa en una elección con un identificador mayor.
+b) Lo reenvía sin cambiarlo.
+c) Lo reenvía cambiando el identificador por 3.
+d) Se proclama coordinador.
+R: a
+E: La correcta es la a). Según la regla de las diapositivas, si el identificador recibido (2) es menor que el propio (3) y el proceso todavía no era participante, sustituye el identificador por el suyo y reenvía; en caso contrario (ya participa), no reenvía el mensaje. Así se evita que circulen elecciones inútiles: ya hay en marcha una con un identificador mayor.
+b) Incorrecta. Reenviar sin cambiar es lo que se hace cuando el identificador recibido es mayor que el propio.
+c) Incorrecta. Cambiar el identificador por el propio solo se hace si el proceso es no participante; P3 ya participa.
+d) Incorrecta. Un proceso se proclama coordinador solo cuando recibe su propio identificador (a = b), es decir, cuando su mensaje ha dado toda la vuelta.
+Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 31 (algoritmo de Chang y Roberts).
+Verificación: comprobada
+---
+P: ¿Por qué la multidifusión básica (B-multicast) no es fiable?
+a) Porque el emisor envía el mensaje a cada miembro con un bucle de envíos y, si se cae a mitad de ese bucle, solo lo reciben algunos miembros.
+b) Porque entrega los mensajes al mismo miembro varias veces.
+c) Porque nunca entrega el mensaje al propio emisor.
+d) Porque los mensajes se pierden siempre en el canal.
+R: a
+E: La correcta es la a). B-multicast se implementa enviando el mensaje por separado a cada proceso del grupo, y garantiza que un proceso correcto acabará entregando el mensaje solo mientras el emisor no se caiga. Si el emisor falla en medio del bucle, parte del grupo recibe el mensaje y parte no: no se cumple el acuerdo, que sí exige la multidifusión fiable.
+b) Incorrecta. Las entregas duplicadas son un problema de la integridad (entregar como máximo una vez), que se arregla numerando los mensajes. No es la razón de esta pregunta.
+c) Incorrecta. El emisor, si es miembro del grupo, también recibe su mensaje. No es ese el problema.
+d) Incorrecta. Se supone que los canales uno a uno son fiables; el fallo viene del emisor.
+Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 60 (multidifusión básica) y 61 (propiedades de la multidifusión fiable).
+Verificación: comprobada
+---
+P: En una multidifusión fiable, ¿en qué se diferencia el acuerdo uniforme (uniform agreement) del acuerdo (agreement)?
+a) En el acuerdo uniforme, si un proceso entrega el mensaje m, sea correcto o falle después, todos los procesos correctos acaban entregándolo.
+b) En el acuerdo uniforme, los mensajes se entregan en el mismo orden en todos los procesos.
+c) En el acuerdo uniforme, el emisor entrega siempre su propio mensaje.
+d) No hay diferencia: son dos nombres de la misma propiedad.
+R: a
+E: La correcta es la a). El acuerdo (agreement) solo exige que, si un proceso correcto entrega m, los demás procesos correctos también lo hagan. El acuerdo uniforme va más lejos: también cuenta la entrega hecha por un proceso que luego falla. Así, si un proceso entrega m y se cae justo después, los procesos correctos tienen que entregarlo igualmente.
+b) Incorrecta. Eso es la ordenación total, otra propiedad distinta del orden de entrega.
+c) Incorrecta. Eso se parece a la validez (si un proceso correcto envía m, acaba entregándolo), no al acuerdo uniforme.
+d) Incorrecta. Son distintas: el uniforme también protege contra lo que entregó un proceso que acaba fallando.
+Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 61 (propiedades de la multidifusión fiable).
+Verificación: comprobada
+---
+P: ¿En qué se diferencia el problema de los generales bizantinos del consenso, según las diapositivas?
+a) En los generales bizantinos un proceso distinguido (el comandante) propone el valor y los demás deciden; en el consenso todos los procesos proponen un valor.
+b) En el consenso puede haber procesos traidores y en los generales bizantinos no.
+c) En los generales bizantinos no hay que ponerse de acuerdo.
+d) No hay ninguna diferencia.
+R: a
+E: La correcta es la a). En el consenso, cada proceso empieza proponiendo un valor y todos deben acabar decidiendo el mismo. En el problema de los generales bizantinos, solo un proceso (el comandante) da la orden y los demás la repiten entre ellos, aunque alguno pueda mentir. La integridad también cambia: si el comandante es correcto, todos los correctos deben decidir lo que él propuso.
+b) Incorrecta. Está al revés: los fallos arbitrarios (traidores) son lo característico del problema bizantino.
+c) Incorrecta. Sí hay que ponerse de acuerdo: el acuerdo (todos los correctos deciden lo mismo) es uno de sus requisitos.
+d) Incorrecta. Se diferencian en quién propone el valor y en el requisito de integridad.
+Fuente: Tema 6 (Coordinación y acuerdo), diapositivas 67 y 69 (consenso y generales bizantinos).
+Verificación: comprobada
+---
+P: Cuatro generales, p1 (comandante) es traidor. p1 manda «atacar» (A) a p2 y a p3 y «esperar» (W) a p4. Después, p2, p3 y p4 se reenvían entre sí lo que recibieron y cada uno decide por mayoría del valor que cada compañero dice haber recibido de p1. ¿Qué deciden p2, p3 y p4?
+a) Los tres deciden atacar (A).
+b) p2 y p3 deciden atacar y p4 decide esperar.
+c) Los tres deciden esperar (W).
+d) No hay mayoría y no deciden nada.
+R: a
+E: La correcta es la a). Para p2 los valores de p1 son: A (lo que le dijo p1), A (lo que dice p3) y W (lo que dice p4): mayoría A. Para p3 ocurre lo mismo: A, A (p2) y W (p4): A. Para p4: W (lo que le dijo p1), A (p2) y A (p3): mayoría A. Los tres leales llegan al mismo valor, que es lo que se pide (acuerdo), aunque el traidor intentara dividirlos.
+b) Incorrecta. p4 recibió W de p1, pero p2 y p3 le dicen que recibieron A: por mayoría, p4 también decide A.
+c) Incorrecta. W solo lo recibió p4 directamente de p1; es minoría para todos.
+d) Incorrecta. Siempre hay mayoría porque con 3 valores solo uno puede diferir; no hay empate.
+Fuente: Tema 6 (Coordinación y acuerdo), diapositivas 70-78 (cuatro generales bizantinos, un traidor, vector de valores mayoritarios). Escenario propio.
+Verificación: comprobada
+
+% ======================================================================
+% REPLICACIÓN Y CONSISTENCIA
+% ======================================================================
+---
+T: Replicación y consistencia
+P: ¿Cuál de estos NO es un motivo para replicar datos o servicios, según las diapositivas?
+a) Ahorrar espacio de almacenamiento, porque hay menos copias de los datos.
+b) Aumentar la disponibilidad: el sistema sigue funcionando aunque caigan algunas máquinas.
+c) Escalar: con más copias se atiende a más clientes a la vez (reparto de carga).
+d) Reducir la latencia: poner los datos o servicios cerca de los clientes.
+R: a
+E: La correcta es la a). Replicar significa tener varias copias, así que gasta más espacio, no menos. Los tres motivos que dan las diapositivas son disponibilidad (tolerancia a fallos), escalabilidad (reparto de carga) y menor latencia (cercanía a los clientes).
+b) Incorrecta. Sí es un motivo: si una máquina cae, otra réplica puede seguir atendiendo («operación degradada»).
+c) Incorrecta. Sí es un motivo: más copias permiten atender a más clientes en paralelo.
+d) Incorrecta. Sí es un motivo: por ejemplo, las regiones de AWS acercan los datos a los usuarios.
+Fuente: Tema 7 (Replicación), diapositivas 4-6 (por qué replicar).
+Verificación: comprobada
+---
+P: En una replicación con primario y respaldos, el respaldo considera caído al primario si no recibe sus latidos (heartbeats) a tiempo. En un sistema asíncrono eso puede ser un falso positivo. ¿Qué se necesita para asegurar que, aun así, como máximo un respaldo se convierte en primario?
+a) Un mecanismo de designación: prioridades fijas con arrendamientos de autoridad (leases), un consenso o un coordinador externo que decida quién es el primario.
+b) Que el respaldo se proclame primario en cuanto falle un latido.
+c) Que todos los respaldos se proclamen primarios a la vez.
+d) Nada: en un sistema asíncrono los falsos positivos no ocurren.
+R: a
+E: La correcta es la a). En un sistema asíncrono no se puede distinguir un primario caído de uno lento, así que un respaldo puede declarar caído a un primario que sigue vivo. El objetivo de la designación del nuevo primario es que como máximo un respaldo asuma el papel. Las diapositivas dan variantes: respaldos ordenados por prioridad (con autoridad temporal, lease), consenso (necesario si hay estado) o un coordinador externo que decide.
+b) Incorrecta. Eso causaría falsos positivos con cada retraso y podría haber varios primarios a la vez.
+c) Incorrecta. Justo se quiere evitar tener varios primarios que acepten escrituras distintas.
+d) Incorrecta. Las diapositivas avisan de que la detección falsa del fallo puede ocurrir en sistemas asíncronos.
+Fuente: Tema 7 (Replicación), diapositivas 8-9 (detección de fallos y designación del nuevo primario).
+Verificación: comprobada
+---
+P: En la replicación de un solo escritor y varios lectores (1W/NR), ¿qué se permite?
+a) Solo una réplica (normalmente el primario) acepta escrituras; las lecturas se pueden hacer en cualquier réplica.
+b) Escribir y leer en cualquier réplica a la vez.
+c) Solo se puede leer y escribir en el primario.
+d) Todas las réplicas pueden escribir, pero solo una puede leer.
+R: a
+E: La correcta es la a). En 1W/NR solo una réplica está autorizada a modificar el estado, normalmente el primario, y las demás solo atienden lecturas. Así no hay conflictos de datos entre escrituras. El modelo de consistencia que se obtiene depende de cómo se propaguen las actualizaciones del escritor a las demás réplicas. Un ejemplo es líder/seguidores.
+b) Incorrecta. Eso sería escritura en varias réplicas (multi-escritor), con posibles conflictos entre escrituras.
+c) Incorrecta. En 1W/NR los clientes sí pueden leer de cualquier réplica; el primario solo es el único que escribe.
+d) Incorrecta. Es al revés: lo que se restringe es la escritura, no la lectura.
+Fuente: Tema 7 (Replicación), diapositiva 12 (un escritor, varios lectores).
+Verificación: comprobada
+---
+P: En una replicación con primario y respaldos, el cliente va probando las réplicas por orden de prioridad y solo el primario acepta sus peticiones. ¿Cómo se llama esta forma de reconfigurar el acceso del cliente tras un cambio de primario?
+a) Conmutación por error en el cliente (client-side failover).
+b) Indirección con un proxy inverso o un balanceador.
+c) Locator o Binder.
+d) Balanceo de carga por turnos (round-robin) sin estado.
+R: a
+E: La correcta es la a). En la conmutación por error en el cliente es el propio cliente quien prueba las réplicas en orden de prioridad hasta encontrar la que acepta peticiones (el primario). Las diapositivas dan tres variantes para que el cliente encuentre al primario actual tras una caída.
+b) Incorrecta. En la indirección el cliente habla siempre con un intermediario (DNS, proxy inverso, balanceador, DNAT) que reenvía al primario actual; el cliente no prueba réplicas.
+c) Incorrecta. Con un Locator/Binder el cliente pregunta a un servicio por la ubicación del primario, y ese servicio se actualiza en la conmutación; tampoco prueba réplicas por su cuenta.
+d) Incorrecta. El balanceo por turnos reparte las peticiones entre réplicas sin estado; aquí solo el primario puede atender, así que no sirve para esto.
+Fuente: Tema 7 (Replicación), diapositivas 10-11 (reconfigurar el acceso del cliente y balanceo sin estado).
+Verificación: comprobada
+---
+P: Según el teorema CAP tal como aparece en las diapositivas, ¿qué combinación de propiedades eligen Cassandra, MongoDB y MySQL, respectivamente?
+a) AP, CP y CA.
+b) CP, AP y CA.
+c) CA, CP y AP.
+d) AP, CA y CP.
+R: a
+E: La correcta es la a). Las diapositivas clasifican el software real según las dos propiedades que prioriza: AP (disponibilidad y tolerancia a particiones): DynamoDB, Cassandra, CouchDB, Riak. CP (consistencia y tolerancia a particiones): MongoDB, HBase, Neo4J, Redis, Bigtable, Paxos. CA (consistencia y disponibilidad): MySQL, SQL Server, Postgres. Por tanto: Cassandra AP, MongoDB CP y MySQL CA.
+b) Incorrecta. Cambia Cassandra y MongoDB: Cassandra es AP y MongoDB es CP.
+c) Incorrecta. Cassandra es AP, no CA; MySQL es CA, no AP.
+d) Incorrecta. MongoDB es CP, no CA; MySQL es CA, no CP.
+Fuente: Tema 7 (Replicación), diapositivas 21-22 (teorema CAP y productos reales).
+Verificación: comprobada
+---
+P: Ordena los modelos de consistencia de las diapositivas, de más fuerte (menos desfase y reordenación) a más débil.
+a) Fuerte (linealizable), secuencial, causal, FIFO, eventual.
+b) Eventual, FIFO, causal, secuencial, fuerte (linealizable).
+c) Secuencial, fuerte (linealizable), FIFO, causal, eventual.
+d) Fuerte (linealizable), causal, secuencial, eventual, FIFO.
+R: a
+E: La correcta es la a). Las diapositivas los presentan de más a menos «desfase y reordenación»: la consistencia fuerte (linealizabilidad) respeta el orden en tiempo real; la secuencial exige un único orden global que respete el de cada proceso; la causal solo ordena las escrituras relacionadas por causa-efecto; la FIFO solo ordena las escrituras de un mismo proceso; y la eventual solo asegura que las réplicas convergen si dejan de llegar escrituras.
+b) Incorrecta. Es el orden inverso (del más débil al más fuerte).
+c) Incorrecta. Pone la secuencial por encima de la fuerte, y la FIFO por encima de la causal: la fuerte es la más exigente y la causal es más fuerte que la FIFO.
+d) Incorrecta. La causal es más débil que la secuencial, y la FIFO es más fuerte que la eventual.
+Fuente: Tema 7 (Replicación), diapositivas 25-30 (modelos de consistencia).
+Verificación: comprobada
+---
+P: Un sistema tiene N = 5 réplicas, con W = 3 y R = 1. ¿Qué se obtiene?
+a) Lecturas rápidas y escrituras con mayoría, pero las lecturas pueden devolver valores obsoletos (R + W = 4 no supera a N).
+b) Consistencia fuerte, porque W es mayor que N/2.
+c) Consistencia eventual pura, sin ninguna garantía de escritura.
+d) No se puede leer nunca, porque R = 1 es demasiado pequeño.
+R: a
+E: La correcta es la a). Con W = 3 > N/2 = 2,5, las escrituras necesitan mayoría y no pueden hacerse dos a la vez. Pero R + W = 4 no es mayor que N = 5, así que el quórum de lectura (1 réplica) puede no contener ninguna réplica con la última escritura. Esta es la configuración «lecturas rápidas, consistencia débil» de las diapositivas: lecturas obsoletas posibles.
+b) Incorrecta. Para consistencia fuerte hacen falta las dos condiciones: W > N/2 y R + W > N; aquí la segunda no se cumple.
+c) Incorrecta. La eventual pura de las diapositivas es W = 1 y R = 1; aquí W = 3 sí da una garantía en las escrituras (mayoría).
+d) Incorrecta. R = 1 es válido: se puede leer de cualquier réplica, solo que puede estar desactualizada.
+Fuente: Tema 7 (Replicación), diapositivas 39 y 41 (quórums y consistencia ajustable).
+Verificación: comprobada
+---
+P: Con N = 7 réplicas y W = 5 (cumple W > N/2), ¿cuál es el menor valor de R que cumple R + W > N?
+a) 1
+b) 2
+c) 3
+d) 5
+R: c
+E: La correcta es la c). Hace falta R + 5 > 7, es decir, R > 2, y el menor entero que lo cumple es R = 3. Así, cualquier quórum de lectura (3 réplicas) y cualquier quórum de escritura (5 réplicas) suman 8 > 7 y tienen que compartir al menos una réplica, que tiene el último valor escrito.
+a) Incorrecta. Con R = 1, R + W = 6 no supera a N = 7: la réplica leída podría ser una de las 2 que no recibieron la última escritura.
+b) Incorrecta. Con R = 2, R + W = 7 no supera a N = 7 (la condición es estricta): las 2 réplicas leídas podrían ser justo las 2 que no tienen la última escritura.
+d) Incorrecta. R = 5 también cumple la condición, pero no es el menor; leer de 5 réplicas es más lento y menos disponible sin necesidad.
+Fuente: Tema 7 (Replicación), diapositiva 39 (quórums: W > N/2 y R + W > N). Cálculo propio.
+Verificación: comprobada
+
+% ##### Origen: ssdd_p2_teoria_examenes.txt #####
+% Preguntas de teoría de Sistemas Distribuidos para la Prueba 2 tomadas de exámenes oficiales anteriores
+% (solución oficial de cada examen, sacada de los PDF «solved»). Cada Fuente cita examen, año, convocatoria
+% y número de pregunta. Las respuestas coinciden con la solución oficial (revisadas en los PDF).
+% Aviso: varias tienen otra redacción de la misma pregunta en ssdd_p2_teoria.txt (recolector de basura 346,
+% airbag 715, vector de decisión 754, consenso asíncrono 702, grupo cerrado 676, 100 procesos 442,
+% satélite 455) y ssdd_p2_teoria_ampliacion.txt (UAV 369); todas marcan la misma respuesta.
+% ======================================================================
+% TIEMPO Y ESTADOS GLOBALES
+% ======================================================================
+---
+T: Tiempo y estados globales
+P: ¿Qué es el reloj software C(t) de un computador?
+a) Un reloj físico que gestiona cada proceso por su cuenta.
+b) Una interpretación que el sistema operativo hace del reloj hardware.
+c) Un identificador de proceso que crece de forma monótona.
+d) Un reloj lógico de Lamport que se guarda en memoria.
+R: b
+E: La correcta es la b). El reloj hardware es un contador físico (un oscilador de cuarzo con un registro). El sistema operativo lo lee, lo convierte en fecha y hora y lo ofrece a los programas: eso es el reloj software C(t). No es un reloj distinto del hardware, sino la forma en que el sistema lo interpreta.
+a) Incorrecta. El reloj físico lo da el hardware, no cada proceso. Los procesos solo leen el reloj que ofrece el sistema operativo.
+c) Incorrecta. Un identificador de proceso no mide el tiempo; solo sirve para distinguir procesos.
+d) Incorrecta. Un reloj lógico de Lamport no tiene relación con el hardware: es un contador que ordena eventos, no mide horas.
+Fuente: Examen SSDD 17/18 P2 (ordinario), pregunta 8.
+Verificación: comprobada
+---
+T: Tiempo y estados globales
+P: Un sistema tiene 2 computadores que hacen sus medidas con relojes físicos. ¿Qué diferencia hay entre el sesgo y la deriva?
+a) El sesgo es la diferencia instantánea entre dos relojes; la deriva es la velocidad a la que se separan.
+b) El sesgo es la velocidad de un reloj atómico; la deriva es la diferencia entre dos relojes lógicos.
+c) El sesgo y la deriva son lo mismo con distinto nombre.
+d) La deriva es la diferencia instantánea entre dos relojes; el sesgo es la velocidad de cambio.
+R: a
+E: La correcta es la a). El sesgo (skew) es la diferencia que hay en un momento concreto entre dos relojes (o entre un reloj y la hora real). La deriva (drift) es cuánto cambia esa diferencia por unidad de tiempo, es decir, con qué rapidez se separan los relojes.
+b) Incorrecta. Un reloj atómico no es el sesgo, y los relojes lógicos no entran en la definición de deriva física.
+c) Incorrecta. Son conceptos distintos: uno es una diferencia en un instante y el otro es una velocidad.
+d) Incorrecta. Está al revés: el sesgo es la diferencia instantánea y la deriva la velocidad de cambio.
+Fuente: Examen SSDD 14/15 P2, pregunta 6 (el sesgo es la diferencia; la deriva, la velocidad de cambio).
+Verificación: comprobada
+---
+T: Tiempo y estados globales
+P: ¿Por qué un recolector de basura distribuido necesita conocer el estado global del sistema?
+a) Porque hay que saber el momento exacto en que todos los procesos salieron de la sección crítica.
+b) Porque una referencia a un objeto puede estar solo dentro de un mensaje que todavía viaja por la red.
+c) No hace falta el estado global para un recolector distribuido.
+d) Porque formalmente no es posible implementar un recolector de basura distribuido.
+R: b
+E: La correcta es la b). Un objeto puede seguir referenciado aunque ningún proceso lo tenga guardado: la referencia puede ir en un mensaje en tránsito. Para saber que un objeto ya no se usa hay que mirar el estado global, con los canales incluidos. Por eso se usan algoritmos de instantánea.
+a) Incorrecta. Los recolectores no necesitan el instante exacto de salir de una sección crítica; eso es otro problema.
+c) Incorrecta. Sin el estado global no se puede saber si una referencia sigue viva en algún canal, por lo que sí hace falta.
+d) Incorrecta. Sí es posible: se implementa con algoritmos de instantánea como Chandy-Lamport.
+Fuente: Examen SSDD 19/20 P2 (ordinario), pregunta 19.
+Verificación: comprobada
+---
+T: Tiempo y estados globales
+P: ¿Por qué el algoritmo de detección de terminación de un algoritmo distribuido necesita determinar el estado global?
+a) Porque los procesos pueden estar desincronizados.
+b) No se necesita cuando el algoritmo distribuido es asíncrono.
+c) Porque una invocación en tránsito puede significar que el algoritmo todavía no ha terminado.
+d) Porque hay que conocer el orden causal de todos los mensajes.
+R: c
+E: La correcta es la c). Un proceso puede estar inactivo y, aun así, quedar mensajes en un canal que lo van a reactivar. Para decir que todo ha terminado hay que mirar también los canales, y eso es precisamente el estado global.
+a) Incorrecta. Estar desincronizados no es el motivo: la detección de terminación no depende de relojes sincronizados.
+b) Incorrecta. Sea síncrono o asíncrono, el problema de los mensajes en tránsito sigue existiendo.
+d) Incorrecta. El orden causal de todos los mensajes no hace falta: basta con saber si queda algo en camino.
+Fuente: Examen SSDD 21/22 P2 (extraordinario), pregunta 9.
+Verificación: comprobada
+---
+T: Tiempo y estados globales
+P: Un diagrama de estados globales consistentes tiene dos propiedades fundamentales. ¿Cuál de estas afirmaciones NO es una de ellas?
+a) Que en un estado esté registrada la recepción de un mensaje pero no su envío.
+b) Que el estado guardado sea alcanzable desde el estado inicial.
+c) Que el estado final sea alcanzable desde el estado guardado.
+R: a
+E: La correcta es la a). Un estado consistente no puede tener una recepción registrada sin el envío que la causó: eso sería un efecto sin causa (un corte inconsistente). Las dos propiedades que sí tiene un estado global consistente vienen de que corresponde a un corte consistente y está en alguna linealización (ejecución que respeta el orden «sucede antes de»): se puede llegar a él desde el estado inicial y desde él se puede llegar al estado final.
+b) Incorrecta. Es una propiedad real: el estado debe poder alcanzarse desde el estado inicial de la ejecución.
+c) Incorrecta. También es una propiedad: el estado final tiene que poder alcanzarse desde el estado guardado.
+Fuente: Examen SSDD 22/23 P2 (extraordinaria), pregunta 11 (el original tiene solo estas tres opciones); diapositivas Time and Global States, 49-50.
+Verificación: comprobada
+
+% ======================================================================
+% COORDINACIÓN Y ACUERDO
+% ======================================================================
+---
+T: Coordinación y acuerdo
+P: Tras la caída del coordinador en un grupo de procesos que pueden fallar (sin fallos bizantinos), ¿qué algoritmo puede elegir un nuevo coordinador robusto?
+a) Berkeley.
+b) Ricart y Agrawala.
+c) García-Molina (algoritmo del abusón o bully).
+d) Ninguno de los anteriores.
+R: c
+E: La correcta es la c). En el algoritmo del abusón, el proceso que detecta la caída del coordinador envía un aviso a los procesos con identificador mayor. Si alguno responde, él se retira y ese toma el relevo. Así sale siempre el proceso activo con el identificador más alto, aunque haya fallos.
+a) Incorrecta. Berkeley sirve para sincronizar relojes, no para elegir un coordinador.
+b) Incorrecta. Ricart y Agrawala es un algoritmo de exclusión mutua: decide quién entra en la sección crítica, no quién manda.
+d) Incorrecta. Sí hay uno que sirve: el del abusón.
+Fuente: Examen SSDD 14/15 P2, pregunta 3 (la solución oficial marca García-Molina).
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: Un técnico revisa una implementación y encuentra un problema con el algoritmo de Chang y Roberts. ¿Qué problema resuelve este algoritmo?
+a) Sincronización de relojes.
+b) Elección de líder (coordinador).
+c) Exclusión mutua.
+d) Consenso.
+R: b
+E: La correcta es la b). Chang y Roberts es un algoritmo de anillo: cada proceso envía su identificador por el anillo y gana el que tiene el valor más alto. Sirve para elegir un coordinador.
+a) Incorrecta. Sincronizar relojes lo hacen Cristian, Berkeley o NTP, no este algoritmo.
+c) Incorrecta. La exclusión mutua en anillo usa un testigo que circula, pero eso es otro algoritmo distinto.
+d) Incorrecta. El consenso es un acuerdo sobre un valor entre todos los procesos; Chang y Roberts no hace eso.
+Fuente: Examen SSDD 14/15 P2, pregunta 14 (la solución oficial marca «elección de líder»).
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: En un sistema con 4 procesos, ¿cuál es el número de mensajes que se envían en el peor caso con el algoritmo de Chang y Roberts para completar la elección?
+a) 7
+b) 8
+c) 15
+d) 11
+R: d
+E: La correcta es la d). El peor caso es que empiece la elección el proceso siguiente al de mayor identificador en el sentido del anillo (en 1→2→3→4→1, empieza P1). Se envían N−1 mensajes de elección hasta llegar al mayor (3), otros N para que su identificador dé la vuelta completa y vuelva a él (4), y N mensajes «elegido» para avisar a todos (4). Total: (N−1) + N + N = 3N−1 = 11.
+a) Incorrecta. 7 = 2N−1 no corresponde a ningún caso del algoritmo: le falta un mensaje incluso al mejor caso.
+b) Incorrecta. 8 = 2N es el mejor caso, cuando la elección la empieza el propio proceso de mayor identificador (una vuelta de elección y otra de aviso), no el peor.
+c) Incorrecta. 15 es el resultado del algoritmo del abusón (García-Molina) en el peor caso con 4 procesos (pregunta 17 del mismo examen), no del anillo.
+Fuente: Examen SSDD 22/23 P2 (ordinario), pregunta 16.
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: Un sistema de 5 procesos (PID 1 a 5) usa exclusión mutua con servidor central y la sección crítica está libre. Los procesos 4, 5 y 1 envían su petición al coordinador, todas las peticiones llegan al mismo tiempo y el coordinador atiende primero al de menor PID. ¿Cuántos mensajes hacen falta para que el proceso 5 logre entrar en la sección crítica?
+a) 5
+b) 8
+c) 9
+d) No se puede saber.
+R: b
+E: La correcta es la b). Las tres peticiones suman 3 mensajes. El servidor concede primero al 1 (1 mensaje) y el 1 libera al salir (1). Después concede al 4 (1) y el 4 libera (1). Por último concede al 5 (1), que ya entra. Total: 3 + 2 + 2 + 1 = 8.
+a) Incorrecta. Con 5 mensajes faltarían las concesiones y liberaciones de los procesos que van antes que el 5.
+c) Incorrecta. 9 cuenta también la liberación del proceso 5, pero la pregunta pide los mensajes hasta que el 5 entra, no hasta que sale.
+d) Incorrecta. Aquí sí se puede calcular, porque el enunciado fija que las peticiones llegan a la vez y el orden de atención. Sin esos datos (pregunta 12 del mismo examen) la respuesta oficial es «no se puede saber», porque en un sistema asíncrono el orden de envío no garantiza el orden de llegada.
+Fuente: Examen SSDD 22/23 P2 (ordinario), pregunta 13 (solución oficial: 8; la anotación oficial nombra P1, P3 y P5, con el mismo total).
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: En un sistema con unos 100 procesos que deben entrar en una sección crítica, ¿qué algoritmo de exclusión mutua consume menos ancho de banda?
+a) Servidor central.
+b) Anillo con testigo.
+c) Ricart y Agrawala.
+d) Maekawa.
+R: a
+E: La correcta es la a). Con servidor central, cada entrada cuesta unos 3 mensajes (petición, concesión y liberación), sea cual sea el número de procesos. El anillo mueve el testigo sin parar, aunque nadie quiera entrar. Ricart y Agrawala necesita 2·(N−1) = 198 mensajes por entrada con 100 procesos, y Maekawa unos 3√N ≈ 30.
+b) Incorrecta. El testigo da vueltas continuamente, así que gasta ancho de banda incluso cuando nadie pide la sección crítica.
+c) Incorrecta. Ricart y Agrawala pide permiso a los 99 demás y recibe sus respuestas: son unos 198 mensajes por entrada.
+d) Incorrecta. Maekawa pide permiso solo a un subconjunto de unos 10 procesos, pero aun así son unos 30 mensajes por entrada, más que los 3 del servidor central.
+Fuente: Examen SSDD 24/25 P2 (ordinario), pregunta 14 (la solución oficial marca servidor central).
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: En un sistema de 18 nodos con un contrato de pago por uso de satélite, con exclusión mutua y sin que ningún nodo entre en la sección crítica durante un mes, ¿qué algoritmo tendría un coste mayor?
+a) Anillo con testigo.
+b) Servidor central.
+c) Ricart y Agrawala.
+d) Ninguno: todos cuestan lo mismo si nadie entra.
+R: a
+E: La correcta es la a). En el anillo el testigo da vueltas sin parar, así que se envían mensajes aunque nadie quiera entrar. Con servidor central y con Ricart y Agrawala, si nadie pide la sección crítica no se envía ningún mensaje.
+b) Incorrecta. El servidor central no envía nada si nadie pide entrar.
+c) Incorrecta. Ricart y Agrawala solo envía mensajes cuando un proceso pide la sección crítica.
+d) Incorrecta. No es igual: el anillo sigue gastando mensajes aunque nadie entre.
+Fuente: Examen SSDD 21/22 P2 (extraordinario), pregunta 11 (y SSDD 24/25 P2X, pregunta 14).
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: ¿Cuál es la diferencia principal entre los algoritmos de anillo para exclusión mutua y para elección en cuanto a eficiencia?
+a) El de elección necesita menos mensajes.
+b) El de exclusión mutua necesita menos mensajes.
+c) El de elección solo consume recursos cuando un proceso lo dispara; el de exclusión mutua los consume constantemente.
+d) El de exclusión mutua solo consume recursos cuando un proceso lo dispara; el de elección los consume constantemente.
+R: c
+E: La correcta es la c). El algoritmo de elección en anillo se pone en marcha solo cuando hace falta elegir un coordinador. El testigo de exclusión mutua, en cambio, da vueltas todo el tiempo.
+a) Incorrecta. No es una cuestión de número de mensajes en general: la diferencia clave es cuándo se gastan.
+b) Incorrecta. Lo mismo: la comparación de mensajes no es la diferencia que pide la pregunta.
+d) Incorrecta. Está al revés: el que gasta recursos sin parar es el de exclusión mutua.
+Fuente: Examen SSDD 20/21 P2 (ordinario), pregunta 14.
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: Un sistema tiene 10 procesos (P1 a P10). P5 actúa como servidor central de exclusión mutua, pero su nodo falla y el proceso termina. Todos los demás pueden hacer ese papel. ¿Qué opción es más adecuada para decidir quién lo sustituye?
+a) Elegir como nuevo servidor al proceso siguiente, P6.
+b) Elegir como nuevo servidor al proceso anterior, P7.
+c) Ejecutar un algoritmo de elección para elegir un nuevo coordinador.
+d) Esperar a que P5 vuelva a estar activo.
+R: c
+E: La correcta es la c). Cuando cae el coordinador, los procesos que quedan no saben quién lo sustituye. Por eso ejecutan un algoritmo de elección (por ejemplo, el del abusón), que elige un nuevo coordinador entre los procesos activos.
+a) Incorrecta. Elegir a P6 a mano sin ningún algoritmo puede dar problemas si otros procesos eligen a otro.
+b) Incorrecta. Lo mismo ocurre con P7: no se decide por una regla fija, sino por el algoritmo de elección.
+d) Incorrecta. Esperar deja el sistema sin coordinador. Hay que elegir uno nuevo.
+Fuente: Examen SSDD 22/23 P2 (extraordinaria), pregunta 13.
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: ¿Qué problema de coordinación tiene un UAV cuyos cuatro rotores deben aplicar exactamente la potencia que calcula un proceso central, y si no lo hacen el UAV se vuelve inestable?
+a) Consenso.
+b) Generales bizantinos.
+c) Consistencia.
+d) Exclusión mutua.
+R: b
+E: La correcta es la b). Hay un proceso distinguido (P1, el «comandante») que propone el valor, y todos los demás (los rotores) tienen que aplicar exactamente ese mismo valor aunque algún mensaje o proceso falle de forma arbitraria. Eso es justo el problema de los generales bizantinos tal como lo definen las diapositivas: se diferencia del consenso en que el valor lo propone un único proceso.
+a) Incorrecta. En el consenso todos los procesos proponen un valor y acuerdan uno; aquí el valor lo fija un solo proceso (P1), que es el planteamiento de los generales bizantinos.
+c) Incorrecta. La consistencia trata de que las réplicas tengan los mismos datos, no de que un proceso falle de forma arbitraria.
+d) Incorrecta. No hay una sección crítica compartida que los rotores tengan que usar a la vez.
+Fuente: Examen SSDD 15/16 P2, pregunta 3.
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: En un sistema de cuatro sensores de colisión leídos por cuatro procesos, uno de los sensores puede fallar. ¿Qué solución puede aplicarse?
+a) Un algoritmo de exclusión mutua distribuida.
+b) Un algoritmo de elección del coordinador.
+c) Ordenación de eventos.
+d) El problema de los generales bizantinos (acuerdo tolerante a fallos arbitrarios).
+R: d
+E: La correcta es la d). Un sensor que falla puede dar una lectura errónea sin avisar, que es un fallo arbitrario (bizantino). Para que los procesos correctos acuerden el mismo valor aunque uno mienta se usa el acuerdo bizantino, que necesita N ≥ 3f + 1 procesos: con 4 procesos se tolera 1 fallo, justo el caso del enunciado. Ojo: en 25/26 (pregunta 16) una pregunta casi igual, sin la opción «bizantinos», tenía como respuesta «algoritmo de consenso distribuido».
+a) Incorrecta. La exclusión mutua sirve para que no entren dos procesos a la vez en un recurso, no para detectar datos erróneos.
+b) Incorrecta. Elegir un coordinador no decide si un sensor miente.
+c) Incorrecta. La ordenación de eventos dice en qué orden pasan las cosas, pero no evita que un sensor dé un dato falso.
+Fuente: Examen SSDD 24/25 P2 (ordinario), pregunta 16.
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: En un sistema de procesos que deben acordar un valor, ¿qué es un «vector de decisión» en un problema de consistencia interactiva?
+a) Los datos de entrada del algoritmo.
+b) El reloj vectorial que acuerdan todos los miembros del grupo.
+c) El conjunto de valores propuestos por cada proceso participante.
+d) La secuencia de todos los valores propuestos hasta llegar al acuerdo.
+R: c
+E: La correcta es la c). En el problema de consistencia interactiva cada proceso propone su valor y el vector de decisión es la lista de esos valores, uno por proceso. Lo que se acuerda es el vector entero: todos los procesos correctos terminan con el mismo vector, y si el proceso pi es correcto, la componente i es justo el valor vi que propuso.
+a) Incorrecta. Los datos de entrada son lo que cada proceso propone al empezar; el vector es lo que se junta de todos.
+b) Incorrecta. Un reloj vectorial mide el orden causal de eventos; no es el vector de decisión.
+d) Incorrecta. La secuencia de todos los valores propuestos hasta el acuerdo no es el vector: el vector es una lista fija, uno por proceso.
+Fuente: Examen SSDD 20/21 P2 (ordinario), pregunta 17; SSDD 19/20 P2 (ordinario), pregunta 24; diapositivas Coordination and Agreement, 79.
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: ¿Por qué no es posible implementar algoritmos de consenso en sistemas asíncronos?
+a) Porque es imposible distinguir entre un enlace lento o un proceso lento y un proceso o nodo caído.
+b) Porque los algoritmos de consenso requieren restricciones de tiempo real muy exigentes.
+c) Porque los algoritmos de consenso requieren un reloj físico global.
+d) Porque en las redes asíncronas aparecen fallos no recuperables.
+R: a
+E: La correcta es la a). En un sistema asíncrono no hay límite de tiempo para una respuesta. Si no llega, no se sabe si el proceso está caído o simplemente tarda. Con esa incertidumbre no se puede garantizar que todos los procesos decidan lo mismo.
+b) Incorrecta. El problema no es de tiempo real: es la incertidumbre sobre los tiempos de respuesta.
+c) Incorrecta. El consenso no necesita un reloj físico global.
+d) Incorrecta. En un sistema asíncrono los fallos pueden ser recuperables; el problema es no poder saber si un proceso ha fallado.
+Fuente: Examen SSDD 19/20 P2 (ordinario), pregunta 22.
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: En un sistema de multidifusión, ¿qué es un grupo cerrado?
+a) Un grupo en el que solo los miembros del grupo pueden enviar mensajes al grupo.
+b) Un grupo en el que para formar parte hay que conseguir exclusión mutua.
+c) Un grupo cuyos procesos se ejecutan todos en computadores de una misma LAN.
+d) Un grupo en el que los mensajes tienen un tamaño predefinido.
+R: a
+E: La correcta es la a). En un grupo cerrado, solo los miembros pueden enviar mensajes al grupo. Un grupo abierto deja enviar a cualquier proceso.
+b) Incorrecta. Para entrar en un grupo no hace falta exclusión mutua: eso no define el grupo.
+c) Incorrecta. Que los procesos estén en la misma LAN no define si el grupo es abierto o cerrado.
+d) Incorrecta. El tamaño de los mensajes no tiene nada que ver con cómo se cierra el grupo.
+Fuente: Examen SSDD 19/20 P2 (ordinario), pregunta 21.
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: ¿Qué tipo de multidifusión garantiza que las entregas de un mismo proceso llegan en el orden en que se enviaron?
+a) Reliable multicast.
+b) FIFO multicast.
+c) Causal order multicast.
+d) Total order multicast.
+R: b
+E: La correcta es la b). FIFO garantiza el orden de los mensajes de cada emisor. Es la base de las demás ordenaciones.
+a) Incorrecta. La multidifusión fiable se preocupa de que todos reciban el mensaje, no del orden.
+c) Incorrecta. El orden causal también respeta el orden FIFO, pero exige más: que los mensajes relacionados causalmente se entreguen en orden entre procesos distintos.
+d) Incorrecta. El orden total exige que todos los procesos reciban los mensajes en el mismo orden, no solo el de cada emisor.
+Fuente: Examen SSDD 19/20 P2 (ordinario), pregunta 26.
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: ¿Cuál de las siguientes condiciones NO se cumple en el multicast fiable?
+a) Integridad.
+b) Validez.
+c) Acuerdo uniforme.
+d) Terminación.
+R: d
+E: La correcta es la d). Según las diapositivas, el multicast fiable cumple integridad (un proceso correcto entrega cada mensaje como mucho una vez), validez (si un proceso correcto multidifunde m, él mismo acabará entregando m), acuerdo (si un proceso correcto entrega m, todos los correctos del grupo lo entregarán) y, en su versión fuerte, acuerdo uniforme (lo mismo aunque el que entregó sea un proceso que luego falla). La terminación es un requisito del consenso, no del multicast fiable. En 24/25 (pregunta 17) la opción que NO era propiedad fue «Seguridad (Safety)».
+a) Incorrecta. La integridad sí es una propiedad: no hay entregas duplicadas.
+b) Incorrecta. La validez sí es una propiedad: lo que un proceso correcto envía lo acaba entregando él mismo, y con el acuerdo, todos.
+c) Incorrecta. El acuerdo uniforme sí aparece en las diapositivas como propiedad: si un proceso (correcto o no) entrega m, todos los correctos lo entregan.
+Fuente: Examen SSDD 17/18 P2 (extraordinario), pregunta 12.
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: ¿Qué mecanismo permite implementar orden total en un mecanismo de multidifusión (multicast)?
+a) El protocolo IP por sí solo ya lo garantiza.
+b) Los relojes lógicos de Lamport.
+c) Con un secuenciador basta.
+d) Un canal FIFO entre cada pareja de procesos.
+R: c
+E: La correcta es la c). Un secuenciador es un proceso que da un número de orden a cada mensaje. Todos los miembros entregan según ese número, y así todos ven el mismo orden: eso es orden total.
+a) Incorrecta. IP no garantiza ningún orden entre mensajes de distintos emisores.
+b) Incorrecta. Un reloj de Lamport solo da un orden parcial (eventos concurrentes pueden tener la misma marca). Para un orden total habría que desempatar por identificador y, además, esperar a saber que no llegará ningún mensaje con marca menor; el reloj por sí solo no basta, que es lo que dice la solución oficial.
+d) Incorrecta. Los canales FIFO ordenan los mensajes de cada emisor, no los de todos los procesos a la vez.
+Fuente: Examen SSDD 17/18 P2 (ordinario), pregunta 17.
+Verificación: comprobada
+
+% ======================================================================
+% REPLICACIÓN Y CONSISTENCIA
+% ======================================================================
+---
+T: Replicación y consistencia
+P: Un sistema de 49 réplicas hoja usa votación jerárquica. ¿Cuántas réplicas hay en el nivel intermedio?
+a) 49
+b) 7
+c) 1
+d) 56
+R: b
+E: La correcta es la b). Con votación jerárquica las 49 hojas se agrupan en 7 subgrupos de 7 (raíz √49 = 7). El nivel intermedio tiene esos 7 nodos.
+a) Incorrecta. 49 son las hojas, no el nivel intermedio.
+c) Incorrecta. 1 sería la raíz, no el nivel intermedio.
+d) Incorrecta. 56 = 49 + 7 es la suma de las hojas y del nivel intermedio, no el número de réplicas del nivel intermedio.
+Fuente: Examen SSDD 17/18 P2 (extraordinario), pregunta 8.
+Verificación: comprobada
+---
+T: Replicación y consistencia
+P: Un sistema tiene k=3 componentes en paralelo, cada uno con fiabilidad r=0.8. ¿Cuál es la probabilidad de fallo Q(t) del sistema y su fiabilidad R(t)?
+a) Q=0.008 y R=0.992.
+b) Q=0.488 y R=0.512.
+c) Q=0.2 y R=2.4.
+d) Q=0.512 y R=0.488.
+R: a
+E: La correcta es la a). En paralelo el sistema solo falla si fallan los tres a la vez. Cada uno falla con probabilidad 1−0.8 = 0.2, así que Q = 0.2³ = 0.008. Y R = 1 − Q = 0.992.
+b) Incorrecta. Es la cuenta de un sistema en serie: R = 0.8³ = 0.512 (funcionan los tres) y Q = 1 − 0.512 = 0.488. En paralelo basta con que funcione uno.
+c) Incorrecta. Una probabilidad nunca puede ser 2.4 (sería sumar 0.8 tres veces).
+d) Incorrecta. Mezcla la cuenta de serie y además intercambia fallo y fiabilidad: 0.512 es la fiabilidad en serie, no su probabilidad de fallo.
+Fuente: Examen SSDD 17/18 P2 (extraordinario), pregunta 9.
+Verificación: comprobada
+---
+T: Replicación y consistencia
+P: Un sistema serie está compuesto por k=4 componentes, y la probabilidad de fallo de cada uno es 0.1. ¿Cuál es la fiabilidad del sistema?
+a) 0.6561
+b) 0.0001
+c) 0.9999
+d) 0.6
+R: a
+E: La correcta es la a). En serie el sistema funciona solo si funcionan todos. La fiabilidad de cada componente es 0.9, y 0.9⁴ = 0.6561.
+b) Incorrecta. 0.0001 es 0.1⁴, la probabilidad de que fallen los cuatro a la vez: eso sería un sistema en paralelo.
+c) Incorrecta. 0.9999 sería la fiabilidad de un paralelo de cuatro componentes.
+d) Incorrecta. 0.6 no sale de multiplicar 0.9 cuatro veces.
+Fuente: Examen SSDD 17/18 P2 (ordinario), pregunta 22.
+Verificación: comprobada
+---
+T: Replicación y consistencia
+P: Para un conjunto de 6 nodos que usa votación (quórum), ¿qué valores de lectura R y escritura W garantizan la consistencia?
+a) R=3, W=4.
+b) R=2, W=3.
+c) R=4, W=2.
+d) R=3, W=3.
+R: a
+E: La correcta es la a). Para ser consistente tiene que cumplirse R + W > N (3 + 4 = 7 > 6) y W > N/2 (4 > 3). Así cualquier lectura corta con la última escritura y dos escrituras no pueden hacerse a la vez.
+b) Incorrecta. R + W = 5, que no es mayor que 6.
+c) Incorrecta. W = 2 no es mayor que 3, así que dos escrituras podrían ejecutarse a la vez.
+d) Incorrecta. R + W = 6, que no es mayor que 6: una lectura podría no ver la última escritura.
+Fuente: Examen SSDD 22/23 P2 (ordinario), pregunta 22.
+Verificación: comprobada
+---
+T: Replicación y consistencia
+P: Un sistema tiene N=8 réplicas con votación R=3 y W=8. La probabilidad de lectura es 0.7 y el coste de leer y de escribir es el mismo. ¿Cuál es el coste medio de una operación?
+a) 2,1 veces el coste de leer o escribir.
+b) 4,5 veces el coste de leer o escribir.
+c) 2,25 veces el coste de leer o escribir.
+d) 3,0 veces el coste de leer o escribir.
+R: b
+E: La correcta es la b). Coste medio = 0.7 · 3 (lecturas) + 0.3 · 8 (escrituras) = 2.1 + 2.4 = 4.5 veces el coste base.
+a) Incorrecta. 2.1 es solo el coste de las lecturas, sin sumar las escrituras.
+c) Incorrecta. 2.25 no sale de estos valores: mezcla mal las probabilidades.
+d) Incorrecta. 3.0 sería el coste si todas las operaciones fueran lecturas con R=3 y el resto no contara.
+Fuente: Examen SSDD 17/18 P2 (ordinario), pregunta 21.
+Verificación: comprobada
+---
+T: Replicación y consistencia
+P: ¿Qué método de replicación NO es pesimista?
+a) Copia primaria.
+b) Réplicas activas.
+c) Vectores de versiones.
+d) Quórum.
+R: c
+E: La correcta es la c). Los vectores de versiones son una técnica optimista: se permite escribir en varias réplicas a la vez y los conflictos se detectan después. Los métodos pesimistas evitan los conflictos antes de que ocurran.
+a) Incorrecta. La copia primaria es pesimista: una sola réplica decide y las demás siguen su orden.
+b) Incorrecta. Las réplicas activas ejecutan las mismas operaciones en el mismo orden antes de responder: es pesimista.
+d) Incorrecta. El quórum exige que una operación consiga los votos necesarios antes de hacerse: es pesimista.
+Fuente: Examen SSDD 17/18 P2 (extraordinario), pregunta 7.
+Verificación: comprobada
+---
+T: Replicación y consistencia
+P: ¿Por qué decimos que la replicación reduce la latencia?
+a) No es cierto: la latencia crece linealmente con el número de réplicas.
+b) El tiempo de sincronización de las réplicas está acotado y converge con el tiempo.
+c) Si las réplicas se distribuyen geográficamente, la latencia media desde los clientes se reduce.
+d) El balanceador de carga da al cliente un acceso prioritario según la carga de los nodos.
+R: c
+E: La correcta es la c). Si hay una copia cerca de cada cliente, la distancia que recorre cada petición es menor y la latencia media baja. Por eso se distribuyen las réplicas geográficamente.
+a) Incorrecta. La latencia no crece por el número de réplicas: con réplicas cercanas baja.
+b) Incorrecta. La sincronización no reduce la latencia; eso es un tema de consistencia, no de distancia.
+d) Incorrecta. El balanceador reparte la carga; no da prioridad ni reduce la distancia.
+Fuente: Examen SSDD 21/22 P2 (extraordinario), pregunta 17.
+Verificación: comprobada
+---
+T: Replicación y consistencia
+P: ¿Cuál es el comportamiento ideal que persigue la replicación?
+a) Mantener varias copias idénticas de un recurso o servicio en varios nodos.
+b) Llevar un registro detallado de los accesos concurrentes a un mismo recurso.
+c) Acotar el tiempo de acceso a las copias secundarias de un servicio para evitar inanición.
+d) Impedir el acceso concurrente de varios clientes a un recurso compartido.
+R: a
+E: La correcta es la a). Replicar es tener varias copias del mismo dato o servicio en distintos nodos, para tolerar fallos y repartir la carga.
+b) Incorrecta. Llevar un registro de accesos es un log de auditoría, no replicación.
+c) Incorrecta. Evitar la inanición es un objetivo de la planificación de tareas, no de la replicación.
+d) Incorrecta. Impedir el acceso concurrente es la exclusión mutua; la replicación busca justo lo contrario, atender a varios clientes.
+Fuente: Examen SSDD 21/22 P2 (extraordinario), pregunta 16 (la solución oficial marca «a»).
+Verificación: comprobada
+---
+T: Replicación y consistencia
+P: Un sistema de replicación con balanceo de carga: ¿cómo se consigue normalmente el balanceo de carga?
+a) El sistema redirige las peticiones de los clientes a las distintas réplicas disponibles.
+b) El cliente reparte equitativamente sus peticiones entre las réplicas que conoce.
+c) El planificador decide cuándo ejecutar las peticiones para mantener un equilibrio a lo largo del tiempo.
+d) Ajustando constantemente el porcentaje de uso de las CPU para evitar sobrecargas.
+R: a
+E: La correcta es la a). Lo normal es que un componente del sistema (un balanceador o el propio servicio) reciba las peticiones y las reparta entre las réplicas que están vivas.
+b) Incorrecta. Si el cliente reparte solo, cada cliente hace su reparto y el conjunto puede quedar desequilibrado. No es lo habitual.
+c) Incorrecta. Decidir cuándo ejecutar es planificación de tareas, no reparto entre réplicas.
+d) Incorrecta. Ajustar el uso de la CPU no reparte peticiones: solo mide la carga.
+Fuente: Examen SSDD 20/21 P2 (extraordinario), pregunta 21; SSDD 22/23 P2 (ordinario), pregunta 23.
+Verificación: comprobada
+---
+T: Replicación y consistencia
+P: ¿Cuál es la estrategia más simple para implementar consistencia débil (weak)?
+a) Usar un protocolo de confirmación en dos fases.
+b) Realizar las operaciones sobre el líder, y que este se encargue de actualizar a los seguidores.
+c) Un sistema de réplicas basado en quórum con al menos 2R copias de lectura y W de escritura.
+d) Que el cliente actualice todas las réplicas a la vez mediante invocaciones concurrentes.
+R: b
+E: La correcta es la b). Con un líder, las operaciones van a un único nodo y los seguidores se actualizan después. Es sencillo y no exige esperar a todos, lo que da una consistencia débil con baja latencia.
+a) Incorrecta. La confirmación en dos fases es un protocolo de consistencia fuerte, más complejo y más lento.
+c) Incorrecta. Un quórum con 2R copias no es la forma más simple y no es lo que define la consistencia débil.
+d) Incorrecta. Actualizar todas las réplicas a la vez desde el cliente es complejo y puede dejar datos incoherentes si hay fallos.
+Fuente: Examen SSDD 20/21 P2 (extraordinario), pregunta 24.
+Verificación: comprobada
+---
+T: Replicación y consistencia
+P: Respecto a los modelos de consistencia débil, ¿qué dos operaciones definen estos modelos?
+a) Read y Write.
+b) Read y Update.
+c) Data y Sync.
+d) Todas las anteriores son incorrectas.
+R: c
+E: La correcta es la c). En los modelos de consistencia débil se distinguen operaciones de datos (data) y operaciones de sincronización (sync), que obligan a las réplicas a ponerse al día.
+a) Incorrecta. Read y Write son las operaciones básicas de un registro, pero no definen la consistencia débil.
+b) Incorrecta. Update no es una de las dos operaciones que definen estos modelos.
+d) Incorrecta. La opción c) sí es correcta.
+Fuente: Examen SSDD 24/25 P2 (ordinario), pregunta 19.
+Verificación: comprobada
+---
+T: Replicación y consistencia
+P: Un sistema tiene N=7 nodos con votación (quórum). ¿Cuál de estas configuraciones NO es válida?
+a) R=3, W=4.
+b) R=1, W=7.
+c) R=4, W=4.
+R: a
+E: La correcta es la a). Para ser consistente tiene que cumplirse R + W > N (R + W > 7) y W > N/2 (W > 3,5). Con R=3 y W=4, R + W = 7, que no es mayor que 7: una lectura podría no ver la última escritura.
+b) Incorrecta. Es válida: R + W = 8 > 7 y W = 7 > 3,5.
+c) Incorrecta. Es válida: R + W = 8 > 7 y W = 4 > 3,5.
+Fuente: Examen SSDD 17/18 P2 (ordinario), pregunta 20 (solución oficial: a).
+Verificación: comprobada
+---
+T: Replicación y consistencia
+P: Se pide un sistema de 7 réplicas con quórum; ¿cuál de estas asignaciones de lectura y escritura le vale?
+a) Escritura 3, lectura 3.
+b) Escritura 2, lectura 5.
+c) Escritura 1, lectura 6.
+d) Escritura 4, lectura 7.
+R: d
+E: La correcta es la d). Con N=7 hay que cumplir W > 7/2 (W ≥ 4) y R + W > 7. Con W=4 y R=7 se cumple: W > 3.5 y R + W = 11 > 7.
+a) Incorrecta. W=3 no es mayor que 3.5: dos escrituras podrían hacerse a la vez.
+b) Incorrecta. W=2 es demasiado pequeño para evitar escrituras concurrentes.
+c) Incorrecta. W=1 no cumple W > 3.5.
+Fuente: Examen SSDD 20/21 P2 (ordinario), pregunta 3; SSDD 23/24 P2X, pregunta 11.
+Verificación: comprobada
+---
+T: Tiempo y estados globales
+P: Un sistema tiene 3 procesos que pueden comunicarse todos con todos. ¿Cuántos canales utiliza el algoritmo de Chandy-Lamport?
+a) 3
+b) 6
+c) 9
+d) 12
+R: b
+E: La correcta es la b). Chandy-Lamport trata cada canal como unidireccional. Con 3 procesos hay 3·2 = 6 canales (uno por cada par de procesos y sentido).
+a) Incorrecta. 3 sería un canal por proceso, pero cada proceso tiene un canal de salida hacia cada uno de los otros dos.
+c) Incorrecta. 9 sería contar 3·3, pero un proceso no tiene canal consigo mismo.
+d) Incorrecta. 12 corresponde a 4 procesos (4·3), no a 3.
+Fuente: Examen SSDD 24/25 P2 (ordinario), pregunta 7 (solución oficial: e) 6).
+Verificación: comprobada
+
+% ##### Origen: ssdd_p2_teoria_huecos.txt #####
+% Huecos de la Prueba 2 de teoría de SSDD (temas 5, 6 y 7): subtemas de las diapositivas del curso
+% 2026/27 y preguntas oficiales sin figura que no estaban en ningún banco de la carpeta.
+% Diapositivas: Time and Global States (v. 27/10/26), Coordination and Agreement (v. 18/11/24)
+% y Replication (v. 12/1/26). El número es el de la diapositiva (pie de página).
+% ======================================================================
+% TIEMPO Y ESTADOS GLOBALES
+% ======================================================================
+---
+T: Tiempo y estados globales
+P: Dos eventos a y b ocurren en dos computadores distintos y los dos quedan marcados con la hora 12:08 de su reloj físico. ¿Qué se puede decir de su orden?
+a) Que a ocurrió antes que b, porque se registró primero.
+b) Que son concurrentes con seguridad, porque tienen la misma marca.
+c) Que con ese reloj no se puede saber: su resolución (el tamaño de cada tic) es demasiado gruesa para distinguir los dos eventos.
+d) Que ocurrieron exactamente en el mismo instante físico.
+R: c
+E: La correcta es la c). La resolución de un reloj es el intervalo mínimo que puede distinguir (cada cuánto avanza). Si dos eventos caen dentro del mismo tic, los dos reciben la misma marca y el reloj no dice cuál fue primero; además, en computadores distintos los relojes tienen sesgo. Por eso la diapositiva plantea «¿a → b o b → a?» sin poder responder.
+a) Incorrecta. Con la misma marca no hay forma de decir cuál se registró antes.
+b) Incorrecta. Concurrente significa que no hay relación causal entre ellos; eso no se deduce de que tengan la misma hora: uno pudo enviar un mensaje que causó el otro.
+d) Incorrecta. La misma lectura solo indica que cayeron en el mismo tic, no que pasaran a la vez.
+Fuente: Diapositivas Time and Global States, 10 (Clock resolution) y 23 (Physical clocks problems).
+Verificación: comprobada
+---
+T: Tiempo y estados globales
+P: ¿Cuál de estas propiedades NO tiene la relación «sucede antes de» (happened-before, →) de Lamport?
+a) Es irreflexiva: ningún evento sucede antes que sí mismo.
+b) Es asimétrica: si e → e', entonces no ocurre e' → e.
+c) Es transitiva: si e → e' y e' → e'', entonces e → e''.
+d) Es total: para cualquier par de eventos distintos, uno sucede antes que el otro.
+R: d
+E: La correcta es la d). «Sucede antes de» es un orden parcial, no total. Dos eventos e y e' son concurrentes (e || e') cuando no se cumple ni e → e' ni e' → e, y eso pasa a menudo entre procesos que no se han comunicado. Por eso los relojes de Lamport necesitan desempatar con el identificador de proceso si se quiere un orden total.
+a) Incorrecta. Sí es irreflexiva: un evento no puede ocurrir antes que sí mismo.
+b) Incorrecta. Sí es asimétrica: si a causó b, b no puede haber causado a.
+c) Incorrecta. Sí es transitiva: si a causó b y b causó c, a causó c (por ejemplo, encadenando mensajes).
+Fuente: Diapositivas Time and Global States, 24-25 (Properties of the causal ordering).
+Verificación: comprobada
+---
+T: Tiempo y estados globales
+P: En ZeroC Ice, ¿cómo se puede enviar el valor del reloj lógico junto con cada invocación (piggybacking) sin cambiar la interfaz Slice?
+a) Añadiendo un parámetro clock a todas las operaciones de la interfaz.
+b) Usando el contexto de la invocación (un diccionario como {'logical-clock': '10'}), que el servidor lee en current.ctx.
+c) Poniendo el valor del reloj dentro de la identidad del objeto remoto.
+d) Enviando antes de cada invocación un mensaje aparte con el reloj.
+R: b
+E: La correcta es la b). Muchos middleware permiten adjuntar datos extra a cada invocación: en Ice es el contexto, un diccionario de cadenas que viaja con la llamada. El cliente lo pasa como argumento extra (printer.write('Hello', context)) y el sirviente lo lee en current.ctx. Así el reloj viaja «a cuestas» del mensaje sin tocar la interfaz.
+a) Incorrecta. Funcionaría, pero obliga a cambiar la interfaz Slice y todas las operaciones, justo lo que se quiere evitar.
+c) Incorrecta. La identidad sirve para localizar el objeto; si cambiara en cada llamada, el objeto ya no se encontraría.
+d) Incorrecta. Un mensaje aparte no va «a cuestas» del mensaje de la aplicación y podría llegar desordenado respecto a él.
+Fuente: Diapositivas Time and Global States, 28 (How to implement piggybacking?).
+Verificación: comprobada
+---
+T: Tiempo y estados globales
+P: Tres procesos P1, P2 y P3. En su retícula de estados globales cada estado se nombra S_ijk, donde i, j y k son los eventos que ya han ejecutado P1, P2 y P3. ¿Cuántos eventos han ocurrido en el estado global S221?
+a) 2
+b) 4
+c) 5
+d) No es determinista.
+R: c
+E: La correcta es la c). Cada subíndice cuenta los eventos que ha ejecutado ese proceso: 2 en P1, 2 en P2 y 1 en P3. El total es la suma, 2 + 2 + 1 = 5, que además es el nivel de la retícula en que está ese estado.
+a) Incorrecta. 2 es solo el número de eventos de P1 (o de P2), no el total.
+b) Incorrecta. 4 suma solo P1 y P2 y olvida el evento de P3.
+d) Incorrecta. Sí está determinado: el nombre del estado ya dice cuántos eventos lleva cada proceso.
+Fuente: Examen SSDD 22/23 P2 (ordinario), pregunta 7 (solución oficial: c, 5); misma pregunta en 25/26 P2 (extraordinaria, junio), pregunta 10; diapositivas Time and Global States, 50.
+Verificación: comprobada
+---
+T: Tiempo y estados globales
+P: Exigir que el predicado «hay un interbloqueo» sea falso en todos los estados alcanzables desde el estado inicial S0 es, según las diapositivas, una propiedad de tipo...
+a) Estabilidad.
+b) Seguridad (safety).
+c) Pervivencia (liveness).
+d) Consistencia interactiva.
+R: b
+E: La correcta es la b). En las diapositivas, una propiedad de seguridad dice que algo malo no pasa nunca: el predicado (aquí «hay interbloqueo») es falso en todos los estados alcanzables desde S0. Su ejemplo es justo el interbloqueo.
+a) Incorrecta. Estabilidad es que, una vez que el predicado es cierto, sigue siéndolo en todos los estados futuros. El ejemplo de las diapositivas es la recolección de basura (un objeto sin referencias sigue sin ellas).
+c) Incorrecta. Pervivencia es que algo bueno acaba pasando: el predicado es cierto en algún estado alcanzable en cualquier linealización. El ejemplo es la terminación.
+d) Incorrecta. La consistencia interactiva es un problema de acuerdo sobre un vector de valores, no un tipo de predicado global.
+Fuente: Diapositivas Time and Global States, 51 (Global state predicates).
+Verificación: comprobada
+
+% ======================================================================
+% COORDINACIÓN Y ACUERDO
+% ======================================================================
+---
+T: Coordinación y acuerdo
+P: Un sistema de 5 procesos (PID 1 a 5) usa exclusión mutua con servidor central. Los procesos 4, 5 y 1 envían un mensaje de petición al coordinador, en ese orden. ¿Cuántos mensajes son necesarios para que el proceso 5 logre entrar en la sección crítica?
+a) 5
+b) 8
+c) 9
+d) No se puede saber.
+R: d
+E: La correcta es la d). El servidor central atiende las peticiones por orden de llegada (concede al más antiguo de su cola), y en un sistema asíncrono el orden en que se envían los mensajes no garantiza el orden en que llegan. Tampoco se dice si la sección crítica está libre ni cuántas peticiones llegan antes que la del 5. Con esos datos el número depende de la ejecución. En la pregunta siguiente del examen se añade «todos los mensajes se reciben al mismo tiempo y se atiende de menor a mayor PID», y entonces sí sale 8.
+a) Incorrecta. 5 solo saldría si las peticiones llegaran en el orden de envío, la sección crítica estuviera libre y no se contara la petición del 1; nada de eso está garantizado.
+b) Incorrecta. 8 es el resultado de la pregunta siguiente, que añade la llegada simultánea y la prioridad por PID.
+c) Incorrecta. 9 contaría además la liberación del 5, y tampoco se puede fijar sin conocer el orden de llegada.
+Fuente: Examen SSDD 22/23 P2 (ordinario), pregunta 12 (solución oficial: d); el razonamiento es nuestro, a partir de la diapositiva Coordination and Agreement, 5.
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: Cuatro procesos forman un anillo P1 → P2 → P3 → P4 → P1 y el identificador de cada uno es su número. P2 inicia una elección con el algoritmo de Chang y Roberts. ¿Cuántos mensajes se envían hasta que se completa la elección y todos están informados?
+a) 6
+b) 5
+c) 10
+d) 9
+R: c
+E: La correcta es la c). Mensajes de elección: P2 → P3 (P3 pone su 3), P3 → P4 (P4 pone su 4): 2 mensajes hasta llegar al mayor. El 4 da la vuelta completa: P4 → P1 → P2 → P3 → P4, 4 mensajes; cuando P4 recibe su propio identificador sabe que ha ganado. Después envía «elegido» por todo el anillo: 4 mensajes más. Total: 2 + 4 + 4 = 10. Regla general: (saltos del iniciador al mayor) + 2N. El peor caso es 3N − 1 (empieza el siguiente al mayor en el sentido del anillo, aquí P1) y el mejor 2N (empieza el mayor).
+a) Incorrecta. 6 son solo los mensajes de elección (2 + 4); faltan los 4 de «elegido».
+b) Incorrecta. 5 no completa ni siquiera la vuelta del identificador ganador.
+d) Incorrecta. 9 se queda un mensaje corto: los mensajes de «elegido» son N = 4 porque deben volver al propio P4 para cerrar el anillo.
+Fuente: Examen SSDD 25/26 P2 (ordinario, enero), pregunta 15 (solución oficial: c, 10); diapositivas Coordination and Agreement, 31-45.
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: Un sistema tiene 4 procesos con identificadores 1, 2, 3 y 4. Si se usa el algoritmo del abusón (García-Molina) y no ocurre ningún fallo durante la elección, ¿cuál es el número total de mensajes enviados por todos los procesos en el peor caso?
+a) Menos de 12.
+b) 12.
+c) 13.
+d) Más de 13.
+R: d
+E: La correcta es la d). El peor caso es que empiece el de menor identificador y cada proceso que responde lance a su vez su propia elección. P1 envía 3 mensajes «election» y recibe 3 «answer»; P2 envía 2 y recibe 2; P3 envía 1 y recibe 1; P4 no recibe respuesta y envía 3 mensajes «coordinator» a los de menor identificador. Total: 6 + 4 + 2 + 3 = 15, más de 13. Crece del orden de N².
+a) Incorrecta. Menos de 12 olvida las respuestas «answer» o los anuncios «coordinator».
+b) Incorrecta. 12 no cuenta los 3 mensajes «coordinator» finales.
+c) Incorrecta. 13 sigue quedándose corto: hay 15 mensajes.
+Fuente: Examen SSDD 22/23 P2 (ordinario), pregunta 17 (solución oficial: d, con el desglose 3+3, 2+2, 1+1 y 3 = 15); diapositivas Coordination and Agreement, 46-47.
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: ¿Qué dice el requisito de seguridad (safety) de los algoritmos de elección?
+a) Que todos los procesos que participan acaban eligiendo a alguien o se caen.
+b) Que, como máximo, un proceso está en la sección crítica a la vez.
+c) Que cada participante o todavía no ha elegido, o ha elegido al proceso no caído con el identificador más alto al final de la ejecución.
+d) Que el elegido es el que tenía el identificador más alto entre todos los procesos que empezaron, aunque se haya caído.
+R: c
+E: La correcta es la c). La seguridad garantiza que nunca se elige mal: mientras no ha decidido, el proceso tiene el valor «sin elegir» (⊥), y cuando decide, el elegido es el proceso vivo con mayor identificador. Es la definición de la diapositiva.
+a) Incorrecta. Eso es la pervivencia (liveness): la elección acaba (o el proceso se cae). Es el otro requisito.
+b) Incorrecta. Es la seguridad de la exclusión mutua, no de la elección.
+d) Incorrecta. Elegir un proceso caído no sirve de nada: el elegido debe ser el de mayor identificador entre los que siguen vivos al final.
+Fuente: Diapositivas Coordination and Agreement, 30 (Election algorithms: requirements).
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: En el algoritmo del abusón (García-Molina), ¿qué hace un proceso que sabe que tiene el identificador más alto?
+a) Envía un mensaje «coordinator» a todos los procesos con identificador menor.
+b) Envía un mensaje «election» a los procesos con identificador mayor y espera respuestas.
+c) Envía su identificador al siguiente proceso del anillo.
+d) Espera un tiempo T' a recibir un mensaje «coordinator» de otro proceso.
+R: a
+E: La correcta es la a). El abusón usa tres tipos de mensaje: «election», «answer» y «coordinator». Supone un sistema síncrono, con temporizadores T para detectar fallos. Quien sabe que es el mayor no necesita preguntar a nadie: se proclama directamente con «coordinator» a todos los de identificador menor.
+b) Incorrecta. Eso lo hace un proceso que detecta la caída del coordinador y no es el mayor; el mayor no tiene a nadie por encima.
+c) Incorrecta. Eso es el algoritmo de anillo de Chang y Roberts.
+d) Incorrecta. Esperar T' lo hace un proceso que ha recibido un «answer» de alguien mayor; si no llega el «coordinator», empieza otra elección.
+Fuente: Diapositivas Coordination and Agreement, 46-47 (The bully algorithm).
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: Se implementa exclusión mutua con el algoritmo de anillo con testigo. Los procesos se ordenan en el anillo por su identificador i = 0..N−1. Se dispone de send(i, j, token) y receive(i, j, token), donde i es el receptor y j el emisor. ¿Qué par de primitivas debe ejecutar el proceso i = 2?
+a) send(3, 2, token); receive(3, 2, token);
+b) send(3, 2, token); receive(2, 1, token);
+c) send(1, 2, token); receive(3, 2, token);
+d) send(2, 3, token); receive(2, 1, token);
+R: b
+E: La correcta es la b). En el anillo, el proceso 2 recibe el testigo del anterior (1) y lo pasa al siguiente (3). Como el primer argumento es el receptor y el segundo el emisor: para enviar al 3, send(3, 2, token); para recibir del 1, receive(2, 1, token).
+a) Incorrecta. receive(3, 2, token) significa que el receptor es el 3 y el emisor el 2: esa recepción la hace el proceso 3, no el 2.
+c) Incorrecta. send(1, 2, token) envía hacia atrás (al 1) y la recepción vuelve a ser la del proceso 3.
+d) Incorrecta. send(2, 3, token) tiene el receptor y el emisor al revés: sería el 3 enviando al 2.
+Fuente: Examen SSDD 17/18 P2 (extraordinaria), pregunta 1, y 25/26 P2 (extraordinaria, junio), pregunta 19 (solución oficial: b en las dos).
+Verificación: comprobada
+---
+T: Coordinación y acuerdo
+P: En un grupo de multidifusión, P1 envía m1 y después m2, y P2 envía m3 y después m4. P1 y P3 entregan los mensajes en el orden m1, m3, m2, m4; P2 y P4 los entregan en el orden m1, m4, m2, m3. ¿Qué ordenación se está preservando?
+a) Orden FIFO.
+b) Orden causal.
+c) Orden total.
+d) No se preserva ningún orden.
+R: d
+E: La correcta es la d). FIFO exige que los mensajes de un mismo emisor se entreguen en el orden en que los envió. P2 envió m3 antes que m4, pero P2 y P4 entregan m4 antes que m3: se rompe FIFO. Si no hay FIFO tampoco hay causal, porque la ordenación causal incluye a la FIFO. Y no hay orden total porque no todos los procesos entregan los mensajes en el mismo orden.
+a) Incorrecta. m3 y m4 llegan desordenados a P2 y P4.
+b) Incorrecta. El orden causal implica el FIFO, y el FIFO ya se ha roto.
+c) Incorrecta. P1 y P3 ven un orden y P2 y P4 otro distinto.
+Fuente: Examen SSDD 17/18 P2 (extraordinaria), pregunta 11 (solución oficial: d); diapositivas Coordination and Agreement, 65.
+Verificación: comprobada
+
+% ======================================================================
+% REPLICACIÓN Y CONSISTENCIA
+% ======================================================================
+---
+T: Replicación y consistencia
+P: En la definición formal de replicación de las diapositivas, ¿cuál de estas condiciones es OPCIONAL?
+a) Que existan n ≥ 2 instancias del objeto en nodos distintos.
+b) La equivalencia observacional: el resultado que ve cualquier cliente es coherente con una especificación secuencial del objeto.
+c) La propagación de actualizaciones: un cambio en una réplica se refleja, antes o después, en las demás según un modelo de consistencia.
+d) La transparencia: que el cliente no pueda observar que existen varias réplicas.
+R: d
+E: La correcta es la d). Las diapositivas definen la replicación con n ≥ 2 instancias, equivalencia observacional y propagación de actualizaciones, y marcan la transparencia como «optional». Hay sistemas replicados en los que el cliente sí sabe que hay varias réplicas (por ejemplo, cuando él mismo prueba una tras otra).
+a) Incorrecta. Sin al menos dos instancias no hay replicación.
+b) Incorrecta. Es obligatoria: si cada réplica respondiera algo incoherente, no se comportarían como un único objeto.
+c) Incorrecta. También es obligatoria: los cambios deben llegar a las demás réplicas, de inmediato o al final, según el modelo de consistencia.
+Fuente: Diapositivas Replication, 3 (What is replication?).
+Verificación: comprobada
+---
+T: Replicación y consistencia
+P: En replicación primario-respaldo, ¿cómo llaman las diapositivas al mecanismo de acceso del cliente en el que un DNS, un proxy inverso, un balanceador de carga o una DNAT llevan las peticiones al primario actual?
+a) Indirección.
+b) Localizador (Locator/Binder).
+c) Conmutación en el cliente (client-side failover).
+d) Detección de fallos por latidos (heartbeat).
+R: a
+E: La correcta es la a). Tras un cambio de primario, el cliente tiene que llegar al nuevo. Con indirección, el cliente siempre usa la misma dirección y un elemento intermedio (DNS, proxy inverso, balanceador o DNAT) lo redirige al primario de turno.
+b) Incorrecta. Con un localizador el cliente pregunta primero al localizador, que se actualiza en cada cambio de primario. Es otra variante distinta (la que usa Ice con su Locator).
+c) Incorrecta. En la conmutación en el cliente es el propio cliente el que prueba las réplicas por orden de prioridad, y solo el primario acepta.
+d) Incorrecta. Los latidos sirven para detectar que el primario ha caído, no para dirigir al cliente.
+Fuente: Diapositivas Replication, 10 (Primary backup: reconfigure client access).
+Verificación: comprobada
+---
+T: Replicación y consistencia
+P: Para el balanceo de carga de un servicio sin estado (stateless), ¿qué políticas de reparto citan las diapositivas?
+a) Aleatoria, round robin y según la carga de CPU.
+b) Por quórum de lectura y de escritura.
+c) Por marca de tiempo de Lamport de cada petición.
+d) Siempre al primario, y a los respaldos solo si el primario cae.
+R: a
+E: La correcta es la a). En un servicio sin estado cualquier réplica puede atender cualquier petición, así que basta con repartirlas: al azar, por turnos (round robin) o mirando la carga de CPU. El ejemplo de las diapositivas es un Replica Group de IceGrid, donde el localizador reparte los clientes entre réplicas.
+b) Incorrecta. El quórum es una técnica de consistencia para datos con estado, no una política de balanceo.
+c) Incorrecta. Los relojes de Lamport ordenan eventos; no sirven para repartir carga.
+d) Incorrecta. Eso es primario-respaldo (failover), que no reparte la carga: el primario lo atiende todo.
+Fuente: Diapositivas Replication, 11 (Stateless Load Balance).
+Verificación: comprobada
+---
+T: Replicación y consistencia
+P: ¿Cuál de los siguientes sistemas de replicación proporciona mayor rendimiento?
+a) Primary backup.
+b) Single writer / multiple readers.
+c) Multi-master.
+d) Quorum con 1R/1W.
+R: c
+E: La correcta es la c). En multi-master (varios líderes, replicación activa) varias réplicas aceptan a la vez lecturas y escrituras, así que la capacidad total crece con el número de nodos. Las diapositivas lo describen como «complejo, pero mejora la fiabilidad», y la solución oficial lo da como el de mayor rendimiento.
+a) Incorrecta. En primario-respaldo una sola réplica activa atiende todas las peticiones y las demás esperan: no se reparte el trabajo.
+b) Incorrecta. Con un solo escritor las lecturas se reparten, pero todas las escrituras pasan por un nodo, que es un cuello de botella.
+d) Incorrecta. Un quórum de 1 lectura y 1 escritura responde rápido, pero es un esquema sin líder pensado para ajustar la consistencia (con R=W=1 da solo consistencia eventual); la solución oficial no lo considera el de mayor rendimiento.
+Fuente: Examen SSDD 25/26 P2 (ordinario, enero), pregunta 17 (solución oficial: c); diapositivas Replication, 19.
+Verificación: comprobada
+---
+T: Replicación y consistencia
+P: Según las diapositivas, ¿cuál de estas es una causa de la ventana de inconsistencia?
+a) Que las escrituras se agrupen y se envíen a las réplicas por lotes (batching).
+b) Que el líder espere la confirmación de todas las réplicas antes de confirmar la escritura.
+c) Que los clientes lean siempre del líder.
+d) Que las réplicas usen el mismo lenguaje de programación.
+R: a
+E: La correcta es la a). La ventana de inconsistencia es el periodo en que las réplicas pueden no coincidir. Las diapositivas citan tres causas: la propagación de las escrituras y la latencia de la red, las particiones de red y el envío por lotes, que retrasa la llegada de las escrituras a las réplicas.
+b) Incorrecta. Esperar a todas las réplicas (replicación síncrona) es justo lo que evita la ventana, a costa de más latencia.
+c) Incorrecta. Leer siempre del líder evita las lecturas obsoletas para ese cliente; no crea inconsistencia.
+d) Incorrecta. El lenguaje de programación no influye en cuánto tardan en propagarse los datos.
+Fuente: Diapositivas Replication, 20 (Inconsistency Window).
+Verificación: comprobada
+---
+T: Replicación y consistencia
+P: En un sistema de un solo escritor y varios lectores (1W/NR), una partición de red deja aisladas algunas réplicas de lectura. Si se prioriza la consistencia (C) sobre la disponibilidad (A), ¿qué hacen esas réplicas aisladas?
+a) Siguen sirviendo lecturas aunque puedan devolver valores antiguos.
+b) Rechazan las lecturas, para que nadie obtenga un valor obsoleto.
+c) Empiezan a aceptar escrituras para seguir disponibles.
+d) Eligen un nuevo escritor entre ellas.
+R: b
+E: La correcta es la b). Priorizar C significa no permitir lecturas obsoletas (stale reads). Como las réplicas aisladas no pueden saber si el escritor ha cambiado algo, rechazan o bloquean las peticiones: el sistema pierde disponibilidad pero no devuelve datos viejos.
+a) Incorrecta. Eso es priorizar A sobre C: el sistema sigue respondiendo y acepta valores desactualizados.
+c) Incorrecta. En 1W/NR solo el escritor puede escribir; si las réplicas aisladas aceptaran escrituras habría conflictos.
+d) Incorrecta. Elegir otro escritor en una partición minoritaria daría dos escritores a la vez (cerebro dividido), lo contrario de priorizar la consistencia.
+Fuente: Diapositivas Replication, 12 y 23 (CAP on 1W/NR).
+Verificación: comprobada
+---
+T: Replicación y consistencia
+P: ¿Qué garantiza el modelo de consistencia FIFO?
+a) Que todas las operaciones parecen atómicas y respetan el orden en tiempo real.
+b) Que todos los procesos ven el mismo orden de operaciones, respetando el orden de programa de cada cliente.
+c) Que las escrituras relacionadas causalmente se ven en el mismo orden.
+d) Que las escrituras de un mismo proceso se ven en el orden en que las hizo.
+R: d
+E: La correcta es la d). En consistencia FIFO solo se garantiza el orden de las escrituras de cada proceso; las de procesos distintos pueden verse en órdenes diferentes en cada réplica. En la lista de las diapositivas va entre la causal y la eventual: fuerte (linealizable), secuencial, causal, FIFO y eventual.
+a) Incorrecta. Esa es la consistencia fuerte (linealizabilidad).
+b) Incorrecta. Esa es la consistencia secuencial.
+c) Incorrecta. Esa es la consistencia causal, que es más fuerte que la FIFO.
+Fuente: Diapositivas Replication, 25-30 (Consistency models).
+Verificación: comprobada
+---
+T: Replicación y consistencia
+P: Con un quórum «ajustable» (tunable) sobre las mismas N réplicas, ¿qué se obtiene con W > N/2 (pero W < N) y R = 1?
+a) Consistencia fuerte: toda lectura ve la última escritura confirmada.
+b) Lecturas rápidas pero consistencia débil: una lectura puede devolver un valor obsoleto.
+c) Consistencia eventual con escrituras muy rápidas.
+d) Es una configuración imposible porque R + W debe ser igual a N.
+R: b
+E: La correcta es la b). Con R = 1 se lee de una sola réplica, que puede no estar entre las W que recibieron la última escritura (R + W no supera N salvo que W = N). Las lecturas son rápidas, pero pueden ser obsoletas. Las diapositivas resumen tres puntos: fuerte (W > N/2 y R + W > N), lecturas rápidas con consistencia débil (W > N/2 y R = 1) y consistencia eventual (W = 1 y R = 1).
+a) Incorrecta. Para consistencia fuerte hace falta además R + W > N.
+c) Incorrecta. La consistencia eventual con escrituras rápidas es W = 1 y R = 1; aquí W es mayoría, así que escribir no es rápido.
+d) Incorrecta. No existe esa regla: la condición para que lectura y escritura se crucen es R + W > N, y aquí simplemente no se cumple.
+Fuente: Diapositivas Replication, 39-41 (Quorum Assembly, «Tunable» consistency).
+Verificación: comprobada
