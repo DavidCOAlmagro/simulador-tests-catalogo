@@ -2192,10 +2192,10 @@ Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 60 (multidifusión básica
 Verificación: comprobada
 ---
 P: En una multidifusión fiable, ¿en qué se diferencia el acuerdo uniforme (uniform agreement) del acuerdo (agreement)?
-a) No hay ninguna diferencia: son dos nombres de la misma propiedad.
-b) El emisor está obligado a entregar siempre su propio mensaje antes que nadie.
-c) Los mensajes se entregan además en el mismo orden en todos los procesos.
-d) También obliga si quien entregó m era un proceso que luego falla.
+a) También obliga si quien entregó m era un proceso que luego falla.
+b) Los mensajes se entregan además en el mismo orden en todos los procesos.
+c) El emisor está obligado a entregar siempre su propio mensaje antes que nadie.
+d) No hay ninguna diferencia: son dos nombres de la misma propiedad.
 R: a
 E: La correcta es la a). El acuerdo (agreement) solo exige que, si un proceso correcto entrega m, los demás procesos correctos también lo hagan. El acuerdo uniforme va más lejos: también cuenta la entrega hecha por un proceso que luego falla. Así, si un proceso entrega m y se cae justo después, los procesos correctos tienen que entregarlo igualmente.
 b) Incorrecta. Eso es la ordenación total, otra propiedad distinta del orden de entrega.
@@ -3139,4 +3139,491 @@ a) Incorrecta. Para consistencia fuerte hace falta además R + W > N.
 c) Incorrecta. La consistencia eventual con escrituras rápidas es W = 1 y R = 1; aquí W es mayoría, así que escribir no es rápido.
 d) Incorrecta. No existe esa regla: la condición para que lectura y escritura se crucen es R + W > N, y aquí simplemente no se cumple.
 Fuente: Diapositivas Replication, 39-41 (Quorum Assembly, «Tunable» consistency).
+Verificación: comprobada
+---
+% ======================================================================
+% PREGUNTAS CON DIBUJO (exámenes oficiales)
+% ======================================================================
+
+T: Preguntas con dibujo
+
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2526-estados.png)
+¿Cuál es el reloj vectorial del evento c=2?
+a) (1,1,2)
+b) (0,2,1)
+c) (0,0,2)
+d) (1,2,0)
+R: c
+E: La correcta es la c). P3 no recibe ningún mensaje, así que solo cuenta sus dos eventos.
+a) Incorrecta. P3 no recibe mensajes: las casillas de P1 y P2 son 0 y la suya 2.
+b) Incorrecta. P3 no recibe mensajes: las casillas de P1 y P2 son 0 y la suya 2.
+d) Incorrecta. P3 no recibe mensajes: las casillas de P1 y P2 son 0 y la suya 2.
+Fuente: Examen SSDD 25/26, Prueba 2 (ordinario), pregunta 7.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2526-estados.png)
+¿Qué se sabe de a, b y c justo cuando ha ocurrido el tercer evento de P2 (b=3)? Marca todas las correctas.
+a) a es indeterminado
+b) a=1
+c) b=3
+d) b=2
+e) c es indeterminado
+f) c=0
+R: a, c, e
+E: Las correctas son a), c), e). b=3 recibe el mensaje de a=2, así que P1 puede ir por 2 o por 3. P3 es independiente.
+b) Incorrecta. No respeta lo que fija b=3: ese evento implica a=2 como mínimo, y P3 va por libre.
+d) Incorrecta. No respeta lo que fija b=3: ese evento implica a=2 como mínimo, y P3 va por libre.
+f) Incorrecta. No respeta lo que fija b=3: ese evento implica a=2 como mínimo, y P3 va por libre.
+Fuente: Examen SSDD 25/26, Prueba 2 (ordinario), pregunta 8.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2526-estados.png)
+¿Cuántos eventos han ocurrido en el estado global S321?
+a) 3
+b) 5
+c) 6
+d) 7
+R: c
+E: La correcta es la c). Se suman las cifras: 3 + 2 + 1 = 6.
+a) Incorrecta. No es la suma de las tres cifras del estado.
+b) Incorrecta. No es la suma de las tres cifras del estado.
+d) Incorrecta. No es la suma de las tres cifras del estado.
+Fuente: Examen SSDD 25/26, Prueba 2 (ordinario), pregunta 9.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2526-estados.png)
+Con f = (a + b > c), ¿cuánto valen posiblemente(f) y definitivamente(f)?
+a) (false, false)
+b) (false, true)
+c) (true, false)
+d) (true, true)
+R: d
+E: La correcta es la d). En el estado final f es cierta y todos los caminos acaban en él.
+a) Incorrecta. f es cierta en el estado final, así que las dos valen true.
+b) Incorrecta. f es cierta en el estado final, así que las dos valen true.
+c) Incorrecta. f es cierta en el estado final, así que las dos valen true.
+Fuente: Examen SSDD 25/26, Prueba 2 (ordinario), pregunta 10.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2526-estados.png)
+¿Cuántos cortes consistentes hay con al menos dos eventos?
+a) 20
+b) 21
+c) 22
+d) 23
+R: b
+E: La correcta es la b). Cada estado del diagrama es un corte consistente: hay 24. Se quitan los de menos de dos eventos (S000, S010 y S001).
+a) Incorrecta. No sale de contar los 24 estados y quitar los 3 con menos de dos eventos.
+c) Incorrecta. No sale de contar los 24 estados y quitar los 3 con menos de dos eventos.
+d) Incorrecta. No sale de contar los 24 estados y quitar los 3 con menos de dos eventos.
+Fuente: Examen SSDD 25/26, Prueba 2 (ordinario), pregunta 11.
+Verificación: comprobada
+
+---
+P: Elección en anillo con 4 procesos. La inicia P2.
+![diagrama](img/p2-2526-anillo.png)
+¿Cuántos mensajes se envían hasta que hay coordinador y todos lo saben?
+a) 5
+b) 6
+c) 9
+d) 10
+R: d
+E: La correcta es la d). El identificador 4 tarda en llegar a P4 y dar la vuelta completa: 6 mensajes de elección. Después, 4 mensajes de elegido. Total 10.
+a) Incorrecta. No sale de sumar 6 mensajes de elección y 4 de elegido.
+b) Incorrecta. No sale de sumar 6 mensajes de elección y 4 de elegido.
+c) Incorrecta. No sale de sumar 6 mensajes de elección y 4 de elegido.
+Fuente: Examen SSDD 25/26, Prueba 2 (ordinario), pregunta 15.
+Verificación: comprobada
+
+---
+P: Pseudocódigo del algoritmo de Ricart y Agrawala.
+![diagrama](img/p2-2526-ricart.png)
+¿Qué va en el hueco «To enter the critical section»?
+a) WANTED; multidifundir a todos; T := marca de la petición; esperar N−1 respuestas; HELD
+b) WANTED; unidifundir a todos; T := marca de la respuesta; esperar N−1 respuestas; HELD
+c) WANTED; multidifundir a todos; T := marca de la petición; esperar N−1 respuestas; RELEASED
+d) WANTED; multidifundir a los procesos de Vi; esperar K respuestas; HELD
+R: a
+E: La correcta es la a). Se pide a todos, se guarda la marca de la petición y al tener N−1 respuestas se entra (HELD). Lo de Vi y K es Maekawa.
+b) Incorrecta. No sigue el orden correcto: pedir a todos, marca de la petición, N−1 respuestas y HELD.
+c) Incorrecta. No sigue el orden correcto: pedir a todos, marca de la petición, N−1 respuestas y HELD.
+d) Incorrecta. No sigue el orden correcto: pedir a todos, marca de la petición, N−1 respuestas y HELD.
+Fuente: Examen SSDD 25/26, Prueba 2 (ordinario), pregunta 14.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2526x-estados.png)
+¿Cuál es el reloj vectorial del segundo evento de P3?
+a) (0,1,2)
+b) (0,3,1)
+c) (3,1,2)
+d) (3,2,2)
+R: d
+E: La correcta es la d). El mensaje de a=3 lleva (3,2,0). P3 tenía (0,0,1): máximo casilla a casilla (3,2,1) y +1 en la suya.
+a) Incorrecta. No sale de tomar el máximo con el mensaje de a=3 y sumar 1 en P3.
+b) Incorrecta. No sale de tomar el máximo con el mensaje de a=3 y sumar 1 en P3.
+c) Incorrecta. No sale de tomar el máximo con el mensaje de a=3 y sumar 1 en P3.
+Fuente: Examen SSDD 25/26, Prueba 2 (extraordinario), pregunta 9.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2526x-estados.png)
+¿Cuántos eventos han ocurrido en el estado global S221?
+a) 2
+b) 4
+c) 5
+d) No es determinista
+R: c
+E: La correcta es la c). Se suman las cifras: 2 + 2 + 1 = 5.
+a) Incorrecta. No es la suma de las tres cifras del estado.
+b) Incorrecta. No es la suma de las tres cifras del estado.
+d) Incorrecta. No es la suma de las tres cifras del estado.
+Fuente: Examen SSDD 25/26, Prueba 2 (extraordinario), pregunta 10.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2526x-estados.png)
+Después del segundo evento de P1 y antes del tercero, ¿qué se sabe de a, b y c? Marca todas las correctas.
+a) a=2
+b) b no es determinista
+c) c no es determinista
+d) b=2
+e) b=3
+f) c=2
+R: a, b, c
+E: Las correctas son a), b), c). P1 va por a=2. P2 ha hecho al menos b=2 (envió a P1), quizá b=3. P3 no depende de este punto, aunque c=2 es imposible porque necesita a=3.
+d) Incorrecta. No concuerda con lo que se sabe: a=2 fijo, b y c sin determinar.
+e) Incorrecta. No concuerda con lo que se sabe: a=2 fijo, b y c sin determinar.
+f) Incorrecta. No concuerda con lo que se sabe: a=2 fijo, b y c sin determinar.
+Fuente: Examen SSDD 25/26, Prueba 2 (extraordinario), pregunta 11.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2526x-estados.png)
+Con g = (a + c > b), ¿cuánto valen posiblemente(g) y definitivamente(g)?
+a) (false, false)
+b) (false, true)
+c) (true, false)
+d) (true, true)
+R: d
+E: La correcta es la d). En el estado final g es cierta (3 + 2 > 3), así que todos los caminos pasan por un estado cierto.
+a) Incorrecta. g es cierta en el estado final, así que las dos valen true.
+b) Incorrecta. g es cierta en el estado final, así que las dos valen true.
+c) Incorrecta. g es cierta en el estado final, así que las dos valen true.
+Fuente: Examen SSDD 25/26, Prueba 2 (extraordinario), pregunta 12.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2526x-estados.png)
+¿Qué transición falta en el diagrama de estados globales?
+a) S030 - S130
+b) S011 - S111
+c) S321 - S332
+d) Ninguna
+R: a
+E: La correcta es la a). De S030 a S130 solo cambia un evento de P1 y ambos estados existen: la línea debería estar.
+b) Incorrecta. Esa línea no es la que falta: la que falta une S030 con S130.
+c) Incorrecta. Esa línea no es la que falta: la que falta une S030 con S130.
+d) Incorrecta. Esa línea no es la que falta: la que falta une S030 con S130.
+Fuente: Examen SSDD 25/26, Prueba 2 (extraordinario), pregunta 13.
+Verificación: comprobada
+
+---
+P: Algoritmo de Chandy-Lamport. Flechas continuas: mensajes de la aplicación; discontinuas: marcas.
+![diagrama](img/p2-chandy.png)
+¿En qué eventos guarda cada proceso su estado local? Marca todas.
+a) P1 en e1
+b) P1 en e2
+c) P2 en e4
+d) P2 en e5
+e) P3 en e6
+f) P3 en e4
+R: a, c, e
+E: Las correctas son a), c), e). P1 empieza en e1, donde salen las primeras marcas. P2 y P3 guardan al recibir su primera marca (e4 y e6).
+b) Incorrecta. No es el evento en el que ese proceso ve su primera marca (o empieza).
+d) Incorrecta. No es el evento en el que ese proceso ve su primera marca (o empieza).
+f) Incorrecta. No es el evento en el que ese proceso ve su primera marca (o empieza).
+Fuente: Examen SSDD 24/25, Prueba 2 (ordinario), pregunta 5.
+Verificación: comprobada
+
+---
+P: Algoritmo de Chandy-Lamport. Flechas continuas: mensajes de la aplicación; discontinuas: marcas.
+![diagrama](img/p2-chandy.png)
+¿Qué mensajes quedan guardados como estado de un canal? (P1:m2 = P1 guarda m2)
+a) P1:m2
+b) P1:m5
+c) P2:m3
+d) P2:m4
+e) P3:m1
+f) P3:m3
+R: a
+E: La correcta es la a). m2 se envió antes de que P2 guardara su estado y llega a P1 después de que P1 guardara el suyo: iba por el canal.
+b) Incorrecta. Ese mensaje no cruza la foto: no se envió antes y se recibió después de guardar estado.
+c) Incorrecta. Ese mensaje no cruza la foto: no se envió antes y se recibió después de guardar estado.
+d) Incorrecta. Ese mensaje no cruza la foto: no se envió antes y se recibió después de guardar estado.
+e) Incorrecta. Ese mensaje no cruza la foto: no se envió antes y se recibió después de guardar estado.
+f) Incorrecta. Ese mensaje no cruza la foto: no se envió antes y se recibió después de guardar estado.
+Fuente: Examen SSDD 24/25, Prueba 2 (ordinario), pregunta 6.
+Verificación: comprobada
+
+---
+P: Algoritmo de Chandy-Lamport. Flechas continuas: mensajes de la aplicación; discontinuas: marcas.
+![diagrama](img/p2-chandy.png)
+Si todos pueden comunicarse con todos, ¿cuántos canales usa el algoritmo?
+a) 3
+b) 4
+c) 6
+d) 8
+R: c
+E: La correcta es la c). Cada uno de los 3 procesos envía marca a los otros 2: N(N−1) = 6.
+a) Incorrecta. No sale de N(N−1) con N = 3.
+b) Incorrecta. No sale de N(N−1) con N = 3.
+d) Incorrecta. No sale de N(N−1) con N = 3.
+Fuente: Examen SSDD 24/25, Prueba 2 (ordinario), pregunta 7.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2425-estados.png)
+¿Cuál es el reloj vectorial del evento b=2?
+a) (1,1,0)
+b) (0,2,0)
+c) (1,2,0)
+d) (2,2,0)
+R: c
+E: La correcta es la c). b=2 recibe el mensaje de a=1: máximo entre (0,1,0) y (1,0,0), y +1 en la posición de P2.
+a) Incorrecta. No sale de tomar el máximo con (1,0,0) y sumar 1 en P2.
+b) Incorrecta. No sale de tomar el máximo con (1,0,0) y sumar 1 en P2.
+d) Incorrecta. No sale de tomar el máximo con (1,0,0) y sumar 1 en P2.
+Fuente: Examen SSDD 24/25, Prueba 2 (ordinario), pregunta 8.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2425-estados.png)
+Sabemos que b=2 ha ocurrido y b=3 no. ¿Qué se puede decir de a, b y c? Marca todas.
+a) a=1
+b) a=2
+c) b=2
+d) b=3
+e) c es indeterminado
+f) c=0
+R: a, c, e
+E: Las correctas son a), c), e). b=2 recibe de a=1, así que a vale al menos 1; a=2 recibe un mensaje posterior a b=2, así que aún no. P3 no depende de este punto.
+b) Incorrecta. Contradice que b=2 haya ocurrido y b=3 no.
+d) Incorrecta. Contradice que b=2 haya ocurrido y b=3 no.
+f) Incorrecta. Contradice que b=2 haya ocurrido y b=3 no.
+Fuente: Examen SSDD 24/25, Prueba 2 (ordinario), pregunta 9.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2425-estados.png)
+¿Qué parejas de eventos son concurrentes? Marca todas.
+a) a=1 || b=1
+b) b=2 || c=1
+c) b=2 || c=2
+d) a=2 || b=2
+e) c=1 || b=4
+f) a=2 || b=4
+R: a, b, c, f
+E: Las correctas son a), b), c), f). Son concurrentes si no hay ningún camino de flechas y tiempo de uno al otro.
+d) Incorrecta. Hay un camino de causa a efecto entre esos dos eventos.
+e) Incorrecta. Hay un camino de causa a efecto entre esos dos eventos.
+Fuente: Examen SSDD 24/25, Prueba 2 (ordinario), pregunta 10.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2425-estados.png)
+Con f = (2a > b + c), ¿cuánto valen posiblemente(f) y definitivamente(f)?
+a) (false, false)
+b) (false, true)
+c) (true, false)
+d) (true, true)
+R: c
+E: La correcta es la c). Algún estado la cumple, pero hay caminos que la evitan de principio a fin.
+a) Incorrecta. Algún estado cumple f, pero no todos los caminos pasan por uno.
+b) Incorrecta. Algún estado cumple f, pero no todos los caminos pasan por uno.
+d) Incorrecta. Algún estado cumple f, pero no todos los caminos pasan por uno.
+Fuente: Examen SSDD 24/25, Prueba 2 (ordinario), pregunta 11.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2425-estados.png)
+El diagrama de estados globales tiene un error. ¿Cuál?
+a) Falta el estado S101
+b) Falta el estado S142
+c) Sobra el estado S242
+d) Sobra el estado S232
+R: b
+E: La correcta es la b). Entre S132 y S242 falta el estado intermedio en el que P2 ya hizo su cuarto evento y P1 solo el primero.
+a) Incorrecta. No es el error: falta el estado S142.
+c) Incorrecta. No es el error: falta el estado S142.
+d) Incorrecta. No es el error: falta el estado S142.
+Fuente: Examen SSDD 24/25, Prueba 2 (ordinario), pregunta 12.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos de un sistema distribuido.
+![diagrama](img/p2-2425x-eventos.png)
+¿Qué relojes lógicos (Lamport) son correctos? Marca todos.
+a) RL(d)=4
+b) RL(d)=5
+c) RL(i)=5
+d) RL(i)=6
+e) RL(n)=6
+f) RL(n)=7
+R: b, c, e
+E: Las correctas son b), c), e). h vale 4, así que d = 5 e i = 5; n recibe de i: máximo(3, 5) + 1 = 6.
+a) Incorrecta. No respeta la regla: +1 por evento y, al recibir, máximo y +1.
+d) Incorrecta. No respeta la regla: +1 por evento y, al recibir, máximo y +1.
+f) Incorrecta. No respeta la regla: +1 por evento y, al recibir, máximo y +1.
+Fuente: Examen SSDD 24/25, Prueba 2 (extraordinario), pregunta 10.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos de un sistema distribuido.
+![diagrama](img/p2-2425x-eventos.png)
+¿Qué relojes vectoriales son correctos? Marca todos.
+a) d=[4,1,2]
+b) d=[4,3,2]
+c) i=[1,4,2]
+d) i=[1,3,2]
+e) n=[1,4,4]
+f) n=[5,4,3]
+R: b, c, e
+E: Las correctas son b), c), e). d une (3,0,1) con lo que trae h, (1,3,2). i es el siguiente de h. n une (0,0,3) con lo que trae i.
+a) Incorrecta. No respeta la regla: máximo casilla a casilla y +1 en la propia.
+d) Incorrecta. No respeta la regla: máximo casilla a casilla y +1 en la propia.
+f) Incorrecta. No respeta la regla: máximo casilla a casilla y +1 en la propia.
+Fuente: Examen SSDD 24/25, Prueba 2 (extraordinario), pregunta 11.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos de un sistema distribuido.
+![diagrama](img/p2-2425x-eventos.png)
+Un corte tiene h1=[a,b,c] y h3=[k,l,m,n]. ¿Qué h2 lo hace consistente?
+a) h2=[f,g]
+b) h2=[f,g,h]
+c) h2=[f,g,h,i]
+d) Ninguno
+R: c
+E: La correcta es la c). n recibe un mensaje enviado en i, así que i tiene que estar dentro del corte.
+a) Incorrecta. n recibe de i, y con ese h2 i quedaría fuera (o no habría corte).
+b) Incorrecta. n recibe de i, y con ese h2 i quedaría fuera (o no habría corte).
+d) Incorrecta. n recibe de i, y con ese h2 i quedaría fuera (o no habría corte).
+Fuente: Examen SSDD 24/25, Prueba 2 (extraordinario), pregunta 12.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos de un sistema distribuido.
+![diagrama](img/p2-2425x-eventos.png)
+¿Cuáles son cadenas de causalidad válidas que llegan a d? Marca todas.
+a) a, b, c, d
+b) a, f, g, h, d
+c) f, g, h, i, d
+d) k, b, c, d
+e) k, l, g, h, d
+f) k, l, m, i, d
+R: a, b, d, e
+E: Las correctas son a), b), d), e). Cada paso debe ser el siguiente del mismo proceso o un envío y su recepción. De i a d y de m a i no hay camino.
+c) Incorrecta. Tiene un salto entre dos eventos sin ningún camino entre ellos.
+f) Incorrecta. Tiene un salto entre dos eventos sin ningún camino entre ellos.
+Fuente: Examen SSDD 24/25, Prueba 2 (extraordinario), pregunta 13.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2324-estados.png)
+¿Cuál es el reloj vectorial del segundo evento de P2?
+a) (0,1,0)
+b) (0,2,0)
+c) (0,3,0)
+d) (1,2,0)
+R: b
+E: La correcta es la b). P2 no ha recibido nada: solo cuenta sus dos eventos.
+a) Incorrecta. P2 solo ha contado sus dos eventos.
+c) Incorrecta. P2 solo ha contado sus dos eventos.
+d) Incorrecta. P2 solo ha contado sus dos eventos.
+Fuente: Examen SSDD 23/24, Prueba 2 (ordinario), pregunta 16.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2324-estados.png)
+Si c=2 enviara un mensaje que P2 recibe en b=3, ¿cómo cambiaría el número de estados globales?
+a) No cambiaría
+b) 4 más
+c) 3 menos
+d) 6 menos
+R: d
+E: La correcta es la d). Dejan de ser consistentes los estados con b=3 y c menor que 2: S030, S031, S130, S131, S230 y S231.
+a) Incorrecta. No sale de quitar los 6 estados con b=3 y c menor que 2.
+b) Incorrecta. No sale de quitar los 6 estados con b=3 y c menor que 2.
+c) Incorrecta. No sale de quitar los 6 estados con b=3 y c menor que 2.
+Fuente: Examen SSDD 23/24, Prueba 2 (ordinario), pregunta 17.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2324-estados.png)
+¿Qué habría que cambiar en los eventos para que hubiera una transición de S030 a S131?
+a) Un evento nuevo en P2
+b) Eliminar el evento c=2
+c) Un mensaje entre a=2 y b=2
+d) No es posible
+R: d
+E: La correcta es la d). Una transición añade un solo evento, y de S030 a S131 se añaden dos.
+a) Incorrecta. Una transición añade un solo evento y aquí se añaden dos.
+b) Incorrecta. Una transición añade un solo evento y aquí se añaden dos.
+c) Incorrecta. Una transición añade un solo evento y aquí se añaden dos.
+Fuente: Examen SSDD 23/24, Prueba 2 (ordinario), pregunta 18.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2324-estados.png)
+¿Cuánto valen a, b y c después del segundo evento de P2?
+a) a=1, b=2, c=0
+b) a=1, b=2, c=1
+c) a indeterminado, b=2, c=1
+d) a indeterminado, b=2, c indeterminado
+R: d
+E: La correcta es la d). De b=2 solo se sabe lo de P2: P1 y P3 pueden ir por cualquier punto posterior a sus mensajes.
+a) Incorrecta. Solo b está fijado: a y c pueden tener varios valores.
+b) Incorrecta. Solo b está fijado: a y c pueden tener varios valores.
+c) Incorrecta. Solo b está fijado: a y c pueden tener varios valores.
+Fuente: Examen SSDD 23/24, Prueba 2 (ordinario), pregunta 19.
+Verificación: comprobada
+
+---
+P: Diagrama de eventos (izquierda) y de estados globales (derecha). Todas las variables empiezan en 0 y Sxyz indica cuántos eventos han hecho P1, P2 y P3.
+![diagrama](img/p2-2324-estados.png)
+Con f = (2a > b + c), ¿cuánto valen posiblemente(f) y definitivamente(f)?
+a) (false, false)
+b) (false, true)
+c) (true, false)
+d) (true, true)
+R: c
+E: La correcta es la c). Algún estado la cumple, pero un camino que avance antes P2 y P3 nunca pasa por uno cierto.
+a) Incorrecta. Algún estado cumple f, pero hay un camino que la evita.
+b) Incorrecta. Algún estado cumple f, pero hay un camino que la evita.
+d) Incorrecta. Algún estado cumple f, pero hay un camino que la evita.
+Fuente: Examen SSDD 23/24, Prueba 2 (ordinario), pregunta 20.
 Verificación: comprobada
