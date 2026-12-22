@@ -1,6 +1,37 @@
-# Catálogo común del simulador
+# Catálogo de preguntas del simulador de tests
 
-Las aportaciones se realizan por PR. [Instrucciones para compañeros y agentes](AGENTS.md).
+Más de 4600 preguntas tipo test para preparar asignaturas de Ingeniería
+Informática en la Escuela Superior de Informática (UCLM). Las mantenemos entre varios estudiantes y se usan
+desde el [simulador de tests](https://github.com/DavidCOAlmagro/simulador-tests-uni).
+
+**[Practicar en el navegador](https://davidcoalmagro.github.io/simulador-tests-uni/)** · **[Aportar preguntas](AGENTS.md)**
+
+| Curso | Asignatura | Preguntas |
+|---|---|---:|
+| 3.º | Ingeniería del Software II | 2070 |
+| 3.º | Sistemas Distribuidos | 1015 |
+| 3.º | Arquitectura de Computadores | 495 |
+| 2.º | Sistemas Operativos | 449 |
+| 2.º | Ingeniería del Software | 197 |
+| 2.º | Lógica | 168 |
+| 2.º | Programación Concurrente | 162 |
+| 2.º | Redes II | 92 |
+
+*Recuento del 22 de diciembre de 2026.*
+
+De ellas, 3762 están marcadas como comprobadas con su fuente. En el resto, la
+respuesta puede estar deducida con IA o sin revisar. Si ves un error, abre una
+*issue* o una PR.
+
+```mermaid
+flowchart LR
+  P["Propones preguntas<br/>por issue o PR"] --> V["Validación automática<br/>del formato"]
+  V --> R["Revisión<br/>a mano"]
+  R --> C["Se publican<br/>en el catálogo"]
+  C --> S["Llegan a la web<br/>y al programa de Windows"]
+```
+
+## Formato y mantenimiento
 
 Guarda cada banco UTF-8 en preguntas/<curso>/<asignatura>/<banco>.txt. Ejemplo:
 
