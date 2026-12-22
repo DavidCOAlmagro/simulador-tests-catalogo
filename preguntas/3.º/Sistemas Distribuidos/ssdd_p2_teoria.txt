@@ -2192,10 +2192,10 @@ Fuente: Tema 6 (Coordinación y acuerdo), diapositiva 60 (multidifusión básica
 Verificación: comprobada
 ---
 P: En una multidifusión fiable, ¿en qué se diferencia el acuerdo uniforme (uniform agreement) del acuerdo (agreement)?
-a) No hay ninguna diferencia: son dos nombres de la misma propiedad.
-b) El emisor está obligado a entregar siempre su propio mensaje antes que nadie.
-c) Los mensajes se entregan además en el mismo orden en todos los procesos.
-d) También obliga si quien entregó m era un proceso que luego falla.
+a) También obliga si quien entregó m era un proceso que luego falla.
+b) Los mensajes se entregan además en el mismo orden en todos los procesos.
+c) El emisor está obligado a entregar siempre su propio mensaje antes que nadie.
+d) No hay ninguna diferencia: son dos nombres de la misma propiedad.
 R: a
 E: La correcta es la a). El acuerdo (agreement) solo exige que, si un proceso correcto entrega m, los demás procesos correctos también lo hagan. El acuerdo uniforme va más lejos: también cuenta la entrega hecha por un proceso que luego falla. Así, si un proceso entrega m y se cae justo después, los procesos correctos tienen que entregarlo igualmente.
 b) Incorrecta. Eso es la ordenación total, otra propiedad distinta del orden de entrega.
