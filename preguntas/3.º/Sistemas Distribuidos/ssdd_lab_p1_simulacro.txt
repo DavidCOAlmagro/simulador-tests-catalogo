@@ -39,7 +39,7 @@ Verificación: comprobada
 P: ¿Cuál es la diferencia práctica entre `checkedCast()` y `uncheckedCast()` en ZeroC Ice?
 a) `uncheckedCast()` solo funciona con proxies indirectos de IceGrid y `checkedCast()` solo con proxies directos.
 b) `checkedCast()` serializa los parámetros de las invocaciones y `uncheckedCast()` los envía en texto plano.
-c) `checkedCast()` hace una llamada remota (`ice_isA`) para verificar que el objeto implementa esa interfaz; `uncheckedCast()` solo convierte el tipo localmente sin tráfico de red.
+c) `checkedCast()` verifica la interfaz en remoto (`ice_isA`); `uncheckedCast()` convierte localmente sin red.
 d) `uncheckedCast()` crea un nuevo sirviente en el servidor si el objeto no existe todavía.
 R: c
 E: La correcta es la c). `checkedCast()` contacta con el objeto remoto mediante `ice_isA()` y devuelve `None` si el tipo no coincide; `uncheckedCast()` no realiza ninguna llamada de red y asume que el proxy es del tipo indicado.
@@ -51,7 +51,7 @@ Verificación: comprobada
 ---
 P: En un servidor Ice en Python, ¿qué secuencia de llamadas es obligatoria para que un sirviente `servant` con identidad fija `"mediaRender0"` empiece a atender peticiones remotas?
 a) Registrar el sirviente con `ic.addServant(servant, "mediaRender0")` y llamar a `ic.activate()`.
-b) Crear el adaptador con `ic.createObjectAdapter(...)`, registrar con `adapter.add(servant, ic.stringToIdentity("mediaRender0"))`, llamar a `adapter.activate()` y bloquear con `ic.waitForShutdown()`.
+b) `createObjectAdapter()`, `adapter.add(servant, id)`, `adapter.activate()` y `ic.waitForShutdown()`.
 c) Instanciar `servant` y pasar su referencia a `ic.waitForShutdown(servant)`.
 d) Crear el adaptador con `ic.createObjectAdapter(...)`, llamar a `adapter.activate()` y después registrar el proxy con `ic.stringToProxy("mediaRender0")`.
 R: b
@@ -65,7 +65,7 @@ Verificación: comprobada
 P: Un estudiante crea un servidor Ice y olvida llamar a `adapter.activate()`, aunque sí añade el sirviente y llama a `ic.waitForShutdown()`. ¿Qué ocurre cuando un cliente invoca una operación sobre ese objeto?
 a) El servidor lanza `Ice.ObjectNotExistException` de inmediato porque el sirviente no es visible.
 b) El servidor se cierra automáticamente con código de salida 1 al recibir la primera conexión.
-c) El adaptador permanece en estado de espera (*holding*) y las invocaciones del cliente quedan bloqueadas sin ser despachadas hasta que se active o venza el timeout.
+c) El adaptador sigue en *holding* y las llamadas quedan retenidas sin despacharse.
 d) Ice activa el adaptador de forma automática al llegar la primera petición TCP.
 R: c
 E: La correcta es la c). Los adaptadores de Ice nacen en estado *holding*: aceptan conexiones o retienen peticiones sin despacharlas a los sirvientes hasta que se invoca `adapter.activate()`.
@@ -79,7 +79,7 @@ P: En Python, todos los métodos de un sirviente Ice llevan un último parámetr
 a) Falla al cargar el fichero `.ice` con `Ice.loadSlice()`.
 b) Solo falla si el cliente envía un diccionario `context` no vacío.
 c) Funciona sin problemas porque Ice detecta mediante inspección que el método no necesita `current`.
-d) Al llegar una invocación remota, Python lanza `TypeError` porque el runtime de Ice siempre pasa el objeto `Ice.Current` como último argumento, y el cliente recibe `Ice.UnknownException`.
+d) Python lanza `TypeError` en el servidor y el cliente recibe `Ice.UnknownException`.
 R: d
 E: La correcta es la d). El despachador de Ice en Python invoca siempre los métodos del sirviente pasando `current` como argumento extra; si el método no lo acepta, se produce un `TypeError` no capturado en el servidor que Ice devuelve al cliente como `Ice.UnknownException`.
 a) Incorrecta. `Ice.loadSlice()` solo compila la interfaz Slice; no inspecciona la clase Python del sirviente.
@@ -90,7 +90,7 @@ Verificación: comprobada
 ---
 P: En `spotifice_v1.ice` aparece en la primera línea la directiva `[["underscore"]]`. ¿Para qué sirve?
 a) Activa la compatibilidad de Ice con Python 2 y Python 3 simultáneamente.
-b) Permite utilizar guiones bajos (`_`) en los identificadores Slice (como `load_track` o `media_render_id`), que por defecto Slice prohíbe para evitar conflictos de nombres entre lenguajes.
+b) Permite usar guiones bajos (`_`) en los identificadores Slice del fichero `.ice`.
 c) Obliga a que todas las operaciones del módulo sean `idempotent` por defecto.
 d) Indica a `Ice.loadSlice()` que genere atributos privados en Python empezando por `_`.
 R: b
@@ -116,7 +116,7 @@ Verificación: comprobada
 ---
 T: Semántica de Slice y excepciones
 P: En `spotifice_v1.ice`, `open_stream()` y `close_stream()` están marcadas como `idempotent`, pero `get_chunk()` no lo está. ¿Por qué?
-a) Porque cada llamada a `get_chunk()` avanza la posición de lectura del flujo y devuelve un bloque distinto; reintentarla automáticamente tras un fallo de red haría perder o saltar un fragmento de audio.
+a) Porque cada invocación avanza la lectura del flujo y devuelve un bloque distinto.
 b) Porque `get_chunk()` devuelve un `AudioChunk` (`sequence<byte>`) y Slice prohíbe marcar como `idempotent` las operaciones que devuelven secuencias.
 c) Porque `get_chunk()` declara `throws IOError, StreamError` y las operaciones `idempotent` no pueden lanzar excepciones.
 d) Porque `get_chunk()` se invoca siempre en modo `oneway` y las operaciones `oneway` no admiten `idempotent`.
@@ -130,7 +130,7 @@ Verificación: comprobada
 ---
 P: En `spotifice_v1.ice`, ¿por qué `play()` NO está marcada como `idempotent`, mientras que `pause()` y `stop()` SÍ lo están?
 a) Porque `play()` abre un hilo local de GStreamer y Slice prohíbe `idempotent` cuando el servidor usa hilos.
-b) Porque invocar `play()` sobre un reproductor que ya está en `PLAYING` lanza `PlayerError("Already playing")`, de modo que repetir la invocación no produce el mismo resultado que ejecutarla una sola vez.
+b) Porque invocar `play()` estando ya en `PLAYING` lanza `PlayerError`.
 c) Porque `play()` no recibe parámetros y Slice exige al menos un parámetro para usar `idempotent`.
 d) Porque `pause()` y `stop()` no pueden lanzar excepciones en ningún estado.
 R: b
@@ -183,7 +183,7 @@ Si en `media_control.py` se escribe `except Spotifice.Error as e:`, ¿qué ocurr
 a) No la captura, porque en Slice la herencia de excepciones no se refleja en la jerarquía de clases de Python.
 b) Falla con `Ice.MarshalException` porque `item` es `optional(1)`.
 c) La captura, pero `e.item` siempre vale `Ice.Unset` porque `TrackError` tiene el cuerpo vacío `{}`.
-d) El bloque `except Spotifice.Error` la captura correctamente, y dentro se pueden leer `e.item` y `e.reason`.
+d) La captura correctamente y permite leer `e.item` y `e.reason`.
 R: d
 E: La correcta es la d). La herencia de excepciones Slice se mapea directamente a herencia de clases en Python (`TrackError` es subclase de `Error`), conservando todos los campos heredados (`item` y `reason`).
 a) Incorrecta. Ice sí genera clases Python con la misma jerarquía de herencia que en Slice.
@@ -196,7 +196,7 @@ P: En `spotifice_v1.ice`, `TrackInfo` se define como `class TrackInfo { string i
 a) En Python no hay ninguna diferencia porque ambos son clases.
 b) Ambos se transfieren por referencia remota, pero `TrackInfo` no necesita `checkedCast()`.
 c) `TrackInfo` solo puede existir en el servidor y nunca cruza la red; `MediaProvider*` sí se copia entero al cliente.
-d) `TrackInfo` se transfiere por valor (el receptor recibe una copia local independiente de sus datos), mientras que `MediaProvider*` se transfiere por referencia remota (un proxy hacia el objeto que sigue viviendo en su servidor).
+d) `TrackInfo` se pasa por valor (copia local) y `MediaProvider*` por referencia (proxy remoto).
 R: d
 E: La correcta es la d). En Slice, las `class` y `struct` tienen semántica de paso por valor (sus campos se serializan y se reconstruye una copia local en el destino), mientras que los `interface*` son proxies remotos que apuntan al sirviente en su servidor.
 a) Incorrecta. Aunque en Python se representen con clases, la semántica de paso por valor frente a referencia remota es completamente distinta.
@@ -207,7 +207,7 @@ Verificación: comprobada
 ---
 P: En `spotifice_v1.ice` se define `sequence<byte> AudioChunk;`. En el mapeo estándar de Ice para Python 3, ¿de qué tipo es el valor que devuelve `provider.get_chunk(render_id, 4096)` y cómo se comprueba si el flujo ha terminado?
 a) Una lista de strings hexadecimales, y el fin de flujo se detecta cuando devuelve `"EOF"`.
-b) Un objeto `bytes` (o `bytearray`), y el fin de flujo se detecta cuando llega vacío (`len(chunk) == 0` o `not chunk`).
+b) Un objeto `bytes`, y el fin de flujo se detecta cuando llega vacío.
 c) Un entero con el número de bytes leídos, y el fin de flujo se detecta cuando devuelve `-1`.
 d) Un objeto `Spotifice.AudioChunk` con un atributo `.eof == True`.
 R: b
@@ -226,7 +226,7 @@ playlists = provider.get_all_playlists()
 ¿Qué ocurre?
 a) `get_all_playlists()` devuelve una lista vacía `[]` sin lanzar error.
 b) `checkedCast()` devuelve `None` porque en `v0` `MediaProvider` no hereda de `PlaylistManager`.
-c) `checkedCast()` tiene éxito (el servidor implementa `::Spotifice::MediaProvider`), pero `get_all_playlists()` lanza `Ice.OperationNotExistException`.
+c) `checkedCast()` tiene éxito, pero `get_all_playlists()` lanza `Ice.OperationNotExistException`.
 d) La conexión se rechaza en `stringToProxy()` con `Ice.ProtocolException`.
 R: c
 E: La correcta es la c). `checkedCast()` sobre `MediaProviderPrx` pregunta al servidor `ice_isA("::Spotifice::MediaProvider")`, que responde `True` porque ambos ficheros definen la interfaz con ese mismo nombre. Al invocar `get_all_playlists()`, el servidor `v0` no tiene esa operación y responde con `Ice.OperationNotExistException`.
@@ -240,7 +240,7 @@ P: En el caso anterior (`media_control.py` con `spotifice_v2.ice` contra un `med
 a) Tendría éxito porque `MediaProvider` extiende `PlaylistManager` en el `.ice` del cliente.
 b) Lanzaría `Spotifice.PlaylistError`.
 c) Lanzaría `Ice.OperationNotExistException` durante el `checkedCast()`.
-d) Devolvería `None`, porque el servidor `v0` no implementa la interfaz `::Spotifice::PlaylistManager` y `ice_isA("::Spotifice::PlaylistManager")` responde `False`.
+d) Devolvería `None`, porque el servidor `v0` no implementa `PlaylistManager`.
 R: d
 E: La correcta es la d). `PlaylistManagerPrx.checkedCast()` consulta al servidor `ice_isA("::Spotifice::PlaylistManager")`. Como el servidor usa `spotifice_v0.ice`, donde `PlaylistManager` no existe, devuelve `False` y `checkedCast()` retorna `None`.
 a) Incorrecta. Quien responde a `ice_isA()` es el servidor con su propio `.ice`, no el cliente.
@@ -253,7 +253,7 @@ T: Spotifice arquitectura base (v0)
 P: En Spotifice se emplea *pull-based streaming* entre `MediaRender` y `MediaProvider`. ¿Quién controla la tasa de transferencia y mediante qué operación?
 a) El servidor `IceStorm`, regulando el bitrate de GStreamer en función del número de suscriptores.
 b) El `MediaControl`, descargando el fichero MP3 completo y reenviándolo al `MediaRender`.
-c) El `MediaRender` (receptor), pidiendo fragmentos bajo demanda mediante `StreamManager.get_chunk(render_id, chunk_size)`.
+c) El `MediaRender`, pidiendo fragmentos bajo demanda con `get_chunk()`.
 d) El `MediaProvider` (emisor), empujando fragmentos continuamente mediante un callback sobre `MediaRender`.
 R: c
 E: La correcta es la c). En el enfoque *pull-based* de Spotifice, el reproductor (`MediaRender`) decide cuándo y cuántos bytes pedir invocando `get_chunk()`, lo que evita saturar su buffer o la red y suaviza las ráfagas.
@@ -266,7 +266,7 @@ Verificación: comprobada
 P: ¿Cómo calcula `MediaProvider` el identificador (`id`) y el título (`title`) de cada pista MP3 al arrancar?
 a) El `id` se calcula con MD5 sobre la ruta absoluta del fichero en disco.
 b) El `id` es el nombre del fichero MP3 y el `title` es un UUID generado aleatoriamente en cada arranque.
-c) El `id` es un hash SHA-1 del contenido de audio (inmutable ante renombrados o cambios de etiquetas), y el `title` se lee de la etiqueta ID3 o, en su defecto, del nombre del fichero.
+c) El `id` es el SHA-1 del contenido de audio y el `title` sale de ID3 o del nombre del fichero.
 d) El `id` es un contador secuencial (`0, 1, 2...`) según el orden alfabético del directorio.
 R: c
 E: La correcta es la c). `metadata.py` calcula el identificador con SHA-1 del contenido de audio para que sea determinista e independiente del nombre de archivo o las etiquetas ID3; el título se toma de la etiqueta ID3 o del nombre del fichero si falta.
@@ -279,7 +279,7 @@ Verificación: comprobada
 P: En `Spotifice` base, un `MediaRender` ya tiene un flujo abierto en `MediaProvider` y vuelve a invocar `open_stream(current.id, otra_pista)`. ¿Qué hace el `MediaProvider`?
 a) Lanza `Spotifice.StreamError` porque un mismo render no puede abrir dos flujos sin llamar antes a `close_stream()`.
 b) Mantiene ambos flujos abiertos en paralelo y mezcla el audio en `get_chunk()`.
-c) Cierra previamente el flujo anterior asociado a esa identidad de `MediaRender` y abre el nuevo flujo para `otra_pista`.
+c) Cierra el flujo anterior de ese render y abre el nuevo para `otra_pista`.
 d) Ignora la llamada porque `open_stream()` es `idempotent`.
 R: c
 E: La correcta es la c). Según `lab_ord_es.pdf`, si ese `MediaRender` ya tenía un flujo abierto, `open_stream()` lo cierra previamente y configura el nuevo stream (precisamente por eso `open_stream()` puede declararse `idempotent`).
@@ -293,7 +293,7 @@ P: ¿Por qué en `spotifice_v0.ice`, `v1.ice` y `v2.ice` la operación `open_str
 a) Porque Ice obliga a incluir `Ice::Identity` como primer parámetro en toda operación que devuelve `void`.
 b) Porque sin `Ice::Identity` no se puede leer la propiedad `Spotifice.MediaProvider.Content`.
 c) Porque `MediaProvider` usa esa identidad para crear un proxy y llamar por callback al `MediaRender`.
-d) Porque el `MediaProvider` atiende a múltiples `MediaRender` simultáneamente y necesita la identidad de cada render para indexar y distinguir el flujo de audio de cada uno.
+d) Para distinguir e indexar el flujo de cada `MediaRender` en el provider.
 R: d
 E: La correcta es la d). Como un único `MediaProvider` puede servir flujos a varios `MediaRender` a la vez, cada render pasa su `current.id` para que el provider asocie el estado del flujo (transcodificador/posición) a ese render concreto.
 a) Incorrecta. Ninguna regla de Ice exige `Ice::Identity` en operaciones `void`.
@@ -305,7 +305,7 @@ Verificación: comprobada
 P: En Spotifice base (y en los ejercicios 1 y 2), ¿qué rol cumple `media_control.py` en la arquitectura Ice?
 a) Es un servidor intermedio que recibe los `AudioChunk` de `MediaProvider` y los reenvía a `MediaRender`.
 b) Es un servidor que implementa `PlaybackController` para que `MediaRender` le consulte qué pista tocar.
-c) Es un cliente puro: no crea ningún adaptador de objetos ni implementa ninguna interfaz Slice; solo invoca operaciones sobre `MediaProvider` y `MediaRender`.
+c) Es un cliente puro sin adaptador que solo invoca sobre provider y render.
 d) Es el registro de nombres (Locator) que resuelve las identidades de `MediaProvider` y `MediaRender`.
 R: c
 E: La correcta es la c). En v0, v1 y v2 `MediaControl` no implementa ninguna interfaz remota ni necesita adaptador; únicamente obtiene los proxies de provider y render y coordina la reproducción.
@@ -317,7 +317,7 @@ Verificación: comprobada
 ---
 P: ¿Qué efecto tiene invocar `render.unbind_media_provider()` mientras el `MediaRender` está reproduciendo una pista?
 a) Elimina la referencia al `MediaProvider` pero deja la pista sonando hasta que termine.
-b) Detiene la reproducción en curso y elimina la asociación con el `MediaProvider` (y en Ej. 1 vacía el histórico; en Ej. 2 descarta la playlist cargada).
+b) Detiene la reproducción, quita el vínculo y limpia histórico o playlist.
 c) Lanza `Spotifice.PlayerError` porque primero hay que llamar obligatoriamente a `stop()`.
 d) Cierra el proceso `media_provider.py` en el servidor remoto.
 R: b
@@ -382,7 +382,7 @@ render.previous()
 ```
 ¿Cuál es la pista actual tras finalizar la secuencia?
 a) `None`, porque `previous()` vacía el histórico cuando hay duplicados.
-b) `"A"`, porque volver a cargar la pista actual (`"B"`) no se añade de nuevo al histórico.
+b) `"A"`, porque recargar la pista actual no modifica el histórico.
 c) Se lanza `Spotifice.TrackError` al intentar cargar `"B"` dos veces seguidas.
 d) `"B"`, porque el histórico contiene `["A", "B", "B"]` y `previous()` solo retrocede una posición.
 R: b
@@ -405,7 +405,7 @@ render.previous()
 a) `"C"`, porque solo se permite un `previous()` por sesión.
 b) `None`, porque tras el primer `previous()` el histórico queda vacío.
 c) `"B"`, porque el histórico conserva todas las pistas cargadas en orden cronológico.
-d) `"A"`, porque el primer `previous()` descartó `"B"` del histórico, luego se añadió `"C"` sobre `"A"`, y el segundo `previous()` vuelve a `"A"`.
+d) `"A"`, porque el primer `previous()` descartó `"B"` del histórico.
 R: d
 E: La correcta es la d). Según `e1_es.pdf` §3, `previous()` descarta la pista abandonada (`"B"`): el histórico queda en `["A"]`, al cargar `"C"` pasa a `["A", "C"]`, y el segundo `previous()` vuelve a `"A"` (última fila del Cuadro 3).
 a) Incorrecta. Se pueden encadenar tantos `previous()` como entradas haya en el histórico.
@@ -442,7 +442,7 @@ Verificación: comprobada
 ---
 T: Ejercicio 2 (spotifice_v2.ice)
 P: En el ejercicio 2 (`spotifice_v2.ice`), el `MediaRender` tiene cargada una playlist de 3 pistas `[T1, T2, T3]`, está en la pista `T1` (la primera) y tiene `set_repeat(True)`. ¿Qué ocurre al invocar `render.previous()`?
-a) No hace nada: en la primera pista de una playlist, `previous()` no hace nada aunque la repetición esté activada.
+a) No hace nada, aunque `repeat` esté activado.
 b) Lanza `Spotifice.PlaylistError` indicando que no hay pista anterior.
 c) Reinicia `T1` desde el principio y desactiva `repeat`.
 d) Salta a la última pista `T3` porque `set_repeat(True)` hace la playlist circular en ambos sentidos.
@@ -458,7 +458,7 @@ P: En el ejercicio 2, el `MediaRender` está reproduciendo la pista `T2` de una 
 a) `next()` vuelve a `T1` para reiniciar la playlist.
 b) `next()` pasa a `T3` porque la playlist sigue recordando el índice anterior.
 c) `next()` lanza `Spotifice.PlaylistError` porque se salió de la playlist.
-d) `load_track("T9")` descarta la playlist cargada, por lo que `next()` se comporta como sin playlist y no hace nada.
+d) `load_track("T9")` descarta la playlist y `next()` no hace nada.
 R: d
 E: La correcta es la d). Según `e2_es.pdf` §3, `load_track()`, `bind_media_provider()` y `unbind_media_provider()` descartan la playlist cargada, y sin playlist cargada `next()` y `previous()` no hacen nada.
 a) Incorrecta. Al descartarse la playlist no existe ninguna pista `T1` a la que volver.
@@ -468,7 +468,7 @@ Fuente: e2_es.pdf §3.
 Verificación: comprobada
 ---
 P: En el ejercicio 2, `MediaProvider` lee los ficheros `.playlist` del directorio indicado por `Spotifice.MediaProvider.Playlists`. Un fichero `.playlist` contiene un `track_id` que no existe en el provider, y otro fichero `.playlist` tiene JSON mal formado. ¿Qué debe ocurrir al arrancar `media_provider.py`?
-a) El provider arranca normalmente: descarta el `track_id` inexistente de la primera playlist e ignora el fichero JSON mal formado sin impedir el arranque.
+a) Arranca normal: filtra el `track_id` inexistente e ignora el JSON roto.
 b) El provider descarta todo el directorio de playlists en cuanto encuentra un fichero erróneo.
 c) El provider aborta el arranque lanzando `Spotifice.PlaylistError`.
 d) El provider conserva el `track_id` inexistente y solo falla si un cliente llama a `get_all_playlists()`.
@@ -483,7 +483,7 @@ Verificación: comprobada
 P: En el ejercicio 2, si una playlist existe en `MediaProvider` pero tras filtrar sus pistas inválidas queda con `track_ids` vacío (`[]`), ¿qué ocurre cuando un cliente invoca `render.load_playlist(playlist_id)`?
 a) `get_playlist()` devuelve `None` y el render lanza `Ice.UnknownException`.
 b) `load_playlist()` tiene éxito y deja el reproductor parado con `current_track = None`.
-c) `load_playlist()` lanza `Spotifice.PlaylistError` y el estado del reproductor no cambia.
+c) Lanza `Spotifice.PlaylistError` sin cambiar el estado del reproductor.
 d) `load_playlist()` lanza `Spotifice.TrackError` y detiene la pista que estuviera sonando.
 R: c
 E: La correcta es la c). `e2_es.pdf` §3 establece explícitamente que si la playlist no existe o está vacía, `load_playlist()` lanza `PlaylistError` y el reproductor no cambia.
@@ -495,7 +495,7 @@ Verificación: comprobada
 ---
 P: En el ejercicio 2, en el fichero `.playlist` el campo `created_at` viene como `"25-05-2011"`, pero en `spotifice_v2.ice` se declara como `long created_at;` dentro de `class Playlist`. ¿Cómo debe almacenarlo `MediaProviderI` al crear el objeto `Playlist`?
 a) Como la cadena `"25-05-2011"` porque en Python los tipos son dinámicos e Ice la convierte sola.
-b) Convertido a un entero `long` con los segundos desde *epoch* (Unix timestamp).
+b) Como un entero `long` con los segundos desde *epoch*.
 c) Como `0` siempre, ya que es un campo informativo.
 d) Como un entero con formato `20110525`.
 R: b
@@ -507,7 +507,7 @@ Fuente: e2_es.pdf §2 y spotifice_v2.ice línea 48.
 Verificación: comprobada
 ---
 P: En el ejercicio 2, ¿en qué componentes hay que modificar la función `main()` respecto al proyecto base?
-a) Solo en `media_provider.py` (para leer la propiedad `Spotifice.MediaProvider.Playlists` y pasarla a `MediaProviderI`); la función `main()` de `media_render.py` no cambia.
+a) Solo en `media_provider.py` para leer `Spotifice.MediaProvider.Playlists`.
 b) En ninguno de los tres componentes, porque las playlists se cargan por defecto sin propiedades.
 c) En `media_provider.py` y `media_render.py`, porque el render también necesita leer el directorio de playlists de disco.
 d) Solo en `media_control.py`, para leer los ficheros `.playlist` y enviarlos al render.
