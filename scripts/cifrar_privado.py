@@ -58,7 +58,7 @@ def decrypt_catalog(blob, password):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("preguntas", type=Path, help="carpeta con curso/asignatura/banco.txt")
-    parser.add_argument("subcarpeta", help="p. ej. 3.º/Sistemas Inteligentes")
+    parser.add_argument("subcarpeta", help="p. ej. 2.º/Redes II")
     parser.add_argument("salida", type=Path)
     args = parser.parse_args()
     folder = (args.preguntas / args.subcarpeta).resolve()
