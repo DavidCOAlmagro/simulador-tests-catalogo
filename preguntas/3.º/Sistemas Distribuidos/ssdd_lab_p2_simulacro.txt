@@ -1,0 +1,571 @@
+% Banco de simulacro estilo examen real para Lab 2 de Sistemas Distribuidos (UTF-8)
+@titulo: SSDD Lab 2 - Simulacro Spotifice (Ejercicios 3 a 6)
+@tiempo: 20
+@penalizacion: 3
+@preguntas: 10
+---
+T: Ejercicio 3 (autenticación y sesiones)
+P: En `spotifice_v3.ice`, `MediaProvider` pasa a declararse así:
+```slice
+interface MediaProvider extends MusicLibrary, AuthManager {};
+```
+¿Qué implica este cambio respecto a la versión base (`v0`)?
+a) `MediaProvider` mantiene `StreamManager` y añade `AuthManager` solo como opción voluntaria.
+b) Tanto listar pistas (`get_all_tracks`) como el streaming requieren haber llamado antes a `authenticate()`.
+c) `MusicLibrary` sigue siendo pública (se invoca sobre `MediaProvider` sin autenticarse), mientras que el streaming deja de estar en `MediaProvider` y requiere autenticarse primero para obtener un `SecureStreamManager*`.
+d) El `MediaRender` ya no recibe un proxy a `MediaProvider` en `bind_media_provider()`.
+R: c
+E: La correcta es la c). En `v3`, `StreamManager` queda marcada como deprecada y `MediaProvider` extiende `MusicLibrary` y `AuthManager`: el catálogo (`MusicLibrary`) sigue siendo público, pero para abrir/leer flujos hay que invocar `authenticate()` y usar el `SecureStreamManager*` devuelto.
+a) Incorrecta. `MediaProvider` ya no extiende `StreamManager` (que además está vacía y marcada como `deprecate`).
+b) Incorrecta. `get_all_tracks()` y `get_track_info()` pertenecen a `MusicLibrary`, que sigue en `MediaProvider` sin requerir autenticación.
+d) Incorrecta. En `v3`, `bind_media_provider(MediaProvider* provider, SecureStreamManager* secure_stream_manager)` sigue recibiendo el proxy de `MediaProvider` (para consultar metadatos) además del `SecureStreamManager*`.
+Fuente: spotifice_v3.ice líneas 43-70 y e3_es.pdf §1-2.
+Verificación: comprobada
+---
+P: En el ejercicio 3, ¿qué patrón de diseño distribuido implementa la operación `AuthManager.authenticate()`?
+a) *Default servant* compartido entre todos los usuarios con la misma identidad fija `"streamManager"`.
+b) Factoría de objetos remotos: valida las credenciales, crea un nuevo sirviente `SecureStreamManager` específico para esa sesión, lo registra en el adaptador y devuelve su proxy (`SecureStreamManager*`).
+c) *Proxy* replicado en IceGrid para repartir contraseñas en *round-robin*.
+d) Publicador/suscriptor sobre IceStorm para difundir las credenciales a todos los renders.
+R: b
+E: La correcta es la b). Según `e3_es.pdf` §2, `authenticate()` funciona como una factoría de objetos remotos `SecureStreamManager` que representan la sesión de cada cliente.
+a) Incorrecta. Cada sesión autenticada es un objeto remoto independiente con su propia identidad, no un único objeto con identidad fija.
+c) Incorrecta. IceGrid y los grupos de réplica pertenecen al despliegue y al ejercicio 7, no a la autenticación del ejercicio 3.
+d) Incorrecta. IceStorm no interviene en el ejercicio 3 (aparece en los ejercicios 5 y 6).
+Fuente: e3_es.pdf §2.
+Verificación: comprobada
+---
+P: Al comparar `StreamManager` (`v0`) con `SecureStreamManager` (`v3`):
+```slice
+// v0
+idempotent void open_stream(Ice::Identity media_render_id, string track_id) ...
+// v3
+idempotent void open_stream(string track_id) throws IOError, TrackError;
+```
+¿Por qué en `v3` desaparece el parámetro `Ice::Identity media_render_id` (y tampoco se incluye `<Ice/Identity.ice>`)?
+a) Porque Slice prohíbe pasar `Ice::Identity` a interfaces que heredan de `Session`.
+b) Porque en `v3` solo puede existir un `MediaRender` conectado al `MediaProvider` a la vez.
+c) Porque `SecureStreamManager` obtiene la identidad del `MediaRender` leyendo `current.id` en cada invocación de `open_stream()`.
+d) Porque cada `MediaRender` autenticado tiene su propio objeto remoto `SecureStreamManager` exclusivo, de modo que el sirviente ya representa únicamente el flujo de esa sesión sin necesidad de distinguir renders por identidad.
+R: d
+E: La correcta es la d). En `v0` un único `MediaProvider` atendía flujos de muchos renders y necesitaba `media_render_id` como clave; en `v3`, `authenticate()` crea un objeto `SecureStreamManager` dedicado para cada sesión/render, así que ese objeto ya gestiona únicamente su propio flujo.
+a) Incorrecta. Slice no tiene ninguna restricción sobre `Ice::Identity` en interfaces derivadas.
+b) Incorrecta. Pueden existir múltiples `MediaRender` autenticados simultáneamente, cada uno con su propio `SecureStreamManager`.
+c) Incorrecta. Dentro de `SecureStreamManagerI.open_stream()`, `current.id` es la identidad del propio objeto `SecureStreamManager`, no la del cliente `MediaRender`.
+Fuente: spotifice_v3.ice líneas 48-52 y e3_es.pdf §1-2.
+Verificación: comprobada
+---
+P: En el ejercicio 3, un cliente invoca `stream_mng.close()` para cerrar su sesión y a continuación intenta llamar a `stream_mng.open_stream(track_id)` sobre el mismo proxy. ¿Qué excepción recibe?
+a) `Spotifice.BadReference`, porque el proxy es nulo.
+b) Ninguna: `open_stream()` reabre la sesión automáticamente porque es `idempotent`.
+c) `Spotifice.AuthError`, porque la contraseña ha caducado.
+d) `Ice.ObjectNotExistException`, porque `close()` destruye el objeto `SecureStreamManager` (lo retira del adaptador).
+R: d
+E: La correcta es la d). `Session.close()` elimina el sirviente `SecureStreamManager` del adaptador (`current.adapter.remove(current.id)`). Cualquier invocación posterior sobre ese proxy llega al adaptador, que ya no encuentra esa identidad y responde con `Ice.ObjectNotExistException`.
+a) Incorrecta. El proxy no es nulo ni `open_stream()` declara `BadReference`.
+b) Incorrecta. Una vez destruido el objeto remoto, no se recrea automáticamente al invocarlo.
+c) Incorrecta. `open_stream()` ni siquiera declara `AuthError` en su cláusula `throws`, y el sirviente ya no existe en el adaptador.
+Fuente: spotifice_v3.ice líneas 33-52 y e3_es.pdf §1-2.
+Verificación: comprobada
+---
+P: En `spotifice_v3.ice` aparece `AuthManager.authenticate()` sin la palabra clave `idempotent`, mientras que `Session.close()` y `Session.get_user_info()` sí son `idempotent`. ¿Por qué `authenticate()` NO es `idempotent`?
+a) Porque `authenticate()` recibe un parámetro `MediaRender*` y Slice prohíbe `idempotent` cuando hay proxies como parámetro.
+b) Porque `authenticate()` lanza `AuthError` y las operaciones `idempotent` no pueden lanzar excepciones de autenticación.
+c) Porque `authenticate()` calcula un hash MD5 y las operaciones criptográficas no pueden ser `idempotent`.
+d) Porque cada llamada válida a `authenticate()` crea y registra un nuevo objeto remoto `SecureStreamManager` distinto en el servidor; repetirla crea una segunda sesión en lugar de producir el mismo estado.
+R: d
+E: La correcta es la d). Una operación factoría que crea un nuevo objeto distribuido con una identidad nueva en cada invocación modifica el estado del servidor cada vez que se ejecuta, por lo que no es idempotente.
+a) Incorrecta. `bind_media_provider(MediaProvider*, SecureStreamManager*)` recibe dos proxies y está declarada como `idempotent`.
+b) Incorrecta. La cláusula `throws` no impide marcar una operación como `idempotent`.
+c) Incorrecta. El cálculo del hash es determinista; lo no idempotente es la creación de un nuevo objeto remoto de sesión en cada llamada.
+Fuente: spotifice_v3.ice líneas 59-62.
+Verificación: comprobada
+---
+P: En el ejercicio 3, `MediaProvider` verifica la contraseña recibida en `authenticate()` usando los campos `salt` y `digest` de `users.json`. ¿Qué cálculo exacto debe realizar?
+a) `hashlib.md5((password + salt).encode('utf-8')).hexdigest()` y compararlo con `digest` usando `secrets.compare_digest(calc, digest)`.
+b) Comparar `password == digest` directamente porque el cliente ya envía el hash MD5.
+c) `hashlib.sha256(password.encode('utf-8')).hexdigest()` ignorando `salt`.
+d) `hashlib.sha1((salt + password).encode('utf-8')).hexdigest()` y compararlo con `==`.
+R: a
+E: La correcta es la a). `e3_es.pdf` §2.1 muestra exactamente la función `verify_password`: concatena `password + salt`, calcula su MD5 en UTF-8 hexadecimal y compara el resultado con `digest` mediante `secrets.compare_digest()`.
+b) Incorrecta. El cliente pasa la contraseña en texto plano a `authenticate()` y el servidor calcula el hash con el `salt` almacenado.
+c) Incorrecta. El enunciado especifica MD5 de `password + salt`, no SHA-256 sin salt.
+d) Incorrecta. SHA-1 se usa para el ID de los MP3 en `metadata.py`, no para contraseñas, y el orden es `password + salt`.
+Fuente: e3_es.pdf §2.1.
+Verificación: comprobada
+---
+P: En `spotifice_v3.ice`, `UserInfo` se define como `struct UserInfo { string username; string fullname; string email; long created_at; }`. Respecto al fichero `users.json` del ejercicio 3, ¿qué afirmación es correcta?
+a) `users.json` se lee desde la propiedad `Spotifice.MediaRender.UsersFile` en el render.
+b) `UserInfo` es una `interface`, por lo que `get_user_info()` devuelve un proxy remoto `UserInfo*`.
+c) `created_at` está en formato ISO-8601 en `users.json` y debe convertirse a segundos desde *epoch* (`long`), y el campo `is_premium` del JSON no se expone en `UserInfo` en la versión 3.
+d) `created_at` se guarda como cadena ISO-8601 directamente en `UserInfo` y `is_premium` se incluye como `bool`.
+R: c
+E: La correcta es la c). `e3_es.pdf` §2.1 especifica que `created_at` viene en ISO-8601 en `users.json` y se convierte a segundos desde *epoch* (`long`), y que `is_premium` no se expone en la versión 3 de `UserInfo`.
+a) Incorrecta. La propiedad es `Spotifice.MediaProvider.UsersFile` y la lee `media_provider.py`, no `media_render.py`.
+b) Incorrecta. `UserInfo` es un `struct` (paso por valor), no una `interface`.
+d) Incorrecta. En `spotifice_v3.ice`, `created_at` es `long` (no `string`) y no existe ningún campo `is_premium`.
+Fuente: spotifice_v3.ice líneas 25-30 y e3_es.pdf §2.1.
+Verificación: comprobada
+---
+P: En `spotifice_v3.ice` aparece la línea `interface MediaRender;` justo encima de `interface AuthManager`. ¿Por qué es necesaria?
+a) Declara una interfaz vacía `MediaRender` que sobrescribe la del final del fichero.
+b) Es una declaración adelantada (*forward declaration*) porque `AuthManager.authenticate()` utiliza el tipo `MediaRender*` antes de que `interface MediaRender` se defina más abajo en el fichero.
+c) Sirve para marcar `MediaRender` como deprecada en la versión 3.
+d) Indica a Ice que `MediaRender` se implementa en otro fichero `.ice` externo.
+R: b
+E: La correcta es la b). Slice procesa el fichero de arriba abajo: como `AuthManager` necesita referenciar el proxy `MediaRender*` antes de que `MediaRender` esté definida al final del archivo, se requiere la declaración adelantada `interface MediaRender;`.
+a) Incorrecta. Una declaración adelantada no define ni sobrescribe la interfaz; solo anuncia su nombre al compilador Slice.
+c) Incorrecta. Para deprecar se usa la metadirectiva `["deprecate:..."]`, como en `StreamManager`.
+d) Incorrecta. `MediaRender` está definida en el mismo fichero (`spotifice_v3.ice`, línea 83).
+Fuente: spotifice_v3.ice líneas 54-62.
+Verificación: comprobada
+---
+P: En el ejercicio 3, `media_control.py` ejecuta:
+```python
+stream_mng = provider.authenticate(render, "user", "wrong_pass")
+```
+¿Qué excepción recibe `media_control.py`?
+a) `Spotifice.AuthError`
+b) `Ice.UnknownUserException`
+c) `Ice.SecurityException`
+d) `Spotifice.BadReference`
+R: a
+E: La correcta es la a). `AuthManager.authenticate()` declara `throws AuthError, BadReference`: `AuthError` se lanza cuando el usuario no existe o la contraseña no es válida (`BadReference` se reserva para un `media_render` nulo o inválido).
+b) Incorrecta. `AuthError` sí está declarada en la cláusula `throws` de `authenticate()`, por lo que llega tipada como `Spotifice.AuthError`.
+c) Incorrecta. Ice no valida contraseñas de aplicación ni lanza `Ice.SecurityException` aquí.
+d) Incorrecta. `BadReference` indica una referencia remota (`MediaRender*`) nula o no alcanzable, no credenciales erróneas.
+Fuente: spotifice_v3.ice líneas 59-62 y e3_es.pdf §2.
+Verificación: comprobada
+---
+P: En el ejercicio 3, tras autenticarse y vincular el render con `render.bind_media_provider(provider, stream_mng)`, cuando el usuario llama a `render.load_track(track_id)` y luego a `render.play()`, ¿a qué objeto remoto invoca el `MediaRender` en cada paso?
+a) En ambos pasos invoca únicamente sobre `SecureStreamManager`, ya que `MediaProvider` solo sirve para `authenticate()`.
+b) En `load_track()` invoca `provider.get_track_info(track_id)` sobre `MediaProvider`, y en `play()` invoca `open_stream(track_id)` y `get_chunk(size)` sobre `SecureStreamManager`.
+c) En `load_track()` invoca sobre `SecureStreamManager` y en `play()` sobre `MediaProvider`.
+d) En ambos pasos invoca sobre `MediaProvider`, y `SecureStreamManager` solo se usa al llamar a `close()`.
+R: b
+E: La correcta es la b). Como muestra la Figura 1 de `e3_es.pdf`, `MediaRender` consulta los metadatos de la pista al `MediaProvider` (`get_track_info`) y realiza todo el streaming (`open_stream` y el bucle de `get_chunk`) contra su `SecureStreamManager`.
+a) Incorrecta. `SecureStreamManager` no extiende `MusicLibrary`, así que no tiene `get_track_info()`.
+c) Incorrecta. Es justo al revés: `MusicLibrary` está en `MediaProvider` y el streaming en `SecureStreamManager`.
+d) Incorrecta. `MediaProvider` ya no tiene `open_stream()` ni `get_chunk()` en `v3`.
+Fuente: e3_es.pdf Figura 1 (pág. 5).
+Verificación: comprobada
+---
+T: Ejercicio 4 (caducidad de sesiones / Lease)
+P: En el ejercicio 4 (`spotifice_v4.ice`), ¿qué problema resuelve el patrón *Lease* (alquiler) en `MediaProvider`?
+a) Evita que las sesiones (y sus flujos abiertos) de clientes que terminan abruptamente sin llamar a `close()` queden ocupando recursos del servidor para siempre, sin necesidad de detectar caídas de clientes.
+b) Permite que un cliente siga reproduciendo música aunque el `MediaProvider` se apague.
+c) Cifra los fragmentos `AudioChunk` durante un tiempo limitado para evitar escuchas en la red.
+d) Impide que dos usuarios se autentiquen con el mismo nombre de usuario al mismo tiempo.
+R: a
+E: La correcta es la a). Como explica `e4_es.pdf` §2, en el patrón *Lease* el servidor concede el recurso por un plazo finito que el cliente debe renovar mientras lo necesite; si el cliente muere sin llamar a `close()`, el plazo expira y el servidor libera la sesión y su flujo automáticamente.
+b) Incorrecta. El patrón *Lease* protege los recursos del servidor ante caídas de clientes, no da tolerancia a fallos ante la caída del servidor.
+c) Incorrecta. No realiza cifrado de red.
+d) Incorrecta. No tiene nada que ver con exclusión mutua de usuarios.
+Fuente: e4_es.pdf §2.
+Verificación: comprobada
+---
+P: En el ejercicio 4, ¿qué conjunto exacto de operaciones renueva el plazo de alquiler (*lease*) de una sesión `SecureStreamManager`?
+a) Exclusivamente `Session.renew()`; ni `open_stream()` ni `get_chunk()` renuevan el alquiler.
+b) Todas las operaciones de `Session` y `SecureStreamManager`, incluidas `get_user_info()` e `is_alive()`.
+c) Solo `AuthManager.is_valid_session()` y `Session.is_alive()`.
+d) `renew()`, `open_stream()` y `get_chunk()` (mientras que `get_user_info()` e `is_alive()` NO lo renuevan).
+R: d
+E: La correcta es la d). `e4_es.pdf` §2 especifica literalmente que el alquiler se renueva al invocar `renew()` o las operaciones de streaming (`open_stream()` y `get_chunk()`), y que `get_user_info()` e `is_alive()` **no** lo hacen.
+a) Incorrecta. `open_stream()` y `get_chunk()` también renuevan el plazo, por eso un render que está reproduciendo mantiene viva su sesión sin necesidad de llamar a `renew()`.
+b) Incorrecta. `get_user_info()` e `is_alive()` son consultas que no deben mantener viva artificialmente una sesión inactiva.
+c) Incorrecta. Ninguna de esas dos operaciones de consulta renueva el alquiler.
+Fuente: e4_es.pdf §2.
+Verificación: comprobada
+---
+P: En `spotifice_v4.ice` existen dos operaciones aparentemente parecidas: `Session.is_alive()` y `AuthManager.is_valid_session(SecureStreamManager* session)`. ¿Por qué hace falta `is_valid_session()` en `MediaProvider` si ya existe `is_alive()` en `Session`?
+a) Porque `is_valid_session()` además renueva el plazo de la sesión si estaba a punto de caducar.
+b) Porque `is_alive()` comprueba si el proceso `media_provider.py` sigue arrancado y `is_valid_session()` comprueba la contraseña del usuario.
+c) Porque una vez que el `MediaProvider` ha eliminado del adaptador una sesión caducada, invocar `session.is_alive()` lanza `Ice.ObjectNotExistException`, mientras que `provider.is_valid_session(session)` devuelve simplemente `False` sin que el cliente tenga que capturar esa excepción.
+d) Porque `is_alive()` solo funciona desde el `MediaRender` y `is_valid_session()` solo desde `MediaControl`.
+R: c
+E: La correcta es la c). Según `e4_es.pdf` §1, `is_alive()` solo puede devolver `False` en la ventana entre que el plazo expiró y la revisión periódica elimina el objeto; después lanza `ObjectNotExistException`. `is_valid_session()` consulta al `MediaProvider` y devuelve `False` limpiamente aunque el objeto ya no exista.
+a) Incorrecta. Ninguna operación de comprobación renueva la sesión.
+b) Incorrecta. Ambas consultan el estado de la sesión, no del proceso servidor ni de la contraseña.
+d) Incorrecta. Cualquier cliente con el proxy adecuado puede invocar ambas operaciones.
+Fuente: e4_es.pdf §1.
+Verificación: comprobada
+---
+P: ¿En qué situación exacta puede `session.is_alive()` devolver `False` en lugar de lanzar `Ice.ObjectNotExistException`?
+a) Cuando el cliente acaba de invocar `session.close()` y vuelve a llamar a `session.is_alive()`.
+b) Cuando la sesión ya ha agotado su plazo de inactividad (`SessionTimeoutSecs`), pero la tarea periódica del `MediaProvider` todavía no la ha eliminado del adaptador.
+c) Nunca: `is_alive()` siempre devuelve `True` o lanza `Ice.ObjectNotExistException`.
+d) Cuando el `MediaRender` está en estado `STOPPED` pero la sesión todavía está dentro del plazo.
+R: b
+E: La correcta es la b). `e4_es.pdf` §1 lo explica expresamente: como el `MediaProvider` revisa las sesiones periódicamente, una sesión que ya ha agotado su plazo puede seguir registrada unos instantes en el adaptador; si se invoca `is_alive()` en ese intervalo, devuelve `False`.
+a) Incorrecta. `close()` elimina el objeto de inmediato, por lo que una llamada posterior a `is_alive()` lanza `ObjectNotExistException`.
+c) Incorrecta. Sí puede devolver `False` si el plazo expiró antes de la siguiente pasada del recolector periódico.
+d) Incorrecta. Mientras esté dentro del plazo, la sesión sigue viva (`True`) aunque el render esté parado.
+Fuente: e4_es.pdf §1.
+Verificación: comprobada
+---
+P: ¿Cuáles son los nombres exactos de las propiedades de configuración y sus valores por defecto (en segundos) en el ejercicio 4?
+a) `Spotifice.Session.Timeout = 60` y `Spotifice.Session.Renew = 15`.
+b) `Spotifice.MediaProvider.LeaseSecs = 300` y `Spotifice.MediaControl.RenewSecs = 60`.
+c) `Ice.SessionTimeout = 300` y `Ice.SessionRenew = 60`.
+d) `Spotifice.MediaProvider.SessionTimeoutSecs = 300` y `Spotifice.MediaRender.SessionRenewSecs = 60`.
+R: d
+E: La correcta es la d). En `e4_es.pdf` §2 figuran exactamente `Spotifice.MediaProvider.SessionTimeoutSecs = 300` (5 minutos) y `Spotifice.MediaRender.SessionRenewSecs = 60` (1 minuto).
+a) Incorrecta. Ni los nombres de propiedad ni los valores por defecto coinciden con `e4_es.pdf`.
+b) Incorrecta. Quien renueva la sesión mientras está vinculado es `MediaRender` (`SessionRenewSecs`), no `MediaControl`, y la propiedad del provider es `SessionTimeoutSecs`.
+c) Incorrecta. Son propiedades propias de Spotifice, no propiedades nativas del runtime de Ice.
+Fuente: e4_es.pdf §2.
+Verificación: comprobada
+---
+P: Un `MediaRender` está vinculado a un `MediaProvider` con su `SecureStreamManager`, pero el usuario lo deja parado (`STOPPED`) durante 10 minutos con la configuración por defecto (`SessionTimeoutSecs = 300`, `SessionRenewSecs = 60`). ¿Por qué NO caduca la sesión?
+a) Porque `MediaControl` invoca `is_valid_session()` cada 60 segundos para mantenerla viva.
+b) Porque el `MediaRender` ejecuta una tarea periódica en segundo plano que invoca `session.renew()` cada `SessionRenewSecs` segundos mientras siga vinculado.
+c) Porque el `MediaRender` sigue pidiendo chunks vacíos con `get_chunk(0)` cada segundo aunque esté parado.
+d) Porque las sesiones solo caducan cuando el reproductor está en `PLAYING` y se corta la red.
+R: b
+E: La correcta es la b). Según `e4_es.pdf` §2, un render reproduciendo renueva implícitamente con `get_chunk()`, pero uno vinculado y parado no hace streaming: es responsabilidad del `MediaRender` renovar periódicamente su sesión con `renew()` desde un hilo/temporizador en segundo plano mientras siga vinculado.
+a) Incorrecta. `MediaControl` ni renueva la sesión ni `is_valid_session()` renueva el alquiler.
+c) Incorrecta. Estando parado no hay flujo abierto ni se llama a `get_chunk()`.
+d) Incorrecta. Al contrario: la inactividad ocurre precisamente cuando el render está parado o el cliente ha muerto.
+Fuente: e4_es.pdf §2.
+Verificación: comprobada
+---
+P: ¿Por qué en `e4_es.pdf` §2 se advierte que el `MediaRender` «no puede renovar su sesión desde la invocación que lo mantiene vinculado»?
+a) Porque Ice prohíbe invocar operaciones sobre un proxy recibido como parámetro dentro de la misma operación.
+b) Porque `Session.renew()` solo se puede llamar desde `media_control.py`.
+c) Porque `bind_media_provider()` es `oneway` y no permite realizar invocaciones salientes.
+d) Porque `bind_media_provider()` retorna al cliente en cuanto guarda las referencias; si se quedara en un bucle renovando dentro de `bind_media_provider()`, bloquearía la llamada remota para siempre. Por eso necesita un hilo o temporizador independiente.
+R: d
+E: La correcta es la d). La invocación `bind_media_provider()` termina inmediatamente; la renovación periódica ocurre durante todo el tiempo posterior en que el render sigue vinculado, así que debe ejecutarse en un hilo o temporizador aparte (y lo mismo para la revisión de caducidad en `MediaProvider`, que debe ejecutarse aunque no lleguen peticiones).
+a) Incorrecta. Un sirviente puede invocar libremente proxies recibidos como parámetro (de hecho `bind_media_provider` comprueba que son alcanzables).
+b) Incorrecta. Quien mantiene viva la sesión mientras está vinculado es `media_render.py`.
+c) Incorrecta. `bind_media_provider()` es `twoway` (y declara `throws BadReference`).
+Fuente: e4_es.pdf §2.
+Verificación: comprobada
+---
+P: En el ejercicio 4, `MediaRender` está vinculado y su hilo renovador intenta ejecutar `self.stream_manager.renew()`, pero la sesión ya fue cerrada o caducó en el `MediaProvider`. ¿Qué excepción recibe el hilo renovador y cómo debe reaccionar `MediaRender`?
+a) No recibe nada porque `renew()` es `void` y no declara `throws`.
+b) Recibe `Spotifice.AuthError` y reintenta `authenticate()` pidiendo la contraseña al usuario por consola.
+c) Recibe `False` como valor de retorno de `renew()`.
+d) Recibe `Ice.ObjectNotExistException` (o una excepción de comunicación) y debe tratar la caducidad (por ejemplo deteniendo el hilo renovador y limpiando/desvinculando la sesión caducada) sin provocar un fallo no controlado.
+R: d
+E: La correcta es la d). Al desaparecer el objeto `SecureStreamManager` en el provider, `renew()` lanza `Ice.ObjectNotExistException` (una excepción del runtime de Ice, que no necesita declararse en `throws`). `e4_es.pdf` §2-3 indica que el render debe detectar y tratar el caso en que su sesión ya no exista.
+a) Incorrecta. Las excepciones locales/de sistema de Ice (`ObjectNotExistException`, `ConnectionRefusedException`, etc.) siempre pueden lanzarse aunque no haya cláusula `throws`.
+b) Incorrecta. `MediaRender` ni siquiera conoce las credenciales del usuario ni `renew()` lanza `AuthError`.
+c) Incorrecta. `renew()` devuelve `void`, no `bool`.
+Fuente: e4_es.pdf §2-3 y spotifice_v4.ice línea 37.
+Verificación: comprobada
+---
+P: En `spotifice_v4.ice`, la operación `AuthManager.is_valid_session()` se declara así:
+```slice
+idempotent bool is_valid_session(SecureStreamManager* session) throws BadReference;
+```
+¿Cuándo debe lanzar `BadReference` en lugar de devolver `False`?
+a) Cuando el parámetro `session` pasado por el cliente es una referencia nula (`None`).
+b) Cuando la sesión ya ha caducado hace más de `SessionTimeoutSecs` segundos.
+c) Cuando la sesión pertenece a otro usuario distinto.
+d) Cuando se ha invocado `session.close()` explícitamente.
+R: a
+E: La correcta es la a). Si el cliente pasa un proxy nulo (`None`), la referencia es inválida y corresponde lanzar `BadReference`; si el proxy es una referencia válida pero la sesión ya cerró o caducó (o no está registrada como activa), devuelve `False`.
+b) Incorrecta. Una sesión caducada debe devolver `False` (precisamente para eso existe `is_valid_session()`).
+c) Incorrecta. `is_valid_session()` consulta si esa sesión concreta sigue siendo válida, independientemente del usuario.
+d) Incorrecta. Una sesión cerrada con `close()` ya no es válida y debe devolver `False`.
+Fuente: spotifice_v4.ice línea 61 y e4_es.pdf §1.
+Verificación: comprobada
+---
+P: En las pruebas automáticas del ejercicio 4 (`e4_es.pdf` §4), se configuran `SessionTimeoutSecs = '1'` y `SessionRenewSecs = '0.3'`. ¿Por qué se recomienda esperar en función del plazo configurado y no con esperas fijas muy largas?
+a) Porque Ice no permite timeouts de sesión menores de 1 segundo en Python.
+b) Porque `SessionRenewSecs` debe ser siempre exactamente igual a `SessionTimeoutSecs`.
+c) Porque `pytest` aborta cualquier prueba que dure más de 5 segundos.
+d) Para comprobar la caducidad y la supervivencia de sesiones en pocos segundos (sin esperar los 5 minutos por defecto) y evitar que la batería de tests sea lenta y frágil.
+R: d
+E: La correcta es la d). `e4_es.pdf` §4 muestra cómo reducir `SessionTimeoutSecs` a `'1'` y `SessionRenewSecs` a `'0.3'` para probar tanto la caducidad como la renovación en muy poco tiempo, ajustando las esperas de los tests al plazo configurado.
+a) Incorrecta. Las propiedades son valores de aplicación en segundos (`float`/`int`) que interpreta Spotifice, no un límite de Ice.
+b) Incorrecta. `SessionRenewSecs` debe ser claramente menor que `SessionTimeoutSecs` (p. ej. 0.3 s frente a 1 s, o 60 s frente a 300 s) para que dé tiempo a renovar antes de caducar.
+c) Incorrecta. No existe tal límite de 5 segundos en `pytest`.
+Fuente: e4_es.pdf §4 (Listado 2 y pág. 3).
+Verificación: comprobada
+---
+T: Ejercicio 5 (búsqueda con IceStorm)
+P: En `spotifice_v5.ice` se añaden estas dos interfaces:
+```slice
+interface MediaFinderListener {
+    void track_found(TrackInfo track_info, MediaProvider* provider);
+};
+interface MediaFinder {
+    void find_track(string track_id, MediaFinderListener* listener);
+};
+```
+¿Por qué ninguna de las dos operaciones devuelve un valor ni declara excepciones?
+a) Porque la búsqueda es asíncrona mediante publicación en IceStorm y *callback*: `find_track()` se difunde a muchos suscriptores (no hay un único retorno) y cada provider que tiene la pista responde llamando de vuelta a `track_found()` sobre el `listener`.
+b) Porque `track_found()` solo se ejecuta localmente en memoria sin cruzar la red.
+c) Porque IceStorm solo permite operaciones que acepten parámetros de tipo `string`.
+d) Porque en Ice todas las operaciones de una interfaz heredada por `MediaProvider` deben ser `void`.
+R: a
+E: La correcta es la a). En un canal IceStorm el publicador envía `find_track()` sin esperar respuesta de cada suscriptor (puede haber 0, 1 o muchos); la respuesta llega de forma asíncrona mediante la llamada de vuelta (*callback*) `track_found()` directamente del provider al listener del cliente.
+b) Incorrecta. `track_found()` es una invocación remota del `MediaProvider` sobre el sirviente `MediaFinderListener` alojado en `MediaControl`.
+c) Incorrecta. IceStorm permite parámetros complejos como proxies (`MediaFinderListener*`) o clases (`TrackInfo`).
+d) Incorrecta. `MusicLibrary.get_all_tracks()` devuelve `TrackInfoSeq` y declara `throws IOError`, y forma parte de `MediaProvider`.
+Fuente: spotifice_v5.ice líneas 42-50 y e5_es.pdf §1.
+Verificación: comprobada
+---
+P: En el ejercicio 5, ¿por qué `media_control.py` deja de ser un cliente puro y necesita crear y activar un `ObjectAdapter`?
+a) Porque debe alojar un sirviente `MediaFinderListener` cuyo proxy pasa en `find_track()`, para que los `MediaProvider` puedan invocarle de vuelta `track_found()`.
+b) Porque ahora `MediaControl` implementa `MediaProvider` para servir las pistas encontradas al render.
+c) Porque IceStorm exige que todo publicador tenga un adaptador activo en el puerto 5000.
+d) Porque `MediaRender` necesita invocar `play()` sobre `MediaControl`.
+R: a
+E: La correcta es la a). Como explica `e5_es.pdf` §2.1, para recibir las respuestas por *callback* (`track_found`), `media_control.py` tiene que actuar también como servidor: crear un adaptador (`Spotifice.MediaControlAdapter.Endpoints = tcp`), registrar el sirviente `MediaFinderListener` con `addWithUUID()` y activarlo **antes** de publicar la búsqueda.
+b) Incorrecta. Las pistas las siguen sirviendo los `MediaProvider`.
+c) Incorrecta. Un publicador puro de IceStorm no necesita adaptador; aquí hace falta exclusivamente por el *callback* `MediaFinderListener`.
+d) Incorrecta. `MediaControl` invoca `play()` sobre `MediaRender`, nunca al revés.
+Fuente: e5_es.pdf §2.1.
+Verificación: comprobada
+---
+P: En `media_control.py` (ejercicio 5), el adaptador para el `MediaFinderListener` se configura con `Spotifice.MediaControlAdapter.Endpoints = tcp` (sin `-p`) y el sirviente se registra con `adapter.addWithUUID(listener)`. ¿Por qué NO hacen falta ni un puerto fijo ni una identidad conocida?
+a) Porque los callbacks de Ice reutilizan el puerto de IceStorm y no abren ningún socket nuevo.
+b) Porque `addWithUUID()` desactiva la comunicación por TCP y usa memoria compartida.
+c) Porque IceStorm asigna automáticamente el puerto 10000 a todos los listeners.
+d) Porque ningún componente construye ese proxy desde un fichero de configuración: el proxy completo (con el puerto efímero asignado por el SO y el UUID generado) viaja directamente como parámetro de `find_track()`.
+R: d
+E: La correcta es la d). Solo hace falta un puerto fijo y una identidad conocida cuando otros clientes deben construir un proxy a mano desde configuración; como aquí el proxy del listener se envía dinámicamente como argumento en `find_track()`, basta un puerto efímero (`tcp`) y `addWithUUID()`.
+a) Incorrecta. El `MediaProvider` invoca `track_found()` directamente contra el endpoint del adaptador de `MediaControl`.
+b) Incorrecta. `addWithUUID()` simplemente genera una identidad única aleatoria sobre el mismo adaptador TCP.
+c) Incorrecta. IceStorm no asigna puertos a los adaptadores de los clientes.
+Fuente: e5_es.pdf §2.1.
+Verificación: comprobada
+---
+P: En `media_provider.py` (ejercicio 5), dentro de `find_track(self, track_id, listener, current=None)`, el provider encuentra la pista y tiene que pasar su propio proxy en `listener.track_found(track_info, provider_proxy)`. ¿Cuál es la forma correcta de obtener `provider_proxy`?
+a) `Spotifice.MediaProviderPrx.checkedCast(ic.stringToProxy("mediaProvider"))`
+b) `listener.ice_getProxy()`
+c) Pasar `self` directamente como segundo argumento de `track_found()`.
+d) `Spotifice.MediaProviderPrx.uncheckedCast(current.adapter.createProxy(current.id))`
+R: d
+E: La correcta es la d). `e5_es.pdf` §2 indica explícitamente que cada provider debe construir su propio proxy a partir del parámetro `current` (`current.adapter.createProxy(current.id)`) y convertirlo con `Spotifice.MediaProviderPrx.uncheckedCast(...)`, sin depender de su configuración.
+a) Incorrecta. No debe depender de nombres hardcodeados ni configuración, y hacer `checkedCast` sobre sí mismo es innecesario.
+b) Incorrecta. `listener` es el proxy del cliente que busca, no del `MediaProvider`.
+c) Incorrecta. `self` es el objeto sirviente en Python, no un proxy Slice (`MediaProvider*`); pasarlo falla al serializar.
+Fuente: e5_es.pdf §2.
+Verificación: comprobada
+---
+P: En `media_control.py` (ejercicio 5), ¿por qué hace falta un mecanismo de sincronización como `threading.Event` entre el hilo principal y el sirviente `MediaFinderListenerI`?
+a) Porque `track_found()` se ejecuta en un hilo del pool del adaptador de objetos (no en el hilo principal) cuando llegan respuestas asíncronas, y el hilo principal debe esperar de forma segura y acotada a que llegue al menos una respuesta (o venza el timeout).
+b) Porque `Ice.loadSlice()` no es seguro para hilos sin un `threading.Event`.
+c) Porque IceStorm bloquea `find_track()` hasta que todos los providers han respondido, pero Python requiere un `Event` para desbloquearlo.
+d) Porque `MediaRender.play()` solo puede invocarse desde el hilo que creó el `threading.Event`.
+R: a
+E: La correcta es la a). Cuando `finder.find_track()` retorna, IceStorm entrega el evento de forma asíncrona y las llamadas a `track_found()` llegan en hilos del adaptador. Usar `threading.Event` (`event.wait(timeout)` y `event.set()` en `track_found`) evita esperas activas y condiciones de carrera.
+b) Incorrecta. `Ice.loadSlice()` se ejecuta una sola vez al importar el módulo, antes de crear hilos.
+c) Incorrecta. `find_track()` sobre el publicador de IceStorm no espera las respuestas por callback de los providers.
+d) Incorrecta. `render.play()` se invoca normalmente desde el hilo principal tras despertar de la espera.
+Fuente: e5_es.pdf §2.1 y §4.
+Verificación: comprobada
+---
+P: En el ejercicio 5, el cliente busca una pista `track_id` que NO tiene ningún `MediaProvider` conectado al topic `FinderTopic`. ¿Qué ocurre?
+a) Ningún provider responde ni invoca `track_found()`; el cliente no puede distinguir esta situación de una respuesta que tarda, por lo que da por terminada la búsqueda al agotarse su plazo de espera (timeout).
+b) IceStorm devuelve `Spotifice.TrackError` al publicador cuando nadie responde.
+c) Cada provider que no tiene la pista invoca `listener.track_found(None, None)`.
+d) El primer provider suscrito lanza `Spotifice.TrackError` al cliente.
+R: a
+E: La correcta es la a). Según `e5_es.pdf` §2, el provider que no tiene la pista simplemente no responde; una búsqueda sin resultados es indistinguible de una búsqueda a la que aún no han llegado respuestas, por lo que el cliente siempre debe fijar una espera acotada.
+b) Incorrecta. `find_track()` no declara `throws TrackError` y IceStorm no agrega resultados ni devuelve errores de aplicación.
+c) Incorrecta. Los providers sin la pista no llaman a `track_found()`.
+d) Incorrecta. No se lanza ninguna excepción cuando un provider no tiene la pista.
+Fuente: e5_es.pdf §2.
+Verificación: comprobada
+---
+P: En `media_provider.py` (ejercicio 5), el servidor intenta obtener el topic de búsqueda en IceStorm al arrancar:
+```python
+try:
+    topic = topic_manager.retrieve(topic_name)
+except IceStorm.NoSuchTopic:
+    topic = topic_manager.create(topic_name)
+```
+¿Qué método debe invocar a continuación para suscribir su objeto `provider_proxy` al topic, y cuál al apagarse?
+a) `topic.subscribeAndGetPublisher({}, provider_proxy)` al arrancar y `topic.unsubscribe(provider_proxy)` al terminar.
+b) `topic.addSubscriber(provider_proxy)` al arrancar y nada al terminar, porque IceStorm detecta el cierre automáticamente.
+c) `topic_manager.subscribe(topic_name, provider_proxy)` al arrancar y `topic_manager.remove(provider_proxy)` al terminar.
+d) `topic.getPublisher(provider_proxy)` al arrancar y `topic.destroy()` al terminar.
+R: a
+E: La correcta es la a). En la API de IceStorm, un suscriptor se registra con `topic.subscribeAndGetPublisher(qos, subscriber_proxy)` y se da de baja ordenadamente con `topic.unsubscribe(subscriber_proxy)` al apagarse.
+b) Incorrecta. El método no se llama `addSubscriber`, y el enunciado (`e5_es.pdf` §2 y §4) exige explícitamente darse de baja al terminar.
+c) Incorrecta. `TopicManager` solo gestiona la creación y búsqueda de topics (`create`/`retrieve`), no las suscripciones individuales.
+d) Incorrecta. `getPublisher()` sirve para el publicador (sin argumentos), y `topic.destroy()` destruiría el topic entero para todos los demás providers y clientes.
+Fuente: e5_es.pdf §2.2, §3 y §4.
+Verificación: comprobada
+---
+P: En el ejercicio 5, ¿qué debe hacer `media_provider.py` si se arranca sin la propiedad `IceStorm.TopicManager.Proxy` definida en su configuración?
+a) Seguir funcionando normalmente con la búsqueda desactivada (avisando en el log), para que las pruebas que no usan búsqueda no dependan de tener IceStorm arrancado.
+b) Arrancar un proceso `icebox` interno automáticamente en el puerto 5000.
+c) Abortar el arranque lanzando `Ice.InitializationException`.
+d) Usar `MediaRender` como sustituto del `TopicManager`.
+R: a
+E: La correcta es la a). `e5_es.pdf` §2.2 establece expresamente que si falta `IceStorm.TopicManager.Proxy`, `MediaProvider` debe seguir funcionando con la búsqueda desactivada (avisando en el log) para no romper los tests base que no usan IceStorm.
+b) Incorrecta. `media_provider.py` no lanza `icebox`; IceStorm es un servicio externo arrancado aparte (`make run-icestorm`).
+c) Incorrecta. Fallar al arrancar rompería las pruebas del proyecto base (`make test`).
+d) Incorrecta. `MediaRender` no tiene ninguna relación con el `TopicManager` de IceStorm.
+Fuente: e5_es.pdf §2.2.
+Verificación: comprobada
+---
+P: En `media_provider.py` (ejercicio 5), llega una llamada `find_track(track_id, listener)` donde `listener` es `None`, o apunta a un objeto que no es `MediaFinderListener`, o ya es inalcanzable. ¿Qué debe hacer el provider?
+a) Dejar que se propague la excepción hacia IceStorm para que IceStorm dé de baja automáticamente al `MediaProvider`.
+b) Comprobar que `listener` no es `None`, verificar `listener.ice_isA(Spotifice.MediaFinderListener.ice_staticId())` (o `checkedCast`) y capturar cualquier excepción al invocar `track_found()`, de modo que un listener defectuoso nunca impida atender búsquedas siguientes.
+c) Lanzar `Spotifice.BadReference` para avisar al cliente que publicó la búsqueda.
+d) Reintentar `listener.track_found()` en un bucle infinito hasta que el cliente vuelva a arrancar.
+R: b
+E: La correcta es la b). `e5_es.pdf` §2 indica explícitamente que conviene comprobar que la referencia no es nula y que el objeto es realmente un `MediaFinderListener` (con `ice_isA()`), y evitar que un fallo al invocar un listener impida al provider seguir atendiendo búsquedas.
+a) Incorrecta. Propagar fallos no controlados al servicio de eventos no es correcto y puede hacer que IceStorm considere defectuoso al suscriptor.
+c) Incorrecta. `find_track()` no declara `throws BadReference` y la invocación llega a través de IceStorm, no directamente del cliente.
+d) Incorrecta. Un bucle infinito bloquearía el hilo del adaptador indefinidamente.
+Fuente: e5_es.pdf §2.
+Verificación: comprobada
+---
+P: En el ejercicio 5, ¿qué hay que cambiar en `media_render.py` respecto al proyecto base (`v0`)?
+a) Solo el fichero de interfaces que carga (`spotifice_v5.ice` en lugar de `spotifice_v0.ice`); su comportamiento no cambia.
+b) Hay que añadir un `MediaFinderListener` en `MediaRender` porque el render busca las pistas por sí mismo.
+c) Hay que suscribir `MediaRender` a `FinderTopic` para que responda con las pistas que está reproduciendo.
+d) Hay que añadir la operación `find_track()` en `MediaRenderI`.
+R: a
+E: La correcta es la a). `e5_es.pdf` §3 indica claramente que `media_render.py` no cambia aparte del fichero `.ice` que carga (`spotifice_v5.ice`); quien busca es `media_control.py` y quien responde es `media_provider.py`, pasando luego el proxy del provider al render con `bind_media_provider()`.
+b) Incorrecta. Quien implementa `MediaFinderListener` es `media_control.py`, no `media_render.py`.
+c) Incorrecta. Los renders no se suscriben a `FinderTopic`.
+d) Incorrecta. `MediaFinder` la extiende `MediaProvider`, no `MediaRender`.
+Fuente: e5_es.pdf §3.
+Verificación: comprobada
+---
+T: Ejercicio 6 (servicio de directorio con IceStorm)
+P: En `spotifice_v6.ice` la interfaz `AnnounceListener` se declara así:
+```slice
+interface AnnounceListener {
+    void server_up(Object* proxy);
+    void server_down(Object* proxy);
+};
+```
+¿Por qué los parámetros son de tipo `Object*` en lugar de `MediaProvider*` o `MediaRender*`?
+a) Para usar la misma operación tanto para anunciar `MediaProvider` como `MediaRender` en el mismo topic de descubrimiento, dejando que `MediaDirectory` averigüe de qué tipo es cada objeto con `ice_isA()` o `ice_id()`.
+b) Porque `MediaProvider` y `MediaRender` heredan de una misma interfaz `Spotifice::Server` que no existe en Python.
+c) Porque `Object*` envía el código fuente del servidor al directorio.
+d) Porque IceStorm no permite enviar proxies tipados como parámetros de sus eventos.
+R: a
+E: La correcta es la a). `e6_es.pdf` §1 y §2.1 explican que usar `Object*` permite unificar los anuncios de providers y renders en una única pareja de operaciones `server_up`/`server_down`, y el directorio distingue el tipo llamando a `ice_isA()` o `ice_id()`.
+b) Incorrecta. En `spotifice_v6.ice` no existe ninguna interfaz base común propia (salvo `Ice::Object`).
+c) Incorrecta. `Object*` es un proxy genérico de Ice, nunca código fuente.
+d) Incorrecta. IceStorm sí soporta proxies tipados (como `MediaFinderListener*` en Ej. 5).
+Fuente: spotifice_v6.ice (e6_es.pdf §1 y §2.1).
+Verificación: comprobada
+---
+P: En el ejercicio 6, ¿por qué `MediaProvider` y `MediaRender` publican `server_up(proxy)` de forma **periódica** (cada `AnnounceIntervalSecs` segundos) en lugar de hacerlo una sola vez al arrancar?
+a) Porque el `MediaDirectory` puede arrancar después que los servidores (y así se entera de los que ya estaban en marcha), y además un anuncio periódico es la base para poder detectar servidores que mueren sin llegar a anunciar `server_down()`.
+b) Porque los proxies de Ice caducan a los 15 segundos si no se reenvían por el topic.
+c) Porque IceStorm borra automáticamente el `DiscoveryTopic` cada 15 segundos.
+d) Porque `MediaControl` no puede llamar a `get_media_providers()` hasta recibir un `server_up()`.
+R: a
+E: La correcta es la a). `e6_es.pdf` §2 da exactamente esas dos razones: permitir que el directorio descubra servidores que ya habían arrancado antes que él, y posibilitar (aunque Ej. 6 no exija implementarlo) la expiración de servidores caídos sin `server_down()`.
+b) Incorrecta. Los proxies de Ice no tienen caducidad automática de 15 segundos.
+c) Incorrecta. IceStorm no borra los topics periódicamente.
+d) Incorrecta. `MediaControl` consulta al directorio cuando lo necesita, sin recibir `server_up()`.
+Fuente: e6_es.pdf §2.
+Verificación: comprobada
+---
+P: Como un mismo `MediaProvider` publica `server_up(proxy)` cada 15 segundos, el `MediaDirectory` recibe muchos anuncios del mismo servidor. ¿Cómo debe evitar duplicados en la lista devuelta por `get_media_providers()`?
+a) Comparando únicamente el número de puerto TCP, ya que dos servidores nunca comparten host.
+b) Llamando a `server_down()` justo después de cada `server_up()`.
+c) Indexando los servidores registrados en un diccionario por su identidad (`proxy.ice_getIdentity()`), de modo que los anuncios repetidos actualizan la entrada sin duplicarla.
+d) Desuscribiéndose del topic `DiscoveryTopic` en cuanto recibe el primer `server_up()`.
+R: c
+E: La correcta es la c). `e6_es.pdf` §2.1 recomienda explícitamente indexar los servidores por su identidad para que los anuncios repetidos de un mismo servidor no generen entradas duplicadas en el inventario.
+a) Incorrecta. Dos servidores en máquinas distintas pueden usar el mismo puerto TCP; lo que identifica unívocamente al objeto es su identidad (`Ice.Identity`).
+b) Incorrecta. Eso vaciaría el inventario inmediatamente.
+d) Incorrecta. Si el directorio se desuscribiera, nunca se enteraría de nuevos servidores ni de los `server_down()`.
+Fuente: e6_es.pdf §2.1.
+Verificación: comprobada
+---
+P: En `media_directory.py` (ejercicio 6), llega un evento `server_up(proxy)` con un proxy que es `None`, inalcanzable, o apunta a un objeto que no implementa ni `MediaProvider` ni `MediaRender`. ¿Cuál es el comportamiento correcto?
+a) Ignorar el anuncio (dejando un aviso en el log) y continuar atendiendo los anuncios siguientes con normalidad.
+b) Lanzar `Spotifice.BadReference` para abortar el servicio `IceStorm`.
+c) Guardarlo igualmente en la lista de `MediaProvider` por si más adelante cambia de tipo.
+d) Cerrar el proceso `media_directory.py` porque el topic está corrupto.
+R: a
+E: La correcta es la a). `e6_es.pdf` §2.1 y §4 indican que cualquier anuncio de un proxy nulo, inalcanzable o de otro tipo debe ignorarse (avisando en el log) sin afectar al procesamiento de anuncios posteriores.
+b) Incorrecta. `server_up()` no declara excepciones y no debe romper la entrega de eventos de IceStorm.
+c) Incorrecta. El inventario solo debe contener proxies válidos y del tipo correcto (`MediaProviderPrx` o `MediaRenderPrx`).
+d) Incorrecta. Un anuncio erróneo nunca debe tumbar el directorio.
+Fuente: e6_es.pdf §2.1 y §4.
+Verificación: comprobada
+---
+P: En el ejercicio 6, ¿qué propiedades de configuración necesita leer `media_control.py` para funcionar?
+a) Solo el proxy del directorio (`Spotifice.MediaDirectory.Proxy`, por defecto `directory:tcp -p 10002`); ya no necesita los proxies de `MediaProvider` ni de `MediaRender`.
+b) `Spotifice.MediaControlAdapter.Endpoints` porque `MediaControl` debe ser servidor de `AnnounceListener`.
+c) Los proxies de `MediaProvider`, `MediaRender` y `MediaDirectory`, los tres obligatoriamente.
+d) Únicamente `IceStorm.TopicManager.Proxy` y `Spotifice.Discovery.TopicName`.
+R: a
+E: La correcta es la a). Según `e6_es.pdf` §2.2 y §2.3, `media_control.py` deja de leer los proxies de provider y render: solo conoce `Spotifice.MediaDirectory.Proxy` y obtiene los demás del directorio mediante `get_media_providers()` y `get_media_renders()`.
+b) Incorrecta. En el ejercicio 6 `MediaControl` vuelve a ser un cliente puro (no necesita adaptador).
+c) Incorrecta. El objetivo del ejercicio 6 es precisamente eliminar la configuración estática de providers y renders en `MediaControl`.
+d) Incorrecta. `MediaControl` no habla con IceStorm en el ejercicio 6; solo invoca al `MediaDirectory`.
+Fuente: e6_es.pdf §2.2 y §2.3.
+Verificación: comprobada
+---
+P: En el ejercicio 6, `media_control.py` arranca justo a la vez que los servidores e invoca `directory.get_media_providers()`, que inicialmente devuelve una lista vacía `[]`. ¿Qué debe hacer `media_control.py`?
+a) Reintentar la consulta durante un tiempo acotado antes de darse por vencido, ya que los servidores se anuncian periódicamente y el directorio podría no haber recibido aún el primer `server_up()`.
+b) Llamar a `directory.server_up()` para forzar a los providers a responder.
+c) Cambiar automáticamente a `spotifice_v5.ice` y buscar por `FinderTopic`.
+d) Esperar indefinidamente sin timeout porque el primer `get_media_providers()` siempre falla.
+R: a
+E: La correcta es la a). `e6_es.pdf` §2.2 y §4 (Listado 2) indican que, como los anuncios son periódicos, el directorio puede estar vacío al arrancar el cliente, por lo que `media_control.py` debe reintentar la consulta durante un plazo acotado.
+b) Incorrecta. `server_up()` es para que providers y renders anuncien su propio proxy, no para pedirles que respondan.
+c) Incorrecta. Cada ejercicio es independiente y usa su propia versión de `.ice`.
+d) Incorrecta. La espera debe ser acotada, no infinita.
+Fuente: e6_es.pdf §2.2 y §4.
+Verificación: comprobada
+---
+P: En `e6_es.pdf` §2.2 se compara usar un servicio `MediaDirectory` frente a la alternativa de que cada `MediaControl` se suscriba directamente al `DiscoveryTopic` con su propio `AnnounceListener`. ¿Qué ventaja clave tiene usar `MediaDirectory`?
+a) `MediaDirectory` permite prescindir de `bind_media_provider()` en el render.
+b) `MediaControl` sigue siendo un cliente puro (sin adaptador), obtiene el inventario al instante con una sola invocación (sin esperar un intervalo de anuncio al arrancar) y el inventario se mantiene de forma permanente y compartida entre todos los clientes.
+c) Con `MediaDirectory`, los providers y renders ya no necesitan anunciarse periódicamente.
+d) `MediaDirectory` elimina la necesidad de arrancar IceStorm.
+R: b
+E: La correcta es la b). `e6_es.pdf` §2.2 enumera exactamente esos tres inconvenientes de suscribir `MediaControl` directamente (pasa a ser servidor con adaptador, siempre tiene que esperar al menos un intervalo de anuncio al arrancar, y cada cliente repite el trabajo), que el servicio `MediaDirectory` resuelve manteniendo un inventario compartido permanente.
+a) Incorrecta. `MediaControl` sigue llamando a `render.bind_media_provider(provider)` tras obtener ambos proxies del directorio.
+c) Incorrecta. Los servidores siguen anunciándose periódicamente con `server_up()`.
+d) Incorrecta. `MediaDirectory` sigue usando IceStorm (`DiscoveryTopic`) para recibir los anuncios de los servidores.
+Fuente: e6_es.pdf §2.2.
+Verificación: comprobada
+---
+P: ¿Qué ocurre en `media_directory.py` (ejercicio 6) si llega `server_down(proxy)` de un servidor que NO estaba registrado en el directorio?
+a) Se ignora sin error ni efectos secundarios.
+b) Se añade a una lista negra para impedir futuros `server_up()`.
+c) Vacía completamente las listas de providers y renders para resincronizarse.
+d) Lanza `Ice.ObjectNotExistException` hacia IceStorm.
+R: a
+E: La correcta es la a). `e6_es.pdf` §2.1 especifica textualmente: «`server_down()` retira el servidor de su lista. Un `server_down()` de un servidor desconocido se ignora.»
+b) Incorrecta. No existe ninguna lista negra; si luego se anuncia con `server_up()`, debe poder registrarse normalmente.
+c) Incorrecta. No afecta a los demás servidores registrados.
+d) Incorrecta. No debe lanzar ninguna excepción al recibir un `server_down()` desconocido.
+Fuente: e6_es.pdf §2.1.
+Verificación: comprobada
+---
+P: En el ejercicio 6, ¿qué cambios requieren `media_provider.py` y `media_render.py` en sus interfaces Slice y en su código?
+a) Ninguna operación nueva en sus interfaces Slice (solo cargan `spotifice_v6.ice`), pero su función `main()` debe leer las propiedades de descubrimiento, publicar periódicamente `server_up(proxy)` mientras estén activos y publicar `server_down(proxy)` al apagarse.
+b) Deben conectarse directamente a `MediaDirectory` por proxy sin pasar por IceStorm.
+c) Deben implementar la interfaz `AnnounceListener` para recibir anuncios de otros servidores.
+d) Solo cambia `media_provider.py`; `media_render.py` no se anuncia en el directorio.
+R: a
+E: La correcta es la a). Según `e6_es.pdf` §1 y §3, ni `MediaProvider` ni `MediaRender` tienen operaciones nuevas; ambos añaden en `main()` la publicación periódica de `server_up()` y el `server_down()` al terminar sobre `DiscoveryTopic` (código común que conviene extraer a un módulo compartido).
+b) Incorrecta. Los servidores publican en el topic de IceStorm (`DiscoveryTopic`) sin conocer quién ni cuántos escuchan.
+c) Incorrecta. Quien implementa `AnnounceListener` es `MediaDirectory`, no `MediaProvider` ni `MediaRender`.
+d) Incorrecta. Tanto `MediaProvider` como `MediaRender` se anuncian para rellenar `get_media_providers()` y `get_media_renders()`.
+Fuente: e6_es.pdf §1, §2 y §3.
+Verificación: comprobada
+---
+P: En el ejercicio 6 puede haber varios `MediaProvider` y varios `MediaRender` anunciándose al mismo tiempo en `DiscoveryTopic`. Si no se configura la propiedad de identidad de un servidor (`Spotifice.MediaProvider.Identity` o `Spotifice.MediaRender.Identity`), ¿qué identidad usa?
+a) La identidad fija `"mediaProvider"` o `"mediaRender0"`, sobrescribiéndose unos a otros.
+b) El PID del proceso seguido del puerto TCP.
+c) Un UUID generado automáticamente, evitando colisiones entre varias instancias en el inventario del directorio.
+d) El directorio les asigna una identidad secuencial al recibir `server_up()`.
+R: c
+E: La correcta es la c). `e6_es.pdf` §2.3 señala que, como ahora puede haber varios providers y renders, sus identidades siguen siendo configurables y, de no indicarse, son un UUID (mediante `addWithUUID()`), lo que garantiza identidades únicas al indexarlos en `MediaDirectory`.
+a) Incorrecta. Si varias instancias compartieran la misma identidad fija sin configurarla, colisionarían en el diccionario del directorio.
+b) Incorrecta. Ice usa `addWithUUID()` (UUID), no `PID:puerto`.
+d) Incorrecta. El directorio recibe un proxy ya creado por el servidor; no asigna identidades a los servidores.
+Fuente: e6_es.pdf §2.3.
+Verificación: comprobada
